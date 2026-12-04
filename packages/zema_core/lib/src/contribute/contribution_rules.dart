@@ -69,6 +69,9 @@ const maxFileNameLength = 255;
 const maxSlugLength = 120;
 const maxNoteLength = 1000;
 
+/// Whether [year] can be a song's year: four digits, as the backend checks.
+bool isValidYear(int year) => year >= 1000 && year <= 2100;
+
 /// How many contributions a user can have waiting (pending or changes
 /// requested), and send in 24 hours.
 const maxOpenContributions = 20;
@@ -96,8 +99,12 @@ List<ContributionError> songErrors(Song song) {
     song.transliteration,
     song.artist,
     song.album,
+    song.genre,
   ].any((f) => f != null && f.length > maxFieldLength)) {
     errors.add(ContributionError.fieldTooLong);
+  }
+  if (song.year case final year? when !isValidYear(year)) {
+    errors.add(ContributionError.badPayload);
   }
   if (song.sections.isEmpty) errors.add(ContributionError.noSections);
   final ids = <String>{};

@@ -17,6 +17,7 @@ import java.util.WeakHashMap
 class MainActivity : AudioServiceActivity() {
     private var share: ShareChannel? = null
     private var launch: LaunchChannel? = null
+    private var tags: TagChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         OverlayEngine.stop()
@@ -38,6 +39,15 @@ class MainActivity : AudioServiceActivity() {
         val channels = channelsOf(flutterEngine)
         share = channels.share.also { it.handle(intent) }
         launch = channels.launch.also { it.handle(intent) }
+        tags?.dispose()
+        tags = TagChannel(this, flutterEngine.dartExecutor.binaryMessenger)
+    }
+
+    @Deprecated("Answers to the request to change a music file come back here.")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (tags?.onActivityResult(requestCode, resultCode) == true) return
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -49,6 +59,8 @@ class MainActivity : AudioServiceActivity() {
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         share = null
         launch = null
+        tags?.dispose()
+        tags = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

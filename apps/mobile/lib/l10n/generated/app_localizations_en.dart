@@ -2485,7 +2485,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get songInfoNote =>
-      'Changes stay in Zema. The file itself isn\'t changed.';
+      'Save keeps these changes in Zema only. To change the file too, use Save to the music file below.';
 
   @override
   String get songInfoSaved => 'Song info saved.';
@@ -3124,7 +3124,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editorSyncDone =>
-      'Every line is synced. Tap a time to fine-tune it.';
+      'Every line is synced. Use − and + to move a line, or tap its time to play from there.';
 
   @override
   String get editorPlayLine => 'Play from this line';
@@ -3158,4 +3158,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editorLeaveKeep => 'Keep draft';
+
+  @override
+  String get contributeFieldGenre => 'Genre (optional)';
+
+  @override
+  String get contributeFieldYear => 'Year (optional)';
+
+  @override
+  String get contributeYearInvalid => 'Enter a year like 2004.';
+
+  @override
+  String get fileTagsTitle => 'Music file';
+
+  @override
+  String get fileTagsNote =>
+      'Optional: also write these details into the song\'s file on this phone, so other music apps show them too. Android asks you first.';
+
+  @override
+  String get fileTagsAlbumArtist => 'Album artist';
+
+  @override
+  String get fileTagsYear => 'Year';
+
+  @override
+  String get fileTagsGenre => 'Genre';
+
+  @override
+  String get fileTagsTrack => 'Track #';
+
+  @override
+  String get fileTagsDisc => 'Disc #';
+
+  @override
+  String get fileTagsSave => 'Save to the music file';
+
+  @override
+  String get fileTagsSaved => 'Saved to the music file.';
+
+  @override
+  String get fileTagsDenied => 'The music file wasn\'t changed.';
+
+  @override
+  String get fileTagsFailed => 'Couldn\'t change this music file.';
 }

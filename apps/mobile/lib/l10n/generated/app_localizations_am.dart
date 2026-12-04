@@ -2460,7 +2460,8 @@ class AppLocalizationsAm extends AppLocalizations {
   String get songInfoReset => 'ወደ ፋይሉ መረጃ መልስ';
 
   @override
-  String get songInfoNote => 'ለውጦች በዜማ ውስጥ ይቆያሉ። ፋይሉ ራሱ አይቀየርም።';
+  String get songInfoNote =>
+      'አስቀምጥ እነዚህን ለውጦች በዜማ ውስጥ ብቻ ያቆያል። ፋይሉንም ለመቀየር ከታች ያለውን በሙዚቃ ፋይሉ ላይ አስቀምጥ ይጠቀሙ።';
 
   @override
   String get songInfoSaved => 'የመዝሙር መረጃ ተቀምጧል።';
@@ -3094,7 +3095,8 @@ class AppLocalizationsAm extends AppLocalizations {
   String get editorSyncStart => 'መዝሙሩን ያጫውቱ፤ እያንዳንዱ መስመር ሲጀምር የታች ቀስቱን ይንኩ።';
 
   @override
-  String get editorSyncDone => 'ሁሉም መስመሮች ተመሳስለዋል። ለማስተካከል ሰዓቱን ይንኩ።';
+  String get editorSyncDone =>
+      'ሁሉም መስመሮች ተመሳስለዋል። መስመርን ለማንቀሳቀስ − እና + ይጠቀሙ፣ ወይም ከዚያ ለማጫወት ሰዓቱን ይንኩ።';
 
   @override
   String get editorPlayLine => 'ከዚህ መስመር ጀምሮ አጫውት';
@@ -3126,4 +3128,47 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get editorLeaveKeep => 'ረቂቁን አስቀምጥ';
+
+  @override
+  String get contributeFieldGenre => 'ዘውግ (አማራጭ)';
+
+  @override
+  String get contributeFieldYear => 'ዓመት (አማራጭ)';
+
+  @override
+  String get contributeYearInvalid => 'እንደ 2004 ያለ ዓመት ያስገቡ።';
+
+  @override
+  String get fileTagsTitle => 'የሙዚቃ ፋይል';
+
+  @override
+  String get fileTagsNote =>
+      'አማራጭ፦ ሌሎች የሙዚቃ መተግበሪያዎችም እንዲያሳዩት እነዚህን መረጃዎች በዚህ ስልክ ላይ ባለው የዘፈኑ ፋይል ውስጥም ይጻፉ። አንድሮይድ መጀመሪያ ይጠይቅዎታል።';
+
+  @override
+  String get fileTagsAlbumArtist => 'የአልበም አርቲስት';
+
+  @override
+  String get fileTagsYear => 'ዓመት';
+
+  @override
+  String get fileTagsGenre => 'ዘውግ';
+
+  @override
+  String get fileTagsTrack => 'ትራክ ቁ.';
+
+  @override
+  String get fileTagsDisc => 'ዲስክ ቁ.';
+
+  @override
+  String get fileTagsSave => 'በሙዚቃ ፋይሉ ላይ አስቀምጥ';
+
+  @override
+  String get fileTagsSaved => 'በሙዚቃ ፋይሉ ላይ ተቀምጧል።';
+
+  @override
+  String get fileTagsDenied => 'የሙዚቃ ፋይሉ አልተቀየረም።';
+
+  @override
+  String get fileTagsFailed => 'ይህን የሙዚቃ ፋይል መቀየር አልተቻለም።';
 }

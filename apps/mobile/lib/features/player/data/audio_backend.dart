@@ -184,8 +184,19 @@ class JustAudioBackend implements AudioBackend {
     ),
   );
 
+  /// Every 80 ms while playing, so synced lyrics change on time (just_audio's
+  /// own stream waits up to 200 ms).
+  late final Stream<Duration> _positions = _player.createPositionStream(
+    minPeriod: const Duration(milliseconds: 16),
+    maxPeriod: const Duration(milliseconds: 80),
+  );
+
+  /// Where playback is now, then each update.
   @override
-  Stream<Duration> get positions => _player.positionStream;
+  Stream<Duration> get positions async* {
+    yield _player.position;
+    yield* _positions;
+  }
 
   @override
   Duration get position => _player.position;

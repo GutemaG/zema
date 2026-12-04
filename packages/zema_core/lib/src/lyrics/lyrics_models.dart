@@ -102,6 +102,8 @@ class Song implements SongIdentity {
     this.transliteration,
     this.artist,
     this.album,
+    this.genre,
+    this.year,
   });
 
   factory Song.fromJson(Object? json) {
@@ -112,6 +114,8 @@ class Song implements SongIdentity {
       transliteration: _optionalString(map, 'transliteration'),
       artist: _optionalString(map, 'artist'),
       album: _optionalString(map, 'album'),
+      genre: _optionalString(map, 'genre'),
+      year: _optionalInt(map, 'year'),
       sections: [
         for (final s in _list(map, 'sections')) LyricSection.fromJson(s),
       ],
@@ -135,6 +139,12 @@ class Song implements SongIdentity {
   @override
   final String? artist;
   final String? album;
+
+  /// The kind of song, as the contributor names it (e.g. Mezmur).
+  final String? genre;
+
+  /// The year the song came out.
+  final int? year;
   final List<LyricSection> sections;
 
   /// Section IDs in the order they are sung, repeats included. Empty means
@@ -147,6 +157,8 @@ class Song implements SongIdentity {
     'transliteration': ?transliteration,
     'artist': ?artist,
     'album': ?album,
+    'genre': ?genre,
+    'year': ?year,
     'sections': [for (final s in sections) s.toJson()],
     if (playOrder.isNotEmpty) 'playOrder': playOrder,
   };
@@ -159,6 +171,8 @@ class Song implements SongIdentity {
       other.transliteration == transliteration &&
       other.artist == artist &&
       other.album == album &&
+      other.genre == genre &&
+      other.year == year &&
       _listEquals(other.sections, sections) &&
       _listEquals(other.playOrder, playOrder);
 
@@ -169,6 +183,8 @@ class Song implements SongIdentity {
     transliteration,
     artist,
     album,
+    genre,
+    year,
     Object.hashAll(sections),
     Object.hashAll(playOrder),
   );

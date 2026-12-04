@@ -13,11 +13,13 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../app/database/zema_database.dart';
 import '../application/song_info.dart';
 import '../data/cover_store.dart';
+import '../data/music_file_tags.dart';
+import 'widgets/music_file_section.dart';
 import 'widgets/track_art.dart';
 
 /// S09: a local song's title, artist, album, track number and cover, kept
-/// in Zema over the file's own tags (the file is never written). Reset to
-/// file's info forgets them.
+/// in Zema over the file's own tags. Reset to file's info forgets them. The
+/// music file itself changes only with Save to the music file.
 class SongInfoScreen extends ConsumerWidget {
   const SongInfoScreen({super.key, required this.trackId});
 
@@ -121,6 +123,18 @@ class _FormState extends ConsumerState<_Form> {
     _picked.remove(_cover);
     messenger.showSnackBar(SnackBar(content: Text(l10n.songInfoSaved)));
     router.pop();
+  }
+
+  /// This form's fields as music file tags; empty ones leave the file's.
+  FileTags _asTags() {
+    String? text(TextEditingController field) =>
+        field.text.trim().isEmpty ? null : field.text.trim();
+    return FileTags(
+      title: text(_title),
+      artist: text(_artist),
+      album: text(_album),
+      track: text(_number),
+    );
   }
 
   Future<void> _reset() async {
@@ -246,6 +260,17 @@ class _FormState extends ConsumerState<_Form> {
               ),
             ),
           ],
+          const SizedBox(height: 16),
+          MusicFileSection(
+            track: widget.file,
+            fields: const [
+              FileTagField.albumArtist,
+              FileTagField.year,
+              FileTagField.genre,
+              FileTagField.disc,
+            ],
+            fromPage: _asTags,
+          ),
         ],
       ),
     );

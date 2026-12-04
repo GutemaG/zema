@@ -3247,7 +3247,7 @@
   "@songInfoReset": {
     "description": "S09: forgets every edit and the picked cover"
   },
-  "songInfoNote": "Changes stay in Zema. The file itself isn't changed.",
+  "songInfoNote": "Save keeps these changes in Zema only. To change the file too, use Save to the music file below.",
   "@songInfoNote": {
     "description": "S09: explains that tags aren't written"
   },
@@ -4056,7 +4056,7 @@
     "description": "The up-arrow button: takes the last line's time off."
   },
   "editorSyncStart": "Play the song and tap the down arrow when each line starts.",
-  "editorSyncDone": "Every line is synced. Tap a time to fine-tune it.",
+  "editorSyncDone": "Every line is synced. Use − and + to move a line, or tap its time to play from there.",
   "editorPlayLine": "Play from this line",
   "playerSyncInvite": "Sync these lyrics to enjoy them in time with the music.",
   "@playerSyncInvite": {
@@ -4072,5 +4072,61 @@
   "draftResumeContinue": "Continue",
   "draftResumeStartOver": "Start over",
   "editorLeaveTitle": "Keep this draft?",
-  "editorLeaveKeep": "Keep draft"
+  "editorLeaveKeep": "Keep draft",
+  "contributeFieldGenre": "Genre (optional)",
+  "@contributeFieldGenre": {
+    "description": "Song's kind, in the contribute Info tab"
+  },
+  "contributeFieldYear": "Year (optional)",
+  "@contributeFieldYear": {
+    "description": "Year the song came out, in the contribute Info tab"
+  },
+  "contributeYearInvalid": "Enter a year like 2004.",
+  "@contributeYearInvalid": {
+    "description": "The year typed isn't a four-digit year"
+  },
+  "fileTagsTitle": "Music file",
+  "@fileTagsTitle": {
+    "description": "Heading of the section that writes details into the song's file"
+  },
+  "fileTagsNote": "Optional: also write these details into the song's file on this phone, so other music apps show them too. Android asks you first.",
+  "@fileTagsNote": {
+    "description": "Explains saving details into the music file"
+  },
+  "fileTagsAlbumArtist": "Album artist",
+  "@fileTagsAlbumArtist": {
+    "description": "Music file field"
+  },
+  "fileTagsYear": "Year",
+  "@fileTagsYear": {
+    "description": "Music file field"
+  },
+  "fileTagsGenre": "Genre",
+  "@fileTagsGenre": {
+    "description": "Music file field"
+  },
+  "fileTagsTrack": "Track #",
+  "@fileTagsTrack": {
+    "description": "Music file field: track number"
+  },
+  "fileTagsDisc": "Disc #",
+  "@fileTagsDisc": {
+    "description": "Music file field: disc number"
+  },
+  "fileTagsSave": "Save to the music file",
+  "@fileTagsSave": {
+    "description": "Button: write the details into the song's file"
+  },
+  "fileTagsSaved": "Saved to the music file.",
+  "@fileTagsSaved": {
+    "description": "The details were written into the file"
+  },
+  "fileTagsDenied": "The music file wasn't changed.",
+  "@fileTagsDenied": {
+    "description": "The user didn't allow changing the file"
+  },
+  "fileTagsFailed": "Couldn't change this music file.",
+  "@fileTagsFailed": {
+    "description": "Writing the details into the file failed"
+  }
 }

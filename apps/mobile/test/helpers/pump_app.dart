@@ -1,3 +1,4 @@
+import 'package:zema/features/library/data/music_file_tags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -41,6 +42,7 @@ import 'fake_auth.dart';
 import 'fake_contribute.dart';
 import 'fake_contributions.dart';
 import 'fake_library.dart';
+import 'fake_music_file_tags.dart';
 import 'fake_lyrics.dart';
 import 'fake_player.dart';
 
@@ -93,6 +95,7 @@ Future<void> pumpZemaApp(
   ContributionRepository? contributions,
   Future<bool> Function(Uri url)? openUrl,
   CoverStore? covers,
+  MusicFileTags? fileTags,
   List<Override> overrides = const [],
 }) async {
   tester.platformDispatcher.platformBrightnessTestValue = phoneBrightness;
@@ -148,6 +151,9 @@ Future<void> pumpZemaApp(
         }),
         openUrlProvider.overrideWithValue(openUrl ?? (_) async => true),
         coverStoreProvider.overrideWithValue(covers ?? FakeCoverStore()),
+        musicFileTagsProvider.overrideWithValue(
+          fileTags ?? FakeMusicFileTags(),
+        ),
         contributionRepositoryProvider.overrideWithValue(
           backendConfigured
               ? contributions ?? FakeContributionRepository()

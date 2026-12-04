@@ -143,6 +143,8 @@ Future<String> submitDraft(
               transliteration: draft.song.transliteration,
               artist: draft.song.artist,
               album: draft.song.album,
+              genre: draft.song.genre,
+              year: draft.song.year,
               sections: draft.song.sections,
               playOrder: draft.song.playOrder,
             ),

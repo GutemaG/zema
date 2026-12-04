@@ -196,6 +196,8 @@ ContributionDraft correctionDraft(
     transliteration: song.transliteration,
     artist: song.artist,
     album: song.album,
+    genre: song.genre,
+    year: song.year,
     sections: song.sections,
     playOrder: song.playOrder.isEmpty
         ? [for (final s in song.sections) s.id]

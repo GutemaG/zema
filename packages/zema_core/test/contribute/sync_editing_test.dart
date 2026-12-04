@@ -4,6 +4,14 @@ import 'package:zema_core/zema_core.dart';
 Duration s(num seconds) => Duration(milliseconds: (seconds * 1000).round());
 
 void main() {
+  test('a tap is timed a moment before it, not before the song', () {
+    expect(
+      tappedAt(const Duration(seconds: 2)),
+      const Duration(milliseconds: 1850),
+    );
+    expect(tappedAt(const Duration(milliseconds: 100)), Duration.zero);
+  });
+
   test('taps time the lines in order; after the last one nothing changes', () {
     var starts = List<Duration?>.filled(3, null);
     expect(nextUntimed(starts), 0);

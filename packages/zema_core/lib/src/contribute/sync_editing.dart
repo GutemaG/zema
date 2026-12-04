@@ -7,6 +7,17 @@ const minLineGap = Duration(milliseconds: 100);
 /// How far before a line "Redo from here" starts playing.
 const redoLeadIn = Duration(seconds: 3);
 
+/// How long after a line starts people tap for it, on average; a tap is
+/// timed this much earlier (see [tappedAt]).
+const tapLead = Duration(milliseconds: 150);
+
+/// When the line tapped at [position] started: [tapLead] before, not before
+/// the song starts.
+Duration tappedAt(Duration position) {
+  final at = position - tapLead;
+  return at < Duration.zero ? Duration.zero : at;
+}
+
 /// The line the next tap times: the first not timed yet; null when all are.
 int? nextUntimed(List<Duration?> starts) {
   final i = starts.indexOf(null);

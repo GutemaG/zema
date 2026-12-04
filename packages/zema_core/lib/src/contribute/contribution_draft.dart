@@ -113,6 +113,8 @@ class ContributionDraft {
       transliteration: _blankToNull(song.transliteration),
       artist: _blankToNull(song.artist),
       album: _blankToNull(song.album),
+      genre: _blankToNull(song.genre),
+      year: song.year,
       sections: song.sections,
       playOrder: song.playOrder,
     );

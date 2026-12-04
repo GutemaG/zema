@@ -2456,7 +2456,8 @@ class AppLocalizationsTi extends AppLocalizations {
   String get songInfoReset => 'ናብ ሓበሬታ ፋይል ምለስ';
 
   @override
-  String get songInfoNote => 'ለውጥታት ኣብ ዜማ ይጸንሑ። እቲ ፋይል ባዕሉ ኣይቅየርን።';
+  String get songInfoNote =>
+      'ዓቅብ ነዚ ለውጥታት ኣብ ዜማ ጥራይ የጽንሖ። ነቲ ፋይል\'ውን ንምቕያር፡ ኣብ ታሕቲ ዘሎ ኣብ ፋይል ሙዚቃ ዓቅብ ተጠቐም።';
 
   @override
   String get songInfoSaved => 'ሓበሬታ መዝሙር ተዓቂቡ።';
@@ -3090,7 +3091,8 @@ class AppLocalizationsTi extends AppLocalizations {
       'መዝሙር ኣጻውት፤ ነፍሲ ወከፍ መስመር ክጅምር ከሎ ናብ ታሕቲ ዘመልከተ ምልክት ጠውቕ።';
 
   @override
-  String get editorSyncDone => 'ኩሎም መስመራት ተተኣሳሲሮም። ንምዕራዩ ግዜ ጠውቕ።';
+  String get editorSyncDone =>
+      'ኩሎም መስመራት ተተኣሳሲሮም። መስመር ንምንቅስቓስ − ከምኡውን + ተጠቐም፣ ወይ ካብኡ ንምጽዋት ግዜኡ ጠውቕ።';
 
   @override
   String get editorPlayLine => 'ካብዚ መስመር ጀሚርካ ኣጻውት';
@@ -3122,4 +3124,47 @@ class AppLocalizationsTi extends AppLocalizations {
 
   @override
   String get editorLeaveKeep => 'ንድፊ ዓቅብ';
+
+  @override
+  String get contributeFieldGenre => 'ዓይነት (ኣማራጺ)';
+
+  @override
+  String get contributeFieldYear => 'ዓመት (ኣማራጺ)';
+
+  @override
+  String get contributeYearInvalid => 'ከም 2004 ዝኣመሰለ ዓመት ኣእቱ።';
+
+  @override
+  String get fileTagsTitle => 'ፋይል ሙዚቃ';
+
+  @override
+  String get fileTagsNote =>
+      'ኣማራጺ፦ ካልኦት ኣፕታት ሙዚቃ\'ውን ምእንቲ ከርእይዎ፡ እዚ ሓበሬታ ኣብቲ ኣብዚ ስልኪ ዘሎ ፋይል መዝሙር\'ውን ጸሓፍ። ኣንድሮይድ ቅድም ይሓተካ።';
+
+  @override
+  String get fileTagsAlbumArtist => 'ስነ-ጥበበኛ ኣልበም';
+
+  @override
+  String get fileTagsYear => 'ዓመት';
+
+  @override
+  String get fileTagsGenre => 'ዓይነት';
+
+  @override
+  String get fileTagsTrack => 'ቁ. ትራክ';
+
+  @override
+  String get fileTagsDisc => 'ቁ. ዲስክ';
+
+  @override
+  String get fileTagsSave => 'ኣብ ፋይል ሙዚቃ ዓቅብ';
+
+  @override
+  String get fileTagsSaved => 'ኣብ ፋይል ሙዚቃ ተዓቂቡ።';
+
+  @override
+  String get fileTagsDenied => 'ፋይል ሙዚቃ ኣይተቐየረን።';
+
+  @override
+  String get fileTagsFailed => 'ነዚ ፋይል ሙዚቃ ክቕይሮ ኣይተኻእለን።';
 }

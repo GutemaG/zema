@@ -273,6 +273,8 @@ CatalogSong importIndexedLrc(
       transliteration: entry['transliteration'] as String?,
       artist: song.artist,
       album: song.album,
+      genre: song.genre,
+      year: song.year,
       sections: song.sections,
       playOrder: song.playOrder,
     ),

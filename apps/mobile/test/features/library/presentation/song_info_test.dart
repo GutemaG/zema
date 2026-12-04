@@ -3,12 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zema/app/database/zema_database.dart' hide TrackRow;
 import 'package:zema/app/routes.dart';
 import 'package:zema/features/library/application/library_access_controller.dart';
+import 'package:zema/features/library/data/music_file_tags.dart';
 import 'package:zema/features/library/presentation/song_info_screen.dart';
 import 'package:zema/features/library/presentation/widgets/track_row.dart';
 import 'package:zema/features/library/presentation/widgets/track_selection_bar.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 
 import '../../../helpers/fake_library.dart';
+import '../../../helpers/fake_music_file_tags.dart';
 import '../../../helpers/pump_app.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
@@ -16,10 +18,21 @@ final _l10n = lookupAppLocalizations(const Locale('en'));
 void main() {
   late ZemaDatabase db;
   late FakeCoverStore covers;
+  late FakeMusicFileTags fileTags;
 
   setUp(() {
     db = memoryDatabase();
     covers = FakeCoverStore();
+    fileTags = FakeMusicFileTags(
+      files: {
+        '/m/2.mp3': const FileTags(
+          title: 'Kidus',
+          genre: 'Mezmur',
+          year: '2004',
+          disc: '1',
+        ),
+      },
+    );
   });
 
   Future<void> open(WidgetTester tester) async {
@@ -33,6 +46,7 @@ void main() {
       ]),
       database: db,
       covers: covers,
+      fileTags: fileTags,
       savedPrefs: {LibraryAccessController.explainedKey: true},
     );
   }
@@ -87,6 +101,40 @@ void main() {
       (t) => t.mediaStoreId == 2,
     );
     expect(file.title, 'Kidus');
+  });
+
+  testWidgets('Save to the music file writes the form and the file\'s own '
+      'fields into the file, and keeps nothing in Zema', (tester) async {
+    await open(tester);
+    await openEditor(tester, 'Kidus');
+    expect(
+      tester.widget<TextField>(field(_l10n.fileTagsGenre)).controller!.text,
+      'Mezmur',
+      reason: 'filled in from the file',
+    );
+    await tester.enterText(field(_l10n.songInfoFieldTitle), 'Abba Kidus');
+    await tester.enterText(field(_l10n.fileTagsAlbumArtist), 'Choir');
+    await tester.enterText(field(_l10n.fileTagsDisc), '');
+    await tap(tester, find.text(_l10n.fileTagsSave));
+    expect(find.text(_l10n.fileTagsSaved), findsOneWidget);
+    final (path, tags) = fileTags.writes.single;
+    expect(path, '/m/2.mp3');
+    expect(tags.title, 'Abba Kidus');
+    expect(tags.albumArtist, 'Choir');
+    expect(tags.genre, 'Mezmur');
+    expect(tags.disc, '', reason: 'cleared: the tag is removed');
+    expect(tags.album, isNull, reason: 'empty: the file keeps its own');
+    expect(await db.select(db.trackOverrides).get(), isEmpty);
+  });
+
+  testWidgets('when changing the file isn\'t allowed, it says so', (
+    tester,
+  ) async {
+    fileTags.answer = FileTagsWrite.denied;
+    await open(tester);
+    await openEditor(tester, 'Amlak');
+    await tap(tester, find.text(_l10n.fileTagsSave));
+    expect(find.text(_l10n.fileTagsDenied), findsOneWidget);
   });
 
   testWidgets('an empty title is not saved', (tester) async {

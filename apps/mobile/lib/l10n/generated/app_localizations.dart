@@ -4245,7 +4245,7 @@ abstract class AppLocalizations {
   /// S09: explains that tags aren't written
   ///
   /// In en, this message translates to:
-  /// **'Changes stay in Zema. The file itself isn\'t changed.'**
+  /// **'Save keeps these changes in Zema only. To change the file too, use Save to the music file below.'**
   String get songInfoNote;
 
   /// S09: after saving
@@ -5281,7 +5281,7 @@ abstract class AppLocalizations {
   /// No description provided for @editorSyncDone.
   ///
   /// In en, this message translates to:
-  /// **'Every line is synced. Tap a time to fine-tune it.'**
+  /// **'Every line is synced. Use − and + to move a line, or tap its time to play from there.'**
   String get editorSyncDone;
 
   /// No description provided for @editorPlayLine.
@@ -5343,6 +5343,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep draft'**
   String get editorLeaveKeep;
+
+  /// Song's kind, in the contribute Info tab
+  ///
+  /// In en, this message translates to:
+  /// **'Genre (optional)'**
+  String get contributeFieldGenre;
+
+  /// Year the song came out, in the contribute Info tab
+  ///
+  /// In en, this message translates to:
+  /// **'Year (optional)'**
+  String get contributeFieldYear;
+
+  /// The year typed isn't a four-digit year
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a year like 2004.'**
+  String get contributeYearInvalid;
+
+  /// Heading of the section that writes details into the song's file
+  ///
+  /// In en, this message translates to:
+  /// **'Music file'**
+  String get fileTagsTitle;
+
+  /// Explains saving details into the music file
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: also write these details into the song\'s file on this phone, so other music apps show them too. Android asks you first.'**
+  String get fileTagsNote;
+
+  /// Music file field
+  ///
+  /// In en, this message translates to:
+  /// **'Album artist'**
+  String get fileTagsAlbumArtist;
+
+  /// Music file field
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get fileTagsYear;
+
+  /// Music file field
+  ///
+  /// In en, this message translates to:
+  /// **'Genre'**
+  String get fileTagsGenre;
+
+  /// Music file field: track number
+  ///
+  /// In en, this message translates to:
+  /// **'Track #'**
+  String get fileTagsTrack;
+
+  /// Music file field: disc number
+  ///
+  /// In en, this message translates to:
+  /// **'Disc #'**
+  String get fileTagsDisc;
+
+  /// Button: write the details into the song's file
+  ///
+  /// In en, this message translates to:
+  /// **'Save to the music file'**
+  String get fileTagsSave;
+
+  /// The details were written into the file
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to the music file.'**
+  String get fileTagsSaved;
+
+  /// The user didn't allow changing the file
+  ///
+  /// In en, this message translates to:
+  /// **'The music file wasn\'t changed.'**
+  String get fileTagsDenied;
+
+  /// Writing the details into the file failed
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change this music file.'**
+  String get fileTagsFailed;
 }
 
 class _AppLocalizationsDelegate

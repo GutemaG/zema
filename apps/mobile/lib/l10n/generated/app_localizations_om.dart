@@ -2518,7 +2518,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get songInfoNote =>
-      'Jijjiiramni Zema keessatti hafa. Faayilichi ofii hin jijjiiramu.';
+      'Olkaa\'i jijjiirama kana Zema keessatti qofa tursa. Faayilichas jijjiiruuf, armaan gadii Faayilii muuziqaa irratti olkaa\'i fayyadami.';
 
   @override
   String get songInfoSaved => 'Odeeffannoon faarfannaa olkaa\'ameera.';
@@ -3168,7 +3168,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get editorSyncDone =>
-      'Sararri hundi walsimeera. Sirreessuuf yeroo tuqi.';
+      'Sararri hundi walsimeera. Sarara socho\'suuf − fi + fayyadami, ykn achii taphachiisuuf yeroo isaa tuqi.';
 
   @override
   String get editorPlayLine => 'Sarara kana irraa taphachiisi';
@@ -3202,4 +3202,48 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get editorLeaveKeep => 'Wixinee olkaa\'i';
+
+  @override
+  String get contributeFieldGenre => 'Gosa (filannoo)';
+
+  @override
+  String get contributeFieldYear => 'Bara (filannoo)';
+
+  @override
+  String get contributeYearInvalid => 'Bara akka 2004 galchi.';
+
+  @override
+  String get fileTagsTitle => 'Faayilii muuziqaa';
+
+  @override
+  String get fileTagsNote =>
+      'Filannoo: appiileen muuziqaa biroos akka agarsiisaniif, odeeffannoo kana faayilii faarfannaa bilbila kana irra jiru keessattis barreessi. Androidiin dura si gaafata.';
+
+  @override
+  String get fileTagsAlbumArtist => 'Artistii albamii';
+
+  @override
+  String get fileTagsYear => 'Bara';
+
+  @override
+  String get fileTagsGenre => 'Gosa';
+
+  @override
+  String get fileTagsTrack => 'Lakk. traakii';
+
+  @override
+  String get fileTagsDisc => 'Lakk. diskii';
+
+  @override
+  String get fileTagsSave => 'Faayilii muuziqaa irratti olkaa\'i';
+
+  @override
+  String get fileTagsSaved => 'Faayilii muuziqaa irratti olkaa\'ameera.';
+
+  @override
+  String get fileTagsDenied => 'Faayiliin muuziqaa hin jijjiiramne.';
+
+  @override
+  String get fileTagsFailed =>
+      'Faayilii muuziqaa kana jijjiiruun hin danda\'amne.';
 }

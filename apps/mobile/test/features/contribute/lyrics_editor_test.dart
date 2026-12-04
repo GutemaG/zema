@@ -8,6 +8,7 @@ import 'package:zema/app/routes.dart';
 import 'package:zema/features/account/application/sign_in.dart';
 import 'package:zema/features/contribute/application/drafts.dart';
 import 'package:zema/features/contribute/presentation/lyrics_editor_screen.dart';
+import 'package:zema/features/library/data/music_file_tags.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 import 'package:zema_core/zema_core.dart';
 
@@ -15,6 +16,7 @@ import '../../helpers/fake_auth.dart';
 import '../../helpers/fake_contribute.dart';
 import '../../helpers/fake_contributions.dart';
 import '../../helpers/fake_library.dart';
+import '../../helpers/fake_music_file_tags.dart';
 import '../../helpers/pump_app.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
@@ -120,6 +122,7 @@ void main() {
       WidgetTester tester,
       ContributionDraft draft, {
       bool sync = false,
+      FakeMusicFileTags? fileTags,
     }) async {
       useScreen(tester, size: const Size(400, 900));
       final id = await db.draftsDao.create(
@@ -139,6 +142,7 @@ void main() {
         savedPrefs: {AccountChoiceController.key: true},
         syncPlayer: player,
         contributions: contributions,
+        fileTags: fileTags,
         libraryScanner: FakeLibraryScanner([
           scannedAudio(1, '/music/Selam.mp3', title: 'Selam'),
         ]),
@@ -203,9 +207,10 @@ void main() {
       player.position = const Duration(seconds: 5);
       await tester.tap(down);
       await tester.pumpAndSettle();
+      // A moment before each tap: people tap just after a line starts.
       expect((await saved(tester))!.starts, [
-        const Duration(seconds: 2),
-        const Duration(seconds: 5),
+        const Duration(milliseconds: 1850),
+        const Duration(milliseconds: 4850),
         null,
         null,
       ]);
@@ -213,14 +218,15 @@ void main() {
       await tester.tap(find.byTooltip(_l10n.editorSyncBack));
       await tester.pumpAndSettle();
       expect((await saved(tester))!.starts, [
-        const Duration(seconds: 2),
+        const Duration(milliseconds: 1850),
         null,
         null,
         null,
       ]);
     });
 
-    testWidgets('a time opens fine-tuning; later moves it', (tester) async {
+    testWidgets('− and + move a line; Undo takes the change back; its time '
+        'plays from there', (tester) async {
       await open(
         tester,
         const ContributionDraft(
@@ -232,17 +238,106 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('0:03.0'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.bySemanticsLabel(_l10n.contributeSyncLater));
+      final later = find.bySemanticsLabel(_l10n.contributeSyncLater).at(1);
+      await tester.tap(later);
+      await tester.tap(later);
       await tester.pumpAndSettle();
       expect(
         (await saved(tester))!.starts[1],
-        const Duration(milliseconds: 3100),
+        const Duration(milliseconds: 3200),
       );
-      await tester.tap(find.text(_l10n.actionDone));
+
+      await tester.tap(find.text(_l10n.actionUndo));
       await tester.pumpAndSettle();
-      expect(find.byTooltip(_l10n.editorSyncLine), findsOneWidget);
+      expect(
+        (await saved(tester))!.starts[1],
+        const Duration(seconds: 3),
+        reason: 'two quick taps are one change',
+      );
+
+      await tester.tap(find.text('0:03.0'));
+      await tester.pumpAndSettle();
+      expect(player.seeks.last, const Duration(seconds: 2));
+      expect(player.isPlaying, isTrue);
+    });
+
+    testWidgets('the Info tab is filled in and saves as it is typed', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        const ContributionDraft(song: _song, recording: _onPhone, trackId: 1),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.songDetailInfoTab));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TextField>(
+              find.widgetWithText(TextField, _l10n.contributeFieldTitle),
+            )
+            .controller!
+            .text,
+        'Selam',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextField, _l10n.contributeFieldArtist),
+        'Choir',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextField, _l10n.contributeFieldAlbum),
+        'Mezmur',
+      );
+      await tester.pumpAndSettle();
+      final song = (await saved(tester))!.song;
+      expect(song.artist, 'Choir');
+      expect(song.album, 'Mezmur');
+      expect(song.sections, _song.sections, reason: 'lyrics kept');
+    });
+
+    testWidgets('Info fills an empty genre and year from the music file, '
+        'sends them, and can write the file', (tester) async {
+      final files = FakeMusicFileTags(
+        files: {
+          '/music/Selam.mp3': const FileTags(
+            album: 'Sik Alegn',
+            genre: 'Mezmur',
+            year: '2004-05-01',
+            albumArtist: 'Choir',
+          ),
+        },
+      );
+      await open(
+        tester,
+        const ContributionDraft(song: _song, recording: _onPhone, trackId: 1),
+        fileTags: files,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.songDetailInfoTab));
+      await tester.pumpAndSettle();
+      final song = (await saved(tester))!.song;
+      expect(song.album, 'Sik Alegn');
+      expect(song.genre, 'Mezmur');
+      expect(song.year, 2004);
+      expect(song.toJson()['year'], 2004);
+
+      await tester.enterText(
+        find.widgetWithText(TextField, _l10n.contributeFieldYear),
+        '99',
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.contributeYearInvalid), findsOneWidget);
+      expect((await saved(tester))!.song.year, isNull);
+
+      await tester.ensureVisible(find.text(_l10n.fileTagsSave));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.fileTagsSave));
+      await tester.pumpAndSettle();
+      final (_, tags) = files.writes.single;
+      expect(tags.title, 'Selam');
+      expect(tags.genre, 'Mezmur');
+      expect(tags.year, '99');
+      expect(tags.albumArtist, 'Choir');
     });
 
     testWidgets('leaving without writing anything deletes the empty draft, '

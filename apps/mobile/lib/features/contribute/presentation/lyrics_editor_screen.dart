@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zema_core/zema_core.dart';
@@ -12,6 +13,9 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../app/database/database_provider.dart';
 import '../../account/application/account_providers.dart';
 import '../../account/presentation/widgets/sign_in_prompt.dart';
+import '../../library/application/song_info.dart';
+import '../../library/data/music_file_tags.dart';
+import '../../library/presentation/widgets/music_file_section.dart';
 import '../../player/application/player_providers.dart';
 import '../application/contribution_starts.dart';
 import '../application/drafts.dart';
@@ -72,6 +76,8 @@ Song songWithText(Song song, String text) {
     transliteration: song.transliteration,
     artist: song.artist,
     album: song.album,
+    genre: song.genre,
+    year: song.year,
     sections: [
       for (final s in pasted.sections)
         LyricSection(
@@ -109,16 +115,30 @@ class LyricsEditorScreen extends ConsumerStatefulWidget {
   ConsumerState<LyricsEditorScreen> createState() => _LyricsEditorState();
 }
 
+enum _Tab { lyrics, sync, info }
+
 class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
   late final _text = TextEditingController(
     text: lyricsTextOf(widget.draft.song),
   );
-  late var _syncing =
-      !_writes ||
-      (_tabs &&
-          (widget.sync || widget.draft.step == DraftStep.sync) &&
-          widget.draft.recording != null &&
-          sungLineCount(widget.draft.song) > 0);
+  late final _title = TextEditingController(text: widget.draft.song.title);
+  late final _latin = TextEditingController(
+    text: widget.draft.song.transliteration,
+  );
+  late final _artist = TextEditingController(text: widget.draft.song.artist);
+  late final _album = TextEditingController(text: widget.draft.song.album);
+  late final _genre = TextEditingController(text: widget.draft.song.genre);
+  late final _year = TextEditingController(
+    text: widget.draft.song.year?.toString(),
+  );
+  late var _tab = !_writes
+      ? _Tab.sync
+      : _syncs &&
+            (widget.sync || widget.draft.step == DraftStep.sync) &&
+            widget.draft.recording != null &&
+            sungLineCount(widget.draft.song) > 0
+      ? _Tab.sync
+      : _Tab.lyrics;
   var _sending = false;
   var _savedLocally = false;
 
@@ -132,13 +152,23 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     _ => false,
   };
 
-  /// Whether there are Lyrics and Sync tabs: a new song's. A correction
-  /// only writes (it is sent without timings).
-  bool get _tabs => widget.draft.kind == ContributionKind.newSong;
+  /// Whether there is a Sync tab: a new song's. A correction is sent
+  /// without timings.
+  bool get _syncs => widget.draft.kind == ContributionKind.newSong;
 
   @override
   void dispose() {
-    _text.dispose();
+    for (final controller in [
+      _text,
+      _title,
+      _latin,
+      _artist,
+      _album,
+      _genre,
+      _year,
+    ]) {
+      controller.dispose();
+    }
     super.dispose();
   }
 
@@ -155,7 +185,11 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
         final base? =>
           lyricsTextOf(base) != lyricsTextOf(draft.song) ||
               base.title != draft.song.title ||
-              base.artist != draft.song.artist,
+              base.transliteration != draft.song.transliteration ||
+              base.artist != draft.song.artist ||
+              base.album != draft.song.album ||
+              base.genre != draft.song.genre ||
+              base.year != draft.song.year,
         null => _changed,
       },
       _ => false,
@@ -227,15 +261,15 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     _edit((d) => d.copyWith(song: songWithText(d.song, text)));
   }
 
-  Future<void> _showTab({required bool sync}) async {
-    if (sync == _syncing) return;
+  Future<void> _showTab(_Tab tab) async {
+    if (tab == _tab) return;
     final l10n = AppLocalizations.of(context);
     final draft = widget.draft;
-    if (sync && sungLineCount(draft.song) == 0) {
+    if (tab == _Tab.sync && sungLineCount(draft.song) == 0) {
       _tell(l10n.contributeLyricsFirst);
       return;
     }
-    if (sync && draft.recording == null) {
+    if (tab == _Tab.sync && draft.recording == null) {
       // The song the lyrics are for, or when there is none, one to choose.
       final track =
           switch (draft.trackId) {
@@ -253,8 +287,14 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
         ),
       );
     }
-    _edit((d) => d.copyWith(step: sync ? DraftStep.sync : DraftStep.lyrics));
-    setState(() => _syncing = sync);
+    if (_syncs) {
+      _edit(
+        (d) => d.copyWith(
+          step: tab == _Tab.sync ? DraftStep.sync : DraftStep.lyrics,
+        ),
+      );
+    }
+    setState(() => _tab = tab);
   }
 
   void _tell(String message, {SnackBarAction? action}) =>
@@ -270,27 +310,60 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     }
   }
 
-  Future<void> _editDetails() async {
-    final song = widget.draft.song;
-    final result = await showDialog<({String title, String artist})>(
-      context: context,
-      builder: (_) => _DetailsDialog(title: song.title, artist: song.artist),
-    );
-    if (result == null || !mounted) return;
+  /// Saves the Info tab's fields as they are typed.
+  void _infoChanged() {
     _changed = true;
+    _saveInfo();
+  }
+
+  /// The year typed in the Info tab, when it is one.
+  int? get _typedYear => switch (int.tryParse(_year.text.trim())) {
+    final year? when isValidYear(year) => year,
+    _ => null,
+  };
+
+  void _saveInfo() {
+    String? optional(TextEditingController field) =>
+        field.text.trim().isEmpty ? null : field.text.trim();
     _edit(
       (d) => d.copyWith(
         song: Song(
           id: d.song.id,
-          title: result.title.trim(),
-          transliteration: d.song.transliteration,
-          artist: result.artist.trim().isEmpty ? null : result.artist.trim(),
-          album: d.song.album,
+          title: _title.text.trim(),
+          transliteration: optional(_latin),
+          artist: optional(_artist),
+          album: optional(_album),
+          genre: optional(_genre),
+          year: _typedYear,
           sections: d.song.sections,
           playOrder: d.song.playOrder,
         ),
       ),
     );
+  }
+
+  /// Fills the Info tab's empty artist, album, genre and year from the music
+  /// file's tags.
+  void _fillFromFile(FileTags tags) {
+    var filled = false;
+    for (final (field, value) in [
+      (_artist, tags.artist),
+      (_album, tags.album),
+      (_genre, tags.genre),
+    ]) {
+      if (field.text.trim().isEmpty && value != null) {
+        field.text = value;
+        filled = true;
+      }
+    }
+    final year = int.tryParse(
+      RegExp(r'^\d{4}').stringMatch(tags.year ?? '') ?? '',
+    );
+    if (_year.text.trim().isEmpty && year != null && isValidYear(year)) {
+      _year.text = '$year';
+      filled = true;
+    }
+    if (filled) _saveInfo();
   }
 
   Future<void> _send() async {
@@ -300,7 +373,7 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     final draft = widget.draft;
     if (draft.title.isEmpty) {
       _tell(l10n.contributeTitleRequired);
-      return _editDetails();
+      return _showTab(_Tab.info);
     }
     if (sungLineCount(draft.song) == 0) {
       return _tell(l10n.contributeLyricsFirst);
@@ -365,7 +438,7 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
             button: true,
             label: l10n.contributeReviewEditSong,
             child: InkWell(
-              onTap: () => unawaited(_editDetails()),
+              onTap: _writes ? () => unawaited(_showTab(_Tab.info)) : null,
               borderRadius: BorderRadius.circular(ZemaRadius.small),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
@@ -423,43 +496,59 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
         ),
         body: SafeArea(
           top: false,
-          child: _syncing
-              ? _SyncPane(
-                  id: widget.id,
-                  draft: draft,
-                  onWork: () => _changed = true,
-                )
-              : TextField(
-                  controller: _text,
-                  onChanged: _textChanged,
-                  maxLines: null,
-                  expands: true,
-                  autofocus: song.sections.isEmpty,
-                  keyboardType: TextInputType.multiline,
-                  textAlignVertical: TextAlignVertical.top,
-                  style: textTheme.titleLarge?.copyWith(
-                    color: colors.text,
-                    fontWeight: FontWeight.w600,
-                    height: 1.6,
-                  ),
-                  decoration: InputDecoration(
-                    hintText: l10n.editorHint,
-                    hintStyle: textTheme.titleMedium?.copyWith(
-                      color: colors.faint,
-                      height: 1.6,
-                    ),
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    filled: false,
-                    contentPadding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-                  ),
+          child: switch (_tab) {
+            _Tab.sync => _SyncPane(
+              id: widget.id,
+              draft: draft,
+              onWork: () => _changed = true,
+            ),
+            _Tab.info => _InfoPane(
+              title: _title,
+              latin: _latin,
+              artist: _artist,
+              album: _album,
+              genre: _genre,
+              year: _year,
+              onChanged: _infoChanged,
+              track: switch (draft.trackId) {
+                final id? => ref.watch(songInfoProvider(id)).value?.file,
+                null => null,
+              },
+              onFileRead: _fillFromFile,
+            ),
+            _Tab.lyrics => TextField(
+              controller: _text,
+              onChanged: _textChanged,
+              maxLines: null,
+              expands: true,
+              autofocus: song.sections.isEmpty,
+              keyboardType: TextInputType.multiline,
+              textAlignVertical: TextAlignVertical.top,
+              style: textTheme.titleLarge?.copyWith(
+                color: colors.text,
+                fontWeight: FontWeight.w600,
+                height: 1.6,
+              ),
+              decoration: InputDecoration(
+                hintText: l10n.editorHint,
+                hintStyle: textTheme.titleMedium?.copyWith(
+                  color: colors.faint,
+                  height: 1.6,
                 ),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                filled: false,
+                contentPadding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+              ),
+            ),
+          },
         ),
-        bottomNavigationBar: _tabs
+        bottomNavigationBar: _writes
             ? _Tabs(
-                syncing: _syncing,
-                onTab: (sync) => unawaited(_showTab(sync: sync)),
+                tabs: [_Tab.lyrics, if (_syncs) _Tab.sync, _Tab.info],
+                current: _tab,
+                onTab: (tab) => unawaited(_showTab(tab)),
               )
             : null,
       ),
@@ -467,27 +556,33 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
   }
 }
 
-/// Lyrics and Sync along the bottom.
+/// Lyrics, Sync (a new song's) and Info along the bottom.
 class _Tabs extends StatelessWidget {
-  const _Tabs({required this.syncing, required this.onTab});
+  const _Tabs({required this.tabs, required this.current, required this.onTab});
 
-  final bool syncing;
-  final ValueChanged<bool> onTab;
+  final List<_Tab> tabs;
+  final _Tab current;
+  final ValueChanged<_Tab> onTab;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
     final textTheme = Theme.of(context).textTheme;
-    Widget tab(IconData icon, String label, {required bool sync}) {
-      final selected = sync == syncing;
+    Widget tab(_Tab tab) {
+      final selected = tab == current;
+      final (icon, label) = switch (tab) {
+        _Tab.lyrics => (Icons.notes, l10n.songDetailLyricsTab),
+        _Tab.sync => (Icons.touch_app_outlined, l10n.contributionKindSync),
+        _Tab.info => (Icons.info_outline, l10n.songDetailInfoTab),
+      };
       return Expanded(
         child: Semantics(
           selected: selected,
           button: true,
           child: InkWell(
             borderRadius: BorderRadius.circular(ZemaRadius.medium),
-            onTap: () => onTab(sync),
+            onTap: () => onTab(tab),
             child: Ink(
               decoration: BoxDecoration(
                 color: selected ? colors.line : null,
@@ -501,6 +596,8 @@ class _Tabs extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: textTheme.labelLarge?.copyWith(
                       color: selected ? colors.text : colors.muted,
                     ),
@@ -521,13 +618,10 @@ class _Tabs extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: Row(
             children: [
-              tab(Icons.notes, l10n.songDetailLyricsTab, sync: false),
-              const SizedBox(width: 12),
-              tab(
-                Icons.touch_app_outlined,
-                l10n.contributionKindSync,
-                sync: true,
-              ),
+              for (final t in tabs) ...[
+                if (t != tabs.first) const SizedBox(width: 12),
+                tab(t),
+              ],
             ],
           ),
         ),
@@ -536,68 +630,143 @@ class _Tabs extends StatelessWidget {
   }
 }
 
-/// The song's title and artist.
-class _DetailsDialog extends StatefulWidget {
-  const _DetailsDialog({required this.title, required this.artist});
+/// The Info tab: the song's title, its title in Latin letters, artist,
+/// album, genre and year, filled in from the draft and saved as they are
+/// typed. For a song on this phone, its music file can be updated too.
+class _InfoPane extends StatefulWidget {
+  const _InfoPane({
+    required this.title,
+    required this.latin,
+    required this.artist,
+    required this.album,
+    required this.genre,
+    required this.year,
+    required this.onChanged,
+    required this.track,
+    required this.onFileRead,
+  });
 
-  final String title;
-  final String? artist;
+  final TextEditingController title;
+  final TextEditingController latin;
+  final TextEditingController artist;
+  final TextEditingController album;
+  final TextEditingController genre;
+  final TextEditingController year;
+  final VoidCallback onChanged;
+
+  /// The song on this phone, when there is one.
+  final Track? track;
+  final ValueChanged<FileTags> onFileRead;
 
   @override
-  State<_DetailsDialog> createState() => _DetailsDialogState();
+  State<_InfoPane> createState() => _InfoPaneState();
 }
 
-class _DetailsDialogState extends State<_DetailsDialog> {
-  late final _title = TextEditingController(text: widget.title);
-  late final _artist = TextEditingController(text: widget.artist);
-
-  @override
-  void dispose() {
-    _title.dispose();
-    _artist.dispose();
-    super.dispose();
+class _InfoPaneState extends State<_InfoPane> {
+  void _changed() {
+    setState(() {});
+    widget.onChanged();
   }
 
-  bool get _tooLong => _title.text.trim().length > maxTitleLength;
-
-  void _save() {
-    if (_title.text.trim().isEmpty || _tooLong) return;
-    Navigator.pop(context, (title: _title.text, artist: _artist.text));
+  /// The page's own fields as music file tags; empty ones leave the file's.
+  FileTags _asTags() {
+    String? text(TextEditingController field) =>
+        field.text.trim().isEmpty ? null : field.text.trim();
+    return FileTags(
+      title: text(widget.title),
+      artist: text(widget.artist),
+      album: text(widget.album),
+      genre: text(widget.genre),
+      year: text(widget.year),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l10n.contributeReviewEditSong),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: _title,
-            autofocus: widget.title.isEmpty,
-            textInputAction: TextInputAction.next,
-            onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(
-              labelText: l10n.contributeFieldTitle,
-              errorText: _tooLong ? l10n.contributeTitleTooLong : null,
-            ),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _artist,
-            textInputAction: TextInputAction.done,
-            onSubmitted: (_) => _save(),
-            decoration: InputDecoration(labelText: l10n.contributeFieldArtist),
-          ),
-        ],
+    final title = widget.title.text.trim();
+    final year = widget.year.text.trim();
+    final badYear =
+        year.isNotEmpty &&
+        !switch (int.tryParse(year)) {
+          final y? => isValidYear(y),
+          null => false,
+        };
+    bool tooLong(TextEditingController field) =>
+        field.text.trim().length > maxFieldLength;
+
+    Widget field(
+      TextEditingController controller,
+      String label, {
+      String? error,
+      bool number = false,
+    }) => Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: TextField(
+        controller: controller,
+        onChanged: (_) => _changed(),
+        textInputAction: TextInputAction.next,
+        keyboardType: number ? TextInputType.number : TextInputType.text,
+        inputFormatters: number
+            ? [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(4),
+              ]
+            : null,
+        textCapitalization: TextCapitalization.words,
+        decoration: InputDecoration(labelText: label, errorText: error),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(l10n.actionCancel),
+    );
+
+    final track = widget.track;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(
+        ZemaSpacing.screenSide,
+        20,
+        ZemaSpacing.screenSide,
+        24,
+      ),
+      children: [
+        field(
+          widget.title,
+          l10n.contributeFieldTitle,
+          error: title.isEmpty
+              ? l10n.contributeTitleRequired
+              : title.length > maxTitleLength
+              ? l10n.contributeTitleTooLong
+              : null,
         ),
-        TextButton(onPressed: _save, child: Text(l10n.actionSave)),
+        field(widget.latin, l10n.contributeFieldTransliteration),
+        field(widget.artist, l10n.contributeFieldArtist),
+        field(widget.album, l10n.contributeFieldAlbum),
+        field(widget.genre, l10n.contributeFieldGenre),
+        field(
+          widget.year,
+          l10n.contributeFieldYear,
+          number: true,
+          error: badYear ? l10n.contributeYearInvalid : null,
+        ),
+        if ([
+          widget.latin,
+          widget.artist,
+          widget.album,
+          widget.genre,
+        ].any(tooLong))
+          Text(
+            l10n.contributeFieldTooLong,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+        if (track != null)
+          MusicFileSection(
+            track: track,
+            fields: const [
+              FileTagField.albumArtist,
+              FileTagField.track,
+              FileTagField.disc,
+            ],
+            fromPage: _asTags,
+            onRead: widget.onFileRead,
+          ),
       ],
     );
   }
@@ -626,6 +795,8 @@ class _SyncPane extends ConsumerStatefulWidget {
 }
 
 class _SyncPaneState extends ConsumerState<_SyncPane> {
+  static const _playFromLeadIn = Duration(seconds: 1);
+
   late final SyncPlayer _player = ref.read(syncPlayerProvider)();
   late final AppLifecycleListener _lifecycle;
   final _subscriptions = <StreamSubscription<Object?>>[];
@@ -636,8 +807,13 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
   Duration? _duration;
   var _playing = false;
 
-  /// The timed line being fine-tuned.
-  int? _selected;
+  /// The starts before each change, latest last, for Undo.
+  final _history = <List<Duration?>>[];
+
+  /// The line last moved with − or +, and when: holding or tapping again
+  /// soon is one change to undo.
+  int? _nudgedLine;
+  var _nudgedAt = DateTime(0);
 
   late final List<LineOccurrence> _lines = expandPlayOrder(widget.draft.song)
       .occurrences;
@@ -705,13 +881,20 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
             ),
           );
 
+  void _remember() {
+    _history.add(_starts);
+    if (_history.length > 200) _history.removeAt(0);
+    _nudgedLine = null;
+  }
+
   void _down() {
     if (!_playing) {
       unawaited(_player.play());
       return;
     }
-    final position = _player.position;
+    final position = tappedAt(_player.position);
     widget.onWork();
+    _remember();
     _changeStarts((starts) => tapNext(starts, position));
     _reveal();
   }
@@ -719,22 +902,40 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
   Future<void> _up() async {
     final starts = undoLastTap(_starts);
     widget.onWork();
+    _remember();
     _changeStarts((_) => starts);
     final index = nextUntimed(starts);
     if (index != null) await _player.seek(redoPosition(starts, index));
     _reveal();
   }
 
-  void _select(int? index) {
-    setState(() => _selected = index);
-    if (index != null) {
-      if (_starts[index] case final start?) unawaited(_player.seek(start));
+  void _nudge(int index, Duration by) {
+    final now = DateTime.now();
+    if (_nudgedLine != index ||
+        now.difference(_nudgedAt) > const Duration(seconds: 1)) {
+      _remember();
     }
-    _reveal();
+    _nudgedLine = index;
+    _nudgedAt = now;
+    widget.onWork();
+    _changeStarts((s) => nudgeStart(s, index, by));
   }
 
+  void _undo() {
+    if (_history.isEmpty) return;
+    final starts = _history.removeLast();
+    _nudgedLine = null;
+    widget.onWork();
+    _changeStarts((_) => starts);
+    setState(() {});
+  }
+
+  /// Plays from a moment before line [index] starts.
   Future<void> _playFrom(int index) async {
-    await _player.seek(redoPosition(_starts, index));
+    final start = _starts[index];
+    if (start == null) return;
+    final at = start - _playFromLeadIn;
+    await _player.seek(at < Duration.zero ? Duration.zero : at);
     await _player.play();
   }
 
@@ -778,8 +979,7 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
     }
     final starts = _starts;
     final current = nextUntimed(starts);
-    final selected = _selected;
-    final focus = selected ?? current;
+    final playingLine = _playing ? lineAt(starts, _position) : null;
     final ready = _audio == _Audio.ready;
     final anyTimed = starts.any((s) => s != null);
 
@@ -791,103 +991,115 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
             itemCount: _lines.length,
             itemBuilder: (context, i) {
               final start = starts[i];
-              final highlighted = i == focus;
+              final highlighted = i == current;
+              final playing = i == playingLine;
               return Container(
                 key: highlighted ? _focusKey : ValueKey(i),
                 margin: const EdgeInsets.symmetric(vertical: 4),
                 padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
                 decoration: BoxDecoration(
-                  color: highlighted ? colors.soft : null,
+                  color: highlighted || playing ? colors.soft : null,
                   borderRadius: BorderRadius.circular(ZemaRadius.medium),
                   border: Border.all(
                     color: highlighted ? colors.primary : Colors.transparent,
                     width: 1.5,
                   ),
                 ),
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: Text(
-                        _lines[i].line.text,
-                        style: textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: start != null
-                              ? colors.accentText
-                              : highlighted
-                              ? colors.text
-                              : colors.muted,
-                        ),
+                    Text(
+                      _lines[i].line.text,
+                      style: textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: playing
+                            ? colors.primary
+                            : start != null
+                            ? colors.accentText
+                            : highlighted
+                            ? colors.text
+                            : colors.muted,
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    _TimePill(
-                      time: start,
-                      selected: i == selected,
-                      onTap: start == null
-                          ? null
-                          : () => _select(i == selected ? null : i),
-                    ),
+                    if (start != null) ...[
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          _TimePill(
+                            time: start,
+                            onTap: ready ? () => unawaited(_playFrom(i)) : null,
+                          ),
+                          const Spacer(),
+                          _Nudge(
+                            icon: Icons.remove,
+                            label: l10n.contributeSyncEarlier,
+                            onStep: () => _nudge(i, -nudgeStep),
+                          ),
+                          const SizedBox(width: 8),
+                          _Nudge(
+                            icon: Icons.add,
+                            label: l10n.contributeSyncLater,
+                            onStep: () => _nudge(i, nudgeStep),
+                          ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               );
             },
           ),
         ),
-        if (selected != null && starts[selected] != null)
-          _FineTune(
-            time: starts[selected]!,
-            onNudge: (by) {
-              widget.onWork();
-              _changeStarts((s) => nudgeStart(s, selected, by));
-            },
-            onPlay: () => unawaited(_playFrom(selected)),
-            onPrevious: selected > 0 && starts[selected - 1] != null
-                ? () => _select(selected - 1)
-                : null,
-            onNext: selected + 1 < starts.length && starts[selected + 1] != null
-                ? () => _select(selected + 1)
-                : null,
-            onDone: () => _select(null),
-          )
-        else
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: Column(
-              children: [
-                Text(
-                  current == null && anyTimed
-                      ? l10n.editorSyncDone
-                      : l10n.editorSyncStart,
-                  textAlign: TextAlign.center,
-                  style: textTheme.bodyMedium?.copyWith(color: colors.muted),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _BigButton(
-                        icon: Icons.keyboard_arrow_up,
-                        label: l10n.editorSyncBack,
-                        onPressed: anyTimed && ready
-                            ? () => unawaited(_up())
-                            : null,
-                        filled: false,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      current == null && anyTimed
+                          ? l10n.editorSyncDone
+                          : l10n.editorSyncStart,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: colors.muted,
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _BigButton(
-                        icon: Icons.keyboard_arrow_down,
-                        label: l10n.editorSyncLine,
-                        onPressed: current != null && ready ? _down : null,
-                        filled: true,
-                      ),
+                  ),
+                  TextButton.icon(
+                    onPressed: _history.isEmpty ? null : _undo,
+                    icon: const Icon(Icons.undo),
+                    label: Text(l10n.actionUndo),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: _BigButton(
+                      icon: Icons.keyboard_arrow_up,
+                      label: l10n.editorSyncBack,
+                      onPressed: anyTimed && ready
+                          ? () => unawaited(_up())
+                          : null,
+                      filled: false,
                     ),
-                  ],
-                ),
-              ],
-            ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _BigButton(
+                      icon: Icons.keyboard_arrow_down,
+                      label: l10n.editorSyncLine,
+                      onPressed: current != null && ready ? _down : null,
+                      filled: true,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
+        ),
         _PlayerStrip(
           position: _position,
           duration: _duration,
@@ -903,41 +1115,42 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
   }
 }
 
-/// A line's time, or a dash before it has one.
+/// A line's time; tapping it plays the song from that line.
 class _TimePill extends StatelessWidget {
-  const _TimePill({required this.time, required this.selected, this.onTap});
+  const _TimePill({required this.time, this.onTap});
 
-  final Duration? time;
-  final bool selected;
+  final Duration time;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
-    final time = this.time;
-    return Material(
-      color: selected ? colors.primary : colors.line,
-      shape: const StadiumBorder(),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(
-            minWidth: 76,
-            minHeight: ZemaSpacing.minTap,
-          ),
-          alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(
-            time == null ? '--:--' : formatSyncTime(time),
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: selected
-                  ? colors.onPrimary
-                  : time == null
-                  ? colors.faint
-                  : colors.text,
-              fontWeight: FontWeight.w700,
-              fontFeatures: const [FontFeature.tabularFigures()],
+    return Tooltip(
+      message: l10n.editorPlayLine,
+      child: Material(
+        color: colors.line,
+        shape: const StadiumBorder(),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: ZemaSpacing.minTap),
+            padding: const EdgeInsets.fromLTRB(10, 0, 14, 0),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.play_arrow, size: 20, color: colors.text),
+                const SizedBox(width: 4),
+                Text(
+                  formatSyncTime(time),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: colors.text,
+                    fontWeight: FontWeight.w700,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -976,100 +1189,6 @@ class _BigButton extends StatelessWidget {
           ),
         ),
         child: Icon(icon, size: 40, semanticLabel: label),
-      ),
-    );
-  }
-}
-
-/// Fine-tuning one line: earlier and later (hold to keep moving), its time
-/// (tap to hear it), and the lines before and after.
-class _FineTune extends StatelessWidget {
-  const _FineTune({
-    required this.time,
-    required this.onNudge,
-    required this.onPlay,
-    required this.onPrevious,
-    required this.onNext,
-    required this.onDone,
-  });
-
-  final Duration time;
-  final ValueChanged<Duration> onNudge;
-  final VoidCallback onPlay;
-  final VoidCallback? onPrevious;
-  final VoidCallback? onNext;
-  final VoidCallback onDone;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.zemaColors;
-    final textTheme = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              _Nudge(
-                icon: Icons.chevron_left,
-                label: l10n.contributeSyncEarlier,
-                onStep: () => onNudge(-nudgeStep),
-              ),
-              Expanded(
-                child: Tooltip(
-                  message: l10n.editorPlayLine,
-                  child: TextButton.icon(
-                    onPressed: onPlay,
-                    icon: const Icon(Icons.play_arrow),
-                    label: Text(
-                      formatSyncTime(time),
-                      style: textTheme.headlineSmall?.copyWith(
-                        color: colors.text,
-                        fontWeight: FontWeight.w700,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              _Nudge(
-                icon: Icons.chevron_right,
-                label: l10n.contributeSyncLater,
-                onStep: () => onNudge(nudgeStep),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: TextButton(
-                  onPressed: onPrevious,
-                  child: Text(l10n.playerPrevious),
-                ),
-              ),
-              Expanded(
-                child: FilledButton(
-                  onPressed: onDone,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: colors.primary,
-                    foregroundColor: colors.onPrimary,
-                    minimumSize: const Size.fromHeight(48),
-                    shape: const StadiumBorder(),
-                  ),
-                  child: Text(l10n.actionDone),
-                ),
-              ),
-              Expanded(
-                child: TextButton(
-                  onPressed: onNext,
-                  child: Text(l10n.playerNext),
-                ),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }
@@ -1118,12 +1237,12 @@ class _NudgeState extends State<_Nudge> {
           style: IconButton.styleFrom(
             backgroundColor: colors.line,
             foregroundColor: colors.text,
-            fixedSize: const Size(56, 56),
+            fixedSize: const Size.square(ZemaSpacing.minTap),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(ZemaRadius.medium),
             ),
           ),
-          icon: Icon(widget.icon, size: 32),
+          icon: Icon(widget.icon, size: 24),
         ),
       ),
     );
