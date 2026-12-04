@@ -67,6 +67,36 @@ class SyncEngine {
     );
   }
 
+  /// A gap between two line starts at least this long has music only in it.
+  static const instrumentalGap = Duration(seconds: 10);
+
+  /// How long a line is taken to be sung before its gap shows as music.
+  static const lineAllowance = Duration(seconds: 6);
+
+  /// How long before the next line the music-only mark goes.
+  static const instrumentalLead = Duration(seconds: 1);
+
+  /// The intro counts as music when the first line starts this late.
+  static const introGap = Duration(seconds: 3);
+
+  /// Whether only music plays at [position], guessed from the starts alone:
+  /// the intro before a late first line, or the end of a long gap
+  /// ([instrumentalGap]) once its line has been sung ([lineAllowance]).
+  /// Never after the last line starts, nor within [instrumentalLead] of the
+  /// next line.
+  bool isInstrumental(Duration position, {Duration offset = Duration.zero}) {
+    final at = this.at(position, offset: offset);
+    final next = at.next;
+    if (next == null) return false;
+    final time = position - offset;
+    final nextStart = _starts[next];
+    if (nextStart - time < instrumentalLead) return false;
+    final current = at.current;
+    if (current == null) return nextStart >= introGap;
+    final from = _starts[current];
+    return nextStart - from >= instrumentalGap && time - from >= lineAllowance;
+  }
+
   /// Where to seek so line [index] is being sung, with the same [offset].
   Duration startOf(int index, {Duration offset = Duration.zero}) {
     final start = _starts[index] + offset;

@@ -1466,6 +1466,10 @@
   "@lyricsChorus": {
     "description": "Small label above the first line of each chorus in the lyrics."
   },
+  "lyricsInstrumental": "Music only",
+  "@lyricsInstrumental": {
+    "description": "Read out for the • • • shown in synced lyrics while only music plays."
+  },
   "lyricsOptions": "Lyrics options",
   "@lyricsOptions": {
     "description": "Button and sheet title for how lyrics show."
@@ -4056,6 +4060,7 @@
     "description": "The up-arrow button: takes the last line's time off."
   },
   "editorSyncStart": "Play the song and tap the down arrow when each line starts.",
+  "editorSyncNext": "Next line",
   "editorSyncDone": "Every line is synced. Use − and + to move a line, or tap its time to play from there.",
   "editorPlayLine": "Play from this line",
   "playerSyncInvite": "Sync these lyrics to enjoy them in time with the music.",
@@ -4128,5 +4133,38 @@
   "fileTagsFailed": "Couldn't change this music file.",
   "@fileTagsFailed": {
     "description": "Writing the details into the file failed"
+  },
+  "playerMenuBackground": "Background",
+  "@playerMenuBackground": {
+    "description": "Heading of the background choices in the player's song menu."
+  },
+  "playerMenuMore": "More",
+  "@playerMenuMore": {
+    "description": "Heading of the other actions in the player's song menu."
+  },
+  "playerBackgroundCover": "Song cover",
+  "@playerBackgroundCover": {
+    "description": "Background choice: the song's blurred cover."
+  },
+  "playerBackgroundColor": "Colour {number}",
+  "@playerBackgroundColor": {
+    "description": "Background choice: one of the gradients, by number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "lyricsTextSmall": "Small text",
+  "@lyricsTextSmall": {
+    "description": "Text size choice in the player's song menu."
+  },
+  "lyricsTextMedium": "Medium text",
+  "@lyricsTextMedium": {
+    "description": "Text size choice in the player's song menu."
+  },
+  "lyricsTextLarge": "Large text",
+  "@lyricsTextLarge": {
+    "description": "Text size choice in the player's song menu."
   }
 }

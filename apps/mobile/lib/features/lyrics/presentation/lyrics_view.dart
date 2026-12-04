@@ -153,6 +153,7 @@ class _Lines extends ConsumerWidget {
       lines: lyrics.lines,
       synced: synced != null,
       current: ref.watch(currentLineProvider(track.id)),
+      instrumental: ref.watch(instrumentalProvider(track.id)),
       display: ref.watch(lyricsDisplayProvider),
       onTapLine: synced == null
           ? null
@@ -172,8 +173,9 @@ class _Lines extends ConsumerWidget {
 /// The shared lyrics view (C06): [lines] large and bold from the start
 /// edge, scrolled so the [current] one sits a third of the way down and
 /// bright, the others dim, choruses marked; they fade out at the top and
-/// bottom. Plain lyrics ([synced] false) are all bright. Used for a playing
-/// song and for the sync editor's preview.
+/// bottom. Plain lyrics ([synced] false) are all bright. While only music
+/// plays ([instrumental]) a dim "• • •" lights up after the last sung line.
+/// Used for a playing song and for the sync editor's preview.
 class LyricsLines extends StatefulWidget {
   const LyricsLines({
     super.key,
@@ -181,12 +183,14 @@ class LyricsLines extends StatefulWidget {
     required this.synced,
     required this.current,
     required this.display,
+    this.instrumental = false,
     this.onTapLine,
   });
 
   final List<LineOccurrence> lines;
   final bool synced;
   final int? current;
+  final bool instrumental;
   final LyricsDisplay display;
   final ValueChanged<int>? onTapLine;
 
@@ -292,6 +296,7 @@ class _LyricsLinesState extends State<LyricsLines> {
   Widget build(BuildContext context) {
     final synced = widget.synced;
     final current = widget.current;
+    final music = synced && widget.instrumental;
     final onTapLine = widget.onTapLine;
     return LayoutBuilder(
       builder: (context, constraints) =>
@@ -326,20 +331,28 @@ class _LyricsLinesState extends State<LyricsLines> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final (i, line) in widget.lines.indexed)
+                    if (synced)
+                      _Instrumental(
+                        showing: music && current == null,
+                        display: widget.display,
+                      ),
+                    for (final (i, line) in widget.lines.indexed) ...[
                       _Line(
                         key: _keys[i],
                         line: line,
                         state: !synced || current == null
                             ? (!synced ? _LineState.plain : _LineState.ahead)
                             : i == current
-                            ? _LineState.current
+                            ? (music ? _LineState.past : _LineState.current)
                             : i < current
                             ? _LineState.past
                             : _LineState.ahead,
                         display: widget.display,
                         onTap: onTapLine == null ? null : () => onTapLine(i),
                       ),
+                      if (synced && i == current)
+                        _Instrumental(showing: music, display: widget.display),
+                    ],
                   ],
                 ),
               ),
@@ -424,6 +437,42 @@ class _Line extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// "• • •" where only music plays: it opens up and lights while [showing].
+class _Instrumental extends StatelessWidget {
+  const _Instrumental({required this.showing, required this.display});
+
+  final bool showing;
+  final LyricsDisplay display;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final base = Theme.of(context).textTheme.headlineSmall!;
+    return AnimatedSize(
+      duration: _Line.resize,
+      alignment: Alignment.topLeft,
+      child: showing
+          ? Semantics(
+              label: l10n.lyricsInstrumental,
+              excludeSemantics: true,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Text(
+                  '• • •',
+                  style: base.copyWith(
+                    color: colors.primaryText,
+                    fontSize: base.fontSize! * display.textScale,
+                    letterSpacing: 4,
+                  ),
+                ),
+              ),
+            )
+          : const SizedBox(width: double.infinity),
     );
   }
 }

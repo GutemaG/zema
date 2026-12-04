@@ -775,8 +775,9 @@ class _InfoPaneState extends State<_InfoPane> {
 enum _Audio { loading, ready, missing }
 
 /// The Sync tab: the song plays on its own player; the down arrow gives the
-/// highlighted line the time now, the up arrow takes the last time off.
-/// Tapping a time opens fine-tuning for that line.
+/// "Next line" (outlined) the time now, the up arrow takes the last time
+/// off. The line playing now is blue; − and + move a line, and tapping its
+/// time plays from there.
 class _SyncPane extends ConsumerStatefulWidget {
   const _SyncPane({
     required this.id,
@@ -998,7 +999,7 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
                 margin: const EdgeInsets.symmetric(vertical: 4),
                 padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
                 decoration: BoxDecoration(
-                  color: highlighted || playing ? colors.soft : null,
+                  color: playing ? colors.soft : null,
                   borderRadius: BorderRadius.circular(ZemaRadius.medium),
                   border: Border.all(
                     color: highlighted ? colors.primary : Colors.transparent,
@@ -1008,15 +1009,34 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (highlighted)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.keyboard_arrow_down,
+                              size: 18,
+                              color: colors.primary,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              l10n.editorSyncNext,
+                              style: textTheme.labelMedium?.copyWith(
+                                color: colors.primary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     Text(
                       _lines[i].line.text,
                       style: textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w700,
                         color: playing
                             ? colors.primary
-                            : start != null
-                            ? colors.accentText
-                            : highlighted
+                            : start != null || highlighted
                             ? colors.text
                             : colors.muted,
                       ),

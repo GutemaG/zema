@@ -1926,6 +1926,12 @@ abstract class AppLocalizations {
   /// **'Chorus'**
   String get lyricsChorus;
 
+  /// Read out for the • • • shown in synced lyrics while only music plays.
+  ///
+  /// In en, this message translates to:
+  /// **'Music only'**
+  String get lyricsInstrumental;
+
   /// Button and sheet title for how lyrics show.
   ///
   /// In en, this message translates to:
@@ -5278,6 +5284,12 @@ abstract class AppLocalizations {
   /// **'Play the song and tap the down arrow when each line starts.'**
   String get editorSyncStart;
 
+  /// No description provided for @editorSyncNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next line'**
+  String get editorSyncNext;
+
   /// No description provided for @editorSyncDone.
   ///
   /// In en, this message translates to:
@@ -5427,6 +5439,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t change this music file.'**
   String get fileTagsFailed;
+
+  /// Heading of the background choices in the player's song menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get playerMenuBackground;
+
+  /// Heading of the other actions in the player's song menu.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get playerMenuMore;
+
+  /// Background choice: the song's blurred cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Song cover'**
+  String get playerBackgroundCover;
+
+  /// Background choice: one of the gradients, by number.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour {number}'**
+  String playerBackgroundColor(int number);
+
+  /// Text size choice in the player's song menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Small text'**
+  String get lyricsTextSmall;
+
+  /// Text size choice in the player's song menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium text'**
+  String get lyricsTextMedium;
+
+  /// Text size choice in the player's song menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Large text'**
+  String get lyricsTextLarge;
 }
 
 class _AppLocalizationsDelegate

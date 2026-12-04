@@ -1123,6 +1123,9 @@ class AppLocalizationsOm extends AppLocalizations {
   String get lyricsChorus => 'Deebii';
 
   @override
+  String get lyricsInstrumental => 'Muuziqaa qofa';
+
+  @override
   String get lyricsOptions => 'Filannoo walaloo';
 
   @override
@@ -3167,6 +3170,9 @@ class AppLocalizationsOm extends AppLocalizations {
       'Faarfannaa taphachiisii yeroo sararri tokkoon tokkoon jalqabu xiyya gadii tuqi.';
 
   @override
+  String get editorSyncNext => 'Sarara itti aanu';
+
+  @override
   String get editorSyncDone =>
       'Sararri hundi walsimeera. Sarara socho\'suuf − fi + fayyadami, ykn achii taphachiisuuf yeroo isaa tuqi.';
 
@@ -3246,4 +3252,27 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get fileTagsFailed =>
       'Faayilii muuziqaa kana jijjiiruun hin danda\'amne.';
+
+  @override
+  String get playerMenuBackground => 'Duuba';
+
+  @override
+  String get playerMenuMore => 'Dabalata';
+
+  @override
+  String get playerBackgroundCover => 'Haguuggii sirbaa';
+
+  @override
+  String playerBackgroundColor(int number) {
+    return 'Halluu $number';
+  }
+
+  @override
+  String get lyricsTextSmall => 'Barreeffama xiqqaa';
+
+  @override
+  String get lyricsTextMedium => 'Barreeffama giddugaleessaa';
+
+  @override
+  String get lyricsTextLarge => 'Barreeffama guddaa';
 }

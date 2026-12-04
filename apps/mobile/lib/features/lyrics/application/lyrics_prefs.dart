@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app/preferences_provider.dart';
+import '../../../app/theme/player_backgrounds.dart';
 
 /// How the lyrics view shows lines, remembered across restarts.
 class LyricsDisplay {
@@ -9,6 +10,7 @@ class LyricsDisplay {
     this.showTransliteration = false,
     this.textScale = 1,
     this.defaultOffset = Duration.zero,
+    this.background = PlayerBackground.cover,
   });
 
   static const double minScale = 0.8;
@@ -25,6 +27,9 @@ class LyricsDisplay {
   /// shows lines later.
   final Duration defaultOffset;
 
+  /// What Now Playing shows behind the lyrics.
+  final PlayerBackground background;
+
   bool get canShrink => textScale > minScale + 0.001;
   bool get canGrow => textScale < maxScale - 0.001;
 
@@ -32,10 +37,12 @@ class LyricsDisplay {
     bool? showTransliteration,
     double? textScale,
     Duration? defaultOffset,
+    PlayerBackground? background,
   }) => LyricsDisplay(
     showTransliteration: showTransliteration ?? this.showTransliteration,
     textScale: textScale ?? this.textScale,
     defaultOffset: defaultOffset ?? this.defaultOffset,
+    background: background ?? this.background,
   );
 
   @override
@@ -43,11 +50,12 @@ class LyricsDisplay {
       other is LyricsDisplay &&
       other.showTransliteration == showTransliteration &&
       other.textScale == textScale &&
-      other.defaultOffset == defaultOffset;
+      other.defaultOffset == defaultOffset &&
+      other.background == background;
 
   @override
   int get hashCode =>
-      Object.hash(showTransliteration, textScale, defaultOffset);
+      Object.hash(showTransliteration, textScale, defaultOffset, background);
 }
 
 final lyricsDisplayProvider =
@@ -59,6 +67,7 @@ class LyricsDisplayController extends Notifier<LyricsDisplay> {
   static const transliterationKey = 'lyricsTransliteration';
   static const scaleKey = 'lyricsTextScale';
   static const defaultOffsetKey = 'lyricsDefaultOffset';
+  static const backgroundKey = 'playerBackground';
 
   @override
   LyricsDisplay build() {
@@ -69,7 +78,25 @@ class LyricsDisplayController extends Notifier<LyricsDisplay> {
       defaultOffset: clampOffset(
         Duration(milliseconds: prefs.getInt(defaultOffsetKey) ?? 0),
       ),
+      background:
+          PlayerBackground.values.asNameMap()[prefs.getString(backgroundKey)] ??
+          PlayerBackground.cover,
     );
+  }
+
+  Future<void> setBackground(PlayerBackground background) async {
+    state = state.copyWith(background: background);
+    await ref
+        .read(sharedPreferencesProvider)
+        .setString(backgroundKey, background.name);
+  }
+
+  /// Sets the text size to [scale] (see [LyricsDisplay.minScale]).
+  Future<void> setScale(double scale) async {
+    final clamped = _clampScale(scale);
+    if (clamped == state.textScale) return;
+    state = state.copyWith(textScale: clamped);
+    await ref.read(sharedPreferencesProvider).setDouble(scaleKey, clamped);
   }
 
   /// Moves the default offset [steps] × [LyricsOffsetController.step].

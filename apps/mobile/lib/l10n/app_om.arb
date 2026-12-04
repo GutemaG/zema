@@ -304,6 +304,7 @@
   "playerShowLyrics": "Walaloo agarsiisi",
   "playerShowArtwork": "Suuraa haguuggii agarsiisi",
   "lyricsChorus": "Deebii",
+  "lyricsInstrumental": "Muuziqaa qofa",
   "lyricsOptions": "Filannoo walaloo",
   "lyricsShowTransliteration": "Qubee Laatiinii agarsiisi",
   "lyricsTextSize": "Hanga barreeffamaa",
@@ -862,6 +863,7 @@
   "editorSyncLine": "Sarara kana walsimsiisi",
   "editorSyncBack": "Gara sarara duraatti",
   "editorSyncStart": "Faarfannaa taphachiisii yeroo sararri tokkoon tokkoon jalqabu xiyya gadii tuqi.",
+  "editorSyncNext": "Sarara itti aanu",
   "editorSyncDone": "Sararri hundi walsimeera. Sarara socho'suuf − fi + fayyadami, ykn achii taphachiisuuf yeroo isaa tuqi.",
   "editorPlayLine": "Sarara kana irraa taphachiisi",
   "playerSyncInvite": "Walaloon kun muuziqaa wajjin akka deemuuf walsimsiisi.",
@@ -886,5 +888,12 @@
   "fileTagsSave": "Faayilii muuziqaa irratti olkaa'i",
   "fileTagsSaved": "Faayilii muuziqaa irratti olkaa'ameera.",
   "fileTagsDenied": "Faayiliin muuziqaa hin jijjiiramne.",
-  "fileTagsFailed": "Faayilii muuziqaa kana jijjiiruun hin danda'amne."
+  "fileTagsFailed": "Faayilii muuziqaa kana jijjiiruun hin danda'amne.",
+  "playerMenuBackground": "Duuba",
+  "playerMenuMore": "Dabalata",
+  "playerBackgroundCover": "Haguuggii sirbaa",
+  "playerBackgroundColor": "Halluu {number}",
+  "lyricsTextSmall": "Barreeffama xiqqaa",
+  "lyricsTextMedium": "Barreeffama giddugaleessaa",
+  "lyricsTextLarge": "Barreeffama guddaa"
 }

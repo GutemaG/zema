@@ -4,12 +4,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zema/app/database/own_copies_dao.dart';
 import 'package:zema/app/database/zema_database.dart' show ZemaDatabase;
 import 'package:zema/app/routes.dart';
+import 'package:zema/app/theme/player_backgrounds.dart';
+import 'package:zema/app/theme/zema_colors.dart';
 import 'package:zema/features/clips/application/clip_controller.dart';
 import 'package:zema/features/clips/data/clip_encoder.dart';
 import 'package:zema/features/library/application/library_access_controller.dart';
 import 'package:zema/features/library/presentation/add_to_playlist_sheet.dart';
+import 'package:zema/features/lyrics/application/lyrics_prefs.dart';
 import 'package:zema/features/library/presentation/album_screen.dart';
 import 'package:zema/features/library/presentation/artist_screen.dart';
+import 'package:zema/features/library/presentation/song_info_screen.dart';
 import 'package:zema/features/library/presentation/song_menu.dart';
 import 'package:zema/features/library/presentation/widgets/track_row.dart';
 import 'package:zema/features/player/data/zema_audio_handler.dart';
@@ -78,7 +82,9 @@ Future<void> _choose(WidgetTester tester, String title, String item) async {
   await tester.scrollUntilVisible(
     target,
     100,
-    scrollable: find.descendant(of: menu, matching: find.byType(Scrollable)),
+    scrollable: find
+        .descendant(of: menu, matching: find.byType(Scrollable))
+        .first,
   );
   await tester.tap(target);
   await tester.pumpAndSettle();
@@ -99,7 +105,7 @@ List<String> _rowTitles(WidgetTester tester) => [
 
 void main() {
   group('Song menu', () {
-    testWidgets('offers every action but edit info', (tester) async {
+    testWidgets('offers every action', (tester) async {
       await _pump(tester);
 
       await _openMenu(tester, 'Amlak');
@@ -110,6 +116,7 @@ void main() {
         _l10n.songAddToQueue,
         _l10n.songAddToPlaylist,
         _l10n.songFavorite,
+        _l10n.songInfoTitle,
         _l10n.songMatchLyrics,
         _l10n.songGoToAlbum,
         _l10n.songGoToArtist,
@@ -121,7 +128,6 @@ void main() {
       // Not linked, so nothing to unlink or change.
       expect(find.text(_l10n.songUnlinkLyrics), findsNothing);
       expect(find.text(_l10n.songChangeLyrics), findsNothing);
-      expect(find.textContaining('dit'), findsNothing);
     });
 
     testWidgets('Share clip shows for lyrics saved on this phone, not yet '
@@ -284,6 +290,68 @@ void main() {
 
       expect(find.byType(NowPlayingScreen), findsNothing);
       expect(find.byType(AlbumScreen), findsOneWidget);
+    });
+    testWidgets('from Now Playing: text size and background, kept', (
+      tester,
+    ) async {
+      await _pump(tester, phoneBrightness: Brightness.light);
+      await tester.tap(find.text('Amlak'));
+      await tester.pumpAndSettle();
+      await _openPlayer(tester, 'Amlak');
+      await _openMenu(tester, 'Amlak');
+
+      for (final heading in [
+        _l10n.songDetailLyricsTab,
+        _l10n.playerMenuBackground,
+        _l10n.playerMenuMore,
+      ]) {
+        expect(find.text(heading), findsOneWidget, reason: heading);
+      }
+      await tester.tap(find.byTooltip(_l10n.lyricsTextLarge));
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel(_l10n.playerBackgroundColor(2)));
+      await tester.pumpAndSettle();
+
+      final prefs = await savedPreferences();
+      expect(prefs.getDouble(LyricsDisplayController.scaleKey), 1.3);
+      expect(
+        prefs.getString(LyricsDisplayController.backgroundKey),
+        PlayerBackground.values[2].name,
+      );
+      final player = find.byType(NowPlayingScreen);
+      expect(
+        find.descendant(
+          of: player,
+          matching: find.byWidgetPredicate(
+            (w) =>
+                w is DecoratedBox &&
+                w.decoration is BoxDecoration &&
+                (w.decoration as BoxDecoration).gradient ==
+                    PlayerBackground.values[2].gradient,
+          ),
+        ),
+        findsOneWidget,
+      );
+      // Over a gradient the player is all white, even with the phone light.
+      final header = tester.element(
+        find.descendant(of: player, matching: find.text('Amlak')).first,
+      );
+      expect(header.zemaColors.text, PlayerBackground.values[2].palette!.text);
+      expect(header.zemaColors.faint, isNot(ZemaColors.navy.faint));
+    });
+
+    testWidgets('from Now Playing, Edit song info opens its page', (
+      tester,
+    ) async {
+      await _pump(tester);
+      await tester.tap(find.text('Amlak'));
+      await tester.pumpAndSettle();
+      await _openPlayer(tester, 'Amlak');
+
+      await _choose(tester, 'Amlak', _l10n.songInfoTitle);
+
+      expect(find.byType(SongInfoScreen), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'Amlak'), findsOneWidget);
     });
   });
 

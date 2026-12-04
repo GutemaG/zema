@@ -1107,6 +1107,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get lyricsChorus => 'አዝማች';
 
   @override
+  String get lyricsInstrumental => 'ሙዚቃ ብቻ';
+
+  @override
   String get lyricsOptions => 'የግጥም አማራጮች';
 
   @override
@@ -3095,6 +3098,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get editorSyncStart => 'መዝሙሩን ያጫውቱ፤ እያንዳንዱ መስመር ሲጀምር የታች ቀስቱን ይንኩ።';
 
   @override
+  String get editorSyncNext => 'ቀጣዩ መስመር';
+
+  @override
   String get editorSyncDone =>
       'ሁሉም መስመሮች ተመሳስለዋል። መስመርን ለማንቀሳቀስ − እና + ይጠቀሙ፣ ወይም ከዚያ ለማጫወት ሰዓቱን ይንኩ።';
 
@@ -3171,4 +3177,27 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get fileTagsFailed => 'ይህን የሙዚቃ ፋይል መቀየር አልተቻለም።';
+
+  @override
+  String get playerMenuBackground => 'ዳራ';
+
+  @override
+  String get playerMenuMore => 'ተጨማሪ';
+
+  @override
+  String get playerBackgroundCover => 'የዘፈኑ ሽፋን';
+
+  @override
+  String playerBackgroundColor(int number) {
+    return 'ቀለም $number';
+  }
+
+  @override
+  String get lyricsTextSmall => 'ትንሽ ጽሑፍ';
+
+  @override
+  String get lyricsTextMedium => 'መካከለኛ ጽሑፍ';
+
+  @override
+  String get lyricsTextLarge => 'ትልቅ ጽሑፍ';
 }

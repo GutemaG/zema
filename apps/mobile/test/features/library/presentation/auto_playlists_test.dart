@@ -182,6 +182,8 @@ void main() {
 
       await tester.tap(find.byTooltip(_l10n.songMenu('Kidus')));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(_l10n.songHide));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(_l10n.songHide));
       await tester.pumpAndSettle();
 

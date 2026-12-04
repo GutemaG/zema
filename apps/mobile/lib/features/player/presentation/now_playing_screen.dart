@@ -3,13 +3,17 @@ import 'dart:io';
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zema_core/zema_core.dart';
 
 import '../../../app/routes.dart';
+import '../../../app/theme/palette_provider.dart';
+import '../../../app/theme/player_backgrounds.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
+import '../../../app/theme/zema_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/format_duration.dart';
 import '../../../shared/widgets/empty_state.dart';
@@ -17,6 +21,7 @@ import '../../library/application/artwork_provider.dart';
 import '../../library/application/song_info.dart';
 import '../../library/presentation/song_menu.dart';
 import '../../library/presentation/widgets/track_art.dart';
+import '../../lyrics/application/lyrics_prefs.dart';
 import '../../lyrics/application/track_lyrics.dart';
 import '../../lyrics/presentation/lyrics_contribute_sheet.dart';
 import '../../lyrics/presentation/lyrics_options_sheet.dart';
@@ -43,9 +48,53 @@ class NowPlayingFullScreen extends Notifier<bool> {
 /// its lyrics filling the screen over the dimmed, blurred cover, and under
 /// them the seek bar, transport controls, lyrics options, Contribute and
 /// the song menu. Dragging the handle down puts the controls away. Closes
-/// with the back arrow, back, or a swipe down.
+/// with the back arrow, back, or a swipe down. Over a gradient background
+/// (chosen in the song menu) it is all white (see [PlayerBackground]).
 class NowPlayingScreen extends ConsumerWidget {
   const NowPlayingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final background = ref.watch(
+      lyricsDisplayProvider.select((d) => d.background),
+    );
+    const player = _Player();
+    final colors = background.palette;
+    if (colors == null) return player;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: _SheetHost(
+        host: context,
+        child: Theme(
+          data: buildThemeWith(
+            colors,
+            inverse: ref.watch(paletteProvider).light,
+            brightness: Brightness.dark,
+          ),
+          child: player,
+        ),
+      ),
+    );
+  }
+}
+
+/// Where sheets opened from the player take their look: outside a
+/// gradient's white colours, so they look as everywhere else.
+class _SheetHost extends InheritedWidget {
+  const _SheetHost({required this.host, required super.child});
+
+  final BuildContext host;
+
+  /// The context to open a sheet from, for [context] inside the player.
+  static BuildContext of(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<_SheetHost>()?.host ?? context;
+
+  @override
+  bool updateShouldNotify(_SheetHost old) => host != old.host;
+}
+
+class _Player extends ConsumerWidget {
+  const _Player();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -102,8 +151,8 @@ class NowPlayingScreen extends ConsumerWidget {
   }
 }
 
-/// [track]'s cover, blurred and dimmed to sit behind the lyrics; a gradient
-/// of the palette when it has none.
+/// The chosen gradient, or [track]'s cover blurred and dimmed to sit
+/// behind the lyrics; a gradient of the palette when it has none.
 class _Backdrop extends ConsumerWidget {
   const _Backdrop({required this.track});
 
@@ -112,6 +161,14 @@ class _Backdrop extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.zemaColors;
+    final chosen = ref.watch(
+      lyricsDisplayProvider.select((d) => d.background.gradient),
+    );
+    if (chosen != null) {
+      return ExcludeSemantics(
+        child: DecoratedBox(decoration: BoxDecoration(gradient: chosen)),
+      );
+    }
     final cover = ref.watch(
       coversProvider.select((covers) => covers.value?[track.id]),
     );
@@ -240,7 +297,7 @@ class _SleepChip extends ConsumerWidget {
       message: l10n.sleepTitle,
       child: TextButton.icon(
         style: TextButton.styleFrom(foregroundColor: colors.primaryText),
-        onPressed: () => unawaited(showSleepTimerSheet(context)),
+        onPressed: () => unawaited(showSleepTimerSheet(_SheetHost.of(context))),
         icon: const Icon(Icons.bedtime),
         label: label,
       ),
@@ -411,7 +468,7 @@ class _HandleState extends State<_Handle> {
               width: 44,
               height: 5,
               decoration: BoxDecoration(
-                color: colors.muted.withValues(alpha: 0.5),
+                color: colors.muted.withValues(alpha: colors.muted.a * 0.5),
                 borderRadius: BorderRadius.circular(ZemaRadius.pill),
               ),
             ),
@@ -441,7 +498,7 @@ class _BottomActions extends ConsumerWidget {
         ? const <LyricsContributeAction>[]
         : lyricsContributeActions(context, ref, track, lyrics);
     final style = IconButton.styleFrom(
-      backgroundColor: colors.line.withValues(alpha: 0.7),
+      backgroundColor: colors.line.withValues(alpha: colors.line.a * 0.7),
       foregroundColor: colors.text,
       fixedSize: const Size.square(52),
     );
@@ -455,8 +512,9 @@ class _BottomActions extends ConsumerWidget {
                   tooltip: l10n.lyricsOptions,
                   style: style,
                   icon: const Icon(Icons.text_fields),
-                  onPressed: () =>
-                      unawaited(showLyricsOptionsSheet(context, lyrics)),
+                  onPressed: () => unawaited(
+                    showLyricsOptionsSheet(_SheetHost.of(context), lyrics),
+                  ),
                 ),
         ),
         Expanded(
@@ -467,14 +525,20 @@ class _BottomActions extends ConsumerWidget {
                 ? null
                 : FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: colors.line.withValues(alpha: 0.7),
+                      backgroundColor: colors.line.withValues(
+                        alpha: colors.line.a * 0.7,
+                      ),
                       foregroundColor: colors.text,
                       minimumSize: const Size(0, 52),
                       padding: const EdgeInsets.symmetric(horizontal: 28),
                       textStyle: Theme.of(context).textTheme.titleMedium,
                     ),
                     onPressed: () => unawaited(
-                      showLyricsContributeSheet(context, lyrics, actions),
+                      showLyricsContributeSheet(
+                        _SheetHost.of(context),
+                        lyrics,
+                        actions,
+                      ),
                     ),
                     child: Text(l10n.navContribute),
                   ),
@@ -484,8 +548,9 @@ class _BottomActions extends ConsumerWidget {
           tooltip: l10n.songMenu(track.title),
           style: style,
           icon: const Icon(Icons.more_horiz),
-          onPressed: () =>
-              unawaited(showSongMenu(context, track, inPlayer: true)),
+          onPressed: () => unawaited(
+            showSongMenu(_SheetHost.of(context), track, inPlayer: true),
+          ),
         ),
       ],
     );

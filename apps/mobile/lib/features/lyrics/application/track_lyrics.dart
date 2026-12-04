@@ -188,6 +188,19 @@ final currentLineProvider = Provider.family<int?, int>((ref, trackId) {
       .current;
 });
 
+/// Whether only music plays now in track [trackId]'s synced lyrics (see
+/// [SyncEngine.isInstrumental]). Changes only when that does.
+final instrumentalProvider = Provider.family<bool, int>((ref, trackId) {
+  final lyrics = ref.watch(trackLyricsProvider(trackId)).value;
+  final synced = lyrics?.synced;
+  if (lyrics == null || synced == null) return false;
+  final position = ref.watch(positionProvider).value ?? Duration.zero;
+  return synced.engine.isInstrumental(
+    position,
+    offset: ref.watch(lyricsShiftProvider(lyrics)),
+  );
+});
+
 /// A song's recording, and whether it has a timing (synced lyrics).
 typedef RecordingInfo = ({Recording recording, bool synced});
 

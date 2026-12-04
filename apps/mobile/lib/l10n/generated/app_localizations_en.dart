@@ -1116,6 +1116,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lyricsChorus => 'Chorus';
 
   @override
+  String get lyricsInstrumental => 'Music only';
+
+  @override
   String get lyricsOptions => 'Lyrics options';
 
   @override
@@ -3123,6 +3126,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Play the song and tap the down arrow when each line starts.';
 
   @override
+  String get editorSyncNext => 'Next line';
+
+  @override
   String get editorSyncDone =>
       'Every line is synced. Use − and + to move a line, or tap its time to play from there.';
 
@@ -3201,4 +3207,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fileTagsFailed => 'Couldn\'t change this music file.';
+
+  @override
+  String get playerMenuBackground => 'Background';
+
+  @override
+  String get playerMenuMore => 'More';
+
+  @override
+  String get playerBackgroundCover => 'Song cover';
+
+  @override
+  String playerBackgroundColor(int number) {
+    return 'Colour $number';
+  }
+
+  @override
+  String get lyricsTextSmall => 'Small text';
+
+  @override
+  String get lyricsTextMedium => 'Medium text';
+
+  @override
+  String get lyricsTextLarge => 'Large text';
 }

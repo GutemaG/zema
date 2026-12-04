@@ -38,6 +38,8 @@ Future<ZemaAudioHandler> _openQueue(
   await tester.pumpAndSettle();
   await tester.tap(find.byIcon(Icons.more_horiz));
   await tester.pumpAndSettle();
+  await tester.ensureVisible(find.text(_l10n.queueTitle));
+  await tester.pump();
   await tester.tap(find.text(_l10n.queueTitle));
   await tester.pumpAndSettle();
   return handler;

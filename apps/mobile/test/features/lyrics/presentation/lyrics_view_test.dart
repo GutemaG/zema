@@ -445,6 +445,8 @@ void main() {
       expect(find.text(_l10n.songMatchLyrics), findsNothing);
       await tester.tap(find.byTooltip(_l10n.songMenu('Kidus')));
       await _settle(tester);
+      await tester.ensureVisible(find.text(_l10n.songMatchLyrics));
+      await tester.pump();
       await tester.tap(find.text(_l10n.songMatchLyrics));
       await _settle(tester);
       expect(find.byType(MatchLyricsSheet), findsOneWidget);
@@ -636,5 +638,58 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  });
+
+  group('Music only', () {
+    Future<void> pumpLines(
+      WidgetTester tester, {
+      int? current,
+      bool music = false,
+    }) => pumpThemed(
+      tester,
+      LyricsLines(
+        lines: expandPlayOrder(_PlainLyrics.plain).occurrences,
+        synced: true,
+        current: current,
+        instrumental: music,
+        display: const LyricsDisplay(),
+      ),
+    );
+    final dots = find.text('\u2022 \u2022 \u2022');
+
+    testWidgets('• • • lights after the last line, which dims', (tester) async {
+      await pumpLines(tester, current: 0);
+      expect(dots, findsNothing);
+      expect(
+        _style(tester, 'Plain one').color,
+        tester.element(find.byType(LyricsLines)).zemaColors.primaryText,
+      );
+
+      await pumpLines(tester, current: 0, music: true);
+      expect(dots, findsOneWidget);
+      expect(
+        _style(tester, 'Plain one').color,
+        tester.element(find.byType(LyricsLines)).zemaColors.faint,
+      );
+      expect(
+        tester.getTopLeft(dots).dy,
+        greaterThan(tester.getTopLeft(find.text('Plain one')).dy),
+      );
+      expect(
+        tester.getTopLeft(dots).dy,
+        lessThan(tester.getTopLeft(find.text('Plain two')).dy),
+      );
+    });
+
+    testWidgets('• • • shows above the first line in the intro', (
+      tester,
+    ) async {
+      await pumpLines(tester, music: true);
+      expect(dots, findsOneWidget);
+      expect(
+        tester.getTopLeft(dots).dy,
+        lessThan(tester.getTopLeft(find.text('Plain one')).dy),
+      );
+    });
   });
 }

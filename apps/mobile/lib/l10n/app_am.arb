@@ -304,6 +304,7 @@
   "playerShowLyrics": "ግጥም አሳይ",
   "playerShowArtwork": "ሽፋን አሳይ",
   "lyricsChorus": "አዝማች",
+  "lyricsInstrumental": "ሙዚቃ ብቻ",
   "lyricsOptions": "የግጥም አማራጮች",
   "lyricsShowTransliteration": "የላቲን አጻጻፍ አሳይ",
   "lyricsTextSize": "የጽሑፍ መጠን",
@@ -862,6 +863,7 @@
   "editorSyncLine": "ይህን መስመር አመሳስል",
   "editorSyncBack": "ወደ ቀዳሚው መስመር",
   "editorSyncStart": "መዝሙሩን ያጫውቱ፤ እያንዳንዱ መስመር ሲጀምር የታች ቀስቱን ይንኩ።",
+  "editorSyncNext": "ቀጣዩ መስመር",
   "editorSyncDone": "ሁሉም መስመሮች ተመሳስለዋል። መስመርን ለማንቀሳቀስ − እና + ይጠቀሙ፣ ወይም ከዚያ ለማጫወት ሰዓቱን ይንኩ።",
   "editorPlayLine": "ከዚህ መስመር ጀምሮ አጫውት",
   "playerSyncInvite": "ከሙዚቃው ጋር አብረው እንዲሄዱ እነዚህን ግጥሞች ያመሳስሉ።",
@@ -886,5 +888,12 @@
   "fileTagsSave": "በሙዚቃ ፋይሉ ላይ አስቀምጥ",
   "fileTagsSaved": "በሙዚቃ ፋይሉ ላይ ተቀምጧል።",
   "fileTagsDenied": "የሙዚቃ ፋይሉ አልተቀየረም።",
-  "fileTagsFailed": "ይህን የሙዚቃ ፋይል መቀየር አልተቻለም።"
+  "fileTagsFailed": "ይህን የሙዚቃ ፋይል መቀየር አልተቻለም።",
+  "playerMenuBackground": "ዳራ",
+  "playerMenuMore": "ተጨማሪ",
+  "playerBackgroundCover": "የዘፈኑ ሽፋን",
+  "playerBackgroundColor": "ቀለም {number}",
+  "lyricsTextSmall": "ትንሽ ጽሑፍ",
+  "lyricsTextMedium": "መካከለኛ ጽሑፍ",
+  "lyricsTextLarge": "ትልቅ ጽሑፍ"
 }

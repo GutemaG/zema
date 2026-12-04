@@ -304,6 +304,7 @@
   "playerShowLyrics": "ግጥሚ ኣርኢ",
   "playerShowArtwork": "ስእሊ ሽፋን ኣርኢ",
   "lyricsChorus": "ኣዝማች",
+  "lyricsInstrumental": "ሙዚቃ ጥራይ",
   "lyricsOptions": "ኣማራጺታት ግጥሚ",
   "lyricsShowTransliteration": "ብፊደል ላቲን ኣርኢ",
   "lyricsTextSize": "ዓቐን ጽሑፍ",
@@ -862,6 +863,7 @@
   "editorSyncLine": "ነዚ መስመር ኣተኣሳስር",
   "editorSyncBack": "ናብ ዝሓለፈ መስመር",
   "editorSyncStart": "መዝሙር ኣጻውት፤ ነፍሲ ወከፍ መስመር ክጅምር ከሎ ናብ ታሕቲ ዘመልከተ ምልክት ጠውቕ።",
+  "editorSyncNext": "ዝቕጽል መስመር",
   "editorSyncDone": "ኩሎም መስመራት ተተኣሳሲሮም። መስመር ንምንቅስቓስ − ከምኡውን + ተጠቐም፣ ወይ ካብኡ ንምጽዋት ግዜኡ ጠውቕ።",
   "editorPlayLine": "ካብዚ መስመር ጀሚርካ ኣጻውት",
   "playerSyncInvite": "ምስ ሙዚቃ ብሓባር ንኽኸዱ እዞም ግጥምታት ኣተኣሳስር።",
@@ -886,5 +888,12 @@
   "fileTagsSave": "ኣብ ፋይል ሙዚቃ ዓቅብ",
   "fileTagsSaved": "ኣብ ፋይል ሙዚቃ ተዓቂቡ።",
   "fileTagsDenied": "ፋይል ሙዚቃ ኣይተቐየረን።",
-  "fileTagsFailed": "ነዚ ፋይል ሙዚቃ ክቕይሮ ኣይተኻእለን።"
+  "fileTagsFailed": "ነዚ ፋይል ሙዚቃ ክቕይሮ ኣይተኻእለን።",
+  "playerMenuBackground": "ድሕሪት",
+  "playerMenuMore": "ተወሳኺ",
+  "playerBackgroundCover": "ሽፋን መዝሙር",
+  "playerBackgroundColor": "ሕብሪ {number}",
+  "lyricsTextSmall": "ንእሽቶ ጽሑፍ",
+  "lyricsTextMedium": "ማእከላይ ጽሑፍ",
+  "lyricsTextLarge": "ዓቢ ጽሑፍ"
 }

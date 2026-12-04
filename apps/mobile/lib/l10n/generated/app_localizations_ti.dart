@@ -1106,6 +1106,9 @@ class AppLocalizationsTi extends AppLocalizations {
   String get lyricsChorus => 'ኣዝማች';
 
   @override
+  String get lyricsInstrumental => 'ሙዚቃ ጥራይ';
+
+  @override
   String get lyricsOptions => 'ኣማራጺታት ግጥሚ';
 
   @override
@@ -3091,6 +3094,9 @@ class AppLocalizationsTi extends AppLocalizations {
       'መዝሙር ኣጻውት፤ ነፍሲ ወከፍ መስመር ክጅምር ከሎ ናብ ታሕቲ ዘመልከተ ምልክት ጠውቕ።';
 
   @override
+  String get editorSyncNext => 'ዝቕጽል መስመር';
+
+  @override
   String get editorSyncDone =>
       'ኩሎም መስመራት ተተኣሳሲሮም። መስመር ንምንቅስቓስ − ከምኡውን + ተጠቐም፣ ወይ ካብኡ ንምጽዋት ግዜኡ ጠውቕ።';
 
@@ -3167,4 +3173,27 @@ class AppLocalizationsTi extends AppLocalizations {
 
   @override
   String get fileTagsFailed => 'ነዚ ፋይል ሙዚቃ ክቕይሮ ኣይተኻእለን።';
+
+  @override
+  String get playerMenuBackground => 'ድሕሪት';
+
+  @override
+  String get playerMenuMore => 'ተወሳኺ';
+
+  @override
+  String get playerBackgroundCover => 'ሽፋን መዝሙር';
+
+  @override
+  String playerBackgroundColor(int number) {
+    return 'ሕብሪ $number';
+  }
+
+  @override
+  String get lyricsTextSmall => 'ንእሽቶ ጽሑፍ';
+
+  @override
+  String get lyricsTextMedium => 'ማእከላይ ጽሑፍ';
+
+  @override
+  String get lyricsTextLarge => 'ዓቢ ጽሑፍ';
 }

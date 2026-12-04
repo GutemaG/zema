@@ -9,13 +9,24 @@ import 'zema_typography.dart';
 /// Material widgets read the [ColorScheme]; tokens without a Material slot
 /// (`faint`, `soft`, `tile`, `primaryText`, `accentText`, ...) are read from
 /// the [ZemaColors] extension via `context.zemaColors`.
-ThemeData buildTheme(ZemaPalette palette, Brightness brightness) {
-  final c = palette.colorsFor(brightness);
-  // Snackbars use the "inverse" slots: the same palette in the opposite
-  // brightness, so their text and action color keep the palette's contrast.
-  final inverse = palette.colorsFor(
-    brightness == Brightness.dark ? Brightness.light : Brightness.dark,
-  );
+ThemeData buildTheme(ZemaPalette palette, Brightness brightness) =>
+    buildThemeWith(
+      palette.colorsFor(brightness),
+      // Snackbars use the "inverse" slots: the same palette in the opposite
+      // brightness, so their text and action color keep the palette's
+      // contrast.
+      inverse: palette.colorsFor(
+        brightness == Brightness.dark ? Brightness.light : Brightness.dark,
+      ),
+      brightness: brightness,
+    );
+
+/// [buildTheme] from colours [c] directly, with [inverse] for snackbars.
+ThemeData buildThemeWith(
+  ZemaColors c, {
+  required ZemaColors inverse,
+  required Brightness brightness,
+}) {
   final scheme = brightness == Brightness.dark
       ? ColorScheme.dark
       : ColorScheme.light;

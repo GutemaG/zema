@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:zema_core/zema_core.dart';
 
 import '../../../app/routes.dart';
+import '../../../app/theme/player_backgrounds.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -15,6 +16,7 @@ import '../../contribute/application/own_copies.dart';
 import '../../detection/application/lyrics_overlay_sync.dart';
 import '../../detection/application/player_overlay.dart';
 import '../../lyrics/application/lyrics_links.dart';
+import '../../lyrics/application/lyrics_prefs.dart';
 import '../../lyrics/presentation/match_lyrics_sheet.dart';
 import '../../player/application/player_providers.dart';
 import '../../player/presentation/queue_sheet.dart';
@@ -26,7 +28,8 @@ import 'add_to_playlist_sheet.dart';
 import 'widgets/track_art.dart';
 
 /// Opens C03, the song menu, for [track]. From Now Playing ([inPlayer]) it
-/// also has the queue and the sleep timer.
+/// starts with the lyrics text size and the player's background, and also
+/// has the queue and the sleep timer.
 Future<void> showSongMenu(
   BuildContext context,
   Track track, {
@@ -43,7 +46,7 @@ Future<void> showSongMenu(
     // dragging down from the top of the list closes it.
     builder: (_) => DraggableScrollableSheet(
       expand: false,
-      initialChildSize: 0.6,
+      initialChildSize: inPlayer ? 0.8 : 0.6,
       minChildSize: 0.3,
       maxChildSize: 0.92,
       snap: true,
@@ -78,7 +81,7 @@ class SongMenuButton extends StatelessWidget {
 
 /// C03: what can be done with one song. Each action closes the menu first;
 /// snackbars and navigation then happen on [host], the page that opened it.
-/// View lyrics and edit info come with intent 003.
+/// Edit song info opens the song info page.
 class SongMenu extends ConsumerWidget {
   const SongMenu({
     super.key,
@@ -101,7 +104,8 @@ class SongMenu extends ConsumerWidget {
   /// Scrolls the menu inside its draggable sheet.
   final ScrollController? scrollController;
 
-  /// Opened from Now Playing: Queue and Sleep timer come first.
+  /// Opened from Now Playing: Lyrics and Background come first, then
+  /// Queue and Sleep timer.
   final bool inPlayer;
 
   @override
@@ -193,6 +197,11 @@ class SongMenu extends ConsumerWidget {
             ),
             Divider(height: 1, color: colors.line),
             if (inPlayer) ...[
+              _SectionTitle(l10n.songDetailLyricsTab),
+              const _TextSizes(),
+              _SectionTitle(l10n.playerMenuBackground),
+              _Backgrounds(track: track),
+              _SectionTitle(l10n.playerMenuMore),
               item(
                 Icons.queue_music,
                 l10n.queueTitle,
@@ -242,6 +251,14 @@ class SongMenu extends ConsumerWidget {
                       : l10n.songFavorited(track.title),
                 );
               }),
+            ),
+            item(
+              Icons.edit_outlined,
+              l10n.songInfoTitle,
+              close(
+                () async =>
+                    unawaited(router.push(AppRoutes.songInfo(track.id))),
+              ),
             ),
             if (linkedSong != null)
               item(
@@ -342,6 +359,181 @@ class SongMenu extends ConsumerWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// A section's heading in the player's song menu.
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    alignment: AlignmentDirectional.centerStart,
+    padding: const EdgeInsets.fromLTRB(
+      ZemaSpacing.screenSide,
+      20,
+      ZemaSpacing.screenSide,
+      8,
+    ),
+    child: Semantics(
+      header: true,
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+          color: context.zemaColors.text,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    ),
+  );
+}
+
+/// The lyrics text size as three choices: small, medium and large.
+class _TextSizes extends ConsumerWidget {
+  const _TextSizes();
+
+  static const _sizes = [0.9, 1.0, 1.3];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final textTheme = Theme.of(context).textTheme;
+    final scale = ref.watch(lyricsDisplayProvider.select((d) => d.textScale));
+    var chosen = 0;
+    for (var i = 1; i < _sizes.length; i++) {
+      if ((_sizes[i] - scale).abs() < (_sizes[chosen] - scale).abs()) {
+        chosen = i;
+      }
+    }
+    final labels = [
+      l10n.lyricsTextSmall,
+      l10n.lyricsTextMedium,
+      l10n.lyricsTextLarge,
+    ];
+    return ListTile(
+      title: Text(l10n.lyricsTextSize),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final (i, size) in _sizes.indexed)
+            Semantics(
+              selected: i == chosen,
+              child: Tooltip(
+                message: labels[i],
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: () => unawaited(
+                    ref.read(lyricsDisplayProvider.notifier).setScale(size),
+                  ),
+                  child: SizedBox.square(
+                    dimension: ZemaSpacing.minTap,
+                    child: Center(
+                      child: Text(
+                        'A',
+                        style: textTheme.titleMedium?.copyWith(
+                          fontSize: 16.0 + i * 7,
+                          fontWeight: i == chosen
+                              ? FontWeight.w800
+                              : FontWeight.w500,
+                          color: i == chosen ? colors.text : colors.faint,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The player's backgrounds as a row of swatches: the song's cover first,
+/// then the gradients. Choosing one keeps the menu open.
+class _Backgrounds extends ConsumerWidget {
+  const _Backgrounds({required this.track});
+
+  final Track track;
+
+  static const _width = 92.0;
+  static const _height = 124.0;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final chosen = ref.watch(lyricsDisplayProvider.select((d) => d.background));
+    return SizedBox(
+      height: _height,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: ZemaSpacing.screenSide),
+        itemCount: PlayerBackground.values.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
+        itemBuilder: (context, i) {
+          final background = PlayerBackground.values[i];
+          final gradient = background.gradient;
+          final selected = background == chosen;
+          return Semantics(
+            button: true,
+            selected: selected,
+            label: gradient == null
+                ? l10n.playerBackgroundCover
+                : l10n.playerBackgroundColor(i),
+            excludeSemantics: true,
+            child: GestureDetector(
+              onTap: () => unawaited(
+                ref
+                    .read(lyricsDisplayProvider.notifier)
+                    .setBackground(background),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: SizedBox(
+                  width: _width,
+                  height: _height,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      if (gradient == null)
+                        FittedBox(
+                          fit: BoxFit.cover,
+                          child: TrackArt(track: track, size: _height),
+                        )
+                      else
+                        DecoratedBox(
+                          decoration: BoxDecoration(gradient: gradient),
+                        ),
+                      if (selected)
+                        Center(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: colors.primaryText,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Icon(
+                                Icons.check,
+                                size: 20,
+                                color: colors.bg,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

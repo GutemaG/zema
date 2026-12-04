@@ -85,6 +85,42 @@ void main() {
     });
   });
 
+  group('SyncEngine.isInstrumental', () {
+    /// Lines at 5, 9 and 30 s: a short gap, then a long one.
+    final engine = SyncEngine([_s(5), _s(9), _s(30)]);
+    bool music(num seconds, {num offset = 0}) =>
+        engine.isInstrumental(_s(seconds), offset: _s(offset));
+
+    test('the intro before a late first line, until just before it', () {
+      expect(music(0), isTrue);
+      expect(music(3.9), isTrue);
+      expect(music(4.1), isFalse);
+      expect(SyncEngine([_s(2)]).isInstrumental(Duration.zero), isFalse);
+    });
+
+    test('a long gap once its line has been sung', () {
+      expect(music(9), isFalse);
+      expect(music(14.9), isFalse);
+      expect(music(15), isTrue);
+      expect(music(28.9), isTrue);
+      expect(music(29.1), isFalse);
+    });
+
+    test('never in a short gap nor after the last line', () {
+      for (final t in [5, 6, 8]) {
+        expect(music(t), isFalse, reason: '$t');
+      }
+      expect(music(30), isFalse);
+      expect(music(600), isFalse);
+    });
+
+    test('follows the offset', () {
+      expect(music(15), isTrue);
+      expect(music(15, offset: 2), isFalse);
+      expect(music(17, offset: 2), isTrue);
+    });
+  });
+
   group('SyncEngine.startOf', () {
     test('is where tapping a line seeks, with the same offset', () {
       expect(_engine.startOf(1), _s(10));
