@@ -385,6 +385,37 @@ uploaded" rule below, and only with the user's consent.
 
 ---
 
+### Stage 14 — `014-lyrics-translation` ★★★★☆ (future)
+
+**Goal:** show a song's lyrics translated into the language each listener prefers, from
+any language into any language, line by line under the original.
+
+**Key requirements**
+- The listener picks their translation language in settings or from the player's text
+  options (Aa). The list is open: any language, not only the four the app's screens use.
+  It defaults to the app's language; "Off" shows the original only.
+- Each translated line shows under its original line, smaller and dimmer, and follows
+  the line timings, so it highlights in time with the song.
+- Translations are kept per song and per language, apart from the lyrics and their
+  timings, so adding one never changes the original. A song can have many.
+- Contributors add a translation in the lyrics editor's third tab, Translate (next to
+  Lyrics and Sync): each line with a box under it. Moderators approve it like other
+  contributions.
+- When a song has no translation in the chosen language, the player says so and offers
+  to add one. If machine translation is added later, it is marked as such.
+- Works offline once the translation is cached, like the lyrics.
+
+**Done when**
+- A listener who picks English sees an approved English translation under each line of
+  an Amharic mezmur, in time, and can switch to another language or turn it off.
+
+**Open questions:** which languages to suggest first; people-only or machine drafts
+that people fix; whether translations show in the floating lyrics and in clips.
+
+Needs 003 (display), 004 (catalog) and 006 (contributions).
+
+---
+
 ## 5. Non-functional requirements (all stages)
 
 | Area | Requirement |
