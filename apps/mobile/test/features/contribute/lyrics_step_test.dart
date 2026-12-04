@@ -12,6 +12,7 @@ import 'package:zema_core/zema_core.dart';
 
 import '../../helpers/fake_auth.dart';
 import '../../helpers/fake_library.dart';
+import '../../helpers/fake_contribute.dart';
 import '../../helpers/pump_app.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
@@ -83,7 +84,10 @@ void main() {
     Brightness brightness = Brightness.dark,
   }) async {
     useScreen(tester, size: size, textScale: textScale);
-    final id = await db.draftsDao.create(draft, now: DateTime.utc(2026, 11, 2));
+    final id = await db.draftsDao.create(
+      stepFlow(draft),
+      now: DateTime.utc(2026, 11, 2),
+    );
     addTearDown(() async {
       await tester.pumpWidget(const SizedBox());
       await tester.pump(draftSaveDelay * 2);

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:zema/features/contribute/data/shared_audio.dart';
+import 'package:zema_core/zema_core.dart';
 import 'package:zema/features/contribute/data/sync_player.dart';
 import 'package:zema/features/contribute/data/youtube_info.dart';
 
@@ -105,3 +106,15 @@ class FakeSyncPlayer implements SyncPlayer {
   @override
   Future<void> dispose() async => disposed = true;
 }
+
+/// [draft] as YouTube contributions make it, so it opens in the step-by-step
+/// flow (songs on the phone open in the lyrics editor).
+ContributionDraft stepFlow(ContributionDraft draft) => draft.recording == null
+    ? draft.copyWith(
+        recording: () => Recording(
+          id: 'rec-yt',
+          songId: draft.songId ?? '',
+          source: RecordingSource.youtube,
+        ),
+      )
+    : draft;

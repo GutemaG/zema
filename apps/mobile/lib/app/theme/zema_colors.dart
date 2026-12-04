@@ -26,25 +26,25 @@ class ZemaColors extends ThemeExtension<ZemaColors> {
   });
 
   /// Default palette.
-  static const ZemaColors nightVigil = ZemaColors(
-    bg: Color(0xFF110D0B),
-    surface: Color(0xFF1C1613),
-    line: Color(0xFF2F2622),
-    text: Color(0xFFF2E8D7),
-    muted: Color(0xFFA39586),
-    faint: Color(0xFF7D7065),
-    primary: Color(0xFFE3AE4A),
-    onPrimary: Color(0xFF110D0B),
-    primaryText: Color(0xFFFFF4E0),
-    accent: Color(0xFFE3AE4A),
-    accentText: Color(0xFFE3AE4A),
-    soft: Color(0xFF3A2B17),
-    tile: Color(0xFF2A1E19),
-    tileFg: Color(0xFFE3AE4A),
+  static const ZemaColors navy = ZemaColors(
+    bg: Color(0xFF131B2A),
+    surface: Color(0xFF1C2638),
+    line: Color(0xFF2C3850),
+    text: Color(0xFFF4F6FA),
+    muted: Color(0xFF9BA7BA),
+    faint: Color(0xFF66728A),
+    primary: Color(0xFF6EA8FF),
+    onPrimary: Color(0xFF0E1522),
+    primaryText: Color(0xFFFFFFFF),
+    accent: Color(0xFF6EA8FF),
+    accentText: Color(0xFF8DBBFF),
+    soft: Color(0xFF1F3354),
+    tile: Color(0xFF243049),
+    tileFg: Color(0xFF9BB8E8),
     shadow: Color(0x80000000),
   );
 
-  /// Alternative palette, "Night Vigil · Wine".
+  /// Alternative palette, rose on deep wine.
   static const ZemaColors wine = ZemaColors(
     bg: Color(0xFF15090D),
     surface: Color(0xFF22121A),
@@ -52,38 +52,37 @@ class ZemaColors extends ThemeExtension<ZemaColors> {
     text: Color(0xFFF4E7DD),
     muted: Color(0xFFB3989A),
     faint: Color(0xFF876C6F),
-    primary: Color(0xFFD9A441),
+    primary: Color(0xFFE07A9A),
     onPrimary: Color(0xFF15090D),
-    primaryText: Color(0xFFFFF1E2),
-    accent: Color(0xFFD9A441),
-    accentText: Color(0xFFE2B45B),
-    soft: Color(0xFF3B2418),
+    primaryText: Color(0xFFFFF1F4),
+    accent: Color(0xFFE07A9A),
+    accentText: Color(0xFFE891AC),
+    soft: Color(0xFF3B1826),
     tile: Color(0xFF2C141C),
-    tileFg: Color(0xFFD9A441),
+    tileFg: Color(0xFFE07A9A),
     shadow: Color(0x80000000),
   );
 
-  /// Light version of Night Vigil. Draft values (2026-10-24) until a design
-  /// pass; see `docs/design-system.md`.
-  static const ZemaColors nightVigilLight = ZemaColors(
-    bg: Color(0xFFFAF6EE),
-    surface: Color(0xFFFFFDF8),
-    line: Color(0xFFE6DCCB),
-    text: Color(0xFF1F1712),
-    muted: Color(0xFF6B5D50),
-    faint: Color(0xFF958676),
-    primary: Color(0xFFE3AE4A),
-    onPrimary: Color(0xFF1F1712),
-    primaryText: Color(0xFF120C08),
-    accent: Color(0xFFA87420),
-    accentText: Color(0xFF87570A),
-    soft: Color(0xFFF5E6C8),
-    tile: Color(0xFFF0E5D3),
-    tileFg: Color(0xFF87570A),
+  /// Light version of Navy.
+  static const ZemaColors navyLight = ZemaColors(
+    bg: Color(0xFFF4F6FA),
+    surface: Color(0xFFFFFFFF),
+    line: Color(0xFFDCE2EC),
+    text: Color(0xFF131B2A),
+    muted: Color(0xFF56627A),
+    faint: Color(0xFF7F8A9E),
+    primary: Color(0xFF2B5FC7),
+    onPrimary: Color(0xFFFFFFFF),
+    primaryText: Color(0xFF0B1220),
+    accent: Color(0xFF2B5FC7),
+    accentText: Color(0xFF1F4FAF),
+    soft: Color(0xFFE2EBFB),
+    tile: Color(0xFFE6EBF3),
+    tileFg: Color(0xFF1F4FAF),
     shadow: Color(0x1F000000),
   );
 
-  /// Light version of Wine. Draft values (2026-10-24) until a design pass.
+  /// Light version of Wine.
   static const ZemaColors wineLight = ZemaColors(
     bg: Color(0xFFFAF3F2),
     surface: Color(0xFFFFFCFB),
@@ -91,14 +90,14 @@ class ZemaColors extends ThemeExtension<ZemaColors> {
     text: Color(0xFF24141A),
     muted: Color(0xFF735C60),
     faint: Color(0xFF9C8689),
-    primary: Color(0xFFD9A441),
-    onPrimary: Color(0xFF24141A),
+    primary: Color(0xFFC2456B),
+    onPrimary: Color(0xFFFFFFFF),
     primaryText: Color(0xFF170A0F),
-    accent: Color(0xFFA06C24),
-    accentText: Color(0xFF85540C),
-    soft: Color(0xFFF5E3CF),
+    accent: Color(0xFFA8325A),
+    accentText: Color(0xFF8E2449),
+    soft: Color(0xFFF7DDE5),
     tile: Color(0xFFF2E1E1),
-    tileFg: Color(0xFF85540C),
+    tileFg: Color(0xFF8E2449),
     shadow: Color(0x1F000000),
   );
 
@@ -223,7 +222,7 @@ extension ZemaColorsContext on BuildContext {
 }
 
 abstract final class OverlayColors {
-  static const surface = Color(0xFF1C1613);
-  static const text = Color(0xFFF2E8D7);
-  static const muted = Color(0xFFA39586);
+  static const surface = Color(0xFF1C2638);
+  static const text = Color(0xFFF4F6FA);
+  static const muted = Color(0xFF9BA7BA);
 }

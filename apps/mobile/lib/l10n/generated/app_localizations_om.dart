@@ -25,258 +25,264 @@ class AppLocalizationsOm extends AppLocalizations {
   String get navContribute => 'Gumaachi';
 
   @override
-  String get homeSettingsTooltip => 'Settings';
+  String get homeSettingsTooltip => 'Qindaa\'ina';
 
   @override
   String get comingSoonTitle => 'Dhiyootti ni dhufa';
 
   @override
-  String get homeSearchTooltip => 'Search';
+  String get homeSearchTooltip => 'Barbaadi';
 
   @override
-  String get homeShuffleAll => 'Shuffle all';
+  String get homeShuffleAll => 'Hunda walmaki';
 
   @override
-  String get homeContinueListening => 'Continue listening';
+  String get homeContinueListening => 'Dhaggeeffachuu itti fufi';
 
   @override
   String homeResumeFrom(String position) {
-    return 'Resume from $position';
+    return 'Irraa $position itti fufi';
   }
 
   @override
-  String get homeResume => 'Resume';
+  String get homeResume => 'Itti fufi';
 
   @override
-  String get homeRecentlyPlayed => 'Recently played';
+  String get homeRecentlyPlayed => 'Dhiyootti kan taphataman';
 
   @override
-  String get homeYourPlaylists => 'Your playlists';
+  String get homeYourPlaylists => 'Tarreewwan taphaa kee';
 
   @override
-  String get homeSeeAll => 'See all';
+  String get homeSeeAll => 'Hunda ilaali';
 
   @override
-  String get searchScopeAll => 'All';
+  String get searchScopeAll => 'Hunda';
 
   @override
-  String get searchScopeSongs => 'Songs';
+  String get searchScopeSongs => 'Faarfannaawwan';
 
   @override
-  String get searchScopeArtists => 'Artists';
+  String get searchScopeArtists => 'Faarfattoota';
 
   @override
-  String get searchScopeAlbums => 'Albums';
+  String get searchScopeAlbums => 'Albaamiiwwan';
 
   @override
-  String get searchSeeAll => 'See all';
+  String get searchSeeAll => 'Hunda ilaali';
 
   @override
-  String get searchRecentHeading => 'Recent searches';
+  String get searchRecentHeading => 'Barbaacha dhiyoo';
 
   @override
-  String get searchClearRecent => 'Clear all';
+  String get searchClearRecent => 'Hunda qulqulleessi';
 
   @override
   String searchRemoveRecent(String query) {
-    return 'Remove $query';
+    return '$query balleessi';
   }
 
   @override
-  String get searchHintTitle => 'Find a song';
+  String get searchHintTitle => 'Faarfannaa barbaadi';
 
   @override
   String get searchHintMessage =>
-      'Search by title, artist or album. Any keyboard works: “kidist” finds “ቅድስት”.';
+      'Mata-duree, faarfataa ykn albaamiidhaan barbaadi. Kiiboordiin kamiyyuu ni hojjeta: “kidist” “ቅድስት” ni argata.';
 
   @override
-  String get libraryAccessTitle => 'Play the music on your phone';
+  String get libraryAccessTitle => 'Muuziqaa bilbila kee irra jiru taphachiisi';
 
   @override
   String get libraryAccessMessage =>
-      'Zema needs access to your audio files to list and play them. It reads audio files only, nothing else.';
+      'Zema faayiloota sagalee kee tarreessuu fi taphachiisuuf hayyama barbaada. Faayiloota sagalee qofa dubbisa, waan biraa homaa hin dubbisu.';
 
   @override
-  String get libraryAccessAllow => 'Allow';
+  String get libraryAccessAllow => 'Hayyami';
 
   @override
-  String get libraryAccessNotNow => 'Not now';
+  String get libraryAccessNotNow => 'Amma miti';
 
   @override
-  String get libraryAccessDeniedTitle => 'Music access is off';
+  String get libraryAccessDeniedTitle => 'Hayyamni muuziqaa cufameera';
 
   @override
   String get libraryAccessDeniedMessage =>
-      'Allow access to your audio files to see and play your music.';
+      'Muuziqaa kee arguu fi taphachiisuuf hayyama faayiloota sagalee kenni.';
 
   @override
-  String get libraryAccessGrant => 'Grant access';
+  String get libraryAccessGrant => 'Hayyama kenni';
 
   @override
   String get libraryAccessSettingsMessage =>
-      'Turn on music and audio access for Zema in your phone\'s settings.';
+      'Qindaa\'ina bilbila kee keessatti Zemaaf hayyama muuziqaa fi sagalee bani.';
 
   @override
-  String get libraryAccessOpenSettings => 'Open settings';
+  String get libraryAccessOpenSettings => 'Qindaa\'ina bani';
 
   @override
-  String get libraryUnsupportedTitle => 'Not available on iOS yet';
+  String get libraryUnsupportedTitle => 'iOS irratti ammallee hin argamu';
 
   @override
   String get libraryUnsupportedMessage =>
-      'Playing the music on your phone will come to iPhone in a later version.';
+      'Muuziqaa bilbila kee irra jiru taphachiisuun fooyya\'iinsa itti aanuun iPhone irratti ni dhufa.';
 
   @override
-  String get libraryScanning => 'Looking for music on your phone…';
+  String get libraryScanning => 'Bilbila kee irratti muuziqaa barbaadaa jira…';
 
   @override
-  String get libraryScanFailedTitle => 'Couldn\'t read your music';
+  String get libraryScanFailedTitle => 'Muuziqaa kee dubbisuun hin danda\'amne';
 
   @override
   String get libraryScanFailedMessage =>
-      'Something went wrong while reading your audio files.';
+      'Faayiloota sagalee kee yeroo dubbisu rakkoon uumameera.';
 
   @override
-  String get libraryScanFailedSnack => 'Couldn\'t update your library';
+  String get libraryScanFailedSnack => 'Kuusaa kee haaressuun hin danda\'amne';
 
   @override
-  String get libraryEmptyTitle => 'No music found';
+  String get libraryEmptyTitle => 'Muuziqaan hin argamne';
 
   @override
-  String get libraryEmptyMessage => 'Songs saved on your phone appear here.';
+  String get libraryEmptyMessage =>
+      'Faarfannaawwan bilbila kee irratti kuufaman asitti mul\'atu.';
 
   @override
-  String get unknownArtist => 'Unknown artist';
+  String get unknownArtist => 'Faarfataa hin beekamne';
 
   @override
-  String get unknownAlbum => 'Unknown album';
+  String get unknownAlbum => 'Albaamii hin beekamne';
 
   @override
-  String get actionTryAgain => 'Try again';
+  String get actionTryAgain => 'Irra deebi\'ii yaali';
 
   @override
   String librarySongCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs',
-      one: '1 song',
+      other: 'Faarfannaa $count',
+      one: 'Faarfannaa 1',
     );
     return '$_temp0';
   }
 
   @override
-  String get libraryTabTracks => 'Tracks';
+  String get libraryTabTracks => 'Faarfannaa';
 
   @override
-  String get libraryTabFolders => 'Folders';
+  String get libraryTabFolders => 'Uffataalee';
 
   @override
-  String get libraryTabAlbums => 'Albums';
+  String get libraryTabAlbums => 'Albaamiiwwan';
 
   @override
-  String get libraryTabArtists => 'Artists';
+  String get libraryTabArtists => 'Faarfattoota';
 
   @override
-  String get libraryTabFavorites => 'Favorites';
+  String get libraryTabFavorites => 'Jaallatamoo';
 
   @override
-  String get libraryTabPlaylists => 'Playlists';
+  String get libraryTabPlaylists => 'Tarree taphaa';
 
   @override
-  String get librarySearchHint => 'Search songs, artists, albums';
+  String get librarySearchHint => 'Faarfannaa, faarfattoota, albaamii barbaadi';
 
   @override
-  String get libraryClearSearch => 'Clear search';
+  String get libraryClearSearch => 'Barbaacha qulqulleessi';
 
   @override
-  String get libraryNoResultsTitle => 'No matches';
+  String get libraryNoResultsTitle => 'Wanti argame hin jiru';
 
   @override
   String get libraryNoResultsMessage =>
-      'Try a different word or check the spelling.';
+      'Jecha biraa yaali ykn qubee isaa mirkaneessi.';
 
   @override
-  String get librarySortTooltip => 'Sort';
+  String get librarySortTooltip => 'Tartiibessi';
 
   @override
-  String get sortTitle => 'Title';
+  String get sortTitle => 'Mata-duree';
 
   @override
-  String get sortArtist => 'Artist';
+  String get sortArtist => 'Faarfataa';
 
   @override
-  String get sortAlbum => 'Album';
+  String get sortAlbum => 'Albaamii';
 
   @override
-  String get sortDateAdded => 'Date added';
+  String get sortDateAdded => 'Guyyaa itti dabalame';
 
   @override
-  String get sortDuration => 'Duration';
+  String get sortDuration => 'Dheerina';
 
   @override
-  String get sortAscending => 'Ascending';
+  String get sortAscending => 'Gadiirraa ol';
 
   @override
-  String get sortDescending => 'Descending';
+  String get sortDescending => 'Olirraa gadi';
 
   @override
-  String get actionPlay => 'Play';
+  String get actionPlay => 'Taphachiisi';
 
   @override
-  String get actionShuffle => 'Shuffle';
+  String get actionShuffle => 'Walmaki';
 
   @override
-  String get playerPlay => 'Play';
+  String get playerPlay => 'Taphachiisi';
 
   @override
-  String get playerPause => 'Pause';
+  String get playerPause => 'Dhaabi';
 
   @override
-  String get playerNext => 'Next';
+  String get playerNext => 'Itti aanu';
 
   @override
-  String get playerPrevious => 'Previous';
+  String get playerPrevious => 'Kan duraa';
 
   @override
-  String get playerShuffleOn => 'Shuffle on';
+  String get playerShuffleOn => 'Walmakuun banaadha';
 
   @override
-  String get playerShuffleOff => 'Shuffle off';
+  String get playerShuffleOff => 'Walmakuun cufaameera';
 
   @override
-  String get playerRepeatOff => 'Repeat off';
+  String get playerRepeatOff => 'Irra deebi\'uun cufameera';
 
   @override
-  String get playerRepeatAll => 'Repeat all';
+  String get playerRepeatAll => 'Hunda irra deebi\'i';
 
   @override
-  String get playerRepeatOne => 'Repeat one';
+  String get playerRepeatOne => 'Tokko irra deebi\'i';
 
   @override
-  String get playerClose => 'Close';
+  String get playerClose => 'Cufi';
 
   @override
-  String get playerNowPlaying => 'Now playing';
+  String get playerNowPlaying => 'Amma taphachaa jira';
 
   @override
-  String get playerOpen => 'Open Now Playing';
+  String get playerOpen => 'Amma taphachaa jiru bani';
 
   @override
-  String get playerSeek => 'Song position';
+  String get playerSeek => 'Iddoo faarfannaa';
 
   @override
-  String get playerNoLyrics => 'No lyrics for this song';
+  String get playerNoLyricsInvite =>
+      'Ammaaf walaloon hin jiru.\nIsin jalqaba itti dabalaa.';
 
   @override
-  String get playerFindingLyrics => 'Looking for lyrics by the song\'s sound…';
+  String get playerNoLyrics => 'Faarfannaa kanaaf walaloon hin jiru';
 
   @override
-  String get playbackChannelName => 'Playback';
+  String get playerFindingLyrics =>
+      'Sagalee faarfannaatiin walaloo barbaadaa jira…';
+
+  @override
+  String get playbackChannelName => 'Taphachiisuu';
 
   @override
   String playerUnplayable(String title) {
-    return 'Couldn\'t play $title';
+    return '$title taphachiisuun hin danda\'amne';
   }
 
   @override
@@ -286,215 +292,217 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String playerTrackPosition(String position, String duration) {
-    return '$position of $duration';
+    return '$duration keessaa $position';
   }
 
   @override
   String get settingsTitle => 'Qindaa\'ina';
 
   @override
-  String get settingsSectionGeneral => 'General';
+  String get settingsSectionGeneral => 'Waliigala';
 
   @override
-  String get settingsSectionAbout => 'About';
+  String get settingsSectionAbout => 'Waa\'ee';
 
   @override
   String get settingsLanguage => 'Afaan';
 
   @override
-  String get settingsAppearance => 'Appearance';
+  String get settingsAppearance => 'Mul\'ata';
 
   @override
-  String get themeModeSystem => 'System';
+  String get themeModeSystem => 'Sirnaa';
 
   @override
-  String get themeModeLight => 'Light';
+  String get themeModeLight => 'Ifaa';
 
   @override
-  String get themeModeDark => 'Dark';
+  String get themeModeDark => 'Dukkana';
 
   @override
-  String get paletteNightVigil => 'Night Vigil';
+  String get paletteNavy => 'Cuquliisa';
 
   @override
-  String get paletteWine => 'Wine';
+  String get paletteWine => 'Wayinii';
 
   @override
-  String get settingsVersion => 'Version';
+  String get settingsVersion => 'Fooyya\'iinsa';
 
   @override
-  String get settingsLicenses => 'Open-source licenses';
+  String get settingsLicenses => 'Hayyamoota madda banaa';
 
   @override
-  String get errorNotFoundTitle => 'Page not found';
+  String get errorNotFoundTitle => 'Fuulli hin argamne';
 
   @override
   String get errorNotFoundMessage =>
-      'This page doesn\'t exist. Go back to Home to continue.';
+      'Fuulli kun hin jiru. Itti fufuuf gara Fuula Duraatti deebi\'i.';
 
   @override
-  String get actionGoHome => 'Go home';
+  String get actionGoHome => 'Gara Fuula Duraa deemi';
 
   @override
-  String get actionDone => 'Done';
+  String get actionDone => 'Xumurame';
 
   @override
-  String get actionUndo => 'Undo';
+  String get actionUndo => 'Deebisi';
 
   @override
-  String get actionCancel => 'Cancel';
+  String get actionCancel => 'Haqi';
 
   @override
-  String get actionSave => 'Save';
+  String get actionSave => 'Olkaa\'i';
 
   @override
-  String get queueTitle => 'Queue';
+  String get queueTitle => 'Dabaree';
 
   @override
   String queueUpNext(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs up next',
-      one: '1 song up next',
-      zero: 'Nothing up next',
+      other: 'Faarfannaawwan $count itti aanu',
+      one: 'Faarfannaan 1 itti aana',
+      zero: 'Itti aanee homtuu hin jiru',
     );
     return '$_temp0';
   }
 
   @override
-  String get queueClear => 'Clear queue';
+  String get queueClear => 'Dabaree qulqulleessi';
 
   @override
   String queueRemoved(String title) {
-    return 'Removed \"$title\" from the queue';
+    return '\"$title\" dabaree keessaa haqameera';
   }
 
   @override
-  String get queueRemove => 'Remove from queue';
+  String get queueRemove => 'Dabaree keessaa haqi';
 
   @override
-  String get queueReorder => 'Drag to reorder';
+  String get queueReorder => 'Tartiibessuuf harkisi';
 
   @override
-  String get sleepTitle => 'Sleep timer';
+  String get sleepTitle => 'Sa\'aatii hirribaa';
 
   @override
   String sleepMinutes(int minutes) {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: '$minutes minutes',
-      one: '1 minute',
+      other: 'Daqiiqaa $minutes',
+      one: 'Daqiiqaa 1',
     );
     return '$_temp0';
   }
 
   @override
-  String get sleepEndOfSong => 'End of current song';
+  String get sleepEndOfSong => 'Dhuma faarfannaa kanaatti';
 
   @override
-  String get sleepEndOfSongShort => 'End of song';
+  String get sleepEndOfSongShort => 'Dhuma faarfannaa';
 
   @override
-  String get sleepCustom => 'Custom…';
+  String get sleepCustom => 'Kan biraa…';
 
   @override
-  String get sleepCustomTitle => 'Custom sleep timer';
+  String get sleepCustomTitle => 'Sa\'aatii hirribaa kan biraa';
 
   @override
-  String get sleepCustomLabel => 'Minutes';
+  String get sleepCustomLabel => 'Daqiiqaawwan';
 
   @override
   String sleepCustomRange(int min, int max) {
-    return 'Enter $min to $max minutes';
+    return 'Daqiiqaa $min hanga $max galchi';
   }
 
   @override
   String sleepStopsIn(String time) {
-    return 'Stops in $time';
+    return '$time keessatti dhaabbata';
   }
 
   @override
-  String get sleepStopsAtEndOfSong => 'Stops at the end of this song';
+  String get sleepStopsAtEndOfSong =>
+      'Dhuma faarfannaa kanaa irratti dhaabbata';
 
   @override
-  String get sleepCancel => 'Cancel timer';
+  String get sleepCancel => 'Sa\'aaticha haqi';
 
   @override
-  String get folderPhone => 'Phone';
+  String get folderPhone => 'Bilbila';
 
   @override
-  String get folderSdCard => 'SD card';
+  String get folderSdCard => 'Kaardii SD';
 
   @override
-  String get folderHide => 'Hide folder';
+  String get folderHide => 'Uffataa dhoksi';
 
   @override
   String folderMenu(String name) {
-    return 'More options for $name';
+    return 'Filannoo dabalataa ${name}f';
   }
 
   @override
   String folderHidden(String name) {
-    return '\"$name\" hidden';
+    return '\"$name\" dhokfameera';
   }
 
   @override
-  String get foldersEmptyTitle => 'No folders';
+  String get foldersEmptyTitle => 'Uffataaleen hin jiran';
 
   @override
   String get foldersEmptyMessage =>
-      'Folders with music on your phone will show here.';
+      'Uffataaleen bilbila kee irratti muuziqaa qaban asitti mul\'atu.';
 
   @override
-  String get folderGoneTitle => 'Folder not found';
+  String get folderGoneTitle => 'Uffataan hin argamne';
 
   @override
   String get folderGoneMessage =>
-      'This folder has no music now. It may have been hidden or emptied.';
+      'Uffataan kun amma muuziqaa hin qabu. Dhokfamuu ykn duwwaa ta\'uu danda\'a.';
 
   @override
   String albumCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count albums',
-      one: '1 album',
+      other: 'Albaamii $count',
+      one: 'Albaamii 1',
     );
     return '$_temp0';
   }
 
   @override
-  String get variousArtists => 'Various artists';
+  String get variousArtists => 'Faarfattoota adda addaa';
 
   @override
-  String get sortAlbumName => 'Name';
+  String get sortAlbumName => 'Maqaa';
 
   @override
-  String get sortYear => 'Year';
+  String get sortYear => 'Bara';
 
   @override
-  String get albumsEmptyTitle => 'No albums';
+  String get albumsEmptyTitle => 'Albaamiin hin jiru';
 
   @override
   String get albumsEmptyMessage =>
-      'Albums from your music files will show here.';
+      'Albaamiiwwan faayiloota muuziqaa kee keessaa asitti mul\'atu.';
 
   @override
-  String get albumGoneTitle => 'Album not found';
+  String get albumGoneTitle => 'Albaamiin hin argamne';
 
   @override
-  String get albumGoneMessage => 'This album is no longer in your library.';
+  String get albumGoneMessage =>
+      'Albaamiin kun si\'achi kuusaa kee keessa hin jiru.';
 
   @override
   String durationMinutes(int minutes) {
-    return '$minutes min';
+    return 'daq. $minutes';
   }
 
   @override
   String durationHoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return 'sa $hours daq $minutes';
   }
 
   @override
@@ -502,401 +510,404 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count artists',
-      one: '1 artist',
+      other: 'Faarfattoota $count',
+      one: 'Faarfataa 1',
     );
     return '$_temp0';
   }
 
   @override
-  String get artistAlbums => 'Albums';
+  String get artistAlbums => 'Albaamiiwwan';
 
   @override
-  String get artistSongs => 'Songs';
+  String get artistSongs => 'Faarfannaawwan';
 
   @override
-  String get artistsEmptyTitle => 'No artists';
+  String get artistsEmptyTitle => 'Faarfattoonni hin jiran';
 
   @override
   String get artistsEmptyMessage =>
-      'Singers from your music files will show here.';
+      'Faarfattoonni faayiloota muuziqaa kee keessaa asitti mul\'atu.';
 
   @override
-  String get artistGoneTitle => 'Artist not found';
+  String get artistGoneTitle => 'Faarfataan hin argamne';
 
   @override
-  String get artistGoneMessage => 'This artist is no longer in your library.';
+  String get artistGoneMessage =>
+      'Faarfataan kun si\'achi kuusaa kee keessa hin jiru.';
 
   @override
-  String get actionCreate => 'Create';
+  String get actionCreate => 'Uumi';
 
   @override
-  String get actionDelete => 'Delete';
+  String get actionDelete => 'Haqi';
 
   @override
   String songMenu(String title) {
-    return 'More options for $title';
+    return 'Filannoo dabalataa ${title}f';
   }
 
   @override
-  String get songPlayNext => 'Play next';
+  String get songPlayNext => 'Itti aansee taphachiisi';
 
   @override
   String songPlayingNext(String title) {
-    return '\"$title\" will play next';
+    return '\"$title\" itti aanee taphata';
   }
 
   @override
-  String get songAddToQueue => 'Add to queue';
+  String get songAddToQueue => 'Dabareetti dabali';
 
   @override
   String songAddedToQueue(String title) {
-    return 'Added \"$title\" to the queue';
+    return '\"$title\" dabareetti dabalameera';
   }
 
   @override
-  String get songAddToPlaylist => 'Add to playlist';
+  String get songAddToPlaylist => 'Tarree taphaatti dabali';
 
   @override
-  String get songFavorite => 'Add to favorites';
+  String get songFavorite => 'Jaallatamootti dabali';
 
   @override
-  String get songUnfavorite => 'Remove from favorites';
+  String get songUnfavorite => 'Jaallatamoo keessaa haqi';
 
   @override
   String songFavorited(String title) {
-    return 'Added \"$title\" to favorites';
+    return '\"$title\" jaallatamootti dabalameera';
   }
 
   @override
   String songUnfavorited(String title) {
-    return 'Removed \"$title\" from favorites';
+    return '\"$title\" jaallatamoo keessaa haqameera';
   }
 
   @override
-  String get songMatchLyrics => 'Match lyrics';
+  String get songMatchLyrics => 'Walaloo walqabsiisi';
 
   @override
-  String get songChangeLyrics => 'Change lyrics';
+  String get songChangeLyrics => 'Walaloo jijjiiri';
 
   @override
-  String get songUnlinkLyrics => 'Unlink lyrics';
+  String get songUnlinkLyrics => 'Walaloo adda baasi';
 
   @override
   String songLyricsLinked(String title) {
-    return 'Showing the lyrics of $title';
+    return 'Walaloon $title mul\'achaa jira';
   }
 
   @override
   String songLyricsUnlinked(String title) {
-    return 'No lyrics for $title';
+    return '${title}f walaloon hin jiru';
   }
 
   @override
-  String get songGoToAlbum => 'Go to album';
+  String get songGoToAlbum => 'Gara albaamii deemi';
 
   @override
-  String get songGoToArtist => 'Go to artist';
+  String get songGoToArtist => 'Gara faarfataa deemi';
 
   @override
-  String get songHide => 'Hide song';
+  String get songHide => 'Faarfannaa dhoksi';
 
   @override
   String songHidden(String title) {
-    return '\"$title\" is hidden';
+    return '\"$title\" dhokfameera';
   }
 
   @override
-  String get songShare => 'Share';
+  String get songShare => 'Qoodi';
 
   @override
-  String get songShareFailed => 'Couldn\'t open sharing for this song';
+  String get songShareFailed =>
+      'Faarfannaa kanaaf qooduu banuun hin danda\'amne';
 
   @override
-  String get songShareClip => 'Share clip';
+  String get songShareClip => 'Kiliippii qoodi';
 
   @override
-  String get clipTitle => 'Share clip';
+  String get clipTitle => 'Kiliippii qoodi';
 
   @override
-  String get clipPreview => 'Preview of the video';
+  String get clipPreview => 'Dur-mul\'ata viidiyoo';
 
   @override
-  String get clipPlay => 'Play the clip';
+  String get clipPlay => 'Kiliippii taphachiisi';
 
   @override
-  String get clipStop => 'Stop';
+  String get clipStop => 'Dhaabi';
 
   @override
-  String get clipStartEarlier => 'Start a line earlier';
+  String get clipStartEarlier => 'Sarara tokko dursii jalqabi';
 
   @override
-  String get clipStartLater => 'Start a line later';
+  String get clipStartLater => 'Sarara tokko boodatti jalqabi';
 
   @override
-  String get clipEndEarlier => 'End a line earlier';
+  String get clipEndEarlier => 'Sarara tokko dursii xumuri';
 
   @override
-  String get clipEndLater => 'End a line later';
+  String get clipEndLater => 'Sarara tokko boodatti xumuri';
 
   @override
-  String get clipWithoutSong => 'Without the song';
+  String get clipWithoutSong => 'Faarfannaa malee';
 
   @override
   String get clipWithoutSongHint =>
-      'Silent, with the lyrics in time, for apps that mute music.';
+      'Sagalee malee, walaloo yeroon walsimu waliin, appiiwwan muuziqaa cufaniif.';
 
   @override
-  String get clipLines => 'Lines';
+  String get clipLines => 'Sararoota';
 
   @override
   String clipLinesHint(int max) {
-    return 'These lyrics aren\'t synced, so the lines you pick show as one page. Up to $max.';
+    return 'Walaloon kun yerootti hin qindaa\'in waan ta\'eef sararoonni filatte akka fuula tokkootti mul\'atu. Hanga $max.';
   }
 
   @override
-  String get clipTabClip => 'Clip';
+  String get clipTabClip => 'Kiliippii';
 
   @override
-  String get clipTabLook => 'Look';
+  String get clipTabLook => 'Mul\'ata';
 
   @override
-  String get clipReplayMotion => 'Show the line change again';
+  String get clipReplayMotion => 'Jijjiirama sararaa irra deebi\'ii agarsiisi';
 
   @override
-  String get clipLyricsStyle => 'Lyrics';
+  String get clipLyricsStyle => 'Walaloo';
 
   @override
-  String get clipStyleScroll => 'Scrolling';
+  String get clipStyleScroll => 'Socho\'aa';
 
   @override
-  String get clipStyleLine => 'One line';
+  String get clipStyleLine => 'Sarara tokko';
 
   @override
-  String get clipAnimation => 'Animation';
+  String get clipAnimation => 'Sochii';
 
   @override
-  String get clipAnimationRise => 'Rise';
+  String get clipAnimationRise => 'Ol ka\'uu';
 
   @override
-  String get clipAnimationFade => 'Fade';
+  String get clipAnimationFade => 'Dhaamsuu';
 
   @override
-  String get clipAnimationZoom => 'Zoom';
+  String get clipAnimationZoom => 'Guddisuu';
 
   @override
-  String get clipAnimationOutIn => 'Out, then in';
+  String get clipAnimationOutIn => 'Bahee seenuu';
 
   @override
-  String get clipBackground => 'Background';
+  String get clipBackground => 'Duubbee';
 
   @override
-  String get clipBackgroundSong => 'Song colours';
+  String get clipBackgroundSong => 'Halluuwwan faarfannaa';
 
   @override
-  String get clipBackgroundCover => 'Blurred cover';
+  String get clipBackgroundCover => 'Haguuggii dhaamaa';
 
   @override
-  String get clipBackgroundPhoto => 'Photo';
+  String get clipBackgroundPhoto => 'Suuraa';
 
   @override
-  String get clipBackgroundColor => 'Colour';
+  String get clipBackgroundColor => 'Halluu';
 
   @override
   String clipColorNumber(int number) {
-    return 'Colour $number';
+    return 'Halluu $number';
   }
 
   @override
-  String get clipDim => 'Transparency';
+  String get clipDim => 'Ifaafi dukkana';
 
   @override
   String clipDimPercent(int percent) {
-    return '$percent %';
+    return '$percent%';
   }
 
   @override
-  String get clipText => 'Text';
+  String get clipText => 'Barreeffama';
 
   @override
-  String get clipTextSmall => 'Small';
+  String get clipTextSmall => 'Xiqqaa';
 
   @override
-  String get clipTextMedium => 'Medium';
+  String get clipTextMedium => 'Giddugaleessa';
 
   @override
-  String get clipTextLarge => 'Large';
+  String get clipTextLarge => 'Guddaa';
 
   @override
-  String get clipTextTop => 'Top';
+  String get clipTextTop => 'Ol';
 
   @override
-  String get clipTextCenter => 'Centre';
+  String get clipTextCenter => 'Gidduu';
 
   @override
   String get clipDragToMove =>
-      'Or drag the lyrics on the preview to place them anywhere';
+      'Ykn walaloo dur-mul\'ata irratti harkisuun iddoo barbaaddetti kaa\'i';
 
   @override
-  String get clipTextBottom => 'Bottom';
+  String get clipTextBottom => 'Gadi';
 
   @override
   String clipTextColorNumber(int number) {
-    return 'Text colour $number';
+    return 'Halluu barreeffamaa $number';
   }
 
   @override
-  String get clipTransliteration => 'Transliteration';
+  String get clipTransliteration => 'Qubee Laatiinii';
 
   @override
-  String get clipDetails => 'Song details';
+  String get clipDetails => 'Ibsa faarfannaa';
 
   @override
-  String get clipDetailTitle => 'Title';
+  String get clipDetailTitle => 'Mata-duree';
 
   @override
-  String get clipDetailArtist => 'Artist';
+  String get clipDetailArtist => 'Faarfataa';
 
   @override
-  String get clipDetailAlbum => 'Album';
+  String get clipDetailAlbum => 'Albaamii';
 
   @override
   String clipEditName(String name) {
-    return 'Edit $name';
+    return '$name gulaali';
   }
 
   @override
-  String get clipPictures => 'Pictures';
+  String get clipPictures => 'Suuraalee';
 
   @override
-  String get clipAlbumPicture => 'Album picture';
+  String get clipAlbumPicture => 'Suuraa albaamii';
 
   @override
-  String get clipArtistPicture => 'Artist picture';
+  String get clipArtistPicture => 'Suuraa faarfataa';
 
   @override
-  String get clipPictureCover => 'Cover art';
+  String get clipPictureCover => 'Suuraa haguuggii';
 
   @override
-  String get clipPictureNone => 'None';
+  String get clipPictureNone => 'Homaa';
 
   @override
-  String get clipPicturePhoto => 'Your photo';
+  String get clipPicturePhoto => 'Suuraa kee';
 
   @override
-  String get clipPictureChoose => 'Choose a photo';
+  String get clipPictureChoose => 'Suuraa filadhu';
 
   @override
-  String get clipPictureClear => 'Remove the photo';
+  String get clipPictureClear => 'Suuraa haqi';
 
   @override
-  String get clipMark => 'Zema mark';
+  String get clipMark => 'Mallattoo Zema';
 
   @override
   String clipRange(String start, String end, int seconds) {
-    return '$start – $end · $seconds s';
+    return '$start – $end · sek $seconds';
   }
 
   @override
-  String get clipMake => 'Make video';
+  String get clipMake => 'Viidiyoo hojjedhu';
 
   @override
   String clipMaking(int percent) {
-    return 'Making the video… $percent%';
+    return 'Viidiyoo hojjechaa jira… $percent%';
   }
 
   @override
-  String get clipFailed => 'Couldn\'t make the video. Try again.';
+  String get clipFailed =>
+      'Viidiyoo hojjechuun hin danda\'amne. Irra deebi\'ii yaali.';
 
   @override
-  String get clipShare => 'Share';
+  String get clipShare => 'Qoodi';
 
   @override
-  String get clipShareFailed => 'Couldn\'t open sharing';
+  String get clipShareFailed => 'Qooduu banuun hin danda\'amne';
 
   @override
-  String get clipSave => 'Save';
+  String get clipSave => 'Olkaa\'i';
 
   @override
-  String get clipSaved => 'Saved to Movies/Zema';
+  String get clipSaved => 'Movies/Zema keessatti olkaa\'ameera';
 
   @override
-  String get clipSaveFailed => 'Couldn\'t save the video';
+  String get clipSaveFailed => 'Viidiyoo olkaa\'uun hin danda\'amne';
 
   @override
   String get clipCopyright =>
-      'Some apps mute or remove videos with copyrighted music.';
+      'Appiiwwan tokko tokko viidiyoowwan muuziqaa mirga waraabbi qaban sagalee cufu ykn haqu.';
 
   @override
-  String get favoritesEmptyTitle => 'No favorites yet';
+  String get favoritesEmptyTitle => 'Ammallee jaallatamaan hin jiru';
 
   @override
   String get favoritesEmptyMessage =>
-      'Tap the heart on Now Playing, or choose \"Add to favorites\" in a song\'s menu.';
+      'Amma taphachaa jiru irratti mallattoo onnee tuqi, ykn baafata faarfannaa keessaa \"Jaallatamootti dabali\" filadhu.';
 
   @override
-  String get playlistNew => 'New playlist';
+  String get playlistNew => 'Tarree taphaa haaraa';
 
   @override
-  String get playlistCreate => 'Create playlist';
+  String get playlistCreate => 'Tarree taphaa uumi';
 
   @override
   String get playlistCreateHint =>
-      'Keep songs for a feast day or a service together';
+      'Faarfannaawwan guyyaa ayyaanaa ykn tajaajilaaf ta\'an walitti qabi';
 
   @override
-  String get playlistRename => 'Rename playlist';
+  String get playlistRename => 'Maqaa tarree taphaa jijjiiri';
 
   @override
-  String get playlistName => 'Name';
+  String get playlistName => 'Maqaa';
 
   @override
-  String get playlistDescription => 'Description (optional)';
+  String get playlistDescription => 'Ibsa (filannoo)';
 
   @override
-  String get playlistNameRequired => 'Enter a name';
+  String get playlistNameRequired => 'Maqaa galchi';
 
   @override
-  String get playlistNameTaken => 'You already have a playlist with this name';
+  String get playlistNameTaken => 'Maqaa kanaan tarree taphaa duraan qabda';
 
   @override
   String playlistMenu(String name) {
-    return 'More options for $name';
+    return 'Filannoo dabalataa ${name}f';
   }
 
   @override
-  String get playlistDelete => 'Delete playlist';
+  String get playlistDelete => 'Tarree taphaa haqi';
 
   @override
-  String get playlistDeleteTitle => 'Delete playlist?';
+  String get playlistDeleteTitle => 'Tarreen taphaa haqamuu?';
 
   @override
   String playlistDeleteMessage(String name) {
-    return '\"$name\" will be deleted. The songs stay on your phone.';
+    return '\"$name\" ni haqama. Faarfannaawwan bilbila kee irratti hafu.';
   }
 
   @override
-  String get playlistGoneTitle => 'Playlist not found';
+  String get playlistGoneTitle => 'Tarreen taphaa hin argamne';
 
   @override
-  String get playlistGoneMessage => 'This playlist was deleted.';
+  String get playlistGoneMessage => 'Tarreen taphaa kun haqameera.';
 
   @override
-  String get playlistAddSongs => 'Add songs';
+  String get playlistAddSongs => 'Faarfannaa dabali';
 
   @override
-  String get playlistEmptyTitle => 'No songs yet';
+  String get playlistEmptyTitle => 'Ammallee faarfannaan hin jiru';
 
   @override
   String get playlistEmptyMessage =>
-      'Tap \"Add songs\" to pick songs from your library.';
+      'Kuusaa kee keessaa faarfannaawwan filachuuf \"Faarfannaa dabali\" tuqi.';
 
   @override
-  String get playlistRemove => 'Remove from playlist';
+  String get playlistRemove => 'Tarree taphaa keessaa haqi';
 
   @override
   String playlistRemoved(String title) {
-    return 'Removed \"$title\" from the playlist';
+    return '\"$title\" tarree taphaa keessaa haqameera';
   }
 
   @override
@@ -904,34 +915,34 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Add $count songs',
-      one: 'Add 1 song',
-      zero: 'Add songs',
+      other: 'Faarfannaa $count dabali',
+      one: 'Faarfannaa 1 dabali',
+      zero: 'Faarfannaa dabali',
     );
     return '$_temp0';
   }
 
   @override
-  String get playlistInPlaylist => 'Already in the playlist';
+  String get playlistInPlaylist => 'Duraan tarree taphaa keessa jira';
 
   @override
   String selectionCount(int count) {
-    return '$count selected';
+    return '$count filatamaniiru';
   }
 
   @override
-  String get selectionClose => 'End selection';
+  String get selectionClose => 'Filannoo xumuri';
 
   @override
-  String get selectionSelectAll => 'Select all';
+  String get selectionSelectAll => 'Hunda filadhu';
 
   @override
   String selectionAddToPlaylistTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Add $count songs to a playlist',
-      one: 'Add 1 song to a playlist',
+      other: 'Faarfannaa $count tarree taphaatti dabali',
+      one: 'Faarfannaa 1 tarree taphaatti dabali',
     );
     return '$_temp0';
   }
@@ -941,9 +952,9 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Added $count songs to $name',
-      one: 'Added 1 song to $name',
-      zero: 'All already in $name',
+      other: 'Faarfannaawwan $count ${name}tti dabalamaniiru',
+      one: 'Faarfannaan 1 ${name}tti dabalameera',
+      zero: 'Hundi duraan $name keessa jiru',
     );
     return '$_temp0';
   }
@@ -953,8 +964,8 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Added $count songs to the queue',
-      one: 'Added 1 song to the queue',
+      other: 'Faarfannaawwan $count dabareetti dabalamaniiru',
+      one: 'Faarfannaan 1 dabareetti dabalameera',
     );
     return '$_temp0';
   }
@@ -964,8 +975,8 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Added $count songs to favorites',
-      one: 'Added 1 song to favorites',
+      other: 'Faarfannaawwan $count jaallatamootti dabalamaniiru',
+      one: 'Faarfannaan 1 jaallatamootti dabalameera',
     );
     return '$_temp0';
   }
@@ -975,8 +986,8 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Removed $count songs from favorites',
-      one: 'Removed 1 song from favorites',
+      other: 'Faarfannaawwan $count jaallatamoo keessaa haqamaniiru',
+      one: 'Faarfannaan 1 jaallatamoo keessaa haqameera',
     );
     return '$_temp0';
   }
@@ -986,203 +997,205 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs hidden',
-      one: '1 song hidden',
+      other: 'Faarfannaawwan $count dhokfamaniiru',
+      one: 'Faarfannaan 1 dhokfameera',
     );
     return '$_temp0';
   }
 
   @override
-  String get autoPlaylistsHeading => 'Auto playlists';
+  String get autoPlaylistsHeading => 'Tarreewwan taphaa ofumaa';
 
   @override
-  String get autoRecentlyAdded => 'Recently added';
+  String get autoRecentlyAdded => 'Dhiyootti kan dabalaman';
 
   @override
-  String get autoMostPlayed => 'Most played';
+  String get autoMostPlayed => 'Baay\'ee kan taphataman';
 
   @override
-  String get autoRecentlyPlayed => 'Recently played';
+  String get autoRecentlyPlayed => 'Dhiyootti kan taphataman';
 
   @override
-  String get autoRecentlyAddedEmptyTitle => 'Nothing new';
+  String get autoRecentlyAddedEmptyTitle => 'Wanti haaraan hin jiru';
 
   @override
   String get autoRecentlyAddedEmptyMessage =>
-      'Songs added to your phone in the last 30 days show up here.';
+      'Faarfannaawwan guyyoota 30 darban keessatti bilbila keetti dabalaman asitti mul\'atu.';
 
   @override
-  String get autoPlayedEmptyTitle => 'Nothing played yet';
+  String get autoPlayedEmptyTitle => 'Ammallee homtuu hin taphatamne';
 
   @override
   String get autoMostPlayedEmptyMessage =>
-      'The songs you play most show up here.';
+      'Faarfannaawwan baay\'ee taphachiiftu asitti mul\'atu.';
 
   @override
   String get autoRecentlyPlayedEmptyMessage =>
-      'The songs you play show up here, latest first.';
+      'Faarfannaawwan taphachiiftu kan dhiyoo dursa ta\'ee asitti mul\'atu.';
 
   @override
-  String get settingsSectionLibrary => 'Library';
+  String get settingsSectionLibrary => 'Kuusaa';
 
   @override
-  String get settingsHiddenFolders => 'Hidden folders';
+  String get settingsHiddenFolders => 'Uffataalee dhokfaman';
 
   @override
-  String get settingsHiddenSongs => 'Hidden songs';
+  String get settingsHiddenSongs => 'Faarfannaawwan dhokfaman';
 
   @override
-  String get settingsRescan => 'Rescan library';
+  String get settingsRescan => 'Kuusaa irra deebi\'ii sakatta\'i';
 
   @override
-  String get settingsRescanning => 'Scanning…';
+  String get settingsRescanning => 'Sakatta\'aa jira…';
 
   @override
   String settingsRescanDone(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Found $count songs',
-      one: 'Found 1 song',
+      other: 'Faarfannaawwan $count argamaniiru',
+      one: 'Faarfannaan 1 argameera',
     );
     return '$_temp0';
   }
 
   @override
-  String get settingsMinDuration => 'Ignore audio shorter than';
+  String get settingsMinDuration => 'Sagalee kanaa gadi ta\'e bira darbi';
 
   @override
-  String get settingsOff => 'Off';
+  String get settingsOff => 'Cufame';
 
   @override
   String settingsSeconds(int seconds) {
-    return '$seconds s';
+    return 'sek $seconds';
   }
 
   @override
-  String get actionUnhide => 'Unhide';
+  String get actionUnhide => 'Mul\'isi';
 
   @override
-  String get hiddenFoldersEmptyTitle => 'No hidden folders';
+  String get hiddenFoldersEmptyTitle => 'Uffataaleen dhokfaman hin jiran';
 
   @override
   String get hiddenFoldersEmptyMessage =>
-      'Hide a folder from its menu in Library → Folders.';
+      'Kuusaa → Uffataalee keessatti baafata isaa irraa uffataa dhoksi.';
 
   @override
-  String get hiddenSongsEmptyTitle => 'No hidden songs';
+  String get hiddenSongsEmptyTitle => 'Faarfannaawwan dhokfaman hin jiran';
 
   @override
-  String get hiddenSongsEmptyMessage => 'Hide a song from its menu.';
+  String get hiddenSongsEmptyMessage => 'Faarfannaa baafata isaa irraa dhoksi.';
 
   @override
-  String get settingsSectionPlayback => 'Playback';
+  String get settingsSectionPlayback => 'Taphachiisuu';
 
   @override
-  String get settingsSleepDefault => 'Sleep timer default';
+  String get settingsSleepDefault => 'Durtii sa\'aatii hirribaa';
 
   @override
-  String get settingsNone => 'None';
+  String get settingsNone => 'Homaa';
 
   @override
-  String get settingsPauseOnUnplug => 'Pause when headphones are unplugged';
+  String get settingsPauseOnUnplug => 'Maayikiin gurraa yoo buqqa\'u dhaabi';
 
   @override
-  String get settingsInterruptions => 'When another app plays sound';
+  String get settingsInterruptions => 'Yeroo appiin biraa sagalee dhageessisu';
 
   @override
-  String get settingsInterruptionsPause => 'Pause';
+  String get settingsInterruptionsPause => 'Dhaabi';
 
   @override
-  String get settingsInterruptionsDuck => 'Lower volume';
+  String get settingsInterruptionsDuck => 'Sagalee hir\'isi';
 
   @override
-  String get settingsInterruptionsNote => 'Calls always pause.';
+  String get settingsInterruptionsNote => 'Bilbiltoonni yeroo hunda dhaabu.';
 
   @override
-  String get settingsGapless => 'Gapless playback';
+  String get settingsGapless => 'Addaan cituu malee taphachiisi';
 
   @override
-  String get playerShowLyrics => 'Show lyrics';
+  String get playerShowLyrics => 'Walaloo agarsiisi';
 
   @override
-  String get playerShowArtwork => 'Show artwork';
+  String get playerShowArtwork => 'Suuraa haguuggii agarsiisi';
 
   @override
-  String get lyricsChorus => 'Chorus';
+  String get lyricsChorus => 'Deebii';
 
   @override
-  String get lyricsOptions => 'Lyrics options';
+  String get lyricsOptions => 'Filannoo walaloo';
 
   @override
-  String get lyricsShowTransliteration => 'Show transliteration';
+  String get lyricsShowTransliteration => 'Qubee Laatiinii agarsiisi';
 
   @override
-  String get lyricsTextSize => 'Text size';
+  String get lyricsTextSize => 'Hanga barreeffamaa';
 
   @override
-  String get lyricsTextSmaller => 'Smaller text';
+  String get lyricsTextSmaller => 'Xiqqeessi';
 
   @override
-  String get lyricsTextLarger => 'Larger text';
+  String get lyricsTextLarger => 'Guddisi';
 
   @override
-  String get lyricsSyncOffset => 'Sync timing';
+  String get lyricsSyncOffset => 'Yeroo walsimsiisaa';
 
   @override
-  String get lyricsOffsetEarlier => 'Show lines earlier';
+  String get lyricsOffsetEarlier => 'Sararoota dursii agarsiisi';
 
   @override
-  String get lyricsOffsetLater => 'Show lines later';
+  String get lyricsOffsetLater => 'Sararoota boodatti agarsiisi';
 
   @override
-  String get lyricsOffsetReset => 'Reset timing';
+  String get lyricsOffsetReset => 'Yeroo deebisii jalqabi';
 
   @override
-  String get songFloatLyrics => 'Float lyrics';
+  String get songFloatLyrics => 'Walaloo bololi\'aa';
 
   @override
-  String get songFloatLyricsOn => 'Lyrics float when you leave Zema';
+  String get songFloatLyricsOn =>
+      'Yeroo Zema keessaa baatu walaloon ni bololi\'a';
 
   @override
   String get songFloatLyricsAllow =>
-      'Allow Zema to display over other apps, then try again';
+      'Zema appiiwwan biroo irratti akka mul\'atu hayyami, sana booda irra deebi\'ii yaali';
 
   @override
-  String get settingsFloatLyrics => 'Float lyrics when I leave Zema';
+  String get settingsFloatLyrics =>
+      'Yeroon Zema keessaa bahu walaloo bololiisi';
 
   @override
-  String get songViewLyrics => 'View lyrics';
+  String get songViewLyrics => 'Walaloo ilaali';
 
   @override
-  String get searchScopeLyrics => 'Lyrics';
+  String get searchScopeLyrics => 'Walaloo';
 
   @override
-  String get songDetailLyricsTab => 'Lyrics';
+  String get songDetailLyricsTab => 'Walaloo';
 
   @override
-  String get songDetailInfoTab => 'Info';
+  String get songDetailInfoTab => 'Odeeffannoo';
 
   @override
-  String get songDetailNotOnPhone => 'Not on this phone';
+  String get songDetailNotOnPhone => 'Bilbila kana irratti hin jiru';
 
   @override
-  String get songDetailAlbum => 'Album';
+  String get songDetailAlbum => 'Albaamii';
 
   @override
-  String get songDetailArtist => 'Artist';
+  String get songDetailArtist => 'Faarfataa';
 
   @override
-  String get songDetailSource => 'Source';
+  String get songDetailSource => 'Madda';
 
   @override
-  String get songSourceBundled => 'Bundled sample';
+  String get songSourceBundled => 'Fakkeenya waliin dhufe';
 
   @override
-  String get songSourceLocal => 'Your phone';
+  String get songSourceLocal => 'Bilbila kee';
 
   @override
-  String get lyricsVerse => 'Verse';
+  String get lyricsVerse => 'Bo\'oo';
 
   @override
   String lyricsRepeat(String section) {
@@ -1190,342 +1203,349 @@ class AppLocalizationsOm extends AppLocalizations {
   }
 
   @override
-  String get settingsSectionLyrics => 'Lyrics';
+  String get settingsSectionLyrics => 'Walaloo';
 
   @override
-  String get settingsLyricsDefaultOffset => 'Default sync timing';
+  String get settingsLyricsDefaultOffset => 'Durtii yeroo walsimsiisaa';
 
   @override
   String get settingsLyricsDefaultOffsetNote =>
-      'Songs you\'ve adjusted in Now Playing keep their own timing.';
+      'Faarfannaawwan Amma taphachaa jiru keessatti sirreessite yeroo mataa isaanii qabatu.';
 
   @override
   String get catalogRefreshFailed =>
-      'Couldn\'t update the song list. Check your connection.';
+      'Tarree faarfannaa haaressuun hin danda\'amne. Quunnamtii kee mirkaneessi.';
 
   @override
   String get catalogNotConfigured =>
-      'The song list isn\'t available in this build.';
+      'Tarreen faarfannaa ijaarsa kana keessatti hin argamu.';
 
   @override
-  String get lyricsOfflineTitle => 'You\'re offline';
+  String get lyricsOfflineTitle => 'Intarneetii hin qabdu';
 
   @override
   String get lyricsOfflineMessage =>
-      'These lyrics haven\'t been downloaded yet. Connect to the internet and try again.';
+      'Walaloon kun ammallee hin buufamne. Intarneetii waliin walqabsiisii irra deebi\'ii yaali.';
 
   @override
-  String get lyricsLoadFailedTitle => 'Couldn\'t load the lyrics';
+  String get lyricsLoadFailedTitle => 'Walaloo fe\'uun hin danda\'amne';
 
   @override
   String get lyricsLoadFailedMessage =>
-      'Something went wrong getting these lyrics. Try again in a moment.';
+      'Walaloo kana fiduu irratti rakkoon uumameera. Yeroo muraasa booda irra deebi\'ii yaali.';
 
   @override
   String get lyricsPreviewOffline =>
-      'Offline: these lyrics aren\'t downloaded yet';
+      'Intarneetii malee: walaloon kun ammallee hin buufamne';
 
   @override
   String get searchCatalogOffline =>
-      'Offline: showing lyrics saved on this phone';
+      'Intarneetii malee: walaloo bilbila kana irratti kuufaman agarsiisaa jira';
 
   @override
-  String get searchCatalogFailed => 'Couldn\'t search the catalog';
+  String get searchCatalogFailed => 'Galmee barbaaduun hin danda\'amne';
 
   @override
-  String get settingsLyricsDownloaded => 'Downloaded lyrics';
+  String get settingsLyricsDownloaded => 'Walaloo buufaman';
 
   @override
   String settingsLyricsDownloadedValue(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs',
-      one: '1 song',
+      other: 'Faarfannaa $count',
+      one: 'Faarfannaa 1',
     );
     return '$_temp0 · $size';
   }
 
   @override
-  String get settingsLyricsDownloadedNone => 'None yet';
+  String get settingsLyricsDownloadedNone => 'Ammallee homtuu hin jiru';
 
   @override
-  String get settingsLyricsDownloadAll => 'Download all lyrics for offline';
+  String get settingsLyricsDownloadAll =>
+      'Intarneetii malee itti fayyadamuuf walaloo hunda buusi';
 
   @override
-  String get settingsLyricsDownloadChecking => 'Checking the song list…';
+  String get settingsLyricsDownloadChecking =>
+      'Tarree faarfannaa sakatta\'aa jira…';
 
   @override
   String settingsLyricsDownloadProgress(int done, int total) {
-    return '$done of $total';
+    return '$total keessaa $done';
   }
 
   @override
-  String get settingsLyricsDownloadDone => 'All lyrics downloaded';
+  String get settingsLyricsDownloadDone => 'Walaloon hundi buufamaniiru';
 
   @override
   String settingsLyricsDownloadCancelled(int done, int total) {
-    return 'Cancelled: $done of $total saved';
+    return 'Haqameera: $total keessaa $done olkaa\'ameera';
   }
 
   @override
   String settingsLyricsDownloadOffline(int done, int total) {
-    return 'Stopped: check your connection. $done of $total saved';
+    return 'Dhaabbateera: quunnamtii kee mirkaneessi. $total keessaa $done olkaa\'ameera';
   }
 
   @override
   String settingsLyricsDownloadFailed(int done, int total) {
-    return 'Stopped: something went wrong. $done of $total saved';
+    return 'Dhaabbateera: rakkoon uumameera. $total keessaa $done olkaa\'ameera';
   }
 
   @override
-  String get settingsLyricsDownloadUnavailable => 'Not available in this build';
+  String get settingsLyricsDownloadUnavailable =>
+      'Ijaarsa kana keessatti hin argamu';
 
   @override
-  String get settingsLyricsClear => 'Clear downloaded lyrics';
+  String get settingsLyricsClear => 'Walaloo buufaman qulqulleessi';
 
   @override
-  String get settingsLyricsClearTitle => 'Clear downloaded lyrics?';
+  String get settingsLyricsClearTitle => 'Walaloon buufaman haqamu?';
 
   @override
   String get settingsLyricsClearMessage =>
-      'Songs will download again when you open them online. Your matched songs stay matched.';
+      'Yeroo intarneetii irratti bantu faarfannaawwan irra deebi\'anii buufamu. Faarfannaawwan walqabsiifte akkuma walqabatanitti turu.';
 
   @override
-  String get settingsLyricsClearConfirm => 'Clear';
+  String get settingsLyricsClearConfirm => 'Qulqulleessi';
 
   @override
-  String get songDetailRecordingsTab => 'Recordings';
+  String get songDetailRecordingsTab => 'Waraabbiiwwan';
 
   @override
-  String get songDetailMoreOptions => 'More options';
+  String get songDetailMoreOptions => 'Filannoo dabalataa';
 
   @override
-  String get songRecordingsEmpty => 'No recordings yet';
+  String get songRecordingsEmpty => 'Ammallee waraabbiin hin jiru';
 
   @override
-  String get songRecordingSynced => 'Synced';
+  String get songRecordingSynced => 'Kan walsime';
 
   @override
-  String get songRecordingTextOnly => 'Text only';
+  String get songRecordingTextOnly => 'Barreeffama qofa';
 
   @override
-  String get songRecordingUsed => 'Used for lyrics';
+  String get songRecordingUsed => 'Walaloof kan oole';
 
   @override
-  String get reportLyrics => 'Report wrong lyrics';
+  String get reportLyrics => 'Walaloo dogoggoraa gabaasi';
 
   @override
-  String get reportReasonPrompt => 'What\'s wrong?';
+  String get reportReasonPrompt => 'Maaltu dogoggore?';
 
   @override
-  String get reportReasonWrongWords => 'Wrong words';
+  String get reportReasonWrongWords => 'Jechoota dogoggoraa';
 
   @override
-  String get reportReasonWrongTiming => 'Wrong timing';
+  String get reportReasonWrongTiming => 'Yeroo dogoggoraa';
 
   @override
-  String get reportReasonWrongSong => 'Wrong song';
+  String get reportReasonWrongSong => 'Faarfannaa dogoggoraa';
 
   @override
-  String get reportReasonOther => 'Other';
+  String get reportReasonOther => 'Kan biraa';
 
   @override
-  String get reportNote => 'Note (optional)';
+  String get reportNote => 'Yaadannoo (filannoo)';
 
   @override
-  String get reportSend => 'Send';
+  String get reportSend => 'Ergi';
 
   @override
-  String get reportSent => 'Thanks, we\'ll take a look';
+  String get reportSent => 'Galatoomi, ni ilaalla';
 
   @override
-  String get reportQueued => 'You\'re offline, so it\'ll be sent later';
+  String get reportQueued => 'Intarneetii hin qabdu, kanaafuu booda ergama';
 
   @override
   String get reportLimited =>
-      'You\'ve sent the most reports for today. Try again tomorrow.';
+      'Gabaasa har\'aa isa ol\'aanaa ergiteerta. Boru irra deebi\'ii yaali.';
 
   @override
-  String get reportFailed => 'Couldn\'t send the report';
+  String get reportFailed => 'Gabaasa erguun hin danda\'amne';
 
   @override
-  String get homeNewLyrics => 'New lyrics from the community';
+  String get homeNewLyrics => 'Walaloo haaraa hawaasa irraa';
 
   @override
-  String get accountChoiceTitle => 'Welcome to Zema';
+  String get accountChoiceTitle => 'Baga gara Zema nagaan dhuftan';
 
   @override
   String get accountChoiceMessage =>
-      'Everything works without an account. Sign in with Google to get more:';
+      'Akkaawuntii malee wanti hundi ni hojjeta. Caalaatti argachuuf Google\'n seeni:';
 
   @override
-  String get accountBenefitContribute => 'Add and fix lyrics for everyone';
+  String get accountBenefitContribute =>
+      'Nama hundaaf walaloo dabaliitii sirreessi';
 
   @override
   String get accountBenefitBackup =>
-      'Back up your favorites, playlists and settings';
+      'Jaallatamoo, tarree taphaa fi qindaa\'ina kee kuufadhu';
 
   @override
-  String get accountBenefitRestore => 'Get them back on a new phone';
+  String get accountBenefitRestore => 'Bilbila haaraa irratti deebifadhu';
 
   @override
-  String get accountContinueAsGuest => 'Continue as guest';
+  String get accountContinueAsGuest => 'Akka keessummaatti itti fufi';
 
   @override
-  String get accountSignIn => 'Sign in';
+  String get accountSignIn => 'Seeni';
 
   @override
-  String get signInTitle => 'Sign in';
+  String get signInTitle => 'Seeni';
 
   @override
-  String get signInHeading => 'Sign in to Zema';
+  String get signInHeading => 'Gara Zema seeni';
 
   @override
-  String get signInWithGoogle => 'Continue with Google';
+  String get signInWithGoogle => 'Google\'n itti fufi';
 
   @override
   String get signInGoogleNote =>
-      'Your Google name and photo are used for your profile. You can change the name later.';
+      'Maqaa fi suuraan Google kee piroofaayilii keetiif oolu. Booda maqaa jijjiiruu dandeessa.';
 
   @override
-  String get signInOffline => 'No connection. Try again when you\'re online.';
+  String get signInOffline =>
+      'Quunnamtiin hin jiru. Yeroo intarneetii argattu irra deebi\'ii yaali.';
 
   @override
-  String get signInFailed => 'Couldn\'t sign in. Try again.';
+  String get signInFailed => 'Seenuun hin danda\'amne. Irra deebi\'ii yaali.';
 
   @override
   String signInDone(String name) {
-    return 'Signed in as $name';
+    return 'Akka ${name}tti seenteerta';
   }
 
   @override
-  String get homeProfileTooltip => 'Profile';
+  String get homeProfileTooltip => 'Piroofaayilii';
 
   @override
-  String get profileTitle => 'Profile';
+  String get profileTitle => 'Piroofaayilii';
 
   @override
-  String get profileGuestName => 'Guest';
+  String get profileGuestName => 'Keessummaa';
 
   @override
-  String get profileSignInCardTitle => 'Sign in to do more';
+  String get profileSignInCardTitle => 'Caalaatti hojjechuuf seeni';
 
   @override
-  String get profileRoleContributor => 'Contributor';
+  String get profileRoleContributor => 'Gumaachaa';
 
   @override
-  String get profileRoleModerator => 'Moderator';
+  String get profileRoleModerator => 'To\'ataa';
 
   @override
-  String get profileRoleAdmin => 'Admin';
+  String get profileRoleAdmin => 'Bulchaa';
 
   @override
-  String get profileSectionGeneral => 'General';
+  String get profileSectionGeneral => 'Waliigala';
 
   @override
-  String get profileSectionAccount => 'Account';
+  String get profileSectionAccount => 'Akkaawuntii';
 
   @override
-  String get profileEditName => 'Edit name';
+  String get profileEditName => 'Maqaa gulaali';
 
   @override
-  String get profileNameLabel => 'Display name';
+  String get profileNameLabel => 'Maqaa mul\'atu';
 
   @override
-  String get profileNameOffline => 'No connection. Your name wasn\'t changed.';
+  String get profileNameOffline =>
+      'Quunnamtiin hin jiru. Maqaan kee hin jijjiiramne.';
 
   @override
-  String get profileNameFailed => 'Couldn\'t save your name. Try again.';
+  String get profileNameFailed =>
+      'Maqaa kee olkaa\'uun hin danda\'amne. Irra deebi\'ii yaali.';
 
   @override
-  String get profileSignOut => 'Sign out';
+  String get profileSignOut => 'Bahi';
 
   @override
-  String get profileSignOutTitle => 'Sign out?';
+  String get profileSignOutTitle => 'Bahu?';
 
   @override
   String get profileSignOutMessage =>
-      'Your songs, playlists and favorites stay on this phone.';
+      'Faarfannaawwan, tarreen taphaa fi jaallatamoon kee bilbila kana irratti hafu.';
 
   @override
-  String get profileSignedOut => 'Signed out';
+  String get profileSignedOut => 'Baateerta';
 
   @override
-  String get profileDeleteAccount => 'Delete account';
+  String get profileDeleteAccount => 'Akkaawuntii haqi';
 
   @override
-  String get profileDeleteTitle => 'Delete your account?';
+  String get profileDeleteTitle => 'Akkaawuntii kee haquu?';
 
   @override
   String get profileDeleteMessage =>
-      'This deletes your Zema account, your profile and your cloud backup. Lyrics you contributed stay, without your name.\n\nSongs, playlists and favorites on this phone stay.';
+      'Kun akkaawuntii Zema, piroofaayilii fi kuufama duumessaa kee haqa. Walaloon ati gumaachite maqaa kee malee ni turu.\n\nFaarfannaawwan, tarreen taphaa fi jaallatamoon bilbila kana irra jiran ni turu.';
 
   @override
-  String get profileDeleteContinue => 'Continue';
+  String get profileDeleteContinue => 'Itti fufi';
 
   @override
-  String get profileDeleteConfirmTitle => 'This can\'t be undone';
+  String get profileDeleteConfirmTitle => 'Kun deebi\'uu hin danda\'u';
 
   @override
   String get profileDeleteConfirmMessage =>
-      'Your account and cloud backup will be deleted now, and you\'ll be signed out.';
+      'Akkaawuntii fi kuufamni duumessaa kee amma ni haqamu, ni baatas.';
 
   @override
-  String get profileDeleting => 'Deleting your account…';
+  String get profileDeleting => 'Akkaawuntii kee haqaa jira…';
 
   @override
-  String get profileDeleted => 'Account deleted';
+  String get profileDeleted => 'Akkaawuntiin haqameera';
 
   @override
   String get profileDeleteOffline =>
-      'No connection. Your account wasn\'t deleted.';
+      'Quunnamtiin hin jiru. Akkaawuntiin kee hin haqamne.';
 
   @override
   String get profileDeleteFailed =>
-      'Couldn\'t delete your account. Try again later.';
+      'Akkaawuntii kee haquun hin danda\'amne. Booda irra deebi\'ii yaali.';
 
   @override
-  String get signInPromptTitle => 'Sign in to continue';
+  String get signInPromptTitle => 'Itti fufuuf seeni';
 
   @override
-  String get signInPromptNotNow => 'Not now';
+  String get signInPromptNotNow => 'Amma miti';
 
   @override
-  String get settingsSectionAccount => 'Account';
+  String get settingsSectionAccount => 'Akkaawuntii';
 
   @override
-  String get settingsAccountBackup => 'Account & backup';
+  String get settingsAccountBackup => 'Akkaawuntii fi kuufama';
 
   @override
   String get backupSignInReason =>
-      'Sign in with Google to back up your favorites, playlists and settings, and get them back on a new phone.';
+      'Jaallatamoo, tarree taphaa fi qindaa\'ina kee kuufachuufi bilbila haaraa irratti deebisuuf Google\'n seeni.';
 
   @override
-  String get backupTitle => 'Backup & sync';
+  String get backupTitle => 'Kuufama fi walsimsiisa';
 
   @override
-  String get backupIncludedTitle => 'What\'s backed up';
+  String get backupIncludedTitle => 'Waan kuufamu';
 
   @override
   String get backupIncluded =>
-      'Favorites, playlists, the lyrics you chose for songs, hidden folders and songs, and your settings.';
+      'Jaallatamoo, tarree taphaa, walaloo faarfannaaf filatte, uffataalee fi faarfannaawwan dhokfaman, fi qindaa\'ina kee.';
 
   @override
-  String get backupNotIncludedTitle => 'Not backed up';
+  String get backupNotIncludedTitle => 'Waan hin kuufamne';
 
   @override
   String get backupNotIncluded =>
-      'Your audio files, play history and downloaded lyrics. On a new phone, songs are found again by their title, artist, length and file name.';
+      'Faayiloota sagalee kee, seenaa taphaa fi walaloo buufaman. Bilbila haaraa irratti faarfannaawwan mata-duree, faarfataa, dheerina fi maqaa faayilaatiin irra deebi\'anii argamu.';
 
   @override
-  String get backupSectionStatus => 'Backup';
+  String get backupSectionStatus => 'Kuufama';
 
   @override
-  String get backupLast => 'Last backup';
+  String get backupLast => 'Kuufama dhumaa';
 
   @override
-  String get backupNever => 'Never';
+  String get backupNever => 'Gonkumaa';
 
   @override
   String backupLastAt(String date, String time) {
@@ -1533,53 +1553,57 @@ class AppLocalizationsOm extends AppLocalizations {
   }
 
   @override
-  String get backupNow => 'Back up now';
+  String get backupNow => 'Amma kuufadhu';
 
   @override
-  String get backupAuto => 'Auto backup';
+  String get backupAuto => 'Kuufama ofumaa';
 
   @override
-  String get backupAutoNote => 'Daily on Wi-Fi';
+  String get backupAutoNote => 'Guyyaa guyyaan Wi-Fi\'n';
 
   @override
-  String get backupErrorOffline => 'The last backup failed: no connection.';
+  String get backupErrorOffline =>
+      'Kuufamni dhumaa hin milkoofne: quunnamtiin hin jiru.';
 
   @override
-  String get backupErrorFailed => 'The last backup failed. Try again later.';
+  String get backupErrorFailed =>
+      'Kuufamni dhumaa hin milkoofne. Booda irra deebi\'ii yaali.';
 
   @override
   String get backupErrorOther =>
-      'The cloud has a backup from another phone. Back up now to replace it.';
+      'Duumessi kuufama bilbila biraa irraa qaba. Bakka buusuuf amma kuufadhu.';
 
   @override
-  String get backupDone => 'Backed up';
+  String get backupDone => 'Kuufameera';
 
   @override
-  String get backupOffline => 'No connection. Your backup wasn\'t changed.';
+  String get backupOffline =>
+      'Quunnamtiin hin jiru. Kuufamni kee hin jijjiiramne.';
 
   @override
-  String get backupFailed => 'Backup failed. Your backup wasn\'t changed.';
+  String get backupFailed =>
+      'Kuufamni hin milkoofne. Kuufamni kee hin jijjiiramne.';
 
   @override
-  String get backupReplaceTitle => 'Replace the cloud backup?';
+  String get backupReplaceTitle => 'Kuufama duumessaa bakka buusuu?';
 
   @override
   String backupReplaceMessage(String date) {
-    return 'The backup from $date was made on another phone, or kept when you started fresh. Backing up now replaces it with this phone\'s library.';
+    return 'Kuufamni guyyaa $date bilbila biraa irratti hojjetame ykn yeroo haaraa jalqabde olkaa\'ame. Amma kuufachuun kuusaa bilbila kanaatiin bakka buusa.';
   }
 
   @override
-  String get backupReplace => 'Replace';
+  String get backupReplace => 'Bakka buusi';
 
   @override
-  String get restoreTitle => 'Restore';
+  String get restoreTitle => 'Deebisi';
 
   @override
-  String get restoreLoading => 'Looking for your backup…';
+  String get restoreLoading => 'Kuufama kee barbaadaa jira…';
 
   @override
   String restoreFound(String date, String favorites, String playlists) {
-    return 'We found your backup from $date: $favorites, $playlists, settings.';
+    return 'Kuufama kee guyyaa $date argineerra: $favorites, $playlists, qindaa\'ina.';
   }
 
   @override
@@ -1587,8 +1611,8 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count favorites',
-      one: '1 favorite',
+      other: 'Jaallatamoo $count',
+      one: 'Jaallatamaa 1',
     );
     return '$_temp0';
   }
@@ -1598,58 +1622,61 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count playlists',
-      one: '1 playlist',
+      other: 'Tarree taphaa $count',
+      one: 'Tarree taphaa 1',
     );
     return '$_temp0';
   }
 
   @override
   String get restoreMergeNote =>
-      'Restoring adds them to what\'s on this phone, and replaces your settings. Nothing here is removed.';
+      'Deebisuun wanta bilbila kana irra jirutti dabala, qindaa\'ina kees bakka buusa. Wanti as jiru homtuu hin haqamu.';
 
   @override
-  String get restoreAction => 'Restore';
+  String get restoreAction => 'Deebisi';
 
   @override
-  String get restoreStartFresh => 'Start fresh';
+  String get restoreStartFresh => 'Haaraa jalqabi';
 
   @override
   String get restoreStartFreshNote =>
-      'Start fresh keeps your backup in the cloud and changes nothing here.';
+      'Haaraa jalqabuun kuufama kee duumessa keessa kaa\'ee asitti homaa hin jijjiiru.';
 
   @override
-  String get restoreNone => 'There\'s no backup for this account yet.';
+  String get restoreNone => 'Akkaawuntii kanaaf ammallee kuufamni hin jiru.';
 
   @override
-  String get restoreOffline => 'No connection. Try again when you\'re online.';
+  String get restoreOffline =>
+      'Quunnamtiin hin jiru. Yeroo intarneetii argattu irra deebi\'ii yaali.';
 
   @override
-  String get restoreFailed => 'Couldn\'t restore your backup. Try again later.';
+  String get restoreFailed =>
+      'Kuufama kee deebisuun hin danda\'amne. Booda irra deebi\'ii yaali.';
 
   @override
   String get restoreNewer =>
-      'This backup was made by a newer version of Zema. Update the app to restore it.';
+      'Kuufamni kun fooyya\'iinsa Zema haaraadhaan hojjetame. Deebisuuf appicha haaromsi.';
 
   @override
-  String get restoreRetry => 'Try again';
+  String get restoreRetry => 'Irra deebi\'ii yaali';
 
   @override
-  String get restoreWaitingForScan => 'Finding the songs on this phone…';
+  String get restoreWaitingForScan =>
+      'Faarfannaawwan bilbila kana irra jiran barbaadaa jira…';
 
   @override
-  String get restoreRunning => 'Restoring…';
+  String get restoreRunning => 'Deebisaa jira…';
 
   @override
-  String get restoreDoneTitle => 'Restored';
+  String get restoreDoneTitle => 'Deebi\'eera';
 
   @override
   String restoreDoneFavorites(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count favorites added',
-      one: '1 favorite added',
+      other: 'Jaallatamoon $count dabalamaniiru',
+      one: 'Jaallatamaan 1 dabalameera',
     );
     return '$_temp0';
   }
@@ -1659,8 +1686,8 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs added to playlists',
-      one: '1 song added to playlists',
+      other: 'Faarfannaawwan $count tarree taphaatti dabalamaniiru',
+      one: 'Faarfannaan 1 tarree taphaatti dabalameera',
     );
     return '$_temp0';
   }
@@ -1670,82 +1697,82 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count lyrics choices added',
-      one: '1 lyrics choice added',
+      other: 'Filannoowwan walaloo $count dabalamaniiru',
+      one: 'Filannoon walaloo 1 dabalameera',
     );
     return '$_temp0';
   }
 
   @override
-  String get restoreDoneSettings => 'Settings restored';
+  String get restoreDoneSettings => 'Qindaa\'inni deebi\'eera';
 
   @override
   String restoreNotFoundTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs aren\'t on this phone',
-      one: '1 song isn\'t on this phone',
+      other: 'Faarfannaawwan $count bilbila kana irra hin jiran',
+      one: 'Faarfannaan 1 bilbila kana irra hin jiru',
     );
     return '$_temp0';
   }
 
   @override
   String get restoreNotFoundNote =>
-      'They\'re kept, and added as soon as they show up on this phone.';
+      'Olkaa\'amanii turu, akkuma bilbila kana irratti mul\'ataniin ni dabalamu.';
 
   @override
-  String get restoreDone => 'Done';
+  String get restoreDone => 'Xumurame';
 
   @override
-  String get backupRestore => 'Restore from backup';
+  String get backupRestore => 'Kuufama irraa deebisi';
 
   @override
-  String get contributeSubtitle => 'Help everyone sing along';
+  String get contributeSubtitle => 'Namni hundi waliin akka faarfatu gargaari';
 
   @override
-  String get contributeHowTitle => 'How contributing works';
+  String get contributeHowTitle => 'Gumaachuun akkamitti akka hojjetu';
 
   @override
-  String get contributeStepLyrics => 'Write the lyrics';
+  String get contributeStepLyrics => 'Walaloo barreessi';
 
   @override
   String get contributeStepLyricsBody =>
-      'Type or paste the words. Mark verses and the chorus.';
+      'Jechoota barreessi ykn maxxansi. Bo\'oo fi deebii mallatteessi.';
 
   @override
-  String get contributeStepRecording => 'Link a recording';
+  String get contributeStepRecording => 'Waraabbii walqabsiisi';
 
   @override
   String get contributeStepRecordingBody =>
-      'A YouTube link, a Telegram audio, or a file on your phone.';
+      'Geessituu YouTube, sagalee Telegram, ykn faayila bilbila kee irra jiru.';
 
   @override
-  String get contributeStepSync => 'Sync the lines';
+  String get contributeStepSync => 'Sararoota walsimsiisi';
 
   @override
   String get contributeStepSyncBody =>
-      'Play the song and tap when each line starts.';
+      'Faarfannaa taphachiisii yeroo sararri tokkoon tokkoon jalqabu tuqi.';
 
   @override
-  String get contributeStepReview => 'Review';
+  String get contributeStepReview => 'Sakatta\'iinsa';
 
   @override
   String get contributeStepReviewBody =>
-      'A moderator checks it, then everyone can sing along.';
+      'To\'ataan ni mirkaneessa, sana booda namni hundi waliin faarfachuu danda\'a.';
 
   @override
-  String get contributeAddLyrics => 'Add lyrics';
+  String get contributeAddLyrics => 'Walaloo dabali';
 
   @override
   String get contributeNoBackend =>
-      'Your lyrics stay on this phone. This version of the app can\'t send them to the online catalog.';
+      'Walaloon kee bilbila kana irratti hafa. Fooyya\'iinsi appii kun gara galmee sarara irraatti erguu hin danda\'u.';
 
   @override
-  String get contributeDraftsTitle => 'Drafts';
+  String get contributeDraftsTitle => 'Qophaa\'inoota';
 
   @override
-  String get contributeDraftUntitled => 'Untitled';
+  String get contributeDraftUntitled => 'Mata-duree hin qabne';
 
   @override
   String contributeDraftSubtitle(String step, String time) {
@@ -1753,102 +1780,103 @@ class AppLocalizationsOm extends AppLocalizations {
   }
 
   @override
-  String get contributeDraftDelete => 'Delete draft';
+  String get contributeDraftDelete => 'Qophaa\'ina haqi';
 
   @override
-  String get contributeDraftDeleteTitle => 'Delete this draft?';
+  String get contributeDraftDeleteTitle => 'Qophaa\'inni kun haqamuu?';
 
   @override
   String contributeDraftDeleteMessage(String title) {
-    return '“$title” will be deleted from this phone.';
+    return '“$title” bilbila kana irraa ni haqama.';
   }
 
   @override
-  String get contributeDraftGone => 'This draft no longer exists.';
+  String get contributeDraftGone => 'Qophaa\'inni kun si\'achi hin jiru.';
 
   @override
-  String get contributeFieldTitle => 'Title';
+  String get contributeFieldTitle => 'Mata-duree';
 
   @override
   String get contributeFieldTransliteration =>
-      'Title in Latin letters (optional)';
+      'Mata-duree qubee Laatiiniin (filannoo)';
 
   @override
-  String get contributeFieldArtist => 'Artist or choir';
+  String get contributeFieldArtist => 'Faarfataa ykn garee faarfattootaa';
 
   @override
-  String get contributeFieldAlbum => 'Album (optional)';
+  String get contributeFieldAlbum => 'Albaamii (filannoo)';
 
   @override
-  String get contributeTitleRequired => 'Enter the song\'s title';
+  String get contributeTitleRequired => 'Mata-duree faarfannaa galchi';
 
   @override
-  String get contributeTitleTooLong => 'Keep the title under 200 characters';
+  String get contributeTitleTooLong => 'Mata-duree qubee 200 gadi godhi';
 
   @override
   String get contributeFieldTooLong =>
-      'Keep the transliteration, artist and album under 200 characters each.';
+      'Qubee Laatiinii, faarfataa fi albaamii tokkoon tokkoon isaanii qubee 200 gadi godhi.';
 
   @override
-  String get contributeSavedOnPhone => 'Saved on this phone as you type';
+  String get contributeSavedOnPhone =>
+      'Yeroo barreessitu bilbila kana irratti olkaa\'ama';
 
   @override
   String contributeBlockVerse(int n) {
-    return 'Verse $n';
+    return 'Bo\'oo $n';
   }
 
   @override
   String contributeBlockChorusN(int n) {
-    return 'Chorus $n';
+    return 'Deebii $n';
   }
 
   @override
-  String get contributeBlockBridge => 'Bridge';
+  String get contributeBlockBridge => 'Riqicha';
 
   @override
   String contributeBlockBridgeN(int n) {
-    return 'Bridge $n';
+    return 'Riqicha $n';
   }
 
   @override
-  String get contributeBlockOther => 'Other';
+  String get contributeBlockOther => 'Kan biraa';
 
   @override
   String contributeBlockOtherN(int n) {
-    return 'Other $n';
+    return 'Kan biraa $n';
   }
 
   @override
-  String get contributeBlockKind => 'Block type';
+  String get contributeBlockKind => 'Gosa kutaa';
 
   @override
-  String get contributeBlockMenu => 'Block options';
+  String get contributeBlockMenu => 'Filannoo kutaa';
 
   @override
-  String get contributeBlockMoveUp => 'Move up';
+  String get contributeBlockMoveUp => 'Ol siqsi';
 
   @override
-  String get contributeBlockMoveDown => 'Move down';
+  String get contributeBlockMoveDown => 'Gadi siqsi';
 
   @override
-  String get contributeBlockShowLatin => 'Add Latin letters';
+  String get contributeBlockShowLatin => 'Qubee Laatiinii dabali';
 
   @override
-  String get contributeBlockHideLatin => 'Hide Latin letters';
+  String get contributeBlockHideLatin => 'Qubee Laatiinii dhoksi';
 
   @override
-  String get contributeBlockLatin => 'In Latin letters (optional)';
+  String get contributeBlockLatin => 'Qubee Laatiiniin (filannoo)';
 
   @override
   String get contributeBlockLatinHelp =>
-      'One row for each line above, in the same order.';
+      'Sarara armaan olii tokkoon tokkoon isaa tartiiba walfakkaatuun.';
 
   @override
-  String get contributeBlockDelete => 'Delete block';
+  String get contributeBlockDelete => 'Kutaa haqi';
 
   @override
   String contributeBlockDeleteTitle(String block) {
-    return 'Delete $block?';
+    return '$block haqamuu?';
   }
 
   @override
@@ -1857,207 +1885,212 @@ class AppLocalizationsOm extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Its lines will be deleted, and its $count places in the play order are taken out.',
-      one: 'Its lines will be deleted, and it\'s taken out of the play order.',
-      zero: 'Its lines will be deleted.',
+          'Sararoonni isaa ni haqamu, bakkeewwan isaa $count tartiiba taphaa keessaa ni baafamu.',
+      one: 'Sararoonni isaa ni haqamu, tartiiba taphaa keessaas ni baafama.',
+      zero: 'Sararoonni isaa ni haqamu.',
     );
     return '$_temp0';
   }
 
   @override
-  String get contributeBlockHint => 'Type the lines, one per row';
+  String get contributeBlockHint =>
+      'Sararoota barreessi, tokkoon tokkoon isaa sarara tokko';
 
   @override
   String get contributeBlockBlankLine =>
-      'Remove empty rows. To start a new part, add a block.';
+      'Sararoota duwwaa haqi. Kutaa haaraa jalqabuuf, kutaa dabali.';
 
   @override
   String contributeLineTooLong(int max) {
-    return 'Keep each line under $max characters';
+    return 'Tokkoon tokkoon sararaa qubee $max gadi godhi';
   }
 
   @override
   String contributeTooManyLines(int max) {
-    return 'Songs can have up to $max written lines.';
+    return 'Faarfannaawwan sararoota barreeffaman hanga $max qabaachuu danda\'u.';
   }
 
   @override
   String get contributeChorusHint =>
-      'Write the chorus once. Then add it to the play order every time it\'s sung.';
+      'Deebii al tokko barreessi. Sana booda yeroo faarfatamu hunda tartiiba taphaatti dabali.';
 
   @override
-  String get contributeAddBlock => 'Add block';
+  String get contributeAddBlock => 'Kutaa dabali';
 
   @override
-  String get contributePasteAll => 'Paste all text';
+  String get contributePasteAll => 'Barreeffama hunda maxxansi';
 
   @override
   String get contributePasteHelp =>
-      'Paste the whole song. A blank line starts a new block, and a block that comes again becomes the chorus.';
+      'Faarfannaa guutuu maxxansi. Sararri duwwaan kutaa haaraa jalqaba, kutaan irra deebi\'amee dhufu immoo deebii ta\'a.';
 
   @override
-  String get contributePasteReplaces => 'This replaces the blocks you have.';
+  String get contributePasteReplaces => 'Kun kutaawwan qabdu bakka buusa.';
 
   @override
-  String get contributePasteSplit => 'Split into blocks';
+  String get contributePasteSplit => 'Gara kutaawwaniitti qoodi';
 
   @override
   String contributePasted(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count blocks made. Check their types and the play order.',
-      one: '1 block made. Check its type and the play order.',
+      other:
+          'Kutaawwan $count hojjetamaniiru. Gosa isaanii fi tartiiba taphaa mirkaneessi.',
+      one: 'Kutaan 1 hojjetameera. Gosa isaa fi tartiiba taphaa mirkaneessi.',
     );
     return '$_temp0';
   }
 
   @override
-  String get contributePlayOrder => 'Play order';
+  String get contributePlayOrder => 'Tartiiba taphaa';
 
   @override
-  String get contributePlayOrderHelp => 'Tap an entry to move or remove it.';
+  String get contributePlayOrderHelp =>
+      'Sochoosuuf ykn balleessuuf tokko tuqi.';
 
   @override
   String contributePlayOrderEntry(int n) {
-    return 'Entry $n of the play order';
+    return 'Seensa ${n}ffaa tartiiba taphaa';
   }
 
   @override
-  String get contributePlayOrderAdd => 'Add';
+  String get contributePlayOrderAdd => 'Dabali';
 
   @override
-  String get contributePlayOrderEarlier => 'Move earlier';
+  String get contributePlayOrderEarlier => 'Dursi';
 
   @override
-  String get contributePlayOrderLater => 'Move later';
+  String get contributePlayOrderLater => 'Duuba siqsi';
 
   @override
-  String get contributePlayOrderRemove => 'Remove';
+  String get contributePlayOrderRemove => 'Balleessi';
 
   @override
   String get contributePlayOrderEmpty =>
-      'Add at least one block to the play order.';
+      'Tartiiba taphaatti yoo xiqqaate kutaa tokko dabali.';
 
   @override
-  String get contributeNextRecording => 'Next: link a recording';
+  String get contributeNextRecording => 'Itti aanu: waraabbii walqabsiisi';
 
   @override
-  String get contributeRecordingTitle =>
-      'Which recording are these lyrics for?';
+  String get contributeRecordingTitle => 'Walaloon kun waraabbii kamiif?';
 
   @override
   String get contributeRecordingBody =>
-      'Timings belong to one performance. Pick the one you\'ll sync with.';
+      'Yeroon dhiyeessii tokko qofaaf. Isa ittiin walsimsiistu filadhu.';
 
   @override
-  String get contributeRecordingLocal => 'A song on this phone';
+  String get contributeRecordingLocal => 'Faarfannaa bilbila kana irra jiru';
 
   @override
-  String get contributeRecordingYoutube => 'A YouTube link';
+  String get contributeRecordingYoutube => 'Geessituu YouTube';
 
   @override
-  String get contributeRecordingShared => 'An audio from Telegram';
+  String get contributeRecordingShared => 'Sagalee Telegram irraa';
 
   @override
-  String get contributeRecordingArtist => 'Artist or choir in this recording';
+  String get contributeRecordingArtist =>
+      'Faarfataa ykn garee faarfattootaa waraabbii kana keessaa';
 
   @override
-  String get contributeChooseSong => 'Choose a song';
+  String get contributeChooseSong => 'Faarfannaa filadhu';
 
   @override
-  String get contributeChange => 'Change';
+  String get contributeChange => 'Jijjiiri';
 
   @override
-  String get contributeNoSongs => 'No songs on this phone yet.';
+  String get contributeNoSongs =>
+      'Bilbila kana irratti ammallee faarfannaan hin jiru.';
 
   @override
-  String get contributeYoutubeLink => 'YouTube link';
+  String get contributeYoutubeLink => 'Geessituu YouTube';
 
   @override
   String get contributeYoutubeBadLink =>
-      'This isn\'t a link to one video. Copy the link from the video\'s Share button.';
+      'Kun geessituu viidiyoo tokkoo miti. Geessituu qabduu Qooduu (Share) viidiyichaa irraa waraabbadhu.';
 
   @override
-  String get contributeYoutubeTitle => 'Video title';
+  String get contributeYoutubeTitle => 'Mata-duree viidiyoo';
 
   @override
   String get contributeYoutubeOffline =>
-      'Couldn\'t look up the video. Type its title, or try again online.';
+      'Viidiyicha barbaaduun hin danda\'amne. Mata-duree isaa barreessi ykn intarneetii irratti irra deebi\'ii yaali.';
 
   @override
-  String get contributeYoutubeDuration => 'Length (optional)';
+  String get contributeYoutubeDuration => 'Dheerina (filannoo)';
 
   @override
   String get contributeYoutubeBadDuration =>
-      'Type the length as minutes:seconds, like 4:05';
+      'Dheerina akka daqiiqaa:sekondiitti barreessi, akka 4:05';
 
   @override
   String get contributeYoutubeNoSync =>
-      'YouTube videos can\'t be played in Zema, so they can\'t be synced. The lyrics and the link are sent without timings.';
+      'Viidiyoowwan YouTube Zema keessatti taphachuu waan hin dandeenyeef walsimuu hin danda\'an. Walaloo fi geessituun yeroo malee ergamu.';
 
   @override
   String get contributeSharedHow =>
-      'In Telegram, open the audio\'s menu, tap Share, and choose Zema. It opens here.';
+      'Telegram keessatti baafata sagalee bani, Share tuqiitii Zema filadhu. Asitti banama.';
 
   @override
-  String get contributeNextSync => 'Next: sync the lines';
+  String get contributeNextSync => 'Itti aanu: sararoota walsimsiisi';
 
   @override
-  String get contributeNextReview => 'Next: review';
+  String get contributeNextReview => 'Itti aanu: sakatta\'i';
 
   @override
-  String get contributeBack => 'Back';
+  String get contributeBack => 'Deebi\'i';
 
   @override
-  String get contributeSkipRecording => 'Skip, lyrics only';
+  String get contributeSkipRecording => 'Irra darbi, walaloo qofa';
 
   @override
-  String get contributeLyricsFirst => 'Finish the lyrics first.';
+  String get contributeLyricsFirst => 'Dura walaloo xumuri.';
 
   @override
-  String get contributeStepLater => 'This step is coming in the next update.';
+  String get contributeStepLater =>
+      'Tarkaanfiin kun fooyya\'iinsa itti aanuun ni dhufa.';
 
   @override
   String get contributeShareNeedsBackend =>
-      'Contributing needs the online catalog, which this version of the app doesn\'t have.';
+      'Gumaachuun galmee sarara irraa barbaada, fooyya\'iinsi appii kun garuu hin qabu.';
 
   @override
   String get contributeSyncNoAudio =>
-      'This recording isn\'t on this phone any more, so it can\'t be played for syncing.';
+      'Waraabbiin kun si\'achi bilbila kana irra waan hin jirreef walsimsiisuuf taphachuu hin danda\'u.';
 
   @override
-  String get contributeSyncChooseRecording => 'Choose another recording';
+  String get contributeSyncChooseRecording => 'Waraabbii biraa filadhu';
 
   @override
-  String get contributeSyncTapHint => 'Tap when this line starts';
+  String get contributeSyncTapHint => 'Yeroo sararri kun jalqabu tuqi';
 
   @override
-  String get contributeSyncEarlier => '0.1 s earlier (hold to keep moving)';
+  String get contributeSyncEarlier => 'sek 0.1 dursi (ittuma fufuuf qabadhu)';
 
   @override
-  String get contributeSyncLater => '0.1 s later (hold to keep moving)';
+  String get contributeSyncLater => 'sek 0.1 boodatti (ittuma fufuuf qabadhu)';
 
   @override
-  String get contributeSyncRedo => 'Redo from here';
+  String get contributeSyncRedo => 'Asirraa irra deebi\'i';
 
   @override
-  String get contributeSyncUndo => 'Undo last tap';
+  String get contributeSyncUndo => 'Tuqaatii dhumaa deebisi';
 
   @override
-  String get contributeSyncSkip => 'Skip, send text only';
+  String get contributeSyncSkip => 'Irra darbi, barreeffama qofa ergi';
 
   @override
-  String get contributeSyncTap => 'Tap — next line';
+  String get contributeSyncTap => 'Tuqi — sarara itti aanu';
 
   @override
-  String get contributeSyncPressPlay => 'Play to start';
+  String get contributeSyncPressPlay => 'Jalqabuuf taphachiisi tuqi';
 
   @override
-  String get contributeSyncBack5 => '−5 s';
+  String get contributeSyncBack5 => '−5 sek';
 
   @override
-  String get contributeSyncForward5 => '+5 s';
+  String get contributeSyncForward5 => '+5 sek';
 
   @override
   String get contributeSyncSpeedNormal => '1×';
@@ -2066,19 +2099,19 @@ class AppLocalizationsOm extends AppLocalizations {
   String get contributeSyncSpeedSlow => '0.75×';
 
   @override
-  String get contributeSyncList => 'List';
+  String get contributeSyncList => 'Tarree';
 
   @override
-  String get contributeSyncFocus => 'Focus';
+  String get contributeSyncFocus => 'Xiyyeeffannoo';
 
   @override
-  String get contributeSyncPreview => 'Preview';
+  String get contributeSyncPreview => 'Dur-mul\'ata';
 
   @override
-  String get contributeSyncEndPreview => 'Back to syncing';
+  String get contributeSyncEndPreview => 'Gara walsimsiisaatti deebi\'i';
 
   @override
-  String get contributeSyncHearIt => 'Tap when you hear it';
+  String get contributeSyncHearIt => 'Yeroo dhageessu tuqi';
 
   @override
   String contributeSyncTimedAt(String time) {
@@ -2087,284 +2120,285 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get contributeSyncAllTimed =>
-      'Every line has a time. Check it with Preview.';
+      'Sararri hundi yeroo qaba. Dur-mul\'ataan mirkaneessi.';
 
   @override
-  String get contributeSyncMore => 'More';
+  String get contributeSyncMore => 'Dabalata';
 
   @override
   String get contributeReviewIntro =>
-      'Check everything, then send it. A moderator checks it before everyone can see it.';
+      'Waan hunda mirkaneessii ergi. Namni hundi osoo hin argin to\'ataan ni mirkaneessa.';
 
   @override
-  String get contributeReviewSong => 'Song';
+  String get contributeReviewSong => 'Faarfannaa';
 
   @override
-  String get contributeReviewLyrics => 'Lyrics';
+  String get contributeReviewLyrics => 'Walaloo';
 
   @override
-  String get contributeReviewRecording => 'Recording';
+  String get contributeReviewRecording => 'Waraabbii';
 
   @override
-  String get contributeReviewSync => 'Timings';
+  String get contributeReviewSync => 'Yeroowwan';
 
   @override
-  String get contributeReviewEdit => 'Edit';
+  String get contributeReviewEdit => 'Gulaali';
 
   @override
-  String get contributeReviewEditSong => 'Edit song details';
+  String get contributeReviewEditSong => 'Ibsa faarfannaa gulaali';
 
   @override
-  String get contributeReviewEditLyrics => 'Edit lyrics';
+  String get contributeReviewEditLyrics => 'Walaloo gulaali';
 
   @override
-  String get contributeReviewEditRecording => 'Edit recording';
+  String get contributeReviewEditRecording => 'Waraabbii gulaali';
 
   @override
-  String get contributeReviewEditSync => 'Edit timings';
+  String get contributeReviewEditSync => 'Yeroowwan gulaali';
 
   @override
-  String get contributeReviewNoRecording => 'No recording. Lyrics only.';
+  String get contributeReviewNoRecording =>
+      'Waraabbiin hin jiru. Walaloo qofa.';
 
   @override
-  String get contributeReviewYoutubeVideo => 'YouTube video';
+  String get contributeReviewYoutubeVideo => 'Viidiyoo YouTube';
 
   @override
-  String get contributeReviewSynced => 'Synced';
+  String get contributeReviewSynced => 'Kan walsime';
 
   @override
-  String get contributeReviewTextOnly => 'Text only';
+  String get contributeReviewTextOnly => 'Barreeffama qofa';
 
   @override
-  String get contributeReviewYoutube => 'YouTube — not synced';
+  String get contributeReviewYoutube => 'YouTube — hin walsimne';
 
   @override
-  String get contributeSubmit => 'Submit for review';
+  String get contributeSubmit => 'Sakatta\'iinsaaf ergi';
 
   @override
-  String get contributeSubmitSending => 'Sending';
+  String get contributeSubmitSending => 'Ergaa jira';
 
   @override
   String get contributeSubmitSent =>
-      'Sent for review. Its lyrics show on this phone now, and for everyone once a moderator approves them.';
+      'Sakatta\'iinsaaf ergameera. Walaloon isaa amma bilbila kana irratti mul\'ata, to\'ataan erga mirkaneessee booda nama hundaaf ni mul\'ata.';
 
   @override
   String get contributeSubmitOffline =>
-      'You\'re offline, so it wasn\'t sent. Your draft is kept. Try again when you\'re online.';
+      'Intarneetii hin qabdu, kanaafuu hin ergamne. Qophaa\'inni kee olkaa\'ameera. Yeroo intarneetii argattu irra deebi\'ii yaali.';
 
   @override
   String get contributeSubmitFailed =>
-      'The server had a problem, so it wasn\'t sent. Your draft is kept. Try again.';
+      'Sarvarri rakkoo qaba ture, kanaafuu hin ergamne. Qophaa\'inni kee olkaa\'ameera. Irra deebi\'ii yaali.';
 
   @override
   String get contributeSubmitSignIn =>
-      'You\'re signed out, so it wasn\'t sent. Sign in again, then send it. Your draft is kept.';
+      'Baateerta, kanaafuu hin ergamne. Irra deebi\'ii seeni, sana booda ergi. Qophaa\'inni kee olkaa\'ameera.';
 
   @override
   String contributeSubmitTooManyOpen(int max) {
-    return 'You already have $max contributions waiting for review, the most allowed. Send this one once some are reviewed. Your draft is kept.';
+    return 'Duraan gumaachawwan sakatta\'iinsa eegaa jiran $max qabda, kun isa ol\'aanaa hayyamamuudha. Erga tokko tokko sakatta\'amanii booda kana ergi. Qophaa\'inni kee olkaa\'ameera.';
   }
 
   @override
   String contributeSubmitTooManyToday(int max) {
-    return 'You can send up to $max contributions a day. Your draft is kept. Send it tomorrow.';
+    return 'Guyyaatti gumaachawwan hanga $max erguu dandeessa. Qophaa\'inni kee olkaa\'ameera. Boru ergi.';
   }
 
   @override
   String get contributeSubmitFixLyrics =>
-      'Something in the lyrics isn\'t right. Check them, then send again.';
+      'Walaloo keessatti wanti tokko sirrii miti. Mirkaneessii irra deebi\'ii ergi.';
 
   @override
   String get contributeSubmitFixRecording =>
-      'Something about the recording isn\'t right. Check it, then send again.';
+      'Waa\'ee waraabbichaa wanti tokko sirrii miti. Mirkaneessii irra deebi\'ii ergi.';
 
   @override
   String get contributeSubmitFixSync =>
-      'The timings don\'t fit the lyrics or the recording. Sync again, then send.';
+      'Yeroowwan walaloo ykn waraabbii waliin hin walsimne. Irra deebi\'ii walsimsiisii ergi.';
 
   @override
   String get contributeSubmitRefused =>
-      'The server didn\'t accept it. Your draft is kept. Check each step and try again.';
+      'Sarvarri hin fudhanne. Qophaa\'inni kee olkaa\'ameera. Tarkaanfii hunda mirkaneessii irra deebi\'ii yaali.';
 
   @override
-  String get lyricsPendingReview => 'Pending review';
+  String get lyricsPendingReview => 'Sakatta\'iinsa eegaa jira';
 
   @override
-  String get contributeSimilarTitle => 'A similar song exists';
+  String get contributeSimilarTitle => 'Faarfannaan walfakkaatu jira';
 
   @override
   String get contributeSimilarHelp =>
-      'If it\'s the same song, add your recording to it or suggest a correction instead.';
+      'Faarfannaa walfakkaataa yoo ta\'e, waraabbii kee itti dabali ykn sirreeffama yaada kenni.';
 
   @override
-  String get contributeSimilarAddRecording => 'Add a recording';
+  String get contributeSimilarAddRecording => 'Waraabbii dabali';
 
   @override
-  String get contributeSimilarCorrect => 'Suggest a correction';
+  String get contributeSimilarCorrect => 'Sirreeffama yaada kenni';
 
   @override
-  String get contributeSimilarIgnore => 'Not the same song';
+  String get contributeSimilarIgnore => 'Faarfannaa walfakkaataa miti';
 
   @override
   String get contributeSimilarUnavailable =>
-      'Couldn\'t open that song. Check your connection and try again.';
+      'Faarfannaa sana banuun hin danda\'amne. Quunnamtii kee mirkaneessii irra deebi\'ii yaali.';
 
   @override
-  String get contributeEntryAddSongLyrics => 'Add this song\'s lyrics';
+  String get contributeEntryAddSongLyrics => 'Walaloo faarfannaa kanaa dabali';
 
   @override
-  String get contributeEntryLinkRecording => 'Link a recording';
+  String get contributeEntryLinkRecording => 'Waraabbii walqabsiisi';
 
   @override
-  String get contributeEntrySyncRecording => 'Sync this recording';
+  String get contributeEntrySyncRecording => 'Waraabbii kana walsimsiisi';
 
   @override
-  String get contributeCorrectionSuggest => 'Suggest a correction';
+  String get contributeCorrectionSuggest => 'Sirreeffama yaada kenni';
 
   @override
   String get contributeCorrectionNote =>
-      'You\'re correcting the catalog\'s lyrics. Change only what\'s wrong; a moderator checks it.';
+      'Walaloo galmee sirreessaa jirta. Wanta dogoggoraa qofa jijjiiri; to\'ataan ni mirkaneessa.';
 
   @override
-  String get contributeCorrectionChanges => 'Changed lines';
+  String get contributeCorrectionChanges => 'Sararoota jijjiiraman';
 
   @override
-  String get contributeCorrectionNoChanges => 'No lines changed.';
+  String get contributeCorrectionNoChanges => 'Sararri jijjiirame hin jiru.';
 
   @override
-  String get contributeCorrectionAdded => 'Added';
+  String get contributeCorrectionAdded => 'Kan dabalame';
 
   @override
-  String get contributeCorrectionRemoved => 'Removed';
+  String get contributeCorrectionRemoved => 'Kan haqame';
 
   @override
-  String get contributeCorrectionChanged => 'Changed';
+  String get contributeCorrectionChanged => 'Kan jijjiirame';
 
   @override
   String get contributeCorrectionLosesTimings =>
-      'The number of sung lines changes, so these recordings lose their timings until someone syncs them again:';
+      'Lakkoofsi sararoota faarfatamanii waan jijjiiramuuf, waraabbiiwwan kun hanga namni biraa irra deebi\'ee walsimsiisutti yeroo isaanii dhabu:';
 
   @override
-  String get contributeFlowRecordingTitle => 'Link a recording';
+  String get contributeFlowRecordingTitle => 'Waraabbii walqabsiisi';
 
   @override
-  String get contributeFlowSyncTitle => 'Sync a recording';
+  String get contributeFlowSyncTitle => 'Waraabbii walsimsiisi';
 
   @override
-  String get myContributionsTitle => 'My contributions';
+  String get myContributionsTitle => 'Gumaachawwan koo';
 
   @override
-  String get myContributionsPending => 'Pending';
+  String get myContributionsPending => 'Eegaa jira';
 
   @override
-  String get myContributionsApproved => 'Approved';
+  String get myContributionsApproved => 'Mirkanaa\'e';
 
   @override
-  String get myContributionsNeedsChanges => 'Needs changes';
+  String get myContributionsNeedsChanges => 'Jijjiirama barbaada';
 
   @override
-  String get myContributionsRejected => 'Rejected';
+  String get myContributionsRejected => 'Fudhatama dhabe';
 
   @override
-  String get myContributionsEmpty => 'Nothing here.';
+  String get myContributionsEmpty => 'Asitti homtuu hin jiru.';
 
   @override
   String get myContributionsOffline =>
-      'Couldn\'t load your contributions. Check your connection.';
+      'Gumaachawwan kee fe\'uun hin danda\'amne. Quunnamtii kee mirkaneessi.';
 
   @override
   String myContributionsSent(String date) {
-    return 'Sent $date';
+    return '$date ergame';
   }
 
   @override
   String myContributionsReviewed(String date) {
-    return 'Reviewed $date';
+    return '$date sakatta\'ame';
   }
 
   @override
   String myContributionsComment(String note) {
-    return 'Comment: $note';
+    return 'Yaada: $note';
   }
 
   @override
   String myContributionsReason(String note) {
-    return 'Reason: $note';
+    return 'Sababa: $note';
   }
 
   @override
-  String get myContributionsEdit => 'Edit and resend';
+  String get myContributionsEdit => 'Gulaaliitii irra deebi\'ii ergi';
 
   @override
   String get myContributionsEditUnavailable =>
-      'This one can only be edited on the phone it was sent from.';
+      'Kun bilbila irraa ergame irratti qofa gulaalamuu danda\'a.';
 
   @override
-  String get myContributionsNew => 'New updates';
+  String get myContributionsNew => 'Haaromfama haaraa';
 
   @override
-  String get contributionKindNewSong => 'New song';
+  String get contributionKindNewSong => 'Faarfannaa haaraa';
 
   @override
-  String get contributionKindCorrection => 'Correction';
+  String get contributionKindCorrection => 'Sirreeffama';
 
   @override
-  String get contributionKindRecording => 'Recording';
+  String get contributionKindRecording => 'Waraabbii';
 
   @override
-  String get contributionKindSync => 'Sync';
+  String get contributionKindSync => 'Walsimsiisuu';
 
   @override
   String contributionApprovedMessage(String title) {
-    return '“$title” was approved.';
+    return '“$title” mirkanaa\'eera.';
   }
 
   @override
   String contributionNeedsChangesMessage(String title) {
-    return '“$title” needs changes.';
+    return '“$title” jijjiirama barbaada.';
   }
 
   @override
   String contributionRejectedMessage(String title) {
-    return '“$title” was rejected.';
+    return '“$title” fudhatama dhabeera.';
   }
 
   @override
-  String get actionView => 'View';
+  String get actionView => 'Ilaali';
 
   @override
-  String get profileStatLyrics => 'Lyrics added';
+  String get profileStatLyrics => 'Walaloo dabalame';
 
   @override
-  String get profileStatSynced => 'Synced';
+  String get profileStatSynced => 'Kan walsiman';
 
   @override
-  String get profileStatApproved => 'Approved';
+  String get profileStatApproved => 'Kan mirkanaa\'an';
 
   @override
-  String get reviewQueueTitle => 'Review queue';
+  String get reviewQueueTitle => 'Dabaree sakatta\'iinsaa';
 
   @override
   String reviewQueueCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count to review',
-      one: '1 to review',
-      zero: 'Nothing to review',
+      other: '$count sakatta\'aman',
+      one: '1 sakatta\'amu',
+      zero: 'Kan sakatta\'amu hin jiru',
     );
     return '$_temp0';
   }
 
   @override
-  String get reviewQueueAll => 'All';
+  String get reviewQueueAll => 'Hunda';
 
   @override
-  String get reviewQueueEmpty => 'Nothing waiting for review.';
+  String get reviewQueueEmpty => 'Wanti sakatta\'iinsa eegu hin jiru.';
 
   @override
   String get reviewQueueOffline =>
-      'Couldn\'t load the queue. Check your connection.';
+      'Dabaree fe\'uun hin danda\'amne. Quunnamtii kee mirkaneessi.';
 
   @override
   String reviewQueueBy(String name, String date) {
@@ -2372,210 +2406,215 @@ class AppLocalizationsOm extends AppLocalizations {
   }
 
   @override
-  String get reviewQueueResent => 'Sent again after changes';
+  String get reviewQueueResent => 'Jijjiirama booda irra deebi\'amee ergame';
 
   @override
   String reviewItemPreviousNote(String note) {
-    return 'Last comment: $note';
+    return 'Yaada dhumaa: $note';
   }
 
   @override
   String get reviewItemOlderVersion =>
-      'Based on an older version of this song. Check the changes still fit.';
+      'Fooyya\'iinsa moofaa faarfannaa kanaa irratti hundaa\'a. Jijjiiramni ammas akka walsimu mirkaneessi.';
 
   @override
-  String get reviewItemYoutube => 'YouTube video';
+  String get reviewItemYoutube => 'Viidiyoo YouTube';
 
   @override
-  String get reviewItemOpenYoutube => 'Open in YouTube';
+  String get reviewItemOpenYoutube => 'YouTube irratti bani';
 
   @override
-  String get reviewItemPreview => 'Preview timing';
+  String get reviewItemPreview => 'Yeroo dur-mul\'ataan ilaali';
 
   @override
-  String get reviewItemStop => 'Stop';
+  String get reviewItemStop => 'Dhaabi';
 
   @override
-  String get reviewItemChecklist => 'Checklist';
+  String get reviewItemChecklist => 'Tarree mirkaneessaa';
 
   @override
-  String get reviewCheckLyrics => 'The lyrics are complete and spelled right';
+  String get reviewCheckLyrics =>
+      'Walaloon guutuu fi sirriitti kan barreeffamedha';
 
   @override
-  String get reviewCheckDetails => 'The title and artist are right';
+  String get reviewCheckDetails => 'Mata-duree fi faarfataan sirriidha';
 
   @override
-  String get reviewCheckContent => 'No ads, links or personal details';
+  String get reviewCheckContent =>
+      'Beeksisni, geessituun ykn odeeffannoon dhuunfaa hin jiru';
 
   @override
-  String get reviewCheckRecording => 'The recording is this song';
+  String get reviewCheckRecording => 'Waraabbiin kan faarfannaa kanaati';
 
   @override
-  String get reviewCheckTiming => 'Lines light up as they\'re sung';
+  String get reviewCheckTiming => 'Sararoonni yeroo faarfataman ni ifu';
 
   @override
-  String get reviewApprove => 'Approve';
+  String get reviewApprove => 'Mirkaneessi';
 
   @override
-  String get reviewRequestChanges => 'Request changes';
+  String get reviewRequestChanges => 'Jijjiirama gaafadhu';
 
   @override
-  String get reviewReject => 'Reject';
+  String get reviewReject => 'Kuffisi';
 
   @override
-  String get reviewNoteChangesTitle => 'What needs changing?';
+  String get reviewNoteChangesTitle => 'Maaltu jijjiiramuu qaba?';
 
   @override
-  String get reviewNoteRejectTitle => 'Why reject it?';
+  String get reviewNoteRejectTitle => 'Maaliif kuffifama?';
 
   @override
-  String get reviewNoteHint => 'The contributor sees this.';
+  String get reviewNoteHint => 'Gumaachaan kana ni arga.';
 
   @override
-  String get reviewSend => 'Send';
+  String get reviewSend => 'Ergi';
 
   @override
-  String get reviewApproved => 'Approved.';
+  String get reviewApproved => 'Mirkanaa\'eera.';
 
   @override
-  String get reviewChangesRequested => 'Sent back for changes.';
+  String get reviewChangesRequested => 'Jijjiiramaaf deebi\'ee ergameera.';
 
   @override
-  String get reviewRejected => 'Rejected.';
+  String get reviewRejected => 'Fudhatama dhabeera.';
 
   @override
-  String get reviewAlreadyReviewed => 'Someone else already reviewed this.';
+  String get reviewAlreadyReviewed => 'Namni biraa duraan kana sakatta\'eera.';
 
   @override
-  String get reviewOffline => 'No connection. Nothing was sent.';
+  String get reviewOffline => 'Quunnamtiin hin jiru. Homtuu hin ergamne.';
 
   @override
-  String get reviewFailed => 'Couldn\'t send the review. Try again.';
+  String get reviewFailed =>
+      'Sakatta\'iinsa erguun hin danda\'amne. Irra deebi\'ii yaali.';
 
   @override
-  String get songInfoTitle => 'Edit song info';
+  String get songInfoTitle => 'Odeeffannoo faarfannaa gulaali';
 
   @override
-  String get songInfoFieldTitle => 'Title';
+  String get songInfoFieldTitle => 'Mata-duree';
 
   @override
-  String get songInfoFieldArtist => 'Artist';
+  String get songInfoFieldArtist => 'Faarfataa';
 
   @override
-  String get songInfoFieldAlbum => 'Album';
+  String get songInfoFieldAlbum => 'Albaamii';
 
   @override
-  String get songInfoFieldTrackNumber => 'Track number';
+  String get songInfoFieldTrackNumber => 'Lakkoofsa faarfannaa';
 
   @override
-  String get songInfoTitleRequired => 'A song needs a title.';
+  String get songInfoTitleRequired => 'Faarfannaan mata-duree barbaada.';
 
   @override
-  String get songInfoChooseCover => 'Choose cover';
+  String get songInfoChooseCover => 'Haguuggii filadhu';
 
   @override
-  String get songInfoRemoveCover => 'Remove cover';
+  String get songInfoRemoveCover => 'Haguuggii haqi';
 
   @override
-  String get songInfoReset => 'Reset to file\'s info';
+  String get songInfoReset => 'Gara odeeffannoo faayilaatti deebisi';
 
   @override
   String get songInfoNote =>
-      'Changes stay in Zema. The file itself isn\'t changed.';
+      'Jijjiiramni Zema keessatti hafa. Faayilichi ofii hin jijjiiramu.';
 
   @override
-  String get songInfoSaved => 'Song info saved.';
+  String get songInfoSaved => 'Odeeffannoon faarfannaa olkaa\'ameera.';
 
   @override
-  String get songInfoResetDone => 'Back to the file\'s info.';
+  String get songInfoResetDone => 'Gara odeeffannoo faayilaatti deebi\'eera.';
 
   @override
-  String get contributeSaveLocal => 'Save on this phone';
+  String get contributeSaveLocal => 'Bilbila kana irratti olkaa\'i';
 
   @override
   String get contributeSavedLocal =>
-      'Saved on this phone. The lyrics show when you play this song, and only you see them.';
+      'Bilbila kana irratti olkaa\'ameera. Yeroo faarfannaa kana taphachiistu walaloon ni mul\'ata, si qofatu arga.';
 
   @override
   String get contributeReviewGuest =>
-      'You can save these lyrics on this phone without an account. To share them with everyone, sign in and send them for review.';
+      'Akkaawuntii malee walaloo kana bilbila kana irratti olkaa\'uu dandeessa. Nama hundaaf qooduuf, seeniitii sakatta\'iinsaaf ergi.';
 
   @override
   String get contributeSendSignInReason =>
-      'Sign in with Google to send these lyrics for review. A moderator checks them before everyone can see them. Your draft is kept.';
+      'Walaloo kana sakatta\'iinsaaf erguuf Google\'n seeni. Namni hundi osoo hin argin to\'ataan ni mirkaneessa. Qophaa\'inni kee olkaa\'ameera.';
 
   @override
   String contributeDraftSavedLocal(String time) {
-    return 'Saved on this phone · $time';
+    return 'Bilbila kana irratti olkaa\'ameera · $time';
   }
 
   @override
-  String get lyricsOnThisPhone => 'On this phone';
+  String get lyricsOnThisPhone => 'Bilbila kana irra';
 
   @override
-  String get lyricsEditLocal => 'Edit or send these lyrics';
+  String get lyricsEditLocal => 'Walaloo kana gulaali ykn ergi';
 
   @override
-  String get lyricsNotSynced => 'Not synced';
+  String get lyricsNotSynced => 'Hin walsimne';
 
   @override
-  String get lyricsFullScreen => 'Full screen lyrics';
+  String get lyricsFullScreen => 'Walaloo iskiriinii guutuu';
 
   @override
-  String get lyricsExitFullScreen => 'Exit full screen';
+  String get lyricsExitFullScreen => 'Iskiriinii guutuu keessaa bahi';
 
   @override
-  String get listenTooltip => 'Identify a song';
+  String get listenTooltip => 'Faarfannaa adda baasi';
 
   @override
-  String get listenTitle => 'Identify a song';
+  String get listenTitle => 'Faarfannaa adda baasi';
 
   @override
-  String get listenStart => 'Start listening';
+  String get listenStart => 'Dhaggeeffachuu jalqabi';
 
   @override
-  String get listenStop => 'Stop listening';
+  String get listenStop => 'Dhaggeeffachuu dhaabi';
 
   @override
-  String get listenIdleTitle => 'What\'s playing?';
+  String get listenIdleTitle => 'Maaltu taphachaa jira?';
 
   @override
   String get listenIdleMessage =>
-      'Tap the button. Zema listens for a few seconds and finds the song among the ones on this phone.';
+      'Qabduu tuqi. Zema sekondii muraasaaf dhaggeeffatee faarfannaawwan bilbila kana irra jiran keessaa argata.';
 
   @override
-  String get listenListening => 'Listening…';
+  String get listenListening => 'Dhaggeeffachaa jira…';
 
   @override
-  String get listenNotFoundTitle => 'Couldn\'t identify this song';
+  String get listenNotFoundTitle =>
+      'Faarfannaa kana adda baasuun hin danda\'amne';
 
   @override
   String get listenNotFoundMessage =>
-      'Move closer to the sound or try where it\'s quieter. Only songs on this phone can be found for now.';
+      'Sagaleetti siqi ykn bakka callisaa ta\'etti yaali. Ammaaf faarfannaawwan bilbila kana irra jiran qofatu argamuu danda\'a.';
 
   @override
-  String get listenDeniedTitle => 'Zema can\'t use the microphone';
+  String get listenDeniedTitle =>
+      'Zema maayikiroofoonii fayyadamuu hin danda\'u';
 
   @override
   String get listenDeniedMessage =>
-      'Allow the microphone in the system settings to identify songs.';
+      'Faarfannaawwan adda baasuuf qindaa\'ina sirnaa keessatti maayikiroofoonii hayyami.';
 
   @override
-  String get listenOpenSettings => 'Open settings';
+  String get listenOpenSettings => 'Qindaa\'ina bani';
 
   @override
-  String get listenNothingTitle => 'Getting your songs ready';
+  String get listenNothingTitle => 'Faarfannaawwan kee qopheessaa jira';
 
   @override
   String get listenNothingMessage =>
-      'Zema is preparing the songs on this phone so it can recognise them. Try again in a moment.';
+      'Zema faarfannaawwan bilbila kana irra jiran akka adda baasuuf qopheessaa jira. Yeroo muraasa booda irra deebi\'ii yaali.';
 
   @override
-  String get listenPlayFromHere => 'Play from here';
+  String get listenPlayFromHere => 'Asirraa taphachiisi';
 
   @override
   String listenLibraryReady(int ready, int total) {
-    return '$ready of $total songs ready to identify';
+    return '$total keessaa faarfannaawwan $ready adda baasuuf qophaa\'aniiru';
   }
 
   @override
@@ -2583,27 +2622,27 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: '$minutes min',
-      one: '1 min',
+      other: 'daq. $minutes',
+      one: 'daq. 1',
     );
-    return '$ready of $total songs ready · about $_temp0 left';
+    return '$total keessaa $ready qophaa\'aniiru · gara $_temp0 hafeera';
   }
 
   @override
-  String get listenHintCloser => 'Hold your phone near the sound';
+  String get listenHintCloser => 'Bilbila kee sagaleetti dhiyeessi';
 
   @override
-  String get listenHintAlmost => 'Almost there…';
+  String get listenHintAlmost => 'Ga\'uuf jedha…';
 
   @override
-  String get listenAgain => 'Listen again';
+  String get listenAgain => 'Irra deebi\'ii dhaggeeffadhu';
 
   @override
-  String get listenPrivacy => 'Nothing is recorded or sent';
+  String get listenPrivacy => 'Homtuu hin waraabamu ykn hin ergamu';
 
   @override
   String listenNowAt(String position) {
-    return 'Now at $position';
+    return 'Amma $position irratti';
   }
 
   @override
@@ -2611,101 +2650,102 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs ready to identify',
-      one: '1 song ready to identify',
+      other: 'Faarfannaawwan $count adda baasuuf qophaa\'aniiru',
+      one: 'Faarfannaan 1 adda baasuuf qophaa\'eera',
     );
     return '$_temp0';
   }
 
   @override
-  String get listenDetailsTitle => 'Getting songs ready';
+  String get listenDetailsTitle => 'Faarfannaawwan qopheessuu';
 
   @override
   String get listenDetailsMessage =>
-      'Zema reads each song once to learn how it sounds. You can leave this page; it keeps going while Zema is open.';
+      'Zema akkamitti akka dhaga\'amu baruuf tokkoon tokkoon faarfannaa al tokko dubbisa. Fuula kana keessaa bahuu dandeessa; hanga Zema banaa ta\'etti itti fufa.';
 
   @override
-  String get listenDetailsReady => 'Ready';
+  String get listenDetailsReady => 'Qophaa\'e';
 
   @override
-  String get listenDetailsReading => 'Reading each song';
+  String get listenDetailsReading => 'Tokkoon tokkoon faarfannaa dubbisuu';
 
   @override
-  String get listenDetailsFingerprinting => 'Learning each song';
+  String get listenDetailsFingerprinting =>
+      'Tokkoon tokkoon faarfannaa barachuu';
 
   @override
-  String get listenDetailsAtOnce => 'Songs at a time';
+  String get listenDetailsAtOnce => 'Faarfannaawwan yeroo tokkotti';
 
   @override
-  String get listenDetailsCores => 'Processor cores';
+  String get listenDetailsCores => 'Kooriiwwan piroosesaraa';
 
   @override
-  String get listenDetailsBatterySaver => 'Battery saver';
+  String get listenDetailsBatterySaver => 'Qusataa baatirii';
 
   @override
-  String get listenDetailsOn => 'On';
+  String get listenDetailsOn => 'Banaadha';
 
   @override
-  String get listenDetailsOff => 'Off';
+  String get listenDetailsOff => 'Cufaameera';
 
   @override
-  String get listenDetailsDecoder => 'Decoder';
+  String get listenDetailsDecoder => 'Diikoodara';
 
   @override
   String get listenDetailsBatterySaverTip =>
-      'Battery saver slows this down. Charging the phone or turning battery saver off makes it faster.';
+      'Qusataan baatirii kana ni suuta\'a. Bilbila chaarjii gochuun ykn qusataa baatirii cufuun ni saffisiisa.';
 
   @override
   String listenDetailsSeconds(String seconds) {
-    return '$seconds s';
+    return 'sek $seconds';
   }
 
   @override
   String listenDetailsReadyCount(int ready, int total) {
-    return '$ready of $total';
+    return '$total keessaa $ready';
   }
 
   @override
-  String get listenLoading => 'Getting ready…';
+  String get listenLoading => 'Qophaa\'aa jira…';
 
   @override
-  String get listenDetailsUnreadable => 'Couldn\'t read';
+  String get listenDetailsUnreadable => 'Dubbisuun hin danda\'amne';
 
   @override
-  String get listenFailedTitle => 'Couldn\'t listen';
+  String get listenFailedTitle => 'Dhaggeeffachuun hin danda\'amne';
 
   @override
   String get listenFailedMessage =>
-      'Another app may be using the microphone. Try again in a moment.';
+      'Appiin biraa maayikiroofoonii fayyadamaa jira ta\'a. Yeroo muraasa booda irra deebi\'ii yaali.';
 
   @override
-  String get listenShowLyrics => 'Show lyrics';
+  String get listenShowLyrics => 'Walaloo agarsiisi';
 
   @override
-  String get listenResync => 'Re-sync';
+  String get listenResync => 'Irra deebi\'ii walsimsiisi';
 
   @override
   String get listenResyncFailed =>
-      'Couldn\'t hear the song. The lyrics keep their place.';
+      'Faarfannicha dhaga\'uun hin danda\'amne. Walaloon iddoo isaa qabata.';
 
   @override
-  String get keepListening => 'Keep listening';
+  String get keepListening => 'Dhaggeeffachuu itti fufi';
 
   @override
   String get keepListeningAbout =>
-      'Zema listens every few seconds and follows each song as it plays, even with the screen off. It stops by itself.';
+      'Zema sekondii muraasa muraasaan dhaggeeffatee faarfannaa tokkoon tokkoon yeroo taphatu hordofa, iskiriiniin yoo cufameyyuu. Ofumaan dhaabbata.';
 
   @override
   String get keepListeningAboutOpen =>
-      'Zema listens every few seconds and follows each song as it plays, while Zema stays open. It stops by itself.';
+      'Hanga Zema banaa ta\'ee turutti sekondii muraasa muraasaan dhaggeeffatee faarfannaa yeroo taphatu hordofa. Ofumaan dhaabbata.';
 
   @override
   String keepListeningMinutes(int minutes) {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: '$minutes minutes',
-      one: '1 minute',
+      other: 'Daqiiqaa $minutes',
+      one: 'Daqiiqaa 1',
     );
     return '$_temp0';
   }
@@ -2715,71 +2755,72 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '$hours hours',
-      one: '1 hour',
+      other: 'Sa\'aatii $hours',
+      one: 'Sa\'aatii 1',
     );
     return '$_temp0';
   }
 
   @override
   String keepListeningUntil(String time) {
-    return 'Until $time';
+    return 'Hanga $time';
   }
 
   @override
   String keepListeningOn(String time) {
-    return 'Keep listening until $time';
+    return 'Hanga $time dhaggeeffachuu itti fufi';
   }
 
   @override
-  String get keepListeningStop => 'Stop';
+  String get keepListeningStop => 'Dhaabi';
 
   @override
-  String get keepListeningWaiting => 'Listening for songs';
+  String get keepListeningWaiting => 'Faarfannaawwan dhaggeeffachaa jira';
 
   @override
-  String get keepListeningTimeUp => 'Keep listening ended: the time was up';
+  String get keepListeningTimeUp =>
+      'Dhaggeeffachuu itti fufuun xumurameera: yeroon dhumateera';
 
   @override
   String get keepListeningMicrophone =>
-      'Keep listening stopped: the microphone stopped working, maybe for a call or another app';
+      'Dhaggeeffachuu itti fufuun dhaabbateera: maayikiroofooniin hojjechuu dhaabeera, tarii bilbila ykn appii biraaf';
 
   @override
   String get listenUnsure =>
-      'This part repeats in the song, so the place may be off. Re-sync to check.';
+      'Kutaan kun faarfannaa keessatti irra deebi\'ama, kanaafuu iddoon isaa dogoggoruu danda\'a. Mirkaneessuuf irra deebi\'ii walsimsiisi.';
 
   @override
-  String get listenSongEnded => 'The song has ended';
+  String get listenSongEnded => 'Faarfannichi xumurameera';
 
   @override
-  String get playerNothingTitle => 'Nothing is playing';
+  String get playerNothingTitle => 'Homtuu taphachaa hin jiru';
 
   @override
   String get playerNothingMessage =>
-      'Play a song from your library, or let Zema listen to find the song playing around you.';
+      'Kuusaa kee keessaa faarfannaa taphachiisi, ykn faarfannaa naannoo keetti taphachaa jiru argachuuf Zema akka dhaggeeffatu godhi.';
 
   @override
-  String get listenHistoryTitle => 'History';
+  String get listenHistoryTitle => 'Seenaa';
 
   @override
-  String get listenHistoryEmptyTitle => 'No songs yet';
+  String get listenHistoryEmptyTitle => 'Ammallee faarfannaan hin jiru';
 
   @override
   String get listenHistoryEmptyMessage =>
-      'Songs Listen identifies show here. They stay on this phone.';
+      'Faarfannaawwan Dhaggeeffachuun adda baase asitti mul\'atu. Bilbila kana irratti hafu.';
 
   @override
-  String get listenHistoryClear => 'Clear all';
+  String get listenHistoryClear => 'Hunda qulqulleessi';
 
   @override
-  String get listenHistoryClearTitle => 'Clear History?';
+  String get listenHistoryClearTitle => 'Seenaan haqamuu?';
 
   @override
   String get listenHistoryClearMessage =>
-      'Every song is removed from History. The songs stay in your library.';
+      'Faarfannaan hundi seenaa keessaa haqama. Faarfannaawwan kuusaa kee keessatti hafu.';
 
   @override
-  String get listenHistoryRemove => 'Remove from History';
+  String get listenHistoryRemove => 'Seenaa keessaa haqi';
 
   @override
   String listenHistoryAt(String date, String time) {
@@ -2787,273 +2828,279 @@ class AppLocalizationsOm extends AppLocalizations {
   }
 
   @override
-  String get listenOpenInApp => 'Open in Zema';
+  String get listenOpenInApp => 'Zema keessatti bani';
 
   @override
-  String get listenAddThisSong => 'Add this song';
+  String get listenAddThisSong => 'Faarfannaa kana dabali';
 
   @override
-  String get detectedChooseTitle => 'Which song is playing?';
+  String get detectedChooseTitle => 'Faarfannaa kamtu taphachaa jira?';
 
   @override
-  String get settingsSectionOtherApps => 'Other apps';
+  String get settingsSectionOtherApps => 'Appiiwwan biroo';
 
   @override
-  String get detectionSettingsTitle => 'Detection & floating lyrics';
+  String get detectionSettingsTitle => 'Adda baasuu fi walaloo bololi\'aa';
 
   @override
-  String get detectionSectionPermissions => 'Permissions';
+  String get detectionSectionPermissions => 'Hayyamoota';
 
   @override
-  String get detectionPermissionNotifications => 'Notification access';
+  String get detectionPermissionNotifications => 'Hayyama beeksisaa';
 
   @override
-  String get detectionPermissionOverlay => 'Display over other apps';
+  String get detectionPermissionOverlay => 'Appiiwwan biroo irratti agarsiisi';
 
   @override
-  String get detectionPermissionMicrophone => 'Microphone';
+  String get detectionPermissionMicrophone => 'Maayikiroofoonii';
 
   @override
-  String get detectionPermissionAllowed => 'Allowed';
+  String get detectionPermissionAllowed => 'Hayyamameera';
 
   @override
-  String get detectionPermissionFix => 'Fix';
+  String get detectionPermissionFix => 'Sirreessi';
 
   @override
-  String get detectionSectionDetection => 'Detection';
+  String get detectionSectionDetection => 'Adda baasuu';
 
   @override
-  String get detectionEnabled => 'Detect songs in other apps';
+  String get detectionEnabled =>
+      'Faarfannaawwan appiiwwan biroo keessaa adda baasi';
 
   @override
-  String get detectionShowAs => 'Show lyrics as';
+  String get detectionShowAs => 'Walaloo akka kanaatti agarsiisi';
 
   @override
-  String get detectionShowBubble => 'A small bubble';
+  String get detectionShowBubble => 'Kubbaa xiqqaa';
 
   @override
-  String get detectionShowBar => 'The lyrics bar';
+  String get detectionShowBar => 'Baar walaloo';
 
   @override
-  String get detectionSectionAppearance => 'Floating lyrics';
+  String get detectionSectionAppearance => 'Walaloo bololi\'aa';
 
   @override
-  String get detectionOpacity => 'Opacity';
+  String get detectionOpacity => 'Iftoomina';
 
   @override
-  String get detectionSectionMatching => 'Matching';
+  String get detectionSectionMatching => 'Walqabsiisuu';
 
   @override
-  String get detectionClearMatches => 'Clear remembered matches';
+  String get detectionClearMatches => 'Walqabsiisota yaadataman qulqulleessi';
 
   @override
-  String get detectionClearMatchesTitle => 'Clear remembered matches?';
+  String get detectionClearMatchesTitle => 'Walqabsiisonni yaadataman haqamu?';
 
   @override
   String get detectionClearMatchesMessage =>
-      'Your answers and timing changes for videos are forgotten, so Zema may ask again.';
+      'Deebii fi jijjiiramni yeroo viidiyoowwaniif goote ni irraanfatamu, kanaafuu Zema irra deebi\'ee gaafachuu danda\'a.';
 
   @override
-  String get detectionSectionIdentification => 'Identification';
+  String get detectionSectionIdentification => 'Adda baasuu';
 
   @override
-  String get detectionClearListenHistory => 'Clear Listen history';
+  String get detectionClearListenHistory =>
+      'Seenaa dhaggeeffannaa qulqulleessi';
 
   @override
-  String get detectionClearListenHistoryTitle => 'Clear Listen history?';
+  String get detectionClearListenHistoryTitle =>
+      'Seenaan dhaggeeffannaa haqamuu?';
 
   @override
   String get detectionClearListenHistoryMessage =>
-      'Songs you identified by listening are removed from the history.';
+      'Faarfannaawwan dhaggeeffachuun adda baaste seenaa keessaa haqamu.';
 
   @override
-  String get detectionClear => 'Clear';
+  String get detectionClear => 'Qulqulleessi';
 
   @override
-  String get detectionCleared => 'Cleared';
+  String get detectionCleared => 'Qulqullaa\'eera';
 
   @override
   String get detectionPrivacy =>
-      'Zema reads only the title and position of what plays in these apps. When identifying by sound, only fingerprints leave your phone, never the recording.';
+      'Zema mata-duree fi iddoo wanta appiiwwan kana keessatti taphatuu qofa dubbisa. Sagaleedhaan yeroo adda baasu, mallattoo qubaa qofatu bilbila kee keessaa baha, waraabbiin gonkumaa hin bahu.';
 
   @override
-  String get detectionPreviewLine => 'The line being sung';
+  String get detectionPreviewLine => 'Sarara faarfatamaa jiru';
 
   @override
-  String get detectionPreviewNext => 'The next line';
+  String get detectionPreviewNext => 'Sarara itti aanu';
 
   @override
-  String get onboardingWelcomeTitle => 'Welcome to Zema';
+  String get onboardingWelcomeTitle => 'Baga gara Zema nagaan dhuftan';
 
   @override
   String get onboardingWelcomeMessage =>
-      'Mezmur and the music on your phone, with lyrics. Choose your language.';
+      'Faarfannaa fi muuziqaa bilbila kee irra jiru, walaloo waliin. Afaan kee filadhu.';
 
   @override
-  String get onboardingHowTitle => 'How it works';
+  String get onboardingHowTitle => 'Akkamitti akka hojjetu';
 
   @override
-  String get onboardingHowMessage => 'Three things Zema does for you.';
+  String get onboardingHowMessage => 'Wantoota sadii Zema siif godhu.';
 
   @override
-  String get onboardingStepPlay => 'Play the songs on your phone';
+  String get onboardingStepPlay =>
+      'Faarfannaawwan bilbila kee irra jiran taphachiisi';
 
   @override
-  String get onboardingStepLyrics => 'Follow the lyrics as they\'re sung';
+  String get onboardingStepLyrics => 'Walaloon yeroo faarfatamu hordofi';
 
   @override
   String get onboardingStepOtherApps =>
-      'Playing a mezmur on YouTube or Telegram? Zema floats its lyrics on top';
+      'YouTube ykn Telegram irratti faarfannaa taphachaa jirtaa? Zema walaloo isaa gubbaatti bololiisa';
 
   @override
   String get onboardingStepListen =>
-      'Hear a song nearby? Tap Listen to find it';
+      'Dhiyoo keetti faarfannaa dhageessee? Argachuuf Dhaggeeffadhu tuqi';
 
   @override
-  String get onboardingPermissionsTitle => 'Allow access';
+  String get onboardingPermissionsTitle => 'Hayyama kenni';
 
   @override
   String get onboardingPermissionsMessage =>
-      'Each one turns on part of Zema. You can change them later in Settings.';
+      'Tokkoon tokkoon isaa kutaa Zema tokko bana. Booda Qindaa\'ina keessatti jijjiiruu dandeessa.';
 
   @override
-  String get onboardingPermissionMusic => 'Music files';
+  String get onboardingPermissionMusic => 'Faayiloota muuziqaa';
 
   @override
   String get onboardingPrivacy =>
-      'Zema reads your audio files only to play them. When you identify a song by sound, only its fingerprint leaves your phone.';
+      'Zema faayiloota sagalee kee kan dubbisu taphachiisuuf qofa. Yeroo sagaleedhaan faarfannaa adda baastu, mallattoo qubaa qofatu bilbila kee keessaa baha.';
 
   @override
-  String get onboardingNext => 'Next';
+  String get onboardingNext => 'Itti aanu';
 
   @override
-  String get onboardingSkip => 'Skip';
+  String get onboardingSkip => 'Irra darbi';
 
   @override
-  String get onboardingContinue => 'Continue';
+  String get onboardingContinue => 'Itti fufi';
 
   @override
-  String get onboardingSkipForNow => 'Skip for now';
+  String get onboardingSkipForNow => 'Ammaaf irra darbi';
 
   @override
-  String get detectionShowOnTap => 'Only when I tap';
+  String get detectionShowOnTap => 'Yeroon tuqu qofa';
 
   @override
-  String get homeNowDetected => 'Now detected';
+  String get homeNowDetected => 'Amma argame';
 
   @override
-  String get homeShowFloating => 'Show floating lyrics';
+  String get homeShowFloating => 'Walaloo bololi\'aa agarsiisi';
 
   @override
-  String get homeOpenLyrics => 'Open lyrics';
+  String get homeOpenLyrics => 'Walaloo bani';
 
   @override
   String homeFloatingLater(String app) {
-    return 'The lyrics will float over $app when you go back to it';
+    return 'Yeroo gara $app deebitu walaloon isaa irratti bololi\'a';
   }
 
   @override
   String homeDetectedAsk(String title) {
-    return 'Is this $title?';
+    return 'Kun ${title}dhaa?';
   }
 
   @override
-  String get homeDetectedYes => 'Yes';
+  String get homeDetectedYes => 'Eeyyee';
 
   @override
-  String get homeDetectedChoose => 'Choose another';
+  String get homeDetectedChoose => 'Kan biraa filadhu';
 
   @override
   String detectedLyricsFrom(String app) {
-    return 'Following $app';
+    return '$app hordofaa jira';
   }
 
   @override
   String detectedLyricsStopped(String app) {
-    return '$app stopped playing';
+    return '$app taphachuu dhaabeera';
   }
 
   @override
-  String get detectionPermissionBattery => 'Run in the background';
+  String get detectionPermissionBattery => 'Duubaatti hojjedhu';
 
   @override
-  String get detectionSectionBackground => 'Keep detection running';
+  String get detectionSectionBackground => 'Adda baasuun akka hojjetu godhi';
 
   @override
-  String get detectionBatterySteps => 'Battery saver steps';
+  String get detectionBatterySteps => 'Tarkaanfiiwwan qusataa baatirii';
 
   @override
-  String get detectionBatteryTitle => 'Keep Zema running';
+  String get detectionBatteryTitle => 'Zema akka hojjetu godhi';
 
   @override
   String get detectionBatteryIntro =>
-      'Some phones stop apps in the background to save battery, and then Zema misses songs in other apps. On your phone:';
+      'Bilbiloonni tokko tokko baatirii qusachuuf appiiwwan duubaa dhaabu, sana booda Zema faarfannaawwan appiiwwan biroo keessaa dhaba. Bilbila kee irratti:';
 
   @override
-  String get detectionBatteryOpen => 'Open settings';
+  String get detectionBatteryOpen => 'Qindaa\'ina bani';
 
   @override
   String get detectionBatteryXiaomi =>
-      'Turn on Autostart for Zema, then in Battery saver choose No restrictions.';
+      'Zemaaf Autostart bani, sana booda Battery saver keessatti No restrictions filadhu.';
 
   @override
   String get detectionBatterySamsung =>
-      'In Battery, open Background usage limits and add Zema to Never sleeping apps.';
+      'Battery keessatti Background usage limits banii Zema gara Never sleeping apps dabali.';
 
   @override
   String get detectionBatteryHuawei =>
-      'In App launch, turn off Manage automatically for Zema and allow all three options.';
+      'App launch keessatti Zemaaf Manage automatically cufii filannoowwan sadanuu hayyami.';
 
   @override
   String get detectionBatteryOppo =>
-      'Allow Zema to auto-launch, and in Battery allow background activity.';
+      'Zema ofumaan akka jalqabu hayyami, Battery keessattis sochii duubaa hayyami.';
 
   @override
   String get detectionBatteryVivo =>
-      'Turn on Autostart for Zema and allow high background power use.';
+      'Zemaaf Autostart banii itti fayyadama humna duubaa ol\'aanaa hayyami.';
 
   @override
   String get detectionBatteryOneplus =>
-      'Allow Zema to auto-launch, and in Battery optimization choose Don\'t optimize.';
+      'Zema ofumaan akka jalqabu hayyami, Battery optimization keessattis Don\'t optimize filadhu.';
 
   @override
   String get detectionBatteryTranssion =>
-      'In Phone Master, turn on Auto-start for Zema, and lock Zema in the recent apps.';
+      'Phone Master keessatti Zemaaf Auto-start bani, appiiwwan dhiyoo keessattis Zema cufi (lock).';
 
   @override
   String get detectionBatteryOther =>
-      'Set Zema\'s battery use to Unrestricted, and allow it to start in the background.';
+      'Itti fayyadama baatirii Zema gara Unrestricted godhi, duubaattis akka jalqabu hayyami.';
 
   @override
-  String get listenSavedTitle => 'You\'re offline';
+  String get listenSavedTitle => 'Intarneetii hin qabdu';
 
   @override
   String get listenSavedMessage =>
-      'Zema kept what it heard and will look it up when you\'re back online. The song will appear in History.';
+      'Zema waan dhaga\'e olkaa\'eera, yeroo intarneetii argattu ni barbaada. Faarfannichi Seenaa keessatti mul\'ata.';
 
   @override
   String listenFoundLater(String title) {
-    return 'Found while you were offline: $title';
+    return 'Yeroo intarneetii hin qabne argameera: $title';
   }
 
   @override
-  String get shareFingerprintsTitle => 'Help others identify songs?';
+  String get shareFingerprintsTitle =>
+      'Namoonni biroon faarfannaawwan akka adda baasan gargaaruu?';
 
   @override
   String get shareFingerprintsMessage =>
-      'Zema can send small fingerprints of the songs in your library to the catalog, so other people\'s copies of the same songs find their lyrics, even when they are badly named. Only fingerprints leave your phone, never the audio. You can change this in Settings.';
+      'Zema mallattoo qubaa xiqqaa faarfannaawwan kuusaa kee keessaa gara galmeetti erguu danda\'a, kanaafuu faarfannaawwan walfakkaatan namoota biroo maqaan isaanii sirriitti yoo hin barreeffamneyyuu walaloo isaanii argatu. Mallattoo qubaa qofatu bilbila kee keessaa baha, sagaleen gonkumaa hin bahu. Qindaa\'ina keessatti kana jijjiiruu dandeessa.';
 
   @override
-  String get shareFingerprintsYes => 'Share';
+  String get shareFingerprintsYes => 'Qoodi';
 
   @override
-  String get shareFingerprintsNo => 'Not now';
+  String get shareFingerprintsNo => 'Amma miti';
 
   @override
-  String get detectionShareFingerprints => 'Share fingerprints of my songs';
+  String get detectionShareFingerprints =>
+      'Mallattoo qubaa faarfannaawwan koo qoodi';
 
   @override
-  String get reviewQueueFingerprints => 'Fingerprints from libraries';
+  String get reviewQueueFingerprints => 'Mallattoo qubaa kuusaawwan irraa';
 
   @override
   String reviewFingerprintDetail(
@@ -3064,35 +3111,36 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       phones,
       locale: localeName,
-      other: '$phones phones',
-      one: '1 phone',
+      other: 'Bilbiloota $phones',
+      one: 'Bilbila 1',
     );
-    return '$_temp0 · file $fileLength, recording $recordingLength';
+    return '$_temp0 · faayila $fileLength, waraabbii $recordingLength';
   }
 
   @override
-  String get reviewFingerprintPublish => 'Publish fingerprint';
+  String get reviewFingerprintPublish => 'Mallattoo qubaa maxxansi';
 
   @override
-  String get reviewFingerprintDrop => 'Drop fingerprint';
+  String get reviewFingerprintDrop => 'Mallattoo qubaa gati';
 
   @override
   String get reviewFingerprintFailed =>
-      'Couldn\'t save that. Check your connection and try again.';
+      'Sana olkaa\'uun hin danda\'amne. Quunnamtii kee mirkaneessii irra deebi\'ii yaali.';
 
   @override
-  String get detectionOfflineIndex => 'Songs to identify offline';
+  String get detectionOfflineIndex =>
+      'Faarfannaawwan intarneetii malee adda bahan';
 
   @override
   String get detectionOfflineIndexNote =>
-      'Fingerprints of catalog songs kept on this phone, so Listen finds them without the internet. Your library\'s songs come first, then the most identified. Updated on Wi-Fi.';
+      'Mallattoo qubaa faarfannaawwan galmee Dhaggeeffachuun intarneetii malee akka argatuuf bilbila kana irratti olkaa\'aman. Faarfannaawwan kuusaa kee dursa dhufu, sana booda warri baay\'ee adda bahan. Wi-Fi\'n haaromfama.';
 
   @override
-  String get detectionOfflineLibraryOnly => 'My library\'s songs only';
+  String get detectionOfflineLibraryOnly => 'Faarfannaawwan kuusaa koo qofa';
 
   @override
   String detectionOfflineMegabytes(int megabytes) {
-    return 'Up to $megabytes MB';
+    return 'Hanga MB $megabytes';
   }
 
   @override
@@ -3100,10 +3148,61 @@ class AppLocalizationsOm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       songs,
       locale: localeName,
-      other: '$songs songs · $size',
-      one: '1 song · $size',
-      zero: 'None yet',
+      other: 'Faarfannaawwan $songs · $size',
+      one: 'Faarfannaa 1 · $size',
+      zero: 'Ammallee homtuu hin jiru',
     );
     return '$_temp0';
   }
+
+  @override
+  String get editorHint =>
+      'Walaloo asitti barreessi ykn maxxansi.\n\nGidduu kutaalee sarara duwwaa dhiisi.';
+
+  @override
+  String get editorSyncLine => 'Sarara kana walsimsiisi';
+
+  @override
+  String get editorSyncBack => 'Gara sarara duraatti';
+
+  @override
+  String get editorSyncStart =>
+      'Faarfannaa taphachiisii yeroo sararri tokkoon tokkoon jalqabu xiyya gadii tuqi.';
+
+  @override
+  String get editorSyncDone =>
+      'Sararri hundi walsimeera. Sirreessuuf yeroo tuqi.';
+
+  @override
+  String get editorPlayLine => 'Sarara kana irraa taphachiisi';
+
+  @override
+  String get playerSyncInvite =>
+      'Walaloon kun muuziqaa wajjin akka deemuuf walsimsiisi.';
+
+  @override
+  String get playerSyncAction => 'Walaloo walsimsiisi';
+
+  @override
+  String get editorSavedDraft =>
+      'Akka wixineetti olkaa\'ameera. Yeroo barbaadde bakka dhaabde irraa itti fufi.';
+
+  @override
+  String get draftResumeTitle => 'Wixinee kee itti fufta?';
+
+  @override
+  String get draftResumeBody =>
+      'Faarfannaa kana irratti duraan jalqabdeetta. Bakka dhaabde irraa itti fufi, ykn wixinee sana haqiitii haaraa jalqabi.';
+
+  @override
+  String get draftResumeContinue => 'Itti fufi';
+
+  @override
+  String get draftResumeStartOver => 'Haaraa jalqabi';
+
+  @override
+  String get editorLeaveTitle => 'Wixinee kana olkaa\'ta?';
+
+  @override
+  String get editorLeaveKeep => 'Wixinee olkaa\'i';
 }

@@ -576,6 +576,12 @@ abstract class AppLocalizations {
   /// **'Song position'**
   String get playerSeek;
 
+  /// Now Playing, for a song without lyrics: a large invitation over the Add lyrics button. Keep the line break.
+  ///
+  /// In en, this message translates to:
+  /// **'No lyrics here yet.\nBe the first to add them.'**
+  String get playerNoLyricsInvite;
+
   /// Shown on Now Playing when the song has no linked lyrics.
   ///
   /// In en, this message translates to:
@@ -660,13 +666,13 @@ abstract class AppLocalizations {
   /// **'Dark'**
   String get themeModeDark;
 
-  /// Name of the default color palette (gold on near-black, or on parchment in light mode).
+  /// Name of the default color palette (blue on deep navy, or on pale grey in light mode).
   ///
   /// In en, this message translates to:
-  /// **'Night Vigil'**
-  String get paletteNightVigil;
+  /// **'Navy'**
+  String get paletteNavy;
 
-  /// Short name of the "Night Vigil · Wine" palette (gold on deep wine).
+  /// Name of the Wine palette (rose on deep wine).
   ///
   /// In en, this message translates to:
   /// **'Wine'**
@@ -5253,6 +5259,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{songs, plural, =0{None yet} =1{1 song · {size}} other{{songs} songs · {size}}}'**
   String detectionOfflineCoverage(int songs, String size);
+
+  /// The lyrics editor's empty text box: one box for the whole song.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or paste the lyrics here.\n\nLeave an empty line between verses.'**
+  String get editorHint;
+
+  /// The down-arrow button: gives the highlighted line the time now and moves on.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync this line'**
+  String get editorSyncLine;
+
+  /// The up-arrow button: takes the last line's time off.
+  ///
+  /// In en, this message translates to:
+  /// **'Back one line'**
+  String get editorSyncBack;
+
+  /// No description provided for @editorSyncStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the song and tap the down arrow when each line starts.'**
+  String get editorSyncStart;
+
+  /// No description provided for @editorSyncDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Every line is synced. Tap a time to fine-tune it.'**
+  String get editorSyncDone;
+
+  /// No description provided for @editorPlayLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Play from this line'**
+  String get editorPlayLine;
+
+  /// Now Playing's card over lyrics that aren't synced yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync these lyrics to enjoy them in time with the music.'**
+  String get playerSyncInvite;
+
+  /// No description provided for @playerSyncAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync lyrics'**
+  String get playerSyncAction;
+
+  /// Asked when leaving the lyrics editor after changes: the work is kept unless the draft is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your work is saved on this phone. Pick up where you left off any time.'**
+  String get editorSavedDraft;
+
+  /// No description provided for @draftResumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue your draft?'**
+  String get draftResumeTitle;
+
+  /// No description provided for @draftResumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You already started on this song. Continue where you left off, or start over and delete that draft.'**
+  String get draftResumeBody;
+
+  /// No description provided for @draftResumeContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get draftResumeContinue;
+
+  /// No description provided for @draftResumeStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get draftResumeStartOver;
+
+  /// No description provided for @editorLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this draft?'**
+  String get editorLeaveTitle;
+
+  /// No description provided for @editorLeaveKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep draft'**
+  String get editorLeaveKeep;
 }
 
 class _AppLocalizationsDelegate

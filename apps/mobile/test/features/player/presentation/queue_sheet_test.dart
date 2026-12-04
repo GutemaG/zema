@@ -36,7 +36,9 @@ Future<ZemaAudioHandler> _openQueue(
   );
   await handler.playTracks(_tracks(count), start: start, shuffle: shuffle);
   await tester.pumpAndSettle();
-  await tester.tap(find.byTooltip(_l10n.queueTitle));
+  await tester.tap(find.byIcon(Icons.more_horiz));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(_l10n.queueTitle));
   await tester.pumpAndSettle();
   return handler;
 }

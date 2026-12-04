@@ -266,6 +266,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerSeek => 'Song position';
 
   @override
+  String get playerNoLyricsInvite =>
+      'No lyrics here yet.\nBe the first to add them.';
+
+  @override
   String get playerNoLyrics => 'No lyrics for this song';
 
   @override
@@ -314,7 +318,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeModeDark => 'Dark';
 
   @override
-  String get paletteNightVigil => 'Night Vigil';
+  String get paletteNavy => 'Navy';
 
   @override
   String get paletteWine => 'Wine';
@@ -3106,4 +3110,55 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get editorHint =>
+      'Type or paste the lyrics here.\n\nLeave an empty line between verses.';
+
+  @override
+  String get editorSyncLine => 'Sync this line';
+
+  @override
+  String get editorSyncBack => 'Back one line';
+
+  @override
+  String get editorSyncStart =>
+      'Play the song and tap the down arrow when each line starts.';
+
+  @override
+  String get editorSyncDone =>
+      'Every line is synced. Tap a time to fine-tune it.';
+
+  @override
+  String get editorPlayLine => 'Play from this line';
+
+  @override
+  String get playerSyncInvite =>
+      'Sync these lyrics to enjoy them in time with the music.';
+
+  @override
+  String get playerSyncAction => 'Sync lyrics';
+
+  @override
+  String get editorSavedDraft =>
+      'Your work is saved on this phone. Pick up where you left off any time.';
+
+  @override
+  String get draftResumeTitle => 'Continue your draft?';
+
+  @override
+  String get draftResumeBody =>
+      'You already started on this song. Continue where you left off, or start over and delete that draft.';
+
+  @override
+  String get draftResumeContinue => 'Continue';
+
+  @override
+  String get draftResumeStartOver => 'Start over';
+
+  @override
+  String get editorLeaveTitle => 'Keep this draft?';
+
+  @override
+  String get editorLeaveKeep => 'Keep draft';
 }

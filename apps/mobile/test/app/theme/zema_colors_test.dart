@@ -5,21 +5,21 @@ import 'package:zema/app/theme/zema_palette.dart';
 
 // Expected values copied from the token table in docs/design-system.md, kept
 // separate from lib/ so a typo in either place fails the test.
-const _nightVigil = {
-  'bg': 0xFF110D0B,
-  'surface': 0xFF1C1613,
-  'line': 0xFF2F2622,
-  'text': 0xFFF2E8D7,
-  'muted': 0xFFA39586,
-  'faint': 0xFF7D7065,
-  'primary': 0xFFE3AE4A,
-  'onPrimary': 0xFF110D0B,
-  'primaryText': 0xFFFFF4E0,
-  'accent': 0xFFE3AE4A,
-  'accentText': 0xFFE3AE4A,
-  'soft': 0xFF3A2B17,
-  'tile': 0xFF2A1E19,
-  'tileFg': 0xFFE3AE4A,
+const _navy = {
+  'bg': 0xFF131B2A,
+  'surface': 0xFF1C2638,
+  'line': 0xFF2C3850,
+  'text': 0xFFF4F6FA,
+  'muted': 0xFF9BA7BA,
+  'faint': 0xFF66728A,
+  'primary': 0xFF6EA8FF,
+  'onPrimary': 0xFF0E1522,
+  'primaryText': 0xFFFFFFFF,
+  'accent': 0xFF6EA8FF,
+  'accentText': 0xFF8DBBFF,
+  'soft': 0xFF1F3354,
+  'tile': 0xFF243049,
+  'tileFg': 0xFF9BB8E8,
   'shadow': 0x80000000,
 };
 
@@ -30,33 +30,33 @@ const _wine = {
   'text': 0xFFF4E7DD,
   'muted': 0xFFB3989A,
   'faint': 0xFF876C6F,
-  'primary': 0xFFD9A441,
+  'primary': 0xFFE07A9A,
   'onPrimary': 0xFF15090D,
-  'primaryText': 0xFFFFF1E2,
-  'accent': 0xFFD9A441,
-  'accentText': 0xFFE2B45B,
-  'soft': 0xFF3B2418,
+  'primaryText': 0xFFFFF1F4,
+  'accent': 0xFFE07A9A,
+  'accentText': 0xFFE891AC,
+  'soft': 0xFF3B1826,
   'tile': 0xFF2C141C,
-  'tileFg': 0xFFD9A441,
+  'tileFg': 0xFFE07A9A,
   'shadow': 0x80000000,
 };
 
 // Light versions: draft table in docs/design-system.md (2026-10-24).
-const _nightVigilLight = {
-  'bg': 0xFFFAF6EE,
-  'surface': 0xFFFFFDF8,
-  'line': 0xFFE6DCCB,
-  'text': 0xFF1F1712,
-  'muted': 0xFF6B5D50,
-  'faint': 0xFF958676,
-  'primary': 0xFFE3AE4A,
-  'onPrimary': 0xFF1F1712,
-  'primaryText': 0xFF120C08,
-  'accent': 0xFFA87420,
-  'accentText': 0xFF87570A,
-  'soft': 0xFFF5E6C8,
-  'tile': 0xFFF0E5D3,
-  'tileFg': 0xFF87570A,
+const _navyLight = {
+  'bg': 0xFFF4F6FA,
+  'surface': 0xFFFFFFFF,
+  'line': 0xFFDCE2EC,
+  'text': 0xFF131B2A,
+  'muted': 0xFF56627A,
+  'faint': 0xFF7F8A9E,
+  'primary': 0xFF2B5FC7,
+  'onPrimary': 0xFFFFFFFF,
+  'primaryText': 0xFF0B1220,
+  'accent': 0xFF2B5FC7,
+  'accentText': 0xFF1F4FAF,
+  'soft': 0xFFE2EBFB,
+  'tile': 0xFFE6EBF3,
+  'tileFg': 0xFF1F4FAF,
   'shadow': 0x1F000000,
 };
 
@@ -67,14 +67,14 @@ const _wineLight = {
   'text': 0xFF24141A,
   'muted': 0xFF735C60,
   'faint': 0xFF9C8689,
-  'primary': 0xFFD9A441,
-  'onPrimary': 0xFF24141A,
+  'primary': 0xFFC2456B,
+  'onPrimary': 0xFFFFFFFF,
   'primaryText': 0xFF170A0F,
-  'accent': 0xFFA06C24,
-  'accentText': 0xFF85540C,
-  'soft': 0xFFF5E3CF,
+  'accent': 0xFFA8325A,
+  'accentText': 0xFF8E2449,
+  'soft': 0xFFF7DDE5,
   'tile': 0xFFF2E1E1,
-  'tileFg': 0xFF85540C,
+  'tileFg': 0xFF8E2449,
   'shadow': 0x1F000000,
 };
 
@@ -107,20 +107,20 @@ Map<String, int> _tokens(ZemaColors c) => {
 void main() {
   group('ZemaColors', () {
     test('has all 15 design-system tokens', () {
-      expect(_tokens(ZemaColors.nightVigil).keys, unorderedEquals(_wine.keys));
-      expect(_tokens(ZemaColors.nightVigil), hasLength(15));
+      expect(_tokens(ZemaColors.navy).keys, unorderedEquals(_wine.keys));
+      expect(_tokens(ZemaColors.navy), hasLength(15));
     });
 
-    test('Night Vigil matches the design system', () {
-      expect(_tokens(ZemaColors.nightVigil), _nightVigil);
+    test('Navy matches the design system', () {
+      expect(_tokens(ZemaColors.navy), _navy);
     });
 
     test('Wine matches the design system', () {
       expect(_tokens(ZemaColors.wine), _wine);
     });
 
-    test('Night Vigil light matches the design system', () {
-      expect(_tokens(ZemaColors.nightVigilLight), _nightVigilLight);
+    test('Navy light matches the design system', () {
+      expect(_tokens(ZemaColors.navyLight), _navyLight);
     });
 
     test('Wine light matches the design system', () {
@@ -128,9 +128,9 @@ void main() {
     });
 
     const all = {
-      'nightVigil': ZemaColors.nightVigil,
+      'navy': ZemaColors.navy,
       'wine': ZemaColors.wine,
-      'nightVigilLight': ZemaColors.nightVigilLight,
+      'navyLight': ZemaColors.navyLight,
       'wineLight': ZemaColors.wineLight,
     };
     for (final MapEntry(key: name, value: c) in all.entries) {
@@ -157,16 +157,16 @@ void main() {
     }
 
     test('lerp returns the end palettes at t = 0 and t = 1', () {
-      const a = ZemaColors.nightVigil;
+      const a = ZemaColors.navy;
       const b = ZemaColors.wine;
-      expect(_tokens(a.lerp(b, 0)), _nightVigil);
+      expect(_tokens(a.lerp(b, 0)), _navy);
       expect(_tokens(a.lerp(b, 1)), _wine);
     });
 
     test('lerp interpolates every token when halfway', () {
-      final mid = _tokens(ZemaColors.nightVigil.lerp(ZemaColors.wine, 0.5));
-      for (final token in _nightVigil.keys) {
-        final from = Color(_nightVigil[token]!);
+      final mid = _tokens(ZemaColors.navy.lerp(ZemaColors.wine, 0.5));
+      for (final token in _navy.keys) {
+        final from = Color(_navy[token]!);
         final to = Color(_wine[token]!);
         expect(
           mid[token],
@@ -181,25 +181,25 @@ void main() {
     });
 
     test('copyWith replaces only the given token', () {
-      final copy = ZemaColors.nightVigil.copyWith(primary: Colors.red);
+      final copy = ZemaColors.navy.copyWith(primary: Colors.red);
       expect(copy.primary, Colors.red);
       expect(
         _tokens(copy)..remove('primary'),
-        Map.of(_nightVigil)..remove('primary'),
+        Map.of(_navy)..remove('primary'),
       );
     });
   });
 
   group('ZemaPalette', () {
-    test('falls back to Night Vigil when nothing is saved', () {
-      expect(ZemaPalette.fallback, ZemaPalette.nightVigil);
-      expect(ZemaPalette.fallback.dark, same(ZemaColors.nightVigil));
+    test('falls back to Navy when nothing is saved', () {
+      expect(ZemaPalette.fallback, ZemaPalette.navy);
+      expect(ZemaPalette.fallback.dark, same(ZemaColors.navy));
     });
 
     test('maps each palette to its dark and light colors', () {
-      expect(ZemaPalette.nightVigil.dark, same(ZemaColors.nightVigil));
+      expect(ZemaPalette.navy.dark, same(ZemaColors.navy));
       expect(ZemaPalette.wine.dark, same(ZemaColors.wine));
-      expect(ZemaPalette.nightVigil.light, same(ZemaColors.nightVigilLight));
+      expect(ZemaPalette.navy.light, same(ZemaColors.navyLight));
       expect(ZemaPalette.wine.light, same(ZemaColors.wineLight));
       expect(
         ZemaPalette.wine.colorsFor(Brightness.light),

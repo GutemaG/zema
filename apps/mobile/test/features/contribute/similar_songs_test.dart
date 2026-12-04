@@ -6,6 +6,7 @@ import 'package:zema/app/database/zema_database.dart';
 import 'package:zema/app/routes.dart';
 import 'package:zema/features/account/application/sign_in.dart';
 import 'package:zema/features/contribute/application/drafts.dart';
+import 'package:zema/features/contribute/presentation/lyrics_editor_screen.dart';
 import 'package:zema/features/contribute/presentation/lyrics_step.dart';
 import 'package:zema/features/contribute/presentation/recording_step.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
@@ -15,6 +16,7 @@ import '../../helpers/fake_auth.dart';
 import '../../helpers/fake_catalog.dart';
 import '../../helpers/fake_library.dart';
 import '../../helpers/memory_lyrics.dart';
+import '../../helpers/fake_contribute.dart';
 import '../../helpers/pump_app.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
@@ -75,7 +77,10 @@ void main() {
     if (catalog.failure == null) {
       await db.catalogDao.replaceAll(await catalog.index());
     }
-    final id = await db.draftsDao.create(draft, now: DateTime.utc(2026, 11, 2));
+    final id = await db.draftsDao.create(
+      stepFlow(draft),
+      now: DateTime.utc(2026, 11, 2),
+    );
     addTearDown(() async {
       await tester.pumpWidget(const SizedBox());
       await tester.pump(draftSaveDelay * 2);
@@ -152,21 +157,18 @@ void main() {
     expect(draft.step, DraftStep.recording);
   });
 
-  testWidgets('Suggest a correction fills S19 with the catalog song', (
+  testWidgets('Suggest a correction opens the catalog song in the editor', (
     tester,
   ) async {
     await open(tester);
     await typeTitle(tester, 'Selam Lezih');
     await tap(tester, find.text(_l10n.contributeSimilarCorrect));
 
-    expect(find.byType(LyricsStep), findsOneWidget);
-    expect(find.text(_l10n.contributeCorrectionNote), findsOneWidget);
-    expect(warning(), findsNothing);
+    expect(find.byType(LyricsEditorScreen), findsOneWidget);
     expect(
-      tester.widget<TextField>(titleField()).controller!.text,
-      'Selam Lezih Bet',
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      lyricsTextOf(selam),
     );
-    expect(find.text('Selam lezih bet\nSelam lekulu'), findsOneWidget);
     final draft = await saved(tester);
     expect(draft.kind, ContributionKind.editLyrics);
     expect(draft.songId, selam.id);
@@ -175,13 +177,6 @@ void main() {
     final contribution = draft.toContribution();
     expect(contribution.kind.wire, 'edit_lyrics');
     expect(contribution.baseVersion, 5);
-
-    // A correction has no recording: Next goes to review.
-    await tap(
-      tester,
-      find.widgetWithText(FilledButton, _l10n.contributeNextReview),
-    );
-    expect((await saved(tester)).step, DraftStep.review);
   });
 
   testWidgets('Not the same song hides it, and it stays hidden', (

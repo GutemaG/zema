@@ -187,10 +187,10 @@ void main() {
       expect(find.byTooltip(_l10n.playerPlay), findsOneWidget);
     });
 
-    testWidgets('favorite updates the menu, the Favorites tab and S08', (
+    testWidgets('favorite updates the menu and the Favorites tab', (
       tester,
     ) async {
-      final app = await _pump(tester);
+      await _pump(tester);
 
       await _choose(tester, 'Kidus', _l10n.songFavorite);
       expect(find.text(_l10n.songFavorited('Kidus')), findsOneWidget);
@@ -208,18 +208,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(_rowTitles(tester), ['Kidus']);
 
-      // Now Playing's heart shows it, and unfavoriting there updates the tab.
-      await tester.tap(find.text('Kidus'));
-      await tester.pumpAndSettle();
-      await _openPlayer(tester, 'Kidus');
-      expect(find.byType(NowPlayingScreen), findsOneWidget);
-      await tester.tap(find.byTooltip(_l10n.songUnfavorite));
-      await tester.pumpAndSettle();
-      expect(find.byTooltip(_l10n.songFavorite), findsOneWidget);
-      await tester.tap(find.byTooltip(_l10n.playerClose));
-      await tester.pumpAndSettle();
+      // Unfavoriting from the tab updates it.
+      await _choose(tester, 'Kidus', _l10n.songUnfavorite);
       expect(find.text(_l10n.favoritesEmptyTitle), findsOneWidget);
-      expect(app.queue(), ['Kidus']);
     });
 
     testWidgets('Hide removes the song everywhere; Undo brings it back', (

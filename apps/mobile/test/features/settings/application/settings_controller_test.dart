@@ -178,7 +178,7 @@ void main() {
       );
       final controller = container.read(settingsProvider.notifier);
 
-      await controller.setPalette(ZemaPalette.nightVigil);
+      await controller.setPalette(ZemaPalette.navy);
       await controller.setThemeMode(ThemeMode.system);
       await controller.setLanguage('am');
 

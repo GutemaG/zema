@@ -1,0 +1,1203 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:zema_core/zema_core.dart';
+
+import '../../../app/routes.dart';
+import '../../../app/theme/zema_colors.dart';
+import '../../../app/theme/zema_spacing.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../../../app/database/database_provider.dart';
+import '../../account/application/account_providers.dart';
+import '../../account/presentation/widgets/sign_in_prompt.dart';
+import '../../player/application/player_providers.dart';
+import '../application/contribution_starts.dart';
+import '../application/drafts.dart';
+import '../application/my_contributions.dart';
+import '../application/own_copies.dart';
+import '../application/recording.dart';
+import '../data/sync_player.dart';
+import 'recording_step.dart';
+import 'review_step.dart';
+import 'sync_step.dart';
+
+/// Whether [draft] opens in the [LyricsEditorScreen]. Drafts for a YouTube
+/// video or a Telegram audio, and new recordings of a catalog song other
+/// than a song on this phone, keep the step-by-step flow.
+bool opensInEditor(ContributionDraft draft) => switch (draft) {
+  ContributionDraft(
+    kind: ContributionKind.recording,
+    recording: Recording(source: RecordingSource.localFile),
+    trackId: _?,
+  ) =>
+    true,
+  ContributionDraft(kind: ContributionKind.recording) => false,
+  ContributionDraft(
+    recording: Recording(
+      source: RecordingSource.youtube || RecordingSource.telegram,
+    ),
+  ) =>
+    false,
+  ContributionDraft(recording: null, step: DraftStep.recording) => false,
+  _ => true,
+};
+
+/// [song]'s lyrics as one text: its parts in the order they are sung, an
+/// empty line between them.
+String lyricsTextOf(Song song) {
+  final byId = {for (final s in song.sections) s.id: s};
+  final order = song.playOrder.isEmpty
+      ? [for (final s in song.sections) s.id]
+      : song.playOrder;
+  return [
+    for (final id in order)
+      if (byId[id] case final section?)
+        [for (final line in section.lines) line.text].join('\n'),
+  ].join('\n\n');
+}
+
+/// [song] with the lyrics in [text] (see [splitPastedLyrics]: a part sung
+/// again becomes the chorus). Lines that stay keep their Latin letters.
+Song songWithText(Song song, String text) {
+  final latin = {
+    for (final section in song.sections)
+      for (final line in section.lines) line.text: ?line.transliteration,
+  };
+  final pasted = splitPastedLyrics(text);
+  return Song(
+    id: song.id,
+    title: song.title,
+    transliteration: song.transliteration,
+    artist: song.artist,
+    album: song.album,
+    sections: [
+      for (final s in pasted.sections)
+        LyricSection(
+          id: s.id,
+          kind: s.kind,
+          lines: [
+            for (final line in s.lines)
+              LyricLine(line.text, transliteration: latin[line.text]),
+          ],
+        ),
+    ],
+    playOrder: pasted.playOrder,
+  );
+}
+
+/// Adding or fixing a song's lyrics in one place: the Lyrics tab is one
+/// text box for the whole song, the Sync tab plays the song and times each
+/// line, and Send sends it for review. Everything is saved on the phone as
+/// it changes, and a new song's lyrics show in the player at once.
+class LyricsEditorScreen extends ConsumerStatefulWidget {
+  const LyricsEditorScreen({
+    super.key,
+    required this.id,
+    required this.draft,
+    this.sync = false,
+  });
+
+  final int id;
+  final ContributionDraft draft;
+
+  /// Opens on the Sync tab.
+  final bool sync;
+
+  @override
+  ConsumerState<LyricsEditorScreen> createState() => _LyricsEditorState();
+}
+
+class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
+  late final _text = TextEditingController(
+    text: lyricsTextOf(widget.draft.song),
+  );
+  late var _syncing =
+      !_writes ||
+      (_tabs &&
+          (widget.sync || widget.draft.step == DraftStep.sync) &&
+          widget.draft.recording != null &&
+          sungLineCount(widget.draft.song) > 0);
+  var _sending = false;
+  var _savedLocally = false;
+
+  /// Whether the user changed anything since the editor opened.
+  var _changed = false;
+
+  /// Whether the lyrics can be written: a new song or a correction. Timing
+  /// a catalog song's recording only syncs.
+  bool get _writes => switch (widget.draft.kind) {
+    ContributionKind.newSong || ContributionKind.editLyrics => true,
+    _ => false,
+  };
+
+  /// Whether there are Lyrics and Sync tabs: a new song's. A correction
+  /// only writes (it is sent without timings).
+  bool get _tabs => widget.draft.kind == ContributionKind.newSong;
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  /// Whether the draft holds any work: lyrics written for a new song, a
+  /// correction that differs from the catalog's song, or a line timed.
+  bool _hasWork(ContributionDraft draft) {
+    if (draft.starts.any((s) => s != null)) return true;
+    return switch (draft.kind) {
+      ContributionKind.newSong => sungLineCount(draft.song) > 0,
+      ContributionKind.editLyrics => switch (ref
+          .read(correctionBaseProvider(draft.songId ?? ''))
+          .value
+          ?.song) {
+        final base? =>
+          lyricsTextOf(base) != lyricsTextOf(draft.song) ||
+              base.title != draft.song.title ||
+              base.artist != draft.song.artist,
+        null => _changed,
+      },
+      _ => false,
+    };
+  }
+
+  /// Leaves the editor. A draft without work is deleted; after changes,
+  /// the user keeps the draft or deletes it.
+  Future<void> _leave() async {
+    final editor = ref.read(draftEditorProvider(widget.id).notifier);
+    await editor.flush();
+    if (!mounted) return;
+    final database = ref.read(databaseProvider);
+    final draft = ref.read(draftEditorProvider(widget.id)).value;
+    if (draft == null || !_hasWork(draft)) {
+      _close();
+      await deleteDraftIn(database, widget.id);
+      return;
+    }
+    if (_changed) {
+      final l10n = AppLocalizations.of(context);
+      final keep = await showDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(l10n.editorLeaveTitle),
+          content: Text(l10n.editorSavedDraft),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: Text(l10n.contributeDraftDelete),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(l10n.editorLeaveKeep),
+            ),
+          ],
+        ),
+      );
+      if (keep == null || !mounted) return;
+      _close();
+      if (!keep) await deleteDraftIn(database, widget.id);
+      return;
+    }
+    _close();
+  }
+
+  void _edit(ContributionDraft Function(ContributionDraft draft) change) {
+    final editor = ref.read(draftEditorProvider(widget.id).notifier);
+    editor.edit(change);
+    final draft = ref.read(draftEditorProvider(widget.id)).value;
+    // A new song's lyrics show in the player as soon as they are valid;
+    // the draft's saves keep them up to date from then on.
+    if (!_savedLocally &&
+        draft != null &&
+        draft.kind == ContributionKind.newSong &&
+        draft.trackId != null &&
+        draft.lyricsErrors.isEmpty) {
+      _savedLocally = true;
+      unawaited(
+        saveDraftLocally(ref, widget.id, draft).catchError((Object _) {
+          _savedLocally = false;
+        }),
+      );
+    }
+  }
+
+  void _textChanged(String text) {
+    _changed = true;
+    _edit((d) => d.copyWith(song: songWithText(d.song, text)));
+  }
+
+  Future<void> _showTab({required bool sync}) async {
+    if (sync == _syncing) return;
+    final l10n = AppLocalizations.of(context);
+    final draft = widget.draft;
+    if (sync && sungLineCount(draft.song) == 0) {
+      _tell(l10n.contributeLyricsFirst);
+      return;
+    }
+    if (sync && draft.recording == null) {
+      // The song the lyrics are for, or when there is none, one to choose.
+      final track =
+          switch (draft.trackId) {
+            final id? =>
+              (await ref.read(databaseProvider).libraryDao.tracksByIds([id]))
+                  .firstOrNull,
+            null => null,
+          } ??
+          (mounted ? await pickTrack(context) : null);
+      if (track == null || !mounted) return;
+      _edit(
+        (d) => d.copyWith(
+          recording: () => localRecordingOf(track, songId: d.songId ?? ''),
+          trackId: () => track.id,
+        ),
+      );
+    }
+    _edit((d) => d.copyWith(step: sync ? DraftStep.sync : DraftStep.lyrics));
+    setState(() => _syncing = sync);
+  }
+
+  void _tell(String message, {SnackBarAction? action}) =>
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message), action: action));
+
+  void _close() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(AppRoutes.contribute);
+    }
+  }
+
+  Future<void> _editDetails() async {
+    final song = widget.draft.song;
+    final result = await showDialog<({String title, String artist})>(
+      context: context,
+      builder: (_) => _DetailsDialog(title: song.title, artist: song.artist),
+    );
+    if (result == null || !mounted) return;
+    _changed = true;
+    _edit(
+      (d) => d.copyWith(
+        song: Song(
+          id: d.song.id,
+          title: result.title.trim(),
+          transliteration: d.song.transliteration,
+          artist: result.artist.trim().isEmpty ? null : result.artist.trim(),
+          album: d.song.album,
+          sections: d.song.sections,
+          playOrder: d.song.playOrder,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _send() async {
+    if (_sending) return;
+    final l10n = AppLocalizations.of(context);
+    final router = GoRouter.of(context);
+    final draft = widget.draft;
+    if (draft.title.isEmpty) {
+      _tell(l10n.contributeTitleRequired);
+      return _editDetails();
+    }
+    if (sungLineCount(draft.song) == 0) {
+      return _tell(l10n.contributeLyricsFirst);
+    }
+    if (draft.lyricsErrors.isNotEmpty) {
+      return _tell(l10n.contributeSubmitFixLyrics);
+    }
+    if (ref.read(authRepositoryProvider)?.currentUser == null) {
+      final signedIn = await showSignInPrompt(
+        context,
+        reason: l10n.contributeSendSignInReason,
+      );
+      if (!signedIn || !mounted) return;
+    }
+    setState(() => _sending = true);
+    try {
+      await ref.read(draftEditorProvider(widget.id).notifier).flush();
+      await submitDraft(ref, widget.id, widget.draft);
+    } on Object catch (e) {
+      if (mounted) {
+        setState(() => _sending = false);
+        _tell(submitProblem(l10n, e));
+      }
+      return;
+    }
+    unawaited(ref.read(myContributionsProvider.notifier).check());
+    if (!mounted) return;
+    _tell(
+      l10n.contributeSubmitSent,
+      action: SnackBarAction(
+        label: l10n.actionView,
+        onPressed: () => router.push(AppRoutes.myContributions),
+      ),
+    );
+    _close();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final textTheme = Theme.of(context).textTheme;
+    final draft = widget.draft;
+    final song = draft.song;
+    // Kept loaded: leaving compares a correction with it.
+    if (draft.kind == ContributionKind.editLyrics) {
+      ref.watch(correctionBaseProvider(draft.songId ?? ''));
+    }
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_leave());
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: BackButton(onPressed: () => unawaited(_leave())),
+          titleSpacing: 0,
+          title: Semantics(
+            button: true,
+            label: l10n.contributeReviewEditSong,
+            child: InkWell(
+              onTap: () => unawaited(_editDetails()),
+              borderRadius: BorderRadius.circular(ZemaRadius.small),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      draft.title.isEmpty
+                          ? l10n.contributeDraftUntitled
+                          : draft.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.titleMedium?.copyWith(
+                        color: colors.text,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (song.artist case final artist? when artist.isNotEmpty)
+                      Text(
+                        artist,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.muted,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          actions: [
+            if (ref.watch(accountsAvailableProvider))
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 12),
+                child: FilledButton(
+                  onPressed: _sending ? null : () => unawaited(_send()),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: colors.primary,
+                    foregroundColor: colors.onPrimary,
+                    shape: const StadiumBorder(),
+                  ),
+                  child: _sending
+                      ? SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: colors.onPrimary,
+                          ),
+                        )
+                      : Text(l10n.reviewSend),
+                ),
+              ),
+          ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: _syncing
+              ? _SyncPane(
+                  id: widget.id,
+                  draft: draft,
+                  onWork: () => _changed = true,
+                )
+              : TextField(
+                  controller: _text,
+                  onChanged: _textChanged,
+                  maxLines: null,
+                  expands: true,
+                  autofocus: song.sections.isEmpty,
+                  keyboardType: TextInputType.multiline,
+                  textAlignVertical: TextAlignVertical.top,
+                  style: textTheme.titleLarge?.copyWith(
+                    color: colors.text,
+                    fontWeight: FontWeight.w600,
+                    height: 1.6,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: l10n.editorHint,
+                    hintStyle: textTheme.titleMedium?.copyWith(
+                      color: colors.faint,
+                      height: 1.6,
+                    ),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    filled: false,
+                    contentPadding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+                  ),
+                ),
+        ),
+        bottomNavigationBar: _tabs
+            ? _Tabs(
+                syncing: _syncing,
+                onTab: (sync) => unawaited(_showTab(sync: sync)),
+              )
+            : null,
+      ),
+    );
+  }
+}
+
+/// Lyrics and Sync along the bottom.
+class _Tabs extends StatelessWidget {
+  const _Tabs({required this.syncing, required this.onTab});
+
+  final bool syncing;
+  final ValueChanged<bool> onTab;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final textTheme = Theme.of(context).textTheme;
+    Widget tab(IconData icon, String label, {required bool sync}) {
+      final selected = sync == syncing;
+      return Expanded(
+        child: Semantics(
+          selected: selected,
+          button: true,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(ZemaRadius.medium),
+            onTap: () => onTab(sync),
+            child: Ink(
+              decoration: BoxDecoration(
+                color: selected ? colors.line : null,
+                borderRadius: BorderRadius.circular(ZemaRadius.medium),
+              ),
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, color: selected ? colors.text : colors.muted),
+                  const SizedBox(height: 4),
+                  Text(
+                    label,
+                    style: textTheme.labelLarge?.copyWith(
+                      color: selected ? colors.text : colors.muted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Material(
+      color: colors.surface,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: Row(
+            children: [
+              tab(Icons.notes, l10n.songDetailLyricsTab, sync: false),
+              const SizedBox(width: 12),
+              tab(
+                Icons.touch_app_outlined,
+                l10n.contributionKindSync,
+                sync: true,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The song's title and artist.
+class _DetailsDialog extends StatefulWidget {
+  const _DetailsDialog({required this.title, required this.artist});
+
+  final String title;
+  final String? artist;
+
+  @override
+  State<_DetailsDialog> createState() => _DetailsDialogState();
+}
+
+class _DetailsDialogState extends State<_DetailsDialog> {
+  late final _title = TextEditingController(text: widget.title);
+  late final _artist = TextEditingController(text: widget.artist);
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _artist.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    if (_title.text.trim().isEmpty) return;
+    Navigator.pop(context, (title: _title.text, artist: _artist.text));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.contributeReviewEditSong),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _title,
+            autofocus: widget.title.isEmpty,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(labelText: l10n.contributeFieldTitle),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _artist,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _save(),
+            decoration: InputDecoration(labelText: l10n.contributeFieldArtist),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.actionCancel),
+        ),
+        TextButton(onPressed: _save, child: Text(l10n.actionSave)),
+      ],
+    );
+  }
+}
+
+enum _Audio { loading, ready, missing }
+
+/// The Sync tab: the song plays on its own player; the down arrow gives the
+/// highlighted line the time now, the up arrow takes the last time off.
+/// Tapping a time opens fine-tuning for that line.
+class _SyncPane extends ConsumerStatefulWidget {
+  const _SyncPane({
+    required this.id,
+    required this.draft,
+    required this.onWork,
+  });
+
+  final int id;
+  final ContributionDraft draft;
+
+  /// Called when a time is added, taken off or moved.
+  final VoidCallback onWork;
+
+  @override
+  ConsumerState<_SyncPane> createState() => _SyncPaneState();
+}
+
+class _SyncPaneState extends ConsumerState<_SyncPane> {
+  late final SyncPlayer _player = ref.read(syncPlayerProvider)();
+  late final AppLifecycleListener _lifecycle;
+  final _subscriptions = <StreamSubscription<Object?>>[];
+  final _focusKey = GlobalKey();
+
+  var _audio = _Audio.loading;
+  var _position = Duration.zero;
+  Duration? _duration;
+  var _playing = false;
+
+  /// The timed line being fine-tuned.
+  int? _selected;
+
+  late final List<LineOccurrence> _lines = expandPlayOrder(widget.draft.song)
+      .occurrences;
+
+  List<Duration?> get _starts => startsFor(widget.draft.starts, _lines.length);
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onPause: () => unawaited(_player.pause()),
+    );
+    _subscriptions
+      ..add(_player.positions.listen((p) => setState(() => _position = p)))
+      ..add(_player.playing.listen((p) => setState(() => _playing = p)));
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_load()));
+  }
+
+  Future<void> _load() async {
+    // Only one thing plays at a time.
+    unawaited(ref.read(audioHandlerProvider).pause());
+    if (widget.draft.starts.length != _lines.length) {
+      _changeStarts((starts) => starts);
+    }
+    final uri = await recordingAudio(ref, widget.draft);
+    if (!mounted) return;
+    if (uri == null) {
+      setState(() => _audio = _Audio.missing);
+      return;
+    }
+    try {
+      final duration = await _player.load(uri);
+      final starts = _starts;
+      if (nextUntimed(starts) case final next? when next > 0) {
+        await _player.seek(redoPosition(starts, next));
+      }
+      if (mounted) {
+        setState(() {
+          _duration = duration;
+          _audio = _Audio.ready;
+        });
+        _reveal();
+      }
+    } on Object {
+      if (mounted) setState(() => _audio = _Audio.missing);
+    }
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    for (final s in _subscriptions) {
+      unawaited(s.cancel());
+    }
+    unawaited(_player.dispose());
+    super.dispose();
+  }
+
+  void _changeStarts(List<Duration?> Function(List<Duration?> starts) change) =>
+      ref
+          .read(draftEditorProvider(widget.id).notifier)
+          .edit(
+            (draft) => draft.copyWith(
+              starts: change(startsFor(draft.starts, _lines.length)),
+            ),
+          );
+
+  void _down() {
+    if (!_playing) {
+      unawaited(_player.play());
+      return;
+    }
+    final position = _player.position;
+    widget.onWork();
+    _changeStarts((starts) => tapNext(starts, position));
+    _reveal();
+  }
+
+  Future<void> _up() async {
+    final starts = undoLastTap(_starts);
+    widget.onWork();
+    _changeStarts((_) => starts);
+    final index = nextUntimed(starts);
+    if (index != null) await _player.seek(redoPosition(starts, index));
+    _reveal();
+  }
+
+  void _select(int? index) {
+    setState(() => _selected = index);
+    if (index != null) {
+      if (_starts[index] case final start?) unawaited(_player.seek(start));
+    }
+    _reveal();
+  }
+
+  Future<void> _playFrom(int index) async {
+    await _player.seek(redoPosition(_starts, index));
+    await _player.play();
+  }
+
+  Future<void> _skip(int seconds) async {
+    var at = _player.position + Duration(seconds: seconds);
+    if (at < Duration.zero) at = Duration.zero;
+    if (_duration case final total? when at > total) at = total;
+    await _player.seek(at);
+  }
+
+  void _reveal() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final context = _focusKey.currentContext;
+    if (context != null && context.mounted) {
+      unawaited(
+        Scrollable.ensureVisible(
+          context,
+          alignment: 0.35,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        ),
+      );
+    }
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final textTheme = Theme.of(context).textTheme;
+    if (_audio == _Audio.missing) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Text(
+            l10n.contributeSyncNoAudio,
+            textAlign: TextAlign.center,
+            style: textTheme.bodyLarge?.copyWith(color: colors.muted),
+          ),
+        ),
+      );
+    }
+    final starts = _starts;
+    final current = nextUntimed(starts);
+    final selected = _selected;
+    final focus = selected ?? current;
+    final ready = _audio == _Audio.ready;
+    final anyTimed = starts.any((s) => s != null);
+
+    return Column(
+      children: [
+        Expanded(
+          child: ListView.builder(
+            padding: const EdgeInsets.fromLTRB(12, 16, 12, 120),
+            itemCount: _lines.length,
+            itemBuilder: (context, i) {
+              final start = starts[i];
+              final highlighted = i == focus;
+              return Container(
+                key: highlighted ? _focusKey : ValueKey(i),
+                margin: const EdgeInsets.symmetric(vertical: 4),
+                padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+                decoration: BoxDecoration(
+                  color: highlighted ? colors.soft : null,
+                  borderRadius: BorderRadius.circular(ZemaRadius.medium),
+                  border: Border.all(
+                    color: highlighted ? colors.primary : Colors.transparent,
+                    width: 1.5,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        _lines[i].line.text,
+                        style: textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: start != null
+                              ? colors.accentText
+                              : highlighted
+                              ? colors.text
+                              : colors.muted,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    _TimePill(
+                      time: start,
+                      selected: i == selected,
+                      onTap: start == null
+                          ? null
+                          : () => _select(i == selected ? null : i),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        if (selected != null && starts[selected] != null)
+          _FineTune(
+            time: starts[selected]!,
+            onNudge: (by) {
+              widget.onWork();
+              _changeStarts((s) => nudgeStart(s, selected, by));
+            },
+            onPlay: () => unawaited(_playFrom(selected)),
+            onPrevious: selected > 0 && starts[selected - 1] != null
+                ? () => _select(selected - 1)
+                : null,
+            onNext: selected + 1 < starts.length && starts[selected + 1] != null
+                ? () => _select(selected + 1)
+                : null,
+            onDone: () => _select(null),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: Column(
+              children: [
+                Text(
+                  current == null && anyTimed
+                      ? l10n.editorSyncDone
+                      : l10n.editorSyncStart,
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodyMedium?.copyWith(color: colors.muted),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _BigButton(
+                        icon: Icons.keyboard_arrow_up,
+                        label: l10n.editorSyncBack,
+                        onPressed: anyTimed && ready
+                            ? () => unawaited(_up())
+                            : null,
+                        filled: false,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _BigButton(
+                        icon: Icons.keyboard_arrow_down,
+                        label: l10n.editorSyncLine,
+                        onPressed: current != null && ready ? _down : null,
+                        filled: true,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        _PlayerStrip(
+          position: _position,
+          duration: _duration,
+          playing: _playing,
+          ready: ready,
+          onPlayPause: () =>
+              unawaited(_playing ? _player.pause() : _player.play()),
+          onSkip: (seconds) => unawaited(_skip(seconds)),
+          onSeek: (at) => unawaited(_player.seek(at)),
+        ),
+      ],
+    );
+  }
+}
+
+/// A line's time, or a dash before it has one.
+class _TimePill extends StatelessWidget {
+  const _TimePill({required this.time, required this.selected, this.onTap});
+
+  final Duration? time;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.zemaColors;
+    final time = this.time;
+    return Material(
+      color: selected ? colors.primary : colors.line,
+      shape: const StadiumBorder(),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(
+            minWidth: 76,
+            minHeight: ZemaSpacing.minTap,
+          ),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Text(
+            time == null ? '--:--' : formatSyncTime(time),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: selected
+                  ? colors.onPrimary
+                  : time == null
+                  ? colors.faint
+                  : colors.text,
+              fontWeight: FontWeight.w700,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A wide arrow button.
+class _BigButton extends StatelessWidget {
+  const _BigButton({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    required this.filled,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.zemaColors;
+    return Tooltip(
+      message: label,
+      child: FilledButton(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: filled ? colors.primary : colors.line,
+          foregroundColor: filled ? colors.onPrimary : colors.text,
+          minimumSize: const Size.fromHeight(64),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(ZemaRadius.medium),
+          ),
+        ),
+        child: Icon(icon, size: 40, semanticLabel: label),
+      ),
+    );
+  }
+}
+
+/// Fine-tuning one line: earlier and later (hold to keep moving), its time
+/// (tap to hear it), and the lines before and after.
+class _FineTune extends StatelessWidget {
+  const _FineTune({
+    required this.time,
+    required this.onNudge,
+    required this.onPlay,
+    required this.onPrevious,
+    required this.onNext,
+    required this.onDone,
+  });
+
+  final Duration time;
+  final ValueChanged<Duration> onNudge;
+  final VoidCallback onPlay;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              _Nudge(
+                icon: Icons.chevron_left,
+                label: l10n.contributeSyncEarlier,
+                onStep: () => onNudge(-nudgeStep),
+              ),
+              Expanded(
+                child: Tooltip(
+                  message: l10n.editorPlayLine,
+                  child: TextButton.icon(
+                    onPressed: onPlay,
+                    icon: const Icon(Icons.play_arrow),
+                    label: Text(
+                      formatSyncTime(time),
+                      style: textTheme.headlineSmall?.copyWith(
+                        color: colors.text,
+                        fontWeight: FontWeight.w700,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              _Nudge(
+                icon: Icons.chevron_right,
+                label: l10n.contributeSyncLater,
+                onStep: () => onNudge(nudgeStep),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: TextButton(
+                  onPressed: onPrevious,
+                  child: Text(l10n.playerPrevious),
+                ),
+              ),
+              Expanded(
+                child: FilledButton(
+                  onPressed: onDone,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: colors.primary,
+                    foregroundColor: colors.onPrimary,
+                    minimumSize: const Size.fromHeight(48),
+                    shape: const StadiumBorder(),
+                  ),
+                  child: Text(l10n.actionDone),
+                ),
+              ),
+              Expanded(
+                child: TextButton(
+                  onPressed: onNext,
+                  child: Text(l10n.playerNext),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A square button that acts once when tapped and keeps acting while held.
+class _Nudge extends StatefulWidget {
+  const _Nudge({required this.icon, required this.label, required this.onStep});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onStep;
+
+  @override
+  State<_Nudge> createState() => _NudgeState();
+}
+
+class _NudgeState extends State<_Nudge> {
+  Timer? _timer;
+
+  void _stop() {
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  @override
+  void dispose() {
+    _stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.zemaColors;
+    return GestureDetector(
+      onLongPressStart: (_) => _timer = Timer.periodic(
+        const Duration(milliseconds: 150),
+        (_) => widget.onStep(),
+      ),
+      onLongPressEnd: (_) => _stop(),
+      onLongPressCancel: _stop,
+      child: Semantics(
+        label: widget.label,
+        child: IconButton(
+          onPressed: widget.onStep,
+          style: IconButton.styleFrom(
+            backgroundColor: colors.line,
+            foregroundColor: colors.text,
+            fixedSize: const Size(56, 56),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(ZemaRadius.medium),
+            ),
+          ),
+          icon: Icon(widget.icon, size: 32),
+        ),
+      ),
+    );
+  }
+}
+
+/// Play/pause, back and forward 5 s, and where the song is.
+class _PlayerStrip extends StatelessWidget {
+  const _PlayerStrip({
+    required this.position,
+    required this.duration,
+    required this.playing,
+    required this.ready,
+    required this.onPlayPause,
+    required this.onSkip,
+    required this.onSeek,
+  });
+
+  final Duration position;
+  final Duration? duration;
+  final bool playing;
+  final bool ready;
+  final VoidCallback onPlayPause;
+  final ValueChanged<int> onSkip;
+  final ValueChanged<Duration> onSeek;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final textTheme = Theme.of(context).textTheme;
+    final total = duration;
+    final max = total == null || total == Duration.zero
+        ? 1.0
+        : total.inMilliseconds.toDouble();
+    return Container(
+      color: colors.surface,
+      padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: playing ? l10n.playerPause : l10n.playerPlay,
+            onPressed: ready ? onPlayPause : null,
+            icon: Icon(playing ? Icons.pause : Icons.play_arrow, size: 32),
+          ),
+          Expanded(
+            child: SliderTheme(
+              data: SliderTheme.of(context).copyWith(
+                trackHeight: 4,
+                activeTrackColor: colors.primary,
+                inactiveTrackColor: colors.line,
+                thumbColor: colors.primary,
+                overlayShape: SliderComponentShape.noOverlay,
+              ),
+              child: Slider(
+                value: position.inMilliseconds.toDouble().clamp(0, max),
+                max: max,
+                onChanged: ready && total != null
+                    ? (v) => onSeek(Duration(milliseconds: v.round()))
+                    : null,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            formatDurationText(position),
+            style: textTheme.labelLarge?.copyWith(
+              color: colors.muted,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          IconButton(
+            tooltip: l10n.contributeSyncBack5,
+            onPressed: ready ? () => onSkip(-5) : null,
+            icon: const Icon(Icons.replay_5),
+          ),
+          IconButton(
+            tooltip: l10n.contributeSyncForward5,
+            onPressed: ready ? () => onSkip(5) : null,
+            icon: const Icon(Icons.forward_5),
+          ),
+        ],
+      ),
+    );
+  }
+}

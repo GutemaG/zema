@@ -246,7 +246,7 @@ void main() {
     await tap(tester, find.text('Tizita'));
     expectNoPrompt('playing');
 
-    // Now Playing: favorite, lyrics, artwork, next.
+    // Now Playing: lyrics options, next, pause.
     await tap(
       tester,
       find.descendant(
@@ -255,13 +255,7 @@ void main() {
       ),
     );
     expect(find.byType(NowPlayingScreen), findsOneWidget);
-    for (final tooltip in [
-      _l10n.songFavorite,
-      _l10n.playerShowLyrics,
-      _l10n.playerShowArtwork,
-      _l10n.playerNext,
-      _l10n.playerPause,
-    ]) {
+    for (final tooltip in [_l10n.playerNext, _l10n.playerPause]) {
       await tap(tester, find.byTooltip(tooltip));
       expectNoPrompt(tooltip);
     }

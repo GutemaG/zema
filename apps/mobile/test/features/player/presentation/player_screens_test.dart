@@ -134,14 +134,13 @@ void main() {
   });
 
   group('Now Playing', () {
-    testWidgets('shows the song, the controls and "No lyrics yet"', (
-      tester,
-    ) async {
+    testWidgets('shows the song, the controls and the invitation to add '
+        'lyrics', (tester) async {
       await _pump(tester, location: AppRoutes.nowPlaying);
 
       expect(find.text('Kidus'), findsOneWidget);
       expect(find.text('Zerfe'), findsOneWidget);
-      expect(find.text(_l10n.playerNoLyrics), findsOneWidget);
+      expect(find.text(_l10n.playerNoLyricsInvite), findsOneWidget);
       for (final tooltip in [
         _l10n.playerShuffleOff,
         _l10n.playerPrevious,
@@ -234,7 +233,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.fling(
-        find.text(_l10n.playerNoLyrics),
+        find.text(_l10n.playerNoLyricsInvite),
         const Offset(0, 400),
         1500,
       );

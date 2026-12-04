@@ -67,9 +67,12 @@ abstract final class AppRoutes {
   /// The contribution flow (S19–S22) for a draft, above the shell.
   static const String draftPath = '/contribute-draft';
 
-  /// The flow for draft [id], at its step.
-  static String draft(int id) =>
-      Uri(path: draftPath, queryParameters: {'id': '$id'}).toString();
+  /// The flow for draft [id], at its step; with [sync], at the editor's
+  /// Sync tab.
+  static String draft(int id, {bool sync = false}) => Uri(
+    path: draftPath,
+    queryParameters: {'id': '$id', 'sync': ?(sync ? '1' : null)},
+  ).toString();
 
   /// Sub-paths of [library]; [albumPath] and [artistPath] also of [search].
   static const String folderPath = 'folder';

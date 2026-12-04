@@ -10,7 +10,7 @@ import '../../application/settings_controller.dart';
 /// The palette's display name in the current UI language.
 String localizedPaletteName(AppLocalizations l10n, ZemaPalette palette) {
   return switch (palette) {
-    ZemaPalette.nightVigil => l10n.paletteNightVigil,
+    ZemaPalette.navy => l10n.paletteNavy,
     ZemaPalette.wine => l10n.paletteWine,
   };
 }
@@ -24,7 +24,7 @@ String localizedThemeModeName(AppLocalizations l10n, ThemeMode mode) {
   };
 }
 
-/// Value shown on the Settings row, e.g. "Night Vigil · System".
+/// Value shown on the Settings row, e.g. "Navy · System".
 String localizedAppearance(
   AppLocalizations l10n,
   ZemaPalette palette,

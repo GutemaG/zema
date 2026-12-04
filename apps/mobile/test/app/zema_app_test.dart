@@ -42,7 +42,7 @@ void main() {
       expect(find.text('Zema'), findsOneWidget);
     });
 
-    testWidgets('uses Night Vigil by default', (tester) async {
+    testWidgets('uses Navy by default', (tester) async {
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
       await tester.pumpWidget(
@@ -59,7 +59,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final context = tester.element(find.text('Zema'));
-      expect(context.zemaColors, ZemaColors.nightVigil);
+      expect(context.zemaColors, ZemaColors.navy);
     });
 
     testWidgets('uses the palette from paletteProvider', (tester) async {
@@ -86,7 +86,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final context = tester.element(find.text('Zema'));
-      expect(context.zemaColors, ZemaColors.nightVigilLight);
+      expect(context.zemaColors, ZemaColors.navyLight);
       expect(Theme.of(context).brightness, Brightness.light);
     });
   });

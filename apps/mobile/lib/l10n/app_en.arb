@@ -333,6 +333,10 @@
   "@playerSeek": {
     "description": "Screen-reader label of the seek bar."
   },
+  "playerNoLyricsInvite": "No lyrics here yet.\nBe the first to add them.",
+  "@playerNoLyricsInvite": {
+    "description": "Now Playing, for a song without lyrics: a large invitation over the Add lyrics button. Keep the line break."
+  },
   "playerNoLyrics": "No lyrics for this song",
   "@playerNoLyrics": {
     "description": "Shown on Now Playing when the song has no linked lyrics."
@@ -410,13 +414,13 @@
   "@themeModeDark": {
     "description": "Theme option: always dark."
   },
-  "paletteNightVigil": "Night Vigil",
-  "@paletteNightVigil": {
-    "description": "Name of the default color palette (gold on near-black, or on parchment in light mode)."
+  "paletteNavy": "Navy",
+  "@paletteNavy": {
+    "description": "Name of the default color palette (blue on deep navy, or on pale grey in light mode)."
   },
   "paletteWine": "Wine",
   "@paletteWine": {
-    "description": "Short name of the \"Night Vigil · Wine\" palette (gold on deep wine)."
+    "description": "Name of the Wine palette (rose on deep wine)."
   },
   "settingsVersion": "Version",
   "@settingsVersion": {
@@ -4042,5 +4046,35 @@
         "type": "String"
       }
     }
-  }
+  },
+  "editorHint": "Type or paste the lyrics here.\n\nLeave an empty line between verses.",
+  "@editorHint": {
+    "description": "The lyrics editor's empty text box: one box for the whole song."
+  },
+  "editorSyncLine": "Sync this line",
+  "@editorSyncLine": {
+    "description": "The down-arrow button: gives the highlighted line the time now and moves on."
+  },
+  "editorSyncBack": "Back one line",
+  "@editorSyncBack": {
+    "description": "The up-arrow button: takes the last line's time off."
+  },
+  "editorSyncStart": "Play the song and tap the down arrow when each line starts.",
+  "editorSyncDone": "Every line is synced. Tap a time to fine-tune it.",
+  "editorPlayLine": "Play from this line",
+  "playerSyncInvite": "Sync these lyrics to enjoy them in time with the music.",
+  "@playerSyncInvite": {
+    "description": "Now Playing's card over lyrics that aren't synced yet."
+  },
+  "playerSyncAction": "Sync lyrics",
+  "editorSavedDraft": "Your work is saved on this phone. Pick up where you left off any time.",
+  "@editorSavedDraft": {
+    "description": "Asked when leaving the lyrics editor after changes: the work is kept unless the draft is deleted."
+  },
+  "draftResumeTitle": "Continue your draft?",
+  "draftResumeBody": "You already started on this song. Continue where you left off, or start over and delete that draft.",
+  "draftResumeContinue": "Continue",
+  "draftResumeStartOver": "Start over",
+  "editorLeaveTitle": "Keep this draft?",
+  "editorLeaveKeep": "Keep draft"
 }

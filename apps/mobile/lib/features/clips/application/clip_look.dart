@@ -57,7 +57,7 @@ class ClipScene {
   }
 }
 
-const _colors = ZemaColors.nightVigil;
+const _colors = ZemaColors.navy;
 const _side = 80.0;
 const _coverSize = 132.0;
 const _top = 200.0;

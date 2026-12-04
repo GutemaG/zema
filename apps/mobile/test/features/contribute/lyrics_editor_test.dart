@@ -1,0 +1,308 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:zema/app/database/own_copies_dao.dart';
+import 'package:zema/app/database/zema_database.dart';
+import 'package:zema/app/routes.dart';
+import 'package:zema/features/account/application/sign_in.dart';
+import 'package:zema/features/contribute/application/drafts.dart';
+import 'package:zema/features/contribute/presentation/lyrics_editor_screen.dart';
+import 'package:zema/l10n/generated/app_localizations.dart';
+import 'package:zema_core/zema_core.dart';
+
+import '../../helpers/fake_auth.dart';
+import '../../helpers/fake_contribute.dart';
+import '../../helpers/fake_contributions.dart';
+import '../../helpers/fake_library.dart';
+import '../../helpers/pump_app.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
+/// A verse, then its chorus twice.
+const _song = Song(
+  id: '',
+  title: 'Selam',
+  sections: [
+    LyricSection(
+      id: 'v1',
+      kind: SectionKind.verse,
+      lines: [
+        LyricLine('Verse one', transliteration: 'verse-one'),
+        LyricLine('Verse two'),
+      ],
+    ),
+    LyricSection(
+      id: 'c1',
+      kind: SectionKind.chorus,
+      lines: [LyricLine('The chorus')],
+    ),
+  ],
+  playOrder: ['v1', 'c1', 'c1'],
+);
+
+const _onPhone = Recording(
+  id: 'rec-1',
+  songId: '',
+  source: RecordingSource.localFile,
+  fileName: 'Selam.mp3',
+);
+
+void main() {
+  group('text', () {
+    test('the lyrics as sung, an empty line between parts', () {
+      expect(
+        lyricsTextOf(_song),
+        'Verse one\nVerse two\n\nThe chorus\n\nThe chorus',
+      );
+    });
+
+    test('a part sung again becomes the chorus; lines keep their Latin '
+        'letters', () {
+      final song = songWithText(
+        _song,
+        'Verse one\nNew line\n\nRefrain\n\n'
+        'Refrain',
+      );
+      expect(song.title, 'Selam');
+      expect(song.playOrder, ['v1', 'c1', 'c1']);
+      expect(song.sections[1].kind, SectionKind.chorus);
+      expect(song.sections[0].lines[0].transliteration, 'verse-one');
+      expect(song.sections[0].lines[1].transliteration, isNull);
+    });
+  });
+
+  test('YouTube and Telegram drafts and new recordings keep the steps', () {
+    expect(opensInEditor(const ContributionDraft()), isTrue);
+    expect(opensInEditor(const ContributionDraft(recording: _onPhone)), isTrue);
+    expect(
+      opensInEditor(
+        const ContributionDraft(
+          recording: Recording(
+            id: 'r',
+            songId: '',
+            source: RecordingSource.youtube,
+          ),
+        ),
+      ),
+      isFalse,
+    );
+    expect(
+      opensInEditor(
+        const ContributionDraft(
+          recording: Recording(
+            id: 'r',
+            songId: '',
+            source: RecordingSource.telegram,
+          ),
+        ),
+      ),
+      isFalse,
+    );
+    expect(
+      opensInEditor(const ContributionDraft(kind: ContributionKind.recording)),
+      isFalse,
+    );
+  });
+
+  group('editor', () {
+    late ZemaDatabase db;
+    late FakeSyncPlayer player;
+    late FakeContributionRepository contributions;
+
+    setUp(() {
+      db = memoryDatabase();
+      player = FakeSyncPlayer();
+      contributions = FakeContributionRepository();
+    });
+
+    Future<int> open(
+      WidgetTester tester,
+      ContributionDraft draft, {
+      bool sync = false,
+    }) async {
+      useScreen(tester, size: const Size(400, 900));
+      final id = await db.draftsDao.create(
+        draft,
+        now: DateTime.utc(2026, 11, 2),
+      );
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(draftSaveDelay * 2);
+      });
+      await pumpZemaApp(
+        tester,
+        location: AppRoutes.draft(id, sync: sync),
+        auth: FakeAuthRepository(user: testUser),
+        database: db,
+        googlePicker: FakeGoogleAccountPicker(),
+        savedPrefs: {AccountChoiceController.key: true},
+        syncPlayer: player,
+        contributions: contributions,
+        libraryScanner: FakeLibraryScanner([
+          scannedAudio(1, '/music/Selam.mp3', title: 'Selam'),
+        ]),
+      );
+      return id;
+    }
+
+    // Plain selects: awaiting a Drift stream hangs in widget tests.
+    Future<ContributionDraft?> saved(WidgetTester tester) async {
+      await tester.pump(draftSaveDelay * 2);
+      final row = (await db.select(db.drafts).get()).singleOrNull;
+      return row == null
+          ? null
+          : ContributionDraft.fromJson(jsonDecode(row.draft));
+    }
+
+    testWidgets('typed lyrics are saved and show on this phone', (
+      tester,
+    ) async {
+      final id = await open(
+        tester,
+        const ContributionDraft(
+          song: Song(id: '', title: 'Selam', sections: []),
+          recording: _onPhone,
+          trackId: 1,
+        ),
+      );
+      await tester.enterText(
+        find.byType(TextField),
+        'Line one\nLine two\n\nChorus\n\nChorus',
+      );
+      await tester.pumpAndSettle();
+      final draft = (await saved(tester))!;
+      expect(draft.song.playOrder, ['v1', 'c1', 'c1']);
+      expect(sungLineCount(draft.song), 4);
+      final copies = await tester.runAsync(db.ownCopiesDao.all);
+      expect(copies!.single.contributionId, localCopyId(id));
+    });
+
+    testWidgets('the down arrow plays, then times each line; the up arrow '
+        'takes the last time off', (tester) async {
+      await open(
+        tester,
+        const ContributionDraft(
+          song: _song,
+          recording: _onPhone,
+          trackId: 1,
+          step: DraftStep.sync,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.editorSyncStart), findsOneWidget);
+
+      final down = find.byTooltip(_l10n.editorSyncLine);
+      await tester.tap(down);
+      await tester.pumpAndSettle();
+      expect(player.isPlaying, isTrue);
+      expect((await saved(tester))!.starts.whereType<Duration>(), isEmpty);
+
+      player.position = const Duration(seconds: 2);
+      await tester.tap(down);
+      player.position = const Duration(seconds: 5);
+      await tester.tap(down);
+      await tester.pumpAndSettle();
+      expect((await saved(tester))!.starts, [
+        const Duration(seconds: 2),
+        const Duration(seconds: 5),
+        null,
+        null,
+      ]);
+
+      await tester.tap(find.byTooltip(_l10n.editorSyncBack));
+      await tester.pumpAndSettle();
+      expect((await saved(tester))!.starts, [
+        const Duration(seconds: 2),
+        null,
+        null,
+        null,
+      ]);
+    });
+
+    testWidgets('a time opens fine-tuning; later moves it', (tester) async {
+      await open(
+        tester,
+        const ContributionDraft(
+          song: _song,
+          recording: _onPhone,
+          trackId: 1,
+          starts: [Duration(seconds: 1), Duration(seconds: 3), null, null],
+          step: DraftStep.sync,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('0:03.0'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel(_l10n.contributeSyncLater));
+      await tester.pumpAndSettle();
+      expect(
+        (await saved(tester))!.starts[1],
+        const Duration(milliseconds: 3100),
+      );
+      await tester.tap(find.text(_l10n.actionDone));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip(_l10n.editorSyncLine), findsOneWidget);
+    });
+
+    testWidgets('leaving without writing anything deletes the empty draft, '
+        'without asking', (tester) async {
+      await open(
+        tester,
+        const ContributionDraft(recording: _onPhone, trackId: 1),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.editorLeaveTitle), findsNothing);
+      expect(await saved(tester), isNull);
+    });
+
+    testWidgets('leaving after changes asks; Keep keeps the draft, Delete '
+        'deletes it', (tester) async {
+      await open(
+        tester,
+        const ContributionDraft(recording: _onPhone, trackId: 1),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Line one');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.editorLeaveKeep));
+      await tester.pumpAndSettle();
+      expect(find.byType(LyricsEditorScreen), findsNothing);
+      expect(sungLineCount((await saved(tester))!.song), 1);
+    });
+
+    testWidgets('Delete draft in the leave dialog deletes it', (tester) async {
+      await open(
+        tester,
+        const ContributionDraft(recording: _onPhone, trackId: 1),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Line one');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.contributeDraftDelete));
+      await tester.pumpAndSettle();
+      expect(await saved(tester), isNull);
+    });
+
+    testWidgets('Send sends it for review and the draft is gone', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        const ContributionDraft(song: _song, recording: _onPhone, trackId: 1),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.reviewSend));
+      await tester.pumpAndSettle();
+      expect(contributions.all.single.contribution.song!.title, 'Selam');
+      expect(await saved(tester), isNull);
+      expect(find.text(_l10n.contributeSubmitSent), findsOneWidget);
+    });
+  });
+}

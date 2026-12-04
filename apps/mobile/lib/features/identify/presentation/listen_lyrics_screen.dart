@@ -152,7 +152,6 @@ class _ListenLyricsScreenState extends ConsumerState<ListenLyricsScreen> {
                   LyricsLines(
                     lines: lyrics.lines,
                     synced: lyrics.synced != null,
-                    focus: true,
                     current: _current,
                     display: ref.watch(lyricsDisplayProvider),
                   ),

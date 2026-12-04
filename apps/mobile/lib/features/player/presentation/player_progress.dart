@@ -6,8 +6,8 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/format_duration.dart';
 import '../application/player_providers.dart';
 
-/// The fill color for thin progress indicators: gold in dark mode; in light
-/// mode gold on cream is too faint (≈ 1.9:1), so `accent` is used.
+/// The fill color for thin progress indicators: `primary` in dark mode,
+/// and the stronger `accent` in light mode.
 Color progressColor(BuildContext context) {
   final colors = context.zemaColors;
   return Theme.of(context).brightness == Brightness.dark

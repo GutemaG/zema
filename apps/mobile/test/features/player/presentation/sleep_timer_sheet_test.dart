@@ -40,7 +40,9 @@ Future<ZemaAudioHandler> _nowPlaying(
 }
 
 Future<void> _openSheet(WidgetTester tester) async {
-  await tester.tap(find.byTooltip(_l10n.sleepTitle));
+  await tester.tap(find.byIcon(Icons.more_horiz));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(_l10n.sleepTitle));
   await tester.pumpAndSettle();
 }
 

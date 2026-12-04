@@ -99,7 +99,6 @@ class _DetectedLyricsScreenState extends ConsumerState<DetectedLyricsScreen> {
                   LyricsLines(
                     lines: lyrics.sung,
                     synced: lyrics.lines.any((line) => line.at != null),
-                    focus: true,
                     current: live ? _current : null,
                     display: ref.watch(lyricsDisplayProvider),
                   ),

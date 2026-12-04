@@ -202,6 +202,7 @@ GoRouter buildRouter(Ref ref, {String initialLocation = AppRoutes.home}) {
         path: AppRoutes.draftPath,
         builder: (_, state) => ContributeFlowScreen(
           id: int.tryParse(state.uri.queryParameters['id'] ?? ''),
+          sync: state.uri.queryParameters['sync'] == '1',
         ),
       ),
       GoRoute(

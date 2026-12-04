@@ -9,18 +9,23 @@ import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/drafts.dart';
 import 'contribute_screen.dart';
+import 'lyrics_editor_screen.dart';
 import 'lyrics_step.dart';
 import 'recording_step.dart';
 import 'review_step.dart';
 import 'sync_step.dart';
 
-/// The four-step flow (S19–S22) for draft [id], opened at its step. Every
-/// change is saved on the phone as it is made.
+/// Draft [id] in the [LyricsEditorScreen], or for a YouTube video or a
+/// Telegram audio in the four-step flow (S19–S22), opened at its step.
+/// Every change is saved on the phone as it is made.
 class ContributeFlowScreen extends ConsumerWidget {
-  const ContributeFlowScreen({super.key, required this.id});
+  const ContributeFlowScreen({super.key, required this.id, this.sync = false});
 
   /// Null when the route had no valid id.
   final int? id;
+
+  /// Opens the editor at its Sync tab.
+  final bool sync;
 
   static void _close(BuildContext context) {
     if (context.canPop()) {
@@ -37,6 +42,9 @@ class ContributeFlowScreen extends ConsumerWidget {
     final draft = id == null
         ? const AsyncData<ContributionDraft?>(null)
         : ref.watch(draftEditorProvider(id));
+    if (draft case AsyncData(value: final d?) when opensInEditor(d)) {
+      return LyricsEditorScreen(id: id!, draft: d, sync: sync);
+    }
     return Scaffold(
       appBar: AppBar(
         leading: CloseButton(onPressed: () => _close(context)),

@@ -295,8 +295,8 @@ void main() {
         expect(
           colors,
           brightness == Brightness.dark
-              ? ZemaColors.nightVigil
-              : ZemaColors.nightVigilLight,
+              ? ZemaColors.navy
+              : ZemaColors.navyLight,
         );
         await tester.pumpWidget(const SizedBox());
       }

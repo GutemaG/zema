@@ -14,7 +14,6 @@ import 'package:zema/features/lyrics/presentation/match_lyrics_sheet.dart';
 import 'package:zema/features/lyrics/presentation/report_lyrics_sheet.dart';
 import 'package:zema/features/player/data/zema_audio_handler.dart';
 import 'package:zema/features/player/presentation/mini_player.dart';
-import 'package:zema/features/player/presentation/now_playing_screen.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 import 'package:zema_core/zema_core.dart';
 
@@ -67,7 +66,6 @@ Future<_App> _pump(
   FakeCatalogRepository? catalog,
   ZemaFailure? failAfterStart,
   ZemaDatabase? database,
-  bool lyricsMode = true,
   Size size = const Size(400, 860),
 }) async {
   useScreen(tester, size: size, textScale: textScale);
@@ -98,14 +96,6 @@ Future<_App> _pump(
   await _settle(tester);
   await tester.tap(find.byType(MiniPlayer));
   await _settle(tester);
-  // Lyrics show by default when the song has some; switch if needed.
-  final toggle = find.byTooltip(
-    lyricsMode ? _l10n.playerShowLyrics : _l10n.playerShowArtwork,
-  );
-  if (toggle.evaluate().isNotEmpty) {
-    await tester.tap(toggle);
-    await _settle(tester);
-  }
   return _App(handler, backend);
 }
 
@@ -149,79 +139,38 @@ class _PlainLyrics implements LyricsRepository {
 }
 
 void main() {
-  group('Under the artwork', () {
-    testWidgets('the panel shows the line being sung and opens lyrics', (
-      tester,
-    ) async {
-      final app = await _pump(tester, lyricsMode: false);
-      expect(find.byType(LyricsPreview), findsOneWidget);
-      expect(find.text(_first), findsOneWidget);
-
-      await app.at(tester, 11000);
-      expect(find.text(_chorus), findsOneWidget);
-
-      await tester.tap(find.byType(LyricsPreview));
-      await _settle(tester);
-      expect(find.byType(LyricsView), findsOneWidget);
-      expect(find.text(_last), findsOneWidget);
-    });
-  });
-
   group('Now Playing', () {
-    testWidgets('opens on the lyrics when the song has some', (tester) async {
-      await _pump(tester, lyricsMode: false);
-      await tester.tap(find.byTooltip(_l10n.playerShowLyrics));
-      await _settle(tester);
-      // A fresh session: no choice made yet.
-      final container = ProviderScope.containerOf(
-        tester.element(find.byType(LyricsView)),
-      );
-      container.invalidate(nowPlayingLyricsModeProvider);
-      await _settle(tester);
-      expect(find.byType(LyricsView), findsOneWidget);
-      expect(find.byType(LyricsPreview), findsNothing);
-      expect(find.text(_l10n.lyricsNotSynced), findsNothing);
-    });
-
-    testWidgets('full screen ends for a next song without lyrics', (
-      tester,
-    ) async {
-      final app = await _pump(tester, titles: const ['Galatoomi', 'Kidus']);
-      // Lyrics chosen with the button, so they stay on for the next song.
-      await tester.tap(find.byTooltip(_l10n.playerShowArtwork));
-      await _settle(tester);
-      await tester.tap(find.byTooltip(_l10n.playerShowLyrics));
-      await _settle(tester);
-      await tester.tap(find.byTooltip(_l10n.lyricsFullScreen));
-      await _settle(tester);
-      expect(find.text(_l10n.playerNowPlaying), findsNothing);
-
-      await app.handler.skipToNext();
-      await _settle(tester);
-      expect(find.text(_l10n.playerNowPlaying), findsOneWidget);
-    });
-
-    testWidgets('full screen shows only the lyrics and the controls; back '
-        'leaves it', (tester) async {
+    testWidgets('shows the song at the top and its lyrics, with no artwork '
+        'view', (tester) async {
       await _pump(tester);
-      expect(find.text(_l10n.playerNowPlaying), findsOneWidget);
+      expect(find.text('Galatoomi'), findsWidgets);
+      expect(find.text(_first), findsOneWidget);
+      expect(find.byTooltip(_l10n.lyricsOptions), findsOneWidget);
+      expect(find.byTooltip(_l10n.songMenu('Galatoomi')), findsOneWidget);
+    });
 
-      await tester.tap(find.byTooltip(_l10n.lyricsFullScreen));
-      await _settle(tester);
-      expect(find.text(_l10n.playerNowPlaying), findsNothing);
-      expect(find.byTooltip(_l10n.songFavorite), findsNothing);
+    testWidgets('dragging the handle down puts the controls away; back '
+        'brings them back', (tester) async {
+      await _pump(tester);
       expect(find.byTooltip(_l10n.playerPlay), findsOneWidget);
+
+      await tester.drag(
+        find.bySemanticsLabel(_l10n.lyricsFullScreen),
+        const Offset(0, 200),
+      );
+      await _settle(tester);
+      expect(find.byTooltip(_l10n.playerPlay), findsNothing);
       expect(find.text(_first), findsOneWidget);
 
       await tester.binding.handlePopRoute();
       await _settle(tester);
-      expect(find.text(_l10n.playerNowPlaying), findsOneWidget);
+      expect(find.byTooltip(_l10n.playerPlay), findsOneWidget);
       expect(find.byType(LyricsView), findsOneWidget);
     });
   });
 
   group('Synced lyrics', () {
-    testWidgets('highlight the current line, fade past ones, mark choruses', (
+    testWidgets('highlight the current line, dim the others, mark choruses', (
       tester,
     ) async {
       final app = await _pump(tester);
@@ -231,7 +180,7 @@ void main() {
       expect(_style(tester, _second).color, colors.primaryText);
       expect(_style(tester, _second).fontWeight, FontWeight.w700);
       expect(_style(tester, _first).color, colors.faint);
-      expect(_style(tester, _chorus).color, colors.muted);
+      expect(_style(tester, _chorus).color, colors.faint);
       expect(find.text(_l10n.lyricsChorus), findsNWidgets(3));
       expect(
         tester.getSemantics(find.text(_second)),
@@ -368,8 +317,12 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(find.text('140%'), findsOneWidget);
+      // The view lines up again once the size has animated.
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
       expect(_style(tester, _last).fontSize, closeTo(before * 1.4, 0.01));
-      expect(_place(tester, _last), closeTo(0.33, 0.05));
+      // Larger text wraps, and a taller line sits a little higher.
+      expect(_place(tester, _last), inInclusiveRange(0.15, 0.38));
     });
 
     testWidgets('transliteration shows under each line when on', (
@@ -407,7 +360,6 @@ void main() {
       final app = await _pump(tester, lyricsRepository: _PlainLyrics());
       await app.at(tester, 5000);
 
-      expect(find.text(_l10n.lyricsNotSynced), findsOneWidget);
       expect(_style(tester, 'Plain one').color, _colors(tester).text);
       expect(_style(tester, 'Plain two').color, _colors(tester).text);
       await tester.tap(find.text('Plain two'));
@@ -452,28 +404,6 @@ void main() {
       expect(find.text(_first), findsOneWidget);
     });
 
-    testWidgets('offline, the panel under the artwork says why', (
-      tester,
-    ) async {
-      await _pump(
-        tester,
-        catalog: FakeCatalogRepository(
-          lyrics: BundledLyricsRepository(DiskAssetBundle()),
-        ),
-        failAfterStart: const NetworkFailure('offline'),
-        lyricsMode: false,
-      );
-
-      expect(find.byType(LyricsPreview), findsOneWidget);
-      expect(find.text(_l10n.lyricsPreviewOffline), findsOneWidget);
-      expect(find.text(_l10n.playerNoLyrics), findsNothing);
-
-      // Tapping it opens the lyrics, where Try again is.
-      await tester.tap(find.byType(LyricsPreview));
-      await _settle(tester);
-      expect(find.text(_l10n.lyricsOfflineTitle), findsOneWidget);
-    });
-
     testWidgets('another failure shows the C07 error state', (tester) async {
       await _pump(
         tester,
@@ -506,10 +436,15 @@ void main() {
       expect(catalog.songCalls, isEmpty);
     });
 
-    testWidgets('an unlinked song offers Match lyrics', (tester) async {
+    testWidgets('an unlinked song invites adding lyrics; Match lyrics is in '
+        'the menu', (tester) async {
       await _pump(tester, titles: const ['Kidus']);
 
-      expect(find.text(_l10n.playerNoLyrics), findsOneWidget);
+      expect(find.text(_l10n.playerNoLyricsInvite), findsOneWidget);
+      expect(find.text(_l10n.contributeAddLyrics), findsOneWidget);
+      expect(find.text(_l10n.songMatchLyrics), findsNothing);
+      await tester.tap(find.byTooltip(_l10n.songMenu('Kidus')));
+      await _settle(tester);
       await tester.tap(find.text(_l10n.songMatchLyrics));
       await _settle(tester);
       expect(find.byType(MatchLyricsSheet), findsOneWidget);
@@ -618,7 +553,11 @@ void main() {
       await addCopy(tester, db, 'Galatoomi');
       expect(find.text(_first), findsNothing);
       expect(find.text('Own line one'), findsOneWidget);
+      await tester.tap(find.text(_l10n.navContribute));
+      await _settle(tester);
       expect(find.text(_l10n.lyricsPendingReview), findsOneWidget);
+      await tester.tapAt(const Offset(200, 20));
+      await _settle(tester);
       await app.at(tester, 6000);
       expect(
         _style(tester, 'Own line two').color,
@@ -640,11 +579,11 @@ void main() {
       await _pump(tester, database: db);
       await addCopy(tester, db, 'Galatoomi', contributionId: localCopyId(3));
       expect(find.text('Own line one'), findsOneWidget);
+
+      await tester.tap(find.text(_l10n.navContribute));
+      await _settle(tester);
       expect(find.text(_l10n.lyricsOnThisPhone), findsOneWidget);
       expect(find.text(_l10n.lyricsPendingReview), findsNothing);
-
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
-      await _settle(tester);
       expect(find.text(_l10n.lyricsEditLocal), findsOneWidget);
       expect(find.text(_l10n.reportLyrics), findsNothing);
     });
@@ -691,6 +630,8 @@ void main() {
           phoneBrightness: brightness,
         );
         await addCopy(tester, db, 'Galatoomi');
+        await tester.tap(find.text(_l10n.navContribute));
+        await _settle(tester);
         expect(find.text(_l10n.lyricsPendingReview), findsOneWidget);
         expect(tester.takeException(), isNull);
       });

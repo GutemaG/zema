@@ -17,20 +17,41 @@ import '../../detection/application/player_overlay.dart';
 import '../../lyrics/application/lyrics_links.dart';
 import '../../lyrics/presentation/match_lyrics_sheet.dart';
 import '../../player/application/player_providers.dart';
+import '../../player/presentation/queue_sheet.dart';
+import '../../player/presentation/sleep_timer_sheet.dart';
 import '../application/album_grouping.dart';
 import '../application/favorites.dart';
 import '../application/library_providers.dart';
 import 'add_to_playlist_sheet.dart';
 import 'widgets/track_art.dart';
 
-/// Opens C03, the song menu, for [track].
-Future<void> showSongMenu(BuildContext context, Track track) {
+/// Opens C03, the song menu, for [track]. From Now Playing ([inPlayer]) it
+/// also has the queue and the sleep timer.
+Future<void> showSongMenu(
+  BuildContext context,
+  Track track, {
+  bool inPlayer = false,
+}) {
   return showModalBottomSheet<void>(
     context: context,
-    // As tall as the menu needs: the default 9/16 cap hides the last items
-    // on most phones. It still scrolls when the screen is shorter.
     isScrollControlled: true,
-    builder: (_) => SongMenu(track: track, host: context),
+    useSafeArea: true,
+    showDragHandle: true,
+    // Opens part-way up on every phone; dragging up shows the rest, and
+    // dragging down from the top of the list closes it.
+    builder: (_) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.6,
+      minChildSize: 0.3,
+      maxChildSize: 0.92,
+      snap: true,
+      builder: (_, scroll) => SongMenu(
+        track: track,
+        host: context,
+        inPlayer: inPlayer,
+        scrollController: scroll,
+      ),
+    ),
   );
 }
 
@@ -55,10 +76,22 @@ class SongMenuButton extends StatelessWidget {
 /// snackbars and navigation then happen on [host], the page that opened it.
 /// View lyrics and edit info come with intent 003.
 class SongMenu extends ConsumerWidget {
-  const SongMenu({super.key, required this.track, required this.host});
+  const SongMenu({
+    super.key,
+    required this.track,
+    required this.host,
+    this.inPlayer = false,
+    this.scrollController,
+  });
 
   final Track track;
   final BuildContext host;
+
+  /// Scrolls the menu inside its draggable sheet.
+  final ScrollController? scrollController;
+
+  /// Opened from Now Playing: Queue and Sleep timer come first.
+  final bool inPlayer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -105,6 +138,7 @@ class SongMenu extends ConsumerWidget {
     final queue = ref.read(playerStateProvider).value;
     return SafeArea(
       child: SingleChildScrollView(
+        controller: scrollController,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -149,6 +183,22 @@ class SongMenu extends ConsumerWidget {
               ),
             ),
             Divider(height: 1, color: colors.line),
+            if (inPlayer) ...[
+              item(
+                Icons.queue_music,
+                l10n.queueTitle,
+                close(() async {
+                  if (host.mounted) await showQueueSheet(host);
+                }),
+              ),
+              item(
+                Icons.bedtime_outlined,
+                l10n.sleepTitle,
+                close(() async {
+                  if (host.mounted) await showSleepTimerSheet(host);
+                }),
+              ),
+            ],
             item(
               Icons.playlist_play,
               l10n.songPlayNext,

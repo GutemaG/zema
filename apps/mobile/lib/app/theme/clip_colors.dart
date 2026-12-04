@@ -15,7 +15,7 @@ const clipGradients = <(Color, Color)>[
 
 /// Plain backgrounds a clip can use instead of the song's colours.
 const clipPlainColors = <Color>[
-  Color(0xFF110D0B),
+  Color(0xFF131B2A),
   Color(0xFF1B2A4A),
   Color(0xFF0F3B36),
   Color(0xFF4A1426),

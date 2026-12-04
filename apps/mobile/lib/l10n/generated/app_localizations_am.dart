@@ -25,476 +25,474 @@ class AppLocalizationsAm extends AppLocalizations {
   String get navContribute => 'አስተዋጽኦ';
 
   @override
-  String get homeSettingsTooltip => 'Settings';
+  String get homeSettingsTooltip => 'ቅንብሮች';
 
   @override
   String get comingSoonTitle => 'በቅርቡ ይመጣል';
 
   @override
-  String get homeSearchTooltip => 'Search';
+  String get homeSearchTooltip => 'ፍለጋ';
 
   @override
-  String get homeShuffleAll => 'Shuffle all';
+  String get homeShuffleAll => 'ሁሉንም በውዝ';
 
   @override
-  String get homeContinueListening => 'Continue listening';
+  String get homeContinueListening => 'ማዳመጥ ይቀጥሉ';
 
   @override
   String homeResumeFrom(String position) {
-    return 'Resume from $position';
+    return 'ከ $position ይቀጥሉ';
   }
 
   @override
-  String get homeResume => 'Resume';
+  String get homeResume => 'ቀጥል';
 
   @override
-  String get homeRecentlyPlayed => 'Recently played';
+  String get homeRecentlyPlayed => 'በቅርብ የተጫወቱ';
 
   @override
-  String get homeYourPlaylists => 'Your playlists';
+  String get homeYourPlaylists => 'የእርስዎ አጫዋች ዝርዝሮች';
 
   @override
-  String get homeSeeAll => 'See all';
+  String get homeSeeAll => 'ሁሉንም ይመልከቱ';
 
   @override
-  String get searchScopeAll => 'All';
+  String get searchScopeAll => 'ሁሉም';
 
   @override
-  String get searchScopeSongs => 'Songs';
+  String get searchScopeSongs => 'መዝሙሮች';
 
   @override
-  String get searchScopeArtists => 'Artists';
+  String get searchScopeArtists => 'ዘማሪያን';
 
   @override
-  String get searchScopeAlbums => 'Albums';
+  String get searchScopeAlbums => 'አልበሞች';
 
   @override
-  String get searchSeeAll => 'See all';
+  String get searchSeeAll => 'ሁሉንም ይመልከቱ';
 
   @override
-  String get searchRecentHeading => 'Recent searches';
+  String get searchRecentHeading => 'የቅርብ ጊዜ ፍለጋዎች';
 
   @override
-  String get searchClearRecent => 'Clear all';
+  String get searchClearRecent => 'ሁሉንም አጽዳ';
 
   @override
   String searchRemoveRecent(String query) {
-    return 'Remove $query';
+    return '$queryን አስወግድ';
   }
 
   @override
-  String get searchHintTitle => 'Find a song';
+  String get searchHintTitle => 'መዝሙር ይፈልጉ';
 
   @override
   String get searchHintMessage =>
-      'Search by title, artist or album. Any keyboard works: “kidist” finds “ቅድስት”.';
+      'በርዕስ፣ በዘማሪ ወይም በአልበም ይፈልጉ። ማንኛውም የቁልፍ ሰሌዳ ይሰራል፦ “kidist” “ቅድስት”ን ያገኛል።';
 
   @override
-  String get libraryAccessTitle => 'Play the music on your phone';
+  String get libraryAccessTitle => 'በስልክዎ ላይ ያለውን ሙዚቃ ያጫውቱ';
 
   @override
   String get libraryAccessMessage =>
-      'Zema needs access to your audio files to list and play them. It reads audio files only, nothing else.';
+      'ዜማ የድምጽ ፋይሎችዎን ለመዘርዘር እና ለማጫወት ፈቃድ ይፈልጋል። የሚያነበው የድምጽ ፋይሎችን ብቻ ነው፣ ሌላ ምንም ነገር አያነብም።';
 
   @override
-  String get libraryAccessAllow => 'Allow';
+  String get libraryAccessAllow => 'ፍቀድ';
 
   @override
-  String get libraryAccessNotNow => 'Not now';
+  String get libraryAccessNotNow => 'አሁን አይደለም';
 
   @override
-  String get libraryAccessDeniedTitle => 'Music access is off';
+  String get libraryAccessDeniedTitle => 'የሙዚቃ መዳረሻ ጠፍቷል';
 
   @override
   String get libraryAccessDeniedMessage =>
-      'Allow access to your audio files to see and play your music.';
+      'ሙዚቃዎን ለማየት እና ለማጫወት የድምጽ ፋይሎች መዳረሻን ይፍቀዱ።';
 
   @override
-  String get libraryAccessGrant => 'Grant access';
+  String get libraryAccessGrant => 'መዳረሻ ስጥ';
 
   @override
   String get libraryAccessSettingsMessage =>
-      'Turn on music and audio access for Zema in your phone\'s settings.';
+      'በስልክዎ ቅንብሮች ውስጥ ለዜማ የሙዚቃ እና የድምጽ መዳረሻን ያብሩ።';
 
   @override
-  String get libraryAccessOpenSettings => 'Open settings';
+  String get libraryAccessOpenSettings => 'ቅንብሮችን ክፈት';
 
   @override
-  String get libraryUnsupportedTitle => 'Not available on iOS yet';
+  String get libraryUnsupportedTitle => 'በ iOS ላይ ገና አይገኝም';
 
   @override
   String get libraryUnsupportedMessage =>
-      'Playing the music on your phone will come to iPhone in a later version.';
+      'በስልክዎ ላይ ያለውን ሙዚቃ ማጫወት በሚቀጥለው ስሪት ወደ iPhone ይመጣል።';
 
   @override
-  String get libraryScanning => 'Looking for music on your phone…';
+  String get libraryScanning => 'በስልክዎ ላይ ሙዚቃ በመፈለግ ላይ…';
 
   @override
-  String get libraryScanFailedTitle => 'Couldn\'t read your music';
+  String get libraryScanFailedTitle => 'ሙዚቃዎን ማንበብ አልተቻለም';
 
   @override
-  String get libraryScanFailedMessage =>
-      'Something went wrong while reading your audio files.';
+  String get libraryScanFailedMessage => 'የድምጽ ፋይሎችዎን በማንበብ ላይ ስህተት ተፈጥሯል።';
 
   @override
-  String get libraryScanFailedSnack => 'Couldn\'t update your library';
+  String get libraryScanFailedSnack => 'ቤተ መዛግብትዎን ማዘመን አልተቻለም';
 
   @override
-  String get libraryEmptyTitle => 'No music found';
+  String get libraryEmptyTitle => 'ምንም ሙዚቃ አልተገኘም';
 
   @override
-  String get libraryEmptyMessage => 'Songs saved on your phone appear here.';
+  String get libraryEmptyMessage => 'በስልክዎ ላይ የተቀመጡ መዝሙሮች እዚህ ይታያሉ።';
 
   @override
-  String get unknownArtist => 'Unknown artist';
+  String get unknownArtist => 'ያልታወቀ ዘማሪ';
 
   @override
-  String get unknownAlbum => 'Unknown album';
+  String get unknownAlbum => 'ያልታወቀ አልበም';
 
   @override
-  String get actionTryAgain => 'Try again';
+  String get actionTryAgain => 'እንደገና ሞክር';
 
   @override
   String librarySongCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs',
-      one: '1 song',
+      other: '$count መዝሙሮች',
+      one: '1 መዝሙር',
     );
     return '$_temp0';
   }
 
   @override
-  String get libraryTabTracks => 'Tracks';
+  String get libraryTabTracks => 'መዝሙሮች';
 
   @override
-  String get libraryTabFolders => 'Folders';
+  String get libraryTabFolders => 'አቃፊዎች';
 
   @override
-  String get libraryTabAlbums => 'Albums';
+  String get libraryTabAlbums => 'አልበሞች';
 
   @override
-  String get libraryTabArtists => 'Artists';
+  String get libraryTabArtists => 'ዘማሪያን';
 
   @override
-  String get libraryTabFavorites => 'Favorites';
+  String get libraryTabFavorites => 'ተወዳጆች';
 
   @override
-  String get libraryTabPlaylists => 'Playlists';
+  String get libraryTabPlaylists => 'አጫዋች ዝርዝሮች';
 
   @override
-  String get librarySearchHint => 'Search songs, artists, albums';
+  String get librarySearchHint => 'መዝሙሮችን፣ ዘማሪያንን፣ አልበሞችን ፈልግ';
 
   @override
-  String get libraryClearSearch => 'Clear search';
+  String get libraryClearSearch => 'ፍለጋን አጽዳ';
 
   @override
-  String get libraryNoResultsTitle => 'No matches';
+  String get libraryNoResultsTitle => 'ምንም አልተገኘም';
 
   @override
-  String get libraryNoResultsMessage =>
-      'Try a different word or check the spelling.';
+  String get libraryNoResultsMessage => 'ሌላ ቃል ይሞክሩ ወይም አጻጻፉን ያረጋግጡ።';
 
   @override
-  String get librarySortTooltip => 'Sort';
+  String get librarySortTooltip => 'ደርድር';
 
   @override
-  String get sortTitle => 'Title';
+  String get sortTitle => 'ርዕስ';
 
   @override
-  String get sortArtist => 'Artist';
+  String get sortArtist => 'ዘማሪ';
 
   @override
-  String get sortAlbum => 'Album';
+  String get sortAlbum => 'አልበም';
 
   @override
-  String get sortDateAdded => 'Date added';
+  String get sortDateAdded => 'የተጨመረበት ቀን';
 
   @override
-  String get sortDuration => 'Duration';
+  String get sortDuration => 'ርዝመት';
 
   @override
-  String get sortAscending => 'Ascending';
+  String get sortAscending => 'ከታች ወደ ላይ';
 
   @override
-  String get sortDescending => 'Descending';
+  String get sortDescending => 'ከላይ ወደ ታች';
 
   @override
-  String get actionPlay => 'Play';
+  String get actionPlay => 'አጫውት';
 
   @override
-  String get actionShuffle => 'Shuffle';
+  String get actionShuffle => 'በውዝ';
 
   @override
-  String get playerPlay => 'Play';
+  String get playerPlay => 'አጫውት';
 
   @override
-  String get playerPause => 'Pause';
+  String get playerPause => 'አቁም';
 
   @override
-  String get playerNext => 'Next';
+  String get playerNext => 'ቀጣይ';
 
   @override
-  String get playerPrevious => 'Previous';
+  String get playerPrevious => 'ቀዳሚ';
 
   @override
-  String get playerShuffleOn => 'Shuffle on';
+  String get playerShuffleOn => 'በውዝ በርቷል';
 
   @override
-  String get playerShuffleOff => 'Shuffle off';
+  String get playerShuffleOff => 'በውዝ ጠፍቷል';
 
   @override
-  String get playerRepeatOff => 'Repeat off';
+  String get playerRepeatOff => 'መድገም ጠፍቷል';
 
   @override
-  String get playerRepeatAll => 'Repeat all';
+  String get playerRepeatAll => 'ሁሉንም ድገም';
 
   @override
-  String get playerRepeatOne => 'Repeat one';
+  String get playerRepeatOne => 'አንዱን ድገም';
 
   @override
-  String get playerClose => 'Close';
+  String get playerClose => 'ዝጋ';
 
   @override
-  String get playerNowPlaying => 'Now playing';
+  String get playerNowPlaying => 'አሁን በመጫወት ላይ';
 
   @override
-  String get playerOpen => 'Open Now Playing';
+  String get playerOpen => 'አሁን በመጫወት ላይ ያለውን ክፈት';
 
   @override
-  String get playerSeek => 'Song position';
+  String get playerSeek => 'የመዝሙሩ ቦታ';
 
   @override
-  String get playerNoLyrics => 'No lyrics for this song';
+  String get playerNoLyricsInvite => 'እስካሁን ግጥም የለም።\nመጀመሪያ እርስዎ ያክሉት።';
 
   @override
-  String get playerFindingLyrics => 'Looking for lyrics by the song\'s sound…';
+  String get playerNoLyrics => 'ለዚህ መዝሙር ግጥም የለም';
 
   @override
-  String get playbackChannelName => 'Playback';
+  String get playerFindingLyrics => 'በመዝሙሩ ድምጽ ግጥም በመፈለግ ላይ…';
+
+  @override
+  String get playbackChannelName => 'ማጫወት';
 
   @override
   String playerUnplayable(String title) {
-    return 'Couldn\'t play $title';
+    return '$titleን ማጫወት አልተቻለም';
   }
 
   @override
   String playerMiniLabel(String title, String artist) {
-    return '$title, $artist';
+    return '$title፣ $artist';
   }
 
   @override
   String playerTrackPosition(String position, String duration) {
-    return '$position of $duration';
+    return '$position ከ $duration';
   }
 
   @override
   String get settingsTitle => 'ቅንብሮች';
 
   @override
-  String get settingsSectionGeneral => 'General';
+  String get settingsSectionGeneral => 'አጠቃላይ';
 
   @override
-  String get settingsSectionAbout => 'About';
+  String get settingsSectionAbout => 'ስለ';
 
   @override
   String get settingsLanguage => 'ቋንቋ';
 
   @override
-  String get settingsAppearance => 'Appearance';
+  String get settingsAppearance => 'ገጽታ';
 
   @override
-  String get themeModeSystem => 'System';
+  String get themeModeSystem => 'የስርዓቱ';
 
   @override
-  String get themeModeLight => 'Light';
+  String get themeModeLight => 'ብርሃን';
 
   @override
-  String get themeModeDark => 'Dark';
+  String get themeModeDark => 'ጨለማ';
 
   @override
-  String get paletteNightVigil => 'Night Vigil';
+  String get paletteNavy => 'ሰማያዊ';
 
   @override
-  String get paletteWine => 'Wine';
+  String get paletteWine => 'ወይን';
 
   @override
-  String get settingsVersion => 'Version';
+  String get settingsVersion => 'ስሪት';
 
   @override
-  String get settingsLicenses => 'Open-source licenses';
+  String get settingsLicenses => 'የክፍት ምንጭ ፈቃዶች';
 
   @override
-  String get errorNotFoundTitle => 'Page not found';
+  String get errorNotFoundTitle => 'ገጹ አልተገኘም';
 
   @override
-  String get errorNotFoundMessage =>
-      'This page doesn\'t exist. Go back to Home to continue.';
+  String get errorNotFoundMessage => 'ይህ ገጽ የለም። ለመቀጠል ወደ ዋናው ገጽ ይመለሱ።';
 
   @override
-  String get actionGoHome => 'Go home';
+  String get actionGoHome => 'ወደ ዋና ገጽ ሂድ';
 
   @override
-  String get actionDone => 'Done';
+  String get actionDone => 'ተጠናቋል';
 
   @override
-  String get actionUndo => 'Undo';
+  String get actionUndo => 'ቀልብስ';
 
   @override
-  String get actionCancel => 'Cancel';
+  String get actionCancel => 'ይቅር';
 
   @override
-  String get actionSave => 'Save';
+  String get actionSave => 'አስቀምጥ';
 
   @override
-  String get queueTitle => 'Queue';
+  String get queueTitle => 'ወረፋ';
 
   @override
   String queueUpNext(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs up next',
-      one: '1 song up next',
-      zero: 'Nothing up next',
+      other: '$count መዝሙሮች ቀጥሎ',
+      one: '1 መዝሙር ቀጥሎ',
+      zero: 'ቀጣይ ምንም የለም',
     );
     return '$_temp0';
   }
 
   @override
-  String get queueClear => 'Clear queue';
+  String get queueClear => 'ወረፋን አጽዳ';
 
   @override
   String queueRemoved(String title) {
-    return 'Removed \"$title\" from the queue';
+    return '\"$title\" ከወረፋ ተወግዷል';
   }
 
   @override
-  String get queueRemove => 'Remove from queue';
+  String get queueRemove => 'ከወረፋ አስወግድ';
 
   @override
-  String get queueReorder => 'Drag to reorder';
+  String get queueReorder => 'ለመደርደር ይጎትቱ';
 
   @override
-  String get sleepTitle => 'Sleep timer';
+  String get sleepTitle => 'የእንቅልፍ ሰዓት ቆጣሪ';
 
   @override
   String sleepMinutes(int minutes) {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: '$minutes minutes',
-      one: '1 minute',
+      other: '$minutes ደቂቃዎች',
+      one: '1 ደቂቃ',
     );
     return '$_temp0';
   }
 
   @override
-  String get sleepEndOfSong => 'End of current song';
+  String get sleepEndOfSong => 'በአሁኑ መዝሙር መጨረሻ';
 
   @override
-  String get sleepEndOfSongShort => 'End of song';
+  String get sleepEndOfSongShort => 'የመዝሙሩ መጨረሻ';
 
   @override
-  String get sleepCustom => 'Custom…';
+  String get sleepCustom => 'ብጁ…';
 
   @override
-  String get sleepCustomTitle => 'Custom sleep timer';
+  String get sleepCustomTitle => 'ብጁ የእንቅልፍ ሰዓት ቆጣሪ';
 
   @override
-  String get sleepCustomLabel => 'Minutes';
+  String get sleepCustomLabel => 'ደቂቃዎች';
 
   @override
   String sleepCustomRange(int min, int max) {
-    return 'Enter $min to $max minutes';
+    return 'ከ $min እስከ $max ደቂቃዎች ያስገቡ';
   }
 
   @override
   String sleepStopsIn(String time) {
-    return 'Stops in $time';
+    return 'በ $time ውስጥ ይቆማል';
   }
 
   @override
-  String get sleepStopsAtEndOfSong => 'Stops at the end of this song';
+  String get sleepStopsAtEndOfSong => 'በዚህ መዝሙር መጨረሻ ላይ ይቆማል';
 
   @override
-  String get sleepCancel => 'Cancel timer';
+  String get sleepCancel => 'ቆጣሪውን ሰርዝ';
 
   @override
-  String get folderPhone => 'Phone';
+  String get folderPhone => 'ስልክ';
 
   @override
-  String get folderSdCard => 'SD card';
+  String get folderSdCard => 'SD ካርድ';
 
   @override
-  String get folderHide => 'Hide folder';
+  String get folderHide => 'አቃፊውን ደብቅ';
 
   @override
   String folderMenu(String name) {
-    return 'More options for $name';
+    return 'ለ $name ተጨማሪ አማራጮች';
   }
 
   @override
   String folderHidden(String name) {
-    return '\"$name\" hidden';
+    return '\"$name\" ተደብቋል';
   }
 
   @override
-  String get foldersEmptyTitle => 'No folders';
+  String get foldersEmptyTitle => 'አቃፊዎች የሉም';
 
   @override
-  String get foldersEmptyMessage =>
-      'Folders with music on your phone will show here.';
+  String get foldersEmptyMessage => 'በስልክዎ ላይ ሙዚቃ ያላቸው አቃፊዎች እዚህ ይታያሉ።';
 
   @override
-  String get folderGoneTitle => 'Folder not found';
+  String get folderGoneTitle => 'አቃፊው አልተገኘም';
 
   @override
   String get folderGoneMessage =>
-      'This folder has no music now. It may have been hidden or emptied.';
+      'ይህ አቃፊ አሁን ሙዚቃ የለውም። ተደብቆ ወይም ባዶ ሆኖ ሊሆን ይችላል።';
 
   @override
   String albumCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count albums',
-      one: '1 album',
+      other: '$count አልበሞች',
+      one: '1 አልበም',
     );
     return '$_temp0';
   }
 
   @override
-  String get variousArtists => 'Various artists';
+  String get variousArtists => 'የተለያዩ ዘማሪያን';
 
   @override
-  String get sortAlbumName => 'Name';
+  String get sortAlbumName => 'ስም';
 
   @override
-  String get sortYear => 'Year';
+  String get sortYear => 'ዓመት';
 
   @override
-  String get albumsEmptyTitle => 'No albums';
+  String get albumsEmptyTitle => 'አልበሞች የሉም';
 
   @override
-  String get albumsEmptyMessage =>
-      'Albums from your music files will show here.';
+  String get albumsEmptyMessage => 'ከሙዚቃ ፋይሎችዎ የተገኙ አልበሞች እዚህ ይታያሉ።';
 
   @override
-  String get albumGoneTitle => 'Album not found';
+  String get albumGoneTitle => 'አልበሙ አልተገኘም';
 
   @override
-  String get albumGoneMessage => 'This album is no longer in your library.';
+  String get albumGoneMessage => 'ይህ አልበም ከአሁን በኋላ በቤተ መዛግብትዎ ውስጥ የለም።';
 
   @override
   String durationMinutes(int minutes) {
-    return '$minutes min';
+    return '$minutes ደቂቃ';
   }
 
   @override
   String durationHoursMinutes(int hours, int minutes) {
-    return '$hours h $minutes min';
+    return '$hours ሰ $minutes ደ';
   }
 
   @override
@@ -502,401 +500,399 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count artists',
-      one: '1 artist',
+      other: '$count ዘማሪያን',
+      one: '1 ዘማሪ',
     );
     return '$_temp0';
   }
 
   @override
-  String get artistAlbums => 'Albums';
+  String get artistAlbums => 'አልበሞች';
 
   @override
-  String get artistSongs => 'Songs';
+  String get artistSongs => 'መዝሙሮች';
 
   @override
-  String get artistsEmptyTitle => 'No artists';
+  String get artistsEmptyTitle => 'ዘማሪያን የሉም';
 
   @override
-  String get artistsEmptyMessage =>
-      'Singers from your music files will show here.';
+  String get artistsEmptyMessage => 'ከሙዚቃ ፋይሎችዎ የተገኙ ዘማሪያን እዚህ ይታያሉ።';
 
   @override
-  String get artistGoneTitle => 'Artist not found';
+  String get artistGoneTitle => 'ዘማሪው አልተገኘም';
 
   @override
-  String get artistGoneMessage => 'This artist is no longer in your library.';
+  String get artistGoneMessage => 'ይህ ዘማሪ ከአሁን በኋላ በቤተ መዛግብትዎ ውስጥ የለም።';
 
   @override
-  String get actionCreate => 'Create';
+  String get actionCreate => 'ፍጠር';
 
   @override
-  String get actionDelete => 'Delete';
+  String get actionDelete => 'ሰርዝ';
 
   @override
   String songMenu(String title) {
-    return 'More options for $title';
+    return 'ለ $title ተጨማሪ አማራጮች';
   }
 
   @override
-  String get songPlayNext => 'Play next';
+  String get songPlayNext => 'ቀጥሎ አጫውት';
 
   @override
   String songPlayingNext(String title) {
-    return '\"$title\" will play next';
+    return '\"$title\" ቀጥሎ ይጫወታል';
   }
 
   @override
-  String get songAddToQueue => 'Add to queue';
+  String get songAddToQueue => 'ወደ ወረፋ ጨምር';
 
   @override
   String songAddedToQueue(String title) {
-    return 'Added \"$title\" to the queue';
+    return '\"$title\" ወደ ወረፋ ተጨምሯል';
   }
 
   @override
-  String get songAddToPlaylist => 'Add to playlist';
+  String get songAddToPlaylist => 'ወደ አጫዋች ዝርዝር ጨምር';
 
   @override
-  String get songFavorite => 'Add to favorites';
+  String get songFavorite => 'ወደ ተወዳጆች ጨምር';
 
   @override
-  String get songUnfavorite => 'Remove from favorites';
+  String get songUnfavorite => 'ከተወዳጆች አስወግድ';
 
   @override
   String songFavorited(String title) {
-    return 'Added \"$title\" to favorites';
+    return '\"$title\" ወደ ተወዳጆች ተጨምሯል';
   }
 
   @override
   String songUnfavorited(String title) {
-    return 'Removed \"$title\" from favorites';
+    return '\"$title\" ከተወዳጆች ተወግዷል';
   }
 
   @override
-  String get songMatchLyrics => 'Match lyrics';
+  String get songMatchLyrics => 'ግጥም አዛምድ';
 
   @override
-  String get songChangeLyrics => 'Change lyrics';
+  String get songChangeLyrics => 'ግጥም ቀይር';
 
   @override
-  String get songUnlinkLyrics => 'Unlink lyrics';
+  String get songUnlinkLyrics => 'ግጥም አላቅቅ';
 
   @override
   String songLyricsLinked(String title) {
-    return 'Showing the lyrics of $title';
+    return 'የ$title ግጥም በመታየት ላይ ነው';
   }
 
   @override
   String songLyricsUnlinked(String title) {
-    return 'No lyrics for $title';
+    return 'ለ$title ግጥም የለም';
   }
 
   @override
-  String get songGoToAlbum => 'Go to album';
+  String get songGoToAlbum => 'ወደ አልበም ሂድ';
 
   @override
-  String get songGoToArtist => 'Go to artist';
+  String get songGoToArtist => 'ወደ ዘማሪ ሂድ';
 
   @override
-  String get songHide => 'Hide song';
+  String get songHide => 'መዝሙሩን ደብቅ';
 
   @override
   String songHidden(String title) {
-    return '\"$title\" is hidden';
+    return '\"$title\" ተደብቋል';
   }
 
   @override
-  String get songShare => 'Share';
+  String get songShare => 'አጋራ';
 
   @override
-  String get songShareFailed => 'Couldn\'t open sharing for this song';
+  String get songShareFailed => 'ለዚህ መዝሙር ማጋራትን መክፈት አልተቻለም';
 
   @override
-  String get songShareClip => 'Share clip';
+  String get songShareClip => 'ክሊፕ አጋራ';
 
   @override
-  String get clipTitle => 'Share clip';
+  String get clipTitle => 'ክሊፕ አጋራ';
 
   @override
-  String get clipPreview => 'Preview of the video';
+  String get clipPreview => 'የቪዲዮው ቅድመ እይታ';
 
   @override
-  String get clipPlay => 'Play the clip';
+  String get clipPlay => 'ክሊፑን አጫውት';
 
   @override
-  String get clipStop => 'Stop';
+  String get clipStop => 'አቁም';
 
   @override
-  String get clipStartEarlier => 'Start a line earlier';
+  String get clipStartEarlier => 'አንድ መስመር ቀደም ብለህ ጀምር';
 
   @override
-  String get clipStartLater => 'Start a line later';
+  String get clipStartLater => 'አንድ መስመር ዘግይተህ ጀምር';
 
   @override
-  String get clipEndEarlier => 'End a line earlier';
+  String get clipEndEarlier => 'አንድ መስመር ቀደም ብለህ ጨርስ';
 
   @override
-  String get clipEndLater => 'End a line later';
+  String get clipEndLater => 'አንድ መስመር ዘግይተህ ጨርስ';
 
   @override
-  String get clipWithoutSong => 'Without the song';
+  String get clipWithoutSong => 'ያለ መዝሙሩ';
 
   @override
   String get clipWithoutSongHint =>
-      'Silent, with the lyrics in time, for apps that mute music.';
+      'ድምጽ አልባ፣ ግጥሞቹ በሰዓቱ የሚታዩ፣ ሙዚቃን ድምጽ ለሚያጠፉ መተግበሪያዎች።';
 
   @override
-  String get clipLines => 'Lines';
+  String get clipLines => 'መስመሮች';
 
   @override
   String clipLinesHint(int max) {
-    return 'These lyrics aren\'t synced, so the lines you pick show as one page. Up to $max.';
+    return 'እነዚህ ግጥሞች የተሰመሩ ስላልሆኑ የመረጧቸው መስመሮች እንደ አንድ ገጽ ይታያሉ። እስከ $max።';
   }
 
   @override
-  String get clipTabClip => 'Clip';
+  String get clipTabClip => 'ክሊፕ';
 
   @override
-  String get clipTabLook => 'Look';
+  String get clipTabLook => 'ገጽታ';
 
   @override
-  String get clipReplayMotion => 'Show the line change again';
+  String get clipReplayMotion => 'የመስመሩን ለውጥ እንደገና አሳይ';
 
   @override
-  String get clipLyricsStyle => 'Lyrics';
+  String get clipLyricsStyle => 'ግጥም';
 
   @override
-  String get clipStyleScroll => 'Scrolling';
+  String get clipStyleScroll => 'ተንሸራታች';
 
   @override
-  String get clipStyleLine => 'One line';
+  String get clipStyleLine => 'አንድ መስመር';
 
   @override
-  String get clipAnimation => 'Animation';
+  String get clipAnimation => 'እንቅስቃሴ';
 
   @override
-  String get clipAnimationRise => 'Rise';
+  String get clipAnimationRise => 'መውጣት';
 
   @override
-  String get clipAnimationFade => 'Fade';
+  String get clipAnimationFade => 'ማደብዘዝ';
 
   @override
-  String get clipAnimationZoom => 'Zoom';
+  String get clipAnimationZoom => 'ማጉላት';
 
   @override
-  String get clipAnimationOutIn => 'Out, then in';
+  String get clipAnimationOutIn => 'ወጥቶ መግባት';
 
   @override
-  String get clipBackground => 'Background';
+  String get clipBackground => 'ዳራ';
 
   @override
-  String get clipBackgroundSong => 'Song colours';
+  String get clipBackgroundSong => 'የመዝሙሩ ቀለሞች';
 
   @override
-  String get clipBackgroundCover => 'Blurred cover';
+  String get clipBackgroundCover => 'የደበዘዘ ሽፋን';
 
   @override
-  String get clipBackgroundPhoto => 'Photo';
+  String get clipBackgroundPhoto => 'ፎቶ';
 
   @override
-  String get clipBackgroundColor => 'Colour';
+  String get clipBackgroundColor => 'ቀለም';
 
   @override
   String clipColorNumber(int number) {
-    return 'Colour $number';
+    return 'ቀለም $number';
   }
 
   @override
-  String get clipDim => 'Transparency';
+  String get clipDim => 'ግልጽነት';
 
   @override
   String clipDimPercent(int percent) {
-    return '$percent %';
+    return '$percent%';
   }
 
   @override
-  String get clipText => 'Text';
+  String get clipText => 'ጽሑፍ';
 
   @override
-  String get clipTextSmall => 'Small';
+  String get clipTextSmall => 'ትንሽ';
 
   @override
-  String get clipTextMedium => 'Medium';
+  String get clipTextMedium => 'መካከለኛ';
 
   @override
-  String get clipTextLarge => 'Large';
+  String get clipTextLarge => 'ትልቅ';
 
   @override
-  String get clipTextTop => 'Top';
+  String get clipTextTop => 'ላይ';
 
   @override
-  String get clipTextCenter => 'Centre';
+  String get clipTextCenter => 'መሃል';
 
   @override
-  String get clipDragToMove =>
-      'Or drag the lyrics on the preview to place them anywhere';
+  String get clipDragToMove => 'ወይም ግጥሞቹን በቅድመ እይታው ላይ በመጎተት የትም ያስቀምጡ';
 
   @override
-  String get clipTextBottom => 'Bottom';
+  String get clipTextBottom => 'ታች';
 
   @override
   String clipTextColorNumber(int number) {
-    return 'Text colour $number';
+    return 'የጽሑፍ ቀለም $number';
   }
 
   @override
-  String get clipTransliteration => 'Transliteration';
+  String get clipTransliteration => 'የላቲን አጻጻፍ';
 
   @override
-  String get clipDetails => 'Song details';
+  String get clipDetails => 'የመዝሙር ዝርዝሮች';
 
   @override
-  String get clipDetailTitle => 'Title';
+  String get clipDetailTitle => 'ርዕስ';
 
   @override
-  String get clipDetailArtist => 'Artist';
+  String get clipDetailArtist => 'ዘማሪ';
 
   @override
-  String get clipDetailAlbum => 'Album';
+  String get clipDetailAlbum => 'አልበም';
 
   @override
   String clipEditName(String name) {
-    return 'Edit $name';
+    return '$nameን አርትዕ';
   }
 
   @override
-  String get clipPictures => 'Pictures';
+  String get clipPictures => 'ስዕሎች';
 
   @override
-  String get clipAlbumPicture => 'Album picture';
+  String get clipAlbumPicture => 'የአልበም ስዕል';
 
   @override
-  String get clipArtistPicture => 'Artist picture';
+  String get clipArtistPicture => 'የዘማሪ ስዕል';
 
   @override
-  String get clipPictureCover => 'Cover art';
+  String get clipPictureCover => 'የሽፋን ስዕል';
 
   @override
-  String get clipPictureNone => 'None';
+  String get clipPictureNone => 'ምንም';
 
   @override
-  String get clipPicturePhoto => 'Your photo';
+  String get clipPicturePhoto => 'የእርስዎ ፎቶ';
 
   @override
-  String get clipPictureChoose => 'Choose a photo';
+  String get clipPictureChoose => 'ፎቶ ይምረጡ';
 
   @override
-  String get clipPictureClear => 'Remove the photo';
+  String get clipPictureClear => 'ፎቶውን አስወግድ';
 
   @override
-  String get clipMark => 'Zema mark';
+  String get clipMark => 'የዜማ ምልክት';
 
   @override
   String clipRange(String start, String end, int seconds) {
-    return '$start – $end · $seconds s';
+    return '$start – $end · $seconds ሰ';
   }
 
   @override
-  String get clipMake => 'Make video';
+  String get clipMake => 'ቪዲዮ ፍጠር';
 
   @override
   String clipMaking(int percent) {
-    return 'Making the video… $percent%';
+    return 'ቪዲዮ በመፍጠር ላይ… $percent%';
   }
 
   @override
-  String get clipFailed => 'Couldn\'t make the video. Try again.';
+  String get clipFailed => 'ቪዲዮውን መፍጠር አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
-  String get clipShare => 'Share';
+  String get clipShare => 'አጋራ';
 
   @override
-  String get clipShareFailed => 'Couldn\'t open sharing';
+  String get clipShareFailed => 'ማጋራትን መክፈት አልተቻለም';
 
   @override
-  String get clipSave => 'Save';
+  String get clipSave => 'አስቀምጥ';
 
   @override
-  String get clipSaved => 'Saved to Movies/Zema';
+  String get clipSaved => 'በ Movies/Zema ውስጥ ተቀምጧል';
 
   @override
-  String get clipSaveFailed => 'Couldn\'t save the video';
+  String get clipSaveFailed => 'ቪዲዮውን ማስቀመጥ አልተቻለም';
 
   @override
   String get clipCopyright =>
-      'Some apps mute or remove videos with copyrighted music.';
+      'አንዳንድ መተግበሪያዎች የቅጂ መብት ያለው ሙዚቃ ያላቸውን ቪዲዮዎች ድምጽ ያጠፋሉ ወይም ያስወግዳሉ።';
 
   @override
-  String get favoritesEmptyTitle => 'No favorites yet';
+  String get favoritesEmptyTitle => 'ገና ምንም ተወዳጆች የሉም';
 
   @override
   String get favoritesEmptyMessage =>
-      'Tap the heart on Now Playing, or choose \"Add to favorites\" in a song\'s menu.';
+      'አሁን በመጫወት ላይ ያለውን ልብ ይንኩ፣ ወይም በመዝሙሩ ምናሌ ውስጥ \"ወደ ተወዳጆች ጨምር\"ን ይምረጡ።';
 
   @override
-  String get playlistNew => 'New playlist';
+  String get playlistNew => 'አዲስ አጫዋች ዝርዝር';
 
   @override
-  String get playlistCreate => 'Create playlist';
+  String get playlistCreate => 'አጫዋች ዝርዝር ፍጠር';
 
   @override
   String get playlistCreateHint =>
-      'Keep songs for a feast day or a service together';
+      'ለበዓል ቀን ወይም ለአገልግሎት የሚሆኑ መዝሙሮችን አንድ ላይ ያስቀምጡ';
 
   @override
-  String get playlistRename => 'Rename playlist';
+  String get playlistRename => 'አጫዋች ዝርዝር እንደገና ሰይም';
 
   @override
-  String get playlistName => 'Name';
+  String get playlistName => 'ስም';
 
   @override
-  String get playlistDescription => 'Description (optional)';
+  String get playlistDescription => 'መግለጫ (አማራጭ)';
 
   @override
-  String get playlistNameRequired => 'Enter a name';
+  String get playlistNameRequired => 'ስም ያስገቡ';
 
   @override
-  String get playlistNameTaken => 'You already have a playlist with this name';
+  String get playlistNameTaken => 'በዚህ ስም አጫዋች ዝርዝር አስቀድመው አለዎት';
 
   @override
   String playlistMenu(String name) {
-    return 'More options for $name';
+    return 'ለ $name ተጨማሪ አማራጮች';
   }
 
   @override
-  String get playlistDelete => 'Delete playlist';
+  String get playlistDelete => 'አጫዋች ዝርዝር ሰርዝ';
 
   @override
-  String get playlistDeleteTitle => 'Delete playlist?';
+  String get playlistDeleteTitle => 'አጫዋች ዝርዝሩ ይሰረዝ?';
 
   @override
   String playlistDeleteMessage(String name) {
-    return '\"$name\" will be deleted. The songs stay on your phone.';
+    return '\"$name\" ይሰረዛል። መዝሙሮቹ በስልክዎ ላይ ይቆያሉ።';
   }
 
   @override
-  String get playlistGoneTitle => 'Playlist not found';
+  String get playlistGoneTitle => 'አጫዋች ዝርዝሩ አልተገኘም';
 
   @override
-  String get playlistGoneMessage => 'This playlist was deleted.';
+  String get playlistGoneMessage => 'ይህ አጫዋች ዝርዝር ተሰርዟል።';
 
   @override
-  String get playlistAddSongs => 'Add songs';
+  String get playlistAddSongs => 'መዝሙሮች ጨምር';
 
   @override
-  String get playlistEmptyTitle => 'No songs yet';
+  String get playlistEmptyTitle => 'ገና መዝሙሮች የሉም';
 
   @override
   String get playlistEmptyMessage =>
-      'Tap \"Add songs\" to pick songs from your library.';
+      'ከቤተ መዛግብትዎ መዝሙሮችን ለመምረጥ \"መዝሙሮች ጨምር\"ን ይንኩ።';
 
   @override
-  String get playlistRemove => 'Remove from playlist';
+  String get playlistRemove => 'ከአጫዋች ዝርዝር አስወግድ';
 
   @override
   String playlistRemoved(String title) {
-    return 'Removed \"$title\" from the playlist';
+    return '\"$title\" ከአጫዋች ዝርዝሩ ተወግዷል';
   }
 
   @override
@@ -904,34 +900,34 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Add $count songs',
-      one: 'Add 1 song',
-      zero: 'Add songs',
+      other: '$count መዝሙሮች ጨምር',
+      one: '1 መዝሙር ጨምር',
+      zero: 'መዝሙሮች ጨምር',
     );
     return '$_temp0';
   }
 
   @override
-  String get playlistInPlaylist => 'Already in the playlist';
+  String get playlistInPlaylist => 'አስቀድሞ በአጫዋች ዝርዝሩ ውስጥ አለ';
 
   @override
   String selectionCount(int count) {
-    return '$count selected';
+    return '$count ተመርጠዋል';
   }
 
   @override
-  String get selectionClose => 'End selection';
+  String get selectionClose => 'ምርጫን ጨርስ';
 
   @override
-  String get selectionSelectAll => 'Select all';
+  String get selectionSelectAll => 'ሁሉንም ምረጥ';
 
   @override
   String selectionAddToPlaylistTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Add $count songs to a playlist',
-      one: 'Add 1 song to a playlist',
+      other: '$count መዝሙሮችን ወደ አጫዋች ዝርዝር ጨምር',
+      one: '1 መዝሙር ወደ አጫዋች ዝርዝር ጨምር',
     );
     return '$_temp0';
   }
@@ -941,9 +937,9 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Added $count songs to $name',
-      one: 'Added 1 song to $name',
-      zero: 'All already in $name',
+      other: '$count መዝሙሮች ወደ $name ተጨምረዋል',
+      one: '1 መዝሙር ወደ $name ተጨምሯል',
+      zero: 'ሁሉም አስቀድመው በ $name ውስጥ አሉ',
     );
     return '$_temp0';
   }
@@ -953,8 +949,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Added $count songs to the queue',
-      one: 'Added 1 song to the queue',
+      other: '$count መዝሙሮች ወደ ወረፋ ተጨምረዋል',
+      one: '1 መዝሙር ወደ ወረፋ ተጨምሯል',
     );
     return '$_temp0';
   }
@@ -964,8 +960,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Added $count songs to favorites',
-      one: 'Added 1 song to favorites',
+      other: '$count መዝሙሮች ወደ ተወዳጆች ተጨምረዋል',
+      one: '1 መዝሙር ወደ ተወዳጆች ተጨምሯል',
     );
     return '$_temp0';
   }
@@ -975,8 +971,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Removed $count songs from favorites',
-      one: 'Removed 1 song from favorites',
+      other: '$count መዝሙሮች ከተወዳጆች ተወግደዋል',
+      one: '1 መዝሙር ከተወዳጆች ተወግዷል',
     );
     return '$_temp0';
   }
@@ -986,203 +982,202 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs hidden',
-      one: '1 song hidden',
+      other: '$count መዝሙሮች ተደብቀዋል',
+      one: '1 መዝሙር ተደብቋል',
     );
     return '$_temp0';
   }
 
   @override
-  String get autoPlaylistsHeading => 'Auto playlists';
+  String get autoPlaylistsHeading => 'ራስ-ሰር አጫዋች ዝርዝሮች';
 
   @override
-  String get autoRecentlyAdded => 'Recently added';
+  String get autoRecentlyAdded => 'በቅርብ የተጨመሩ';
 
   @override
-  String get autoMostPlayed => 'Most played';
+  String get autoMostPlayed => 'በብዛት የተጫወቱ';
 
   @override
-  String get autoRecentlyPlayed => 'Recently played';
+  String get autoRecentlyPlayed => 'በቅርብ የተጫወቱ';
 
   @override
-  String get autoRecentlyAddedEmptyTitle => 'Nothing new';
+  String get autoRecentlyAddedEmptyTitle => 'ምንም አዲስ ነገር የለም';
 
   @override
   String get autoRecentlyAddedEmptyMessage =>
-      'Songs added to your phone in the last 30 days show up here.';
+      'ባለፉት 30 ቀናት ወደ ስልክዎ የተጨመሩ መዝሙሮች እዚህ ይታያሉ።';
 
   @override
-  String get autoPlayedEmptyTitle => 'Nothing played yet';
+  String get autoPlayedEmptyTitle => 'ገና ምንም አልተጫወተም';
 
   @override
-  String get autoMostPlayedEmptyMessage =>
-      'The songs you play most show up here.';
+  String get autoMostPlayedEmptyMessage => 'በብዛት የሚያጫውቷቸው መዝሙሮች እዚህ ይታያሉ።';
 
   @override
   String get autoRecentlyPlayedEmptyMessage =>
-      'The songs you play show up here, latest first.';
+      'የሚያጫውቷቸው መዝሙሮች ከአዲሱ ጀምሮ እዚህ ይታያሉ።';
 
   @override
-  String get settingsSectionLibrary => 'Library';
+  String get settingsSectionLibrary => 'ቤተ መዛግብት';
 
   @override
-  String get settingsHiddenFolders => 'Hidden folders';
+  String get settingsHiddenFolders => 'የተደበቁ አቃፊዎች';
 
   @override
-  String get settingsHiddenSongs => 'Hidden songs';
+  String get settingsHiddenSongs => 'የተደበቁ መዝሙሮች';
 
   @override
-  String get settingsRescan => 'Rescan library';
+  String get settingsRescan => 'ቤተ መዛግብትን እንደገና ቃኝ';
 
   @override
-  String get settingsRescanning => 'Scanning…';
+  String get settingsRescanning => 'በመቃኘት ላይ…';
 
   @override
   String settingsRescanDone(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Found $count songs',
-      one: 'Found 1 song',
+      other: '$count መዝሙሮች ተገኝተዋል',
+      one: '1 መዝሙር ተገኝቷል',
     );
     return '$_temp0';
   }
 
   @override
-  String get settingsMinDuration => 'Ignore audio shorter than';
+  String get settingsMinDuration => 'ከዚህ ያነሰ ድምጽን ችላ በል';
 
   @override
-  String get settingsOff => 'Off';
+  String get settingsOff => 'ጠፍቷል';
 
   @override
   String settingsSeconds(int seconds) {
-    return '$seconds s';
+    return '$seconds ሰ';
   }
 
   @override
-  String get actionUnhide => 'Unhide';
+  String get actionUnhide => 'አሳይ';
 
   @override
-  String get hiddenFoldersEmptyTitle => 'No hidden folders';
+  String get hiddenFoldersEmptyTitle => 'የተደበቁ አቃፊዎች የሉም';
 
   @override
   String get hiddenFoldersEmptyMessage =>
-      'Hide a folder from its menu in Library → Folders.';
+      'በቤተ መዛግብት → አቃፊዎች ውስጥ ካለው ምናሌ አቃፊን ይደብቁ።';
 
   @override
-  String get hiddenSongsEmptyTitle => 'No hidden songs';
+  String get hiddenSongsEmptyTitle => 'የተደበቁ መዝሙሮች የሉም';
 
   @override
-  String get hiddenSongsEmptyMessage => 'Hide a song from its menu.';
+  String get hiddenSongsEmptyMessage => 'መዝሙርን ከምናሌው ይደብቁ።';
 
   @override
-  String get settingsSectionPlayback => 'Playback';
+  String get settingsSectionPlayback => 'ማጫወት';
 
   @override
-  String get settingsSleepDefault => 'Sleep timer default';
+  String get settingsSleepDefault => 'የእንቅልፍ ሰዓት ቆጣሪ ነባሪ';
 
   @override
-  String get settingsNone => 'None';
+  String get settingsNone => 'ምንም';
 
   @override
-  String get settingsPauseOnUnplug => 'Pause when headphones are unplugged';
+  String get settingsPauseOnUnplug => 'የጆሮ ማዳመጫ ሲነቀል አቁም';
 
   @override
-  String get settingsInterruptions => 'When another app plays sound';
+  String get settingsInterruptions => 'ሌላ መተግበሪያ ድምጽ ሲያሰማ';
 
   @override
-  String get settingsInterruptionsPause => 'Pause';
+  String get settingsInterruptionsPause => 'አቁም';
 
   @override
-  String get settingsInterruptionsDuck => 'Lower volume';
+  String get settingsInterruptionsDuck => 'ድምጽ ቀንስ';
 
   @override
-  String get settingsInterruptionsNote => 'Calls always pause.';
+  String get settingsInterruptionsNote => 'ጥሪዎች ሁልጊዜ ያቆማሉ።';
 
   @override
-  String get settingsGapless => 'Gapless playback';
+  String get settingsGapless => 'ያለ ክፍተት ማጫወት';
 
   @override
-  String get playerShowLyrics => 'Show lyrics';
+  String get playerShowLyrics => 'ግጥም አሳይ';
 
   @override
-  String get playerShowArtwork => 'Show artwork';
+  String get playerShowArtwork => 'ሽፋን አሳይ';
 
   @override
-  String get lyricsChorus => 'Chorus';
+  String get lyricsChorus => 'አዝማች';
 
   @override
-  String get lyricsOptions => 'Lyrics options';
+  String get lyricsOptions => 'የግጥም አማራጮች';
 
   @override
-  String get lyricsShowTransliteration => 'Show transliteration';
+  String get lyricsShowTransliteration => 'የላቲን አጻጻፍ አሳይ';
 
   @override
-  String get lyricsTextSize => 'Text size';
+  String get lyricsTextSize => 'የጽሑፍ መጠን';
 
   @override
-  String get lyricsTextSmaller => 'Smaller text';
+  String get lyricsTextSmaller => 'አሳንስ';
 
   @override
-  String get lyricsTextLarger => 'Larger text';
+  String get lyricsTextLarger => 'አሳድግ';
 
   @override
-  String get lyricsSyncOffset => 'Sync timing';
+  String get lyricsSyncOffset => 'የማመሳሰል ሰዓት';
 
   @override
-  String get lyricsOffsetEarlier => 'Show lines earlier';
+  String get lyricsOffsetEarlier => 'መስመሮችን ቀደም ብለህ አሳይ';
 
   @override
-  String get lyricsOffsetLater => 'Show lines later';
+  String get lyricsOffsetLater => 'መስመሮችን ዘግይተህ አሳይ';
 
   @override
-  String get lyricsOffsetReset => 'Reset timing';
+  String get lyricsOffsetReset => 'ሰዓቱን ዳግም አስጀምር';
 
   @override
-  String get songFloatLyrics => 'Float lyrics';
+  String get songFloatLyrics => 'ተንሳፋፊ ግጥም';
 
   @override
-  String get songFloatLyricsOn => 'Lyrics float when you leave Zema';
+  String get songFloatLyricsOn => 'ከዜማ ሲወጡ ግጥሞች ይንሳፈፋሉ';
 
   @override
   String get songFloatLyricsAllow =>
-      'Allow Zema to display over other apps, then try again';
+      'ዜማ በሌሎች መተግበሪያዎች ላይ እንዲታይ ይፍቀዱ፣ ከዚያ እንደገና ይሞክሩ';
 
   @override
-  String get settingsFloatLyrics => 'Float lyrics when I leave Zema';
+  String get settingsFloatLyrics => 'ከዜማ ስወጣ ግጥሞችን አንሳፍፍ';
 
   @override
-  String get songViewLyrics => 'View lyrics';
+  String get songViewLyrics => 'ግጥም ይመልከቱ';
 
   @override
-  String get searchScopeLyrics => 'Lyrics';
+  String get searchScopeLyrics => 'ግጥም';
 
   @override
-  String get songDetailLyricsTab => 'Lyrics';
+  String get songDetailLyricsTab => 'ግጥም';
 
   @override
-  String get songDetailInfoTab => 'Info';
+  String get songDetailInfoTab => 'መረጃ';
 
   @override
-  String get songDetailNotOnPhone => 'Not on this phone';
+  String get songDetailNotOnPhone => 'በዚህ ስልክ ላይ የለም';
 
   @override
-  String get songDetailAlbum => 'Album';
+  String get songDetailAlbum => 'አልበም';
 
   @override
-  String get songDetailArtist => 'Artist';
+  String get songDetailArtist => 'ዘማሪ';
 
   @override
-  String get songDetailSource => 'Source';
+  String get songDetailSource => 'ምንጭ';
 
   @override
-  String get songSourceBundled => 'Bundled sample';
+  String get songSourceBundled => 'አብሮ የመጣ ናሙና';
 
   @override
-  String get songSourceLocal => 'Your phone';
+  String get songSourceLocal => 'የእርስዎ ስልክ';
 
   @override
-  String get lyricsVerse => 'Verse';
+  String get lyricsVerse => 'አንቀጽ';
 
   @override
   String lyricsRepeat(String section) {
@@ -1190,396 +1185,389 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get settingsSectionLyrics => 'Lyrics';
+  String get settingsSectionLyrics => 'ግጥም';
 
   @override
-  String get settingsLyricsDefaultOffset => 'Default sync timing';
+  String get settingsLyricsDefaultOffset => 'ነባሪ የማመሳሰል ሰዓት';
 
   @override
   String get settingsLyricsDefaultOffsetNote =>
-      'Songs you\'ve adjusted in Now Playing keep their own timing.';
+      'አሁን በመጫወት ላይ ያስተካከሏቸው መዝሙሮች የራሳቸውን ሰዓት ይይዛሉ።';
 
   @override
-  String get catalogRefreshFailed =>
-      'Couldn\'t update the song list. Check your connection.';
+  String get catalogRefreshFailed => 'የመዝሙር ዝርዝሩን ማዘመን አልተቻለም። ግንኙነትዎን ያረጋግጡ።';
 
   @override
-  String get catalogNotConfigured =>
-      'The song list isn\'t available in this build.';
+  String get catalogNotConfigured => 'የመዝሙር ዝርዝሩ በዚህ ግንባታ ውስጥ አይገኝም።';
 
   @override
-  String get lyricsOfflineTitle => 'You\'re offline';
+  String get lyricsOfflineTitle => 'ከመስመር ውጭ ነዎት';
 
   @override
   String get lyricsOfflineMessage =>
-      'These lyrics haven\'t been downloaded yet. Connect to the internet and try again.';
+      'እነዚህ ግጥሞች ገና አልወረዱም። ከበይነመረብ ጋር ይገናኙ እና እንደገና ይሞክሩ።';
 
   @override
-  String get lyricsLoadFailedTitle => 'Couldn\'t load the lyrics';
+  String get lyricsLoadFailedTitle => 'ግጥሙን መጫን አልተቻለም';
 
   @override
   String get lyricsLoadFailedMessage =>
-      'Something went wrong getting these lyrics. Try again in a moment.';
+      'እነዚህን ግጥሞች በማምጣት ላይ ስህተት ተፈጥሯል። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።';
 
   @override
-  String get lyricsPreviewOffline =>
-      'Offline: these lyrics aren\'t downloaded yet';
+  String get lyricsPreviewOffline => 'ከመስመር ውጭ፦ እነዚህ ግጥሞች ገና አልወረዱም';
 
   @override
   String get searchCatalogOffline =>
-      'Offline: showing lyrics saved on this phone';
+      'ከመስመር ውጭ፦ በዚህ ስልክ ላይ የተቀመጡ ግጥሞችን በማሳየት ላይ';
 
   @override
-  String get searchCatalogFailed => 'Couldn\'t search the catalog';
+  String get searchCatalogFailed => 'ካታሎጉን መፈለግ አልተቻለም';
 
   @override
-  String get settingsLyricsDownloaded => 'Downloaded lyrics';
+  String get settingsLyricsDownloaded => 'የወረዱ ግጥሞች';
 
   @override
   String settingsLyricsDownloadedValue(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs',
-      one: '1 song',
+      other: '$count መዝሙሮች',
+      one: '1 መዝሙር',
     );
     return '$_temp0 · $size';
   }
 
   @override
-  String get settingsLyricsDownloadedNone => 'None yet';
+  String get settingsLyricsDownloadedNone => 'ገና ምንም የለም';
 
   @override
-  String get settingsLyricsDownloadAll => 'Download all lyrics for offline';
+  String get settingsLyricsDownloadAll => 'ሁሉንም ግጥሞች ከመስመር ውጭ ለመጠቀም አውርድ';
 
   @override
-  String get settingsLyricsDownloadChecking => 'Checking the song list…';
+  String get settingsLyricsDownloadChecking => 'የመዝሙር ዝርዝሩን በመፈተሽ ላይ…';
 
   @override
   String settingsLyricsDownloadProgress(int done, int total) {
-    return '$done of $total';
+    return '$done ከ $total';
   }
 
   @override
-  String get settingsLyricsDownloadDone => 'All lyrics downloaded';
+  String get settingsLyricsDownloadDone => 'ሁሉም ግጥሞች ወርደዋል';
 
   @override
   String settingsLyricsDownloadCancelled(int done, int total) {
-    return 'Cancelled: $done of $total saved';
+    return 'ተሰርዟል፦ $done ከ $total ተቀምጧል';
   }
 
   @override
   String settingsLyricsDownloadOffline(int done, int total) {
-    return 'Stopped: check your connection. $done of $total saved';
+    return 'ቆሟል፦ ግንኙነትዎን ያረጋግጡ። $done ከ $total ተቀምጧል';
   }
 
   @override
   String settingsLyricsDownloadFailed(int done, int total) {
-    return 'Stopped: something went wrong. $done of $total saved';
+    return 'ቆሟል፦ ስህተት ተፈጥሯል። $done ከ $total ተቀምጧል';
   }
 
   @override
-  String get settingsLyricsDownloadUnavailable => 'Not available in this build';
+  String get settingsLyricsDownloadUnavailable => 'በዚህ ግንባታ ውስጥ አይገኝም';
 
   @override
-  String get settingsLyricsClear => 'Clear downloaded lyrics';
+  String get settingsLyricsClear => 'የወረዱ ግጥሞችን አጽዳ';
 
   @override
-  String get settingsLyricsClearTitle => 'Clear downloaded lyrics?';
+  String get settingsLyricsClearTitle => 'የወረዱ ግጥሞች ይጽዱ?';
 
   @override
   String get settingsLyricsClearMessage =>
-      'Songs will download again when you open them online. Your matched songs stay matched.';
+      'መስመር ላይ ሲከፍቷቸው መዝሙሮች እንደገና ይወርዳሉ። ያዛመዷቸው መዝሙሮች እንደተዛመዱ ይቆያሉ።';
 
   @override
-  String get settingsLyricsClearConfirm => 'Clear';
+  String get settingsLyricsClearConfirm => 'አጽዳ';
 
   @override
-  String get songDetailRecordingsTab => 'Recordings';
+  String get songDetailRecordingsTab => 'ቅጂዎች';
 
   @override
-  String get songDetailMoreOptions => 'More options';
+  String get songDetailMoreOptions => 'ተጨማሪ አማራጮች';
 
   @override
-  String get songRecordingsEmpty => 'No recordings yet';
+  String get songRecordingsEmpty => 'ገና ምንም ቅጂዎች የሉም';
 
   @override
-  String get songRecordingSynced => 'Synced';
+  String get songRecordingSynced => 'የተመሳሰለ';
 
   @override
-  String get songRecordingTextOnly => 'Text only';
+  String get songRecordingTextOnly => 'ጽሑፍ ብቻ';
 
   @override
-  String get songRecordingUsed => 'Used for lyrics';
+  String get songRecordingUsed => 'ለግጥም ጥቅም ላይ የዋለ';
 
   @override
-  String get reportLyrics => 'Report wrong lyrics';
+  String get reportLyrics => 'ስህተት ያለበትን ግጥም ሪፖርት አድርግ';
 
   @override
-  String get reportReasonPrompt => 'What\'s wrong?';
+  String get reportReasonPrompt => 'ምንድን ነው ስህተቱ?';
 
   @override
-  String get reportReasonWrongWords => 'Wrong words';
+  String get reportReasonWrongWords => 'የተሳሳቱ ቃላት';
 
   @override
-  String get reportReasonWrongTiming => 'Wrong timing';
+  String get reportReasonWrongTiming => 'የተሳሳተ ሰዓት';
 
   @override
-  String get reportReasonWrongSong => 'Wrong song';
+  String get reportReasonWrongSong => 'የተሳሳተ መዝሙር';
 
   @override
-  String get reportReasonOther => 'Other';
+  String get reportReasonOther => 'ሌላ';
 
   @override
-  String get reportNote => 'Note (optional)';
+  String get reportNote => 'ማስታወሻ (አማራጭ)';
 
   @override
-  String get reportSend => 'Send';
+  String get reportSend => 'ላክ';
 
   @override
-  String get reportSent => 'Thanks, we\'ll take a look';
+  String get reportSent => 'እናመሰግናለን፣ እንመለከተዋለን';
 
   @override
-  String get reportQueued => 'You\'re offline, so it\'ll be sent later';
+  String get reportQueued => 'ከመስመር ውጭ ነዎት፣ ስለዚህ በኋላ ይላካል';
 
   @override
-  String get reportLimited =>
-      'You\'ve sent the most reports for today. Try again tomorrow.';
+  String get reportLimited => 'ለዛሬ ከፍተኛውን የሪፖርት መጠን ልከዋል። ነገ እንደገና ይሞክሩ።';
 
   @override
-  String get reportFailed => 'Couldn\'t send the report';
+  String get reportFailed => 'ሪፖርቱን መላክ አልተቻለም';
 
   @override
-  String get homeNewLyrics => 'New lyrics from the community';
+  String get homeNewLyrics => 'ከማህበረሰቡ የመጡ አዳዲስ ግጥሞች';
 
   @override
-  String get accountChoiceTitle => 'Welcome to Zema';
+  String get accountChoiceTitle => 'ወደ ዜማ እንኳን በደህና መጡ';
 
   @override
   String get accountChoiceMessage =>
-      'Everything works without an account. Sign in with Google to get more:';
+      'ያለ መለያ ሁሉም ነገር ይሰራል። ተጨማሪ ነገሮችን ለማግኘት በ Google ይግቡ፦';
 
   @override
-  String get accountBenefitContribute => 'Add and fix lyrics for everyone';
+  String get accountBenefitContribute => 'ለሁሉም ሰው ግጥሞችን ያክሉ እና ያርሙ';
 
   @override
-  String get accountBenefitBackup =>
-      'Back up your favorites, playlists and settings';
+  String get accountBenefitBackup => 'ተወዳጆችዎን፣ አጫዋች ዝርዝሮችዎን እና ቅንብሮችዎን ምትኬ ይያዙ';
 
   @override
-  String get accountBenefitRestore => 'Get them back on a new phone';
+  String get accountBenefitRestore => 'በአዲስ ስልክ ላይ መልሰው ያግኟቸው';
 
   @override
-  String get accountContinueAsGuest => 'Continue as guest';
+  String get accountContinueAsGuest => 'እንደ እንግዳ ቀጥል';
 
   @override
-  String get accountSignIn => 'Sign in';
+  String get accountSignIn => 'ግባ';
 
   @override
-  String get signInTitle => 'Sign in';
+  String get signInTitle => 'ግባ';
 
   @override
-  String get signInHeading => 'Sign in to Zema';
+  String get signInHeading => 'ወደ ዜማ ይግቡ';
 
   @override
-  String get signInWithGoogle => 'Continue with Google';
+  String get signInWithGoogle => 'በ Google ቀጥል';
 
   @override
   String get signInGoogleNote =>
-      'Your Google name and photo are used for your profile. You can change the name later.';
+      'የእርስዎ የ Google ስም እና ፎቶ ለመገለጫዎ ጥቅም ላይ ይውላሉ። ስሙን በኋላ መቀየር ይችላሉ።';
 
   @override
-  String get signInOffline => 'No connection. Try again when you\'re online.';
+  String get signInOffline => 'ግንኙነት የለም። መስመር ላይ ሲሆኑ እንደገና ይሞክሩ።';
 
   @override
-  String get signInFailed => 'Couldn\'t sign in. Try again.';
+  String get signInFailed => 'መግባት አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
   String signInDone(String name) {
-    return 'Signed in as $name';
+    return 'እንደ $name ገብተዋል';
   }
 
   @override
-  String get homeProfileTooltip => 'Profile';
+  String get homeProfileTooltip => 'መገለጫ';
 
   @override
-  String get profileTitle => 'Profile';
+  String get profileTitle => 'መገለጫ';
 
   @override
-  String get profileGuestName => 'Guest';
+  String get profileGuestName => 'እንግዳ';
 
   @override
-  String get profileSignInCardTitle => 'Sign in to do more';
+  String get profileSignInCardTitle => 'ተጨማሪ ለማድረግ ይግቡ';
 
   @override
-  String get profileRoleContributor => 'Contributor';
+  String get profileRoleContributor => 'አስተዋጽኦ አድራጊ';
 
   @override
-  String get profileRoleModerator => 'Moderator';
+  String get profileRoleModerator => 'አወያይ';
 
   @override
-  String get profileRoleAdmin => 'Admin';
+  String get profileRoleAdmin => 'አስተዳዳሪ';
 
   @override
-  String get profileSectionGeneral => 'General';
+  String get profileSectionGeneral => 'አጠቃላይ';
 
   @override
-  String get profileSectionAccount => 'Account';
+  String get profileSectionAccount => 'መለያ';
 
   @override
-  String get profileEditName => 'Edit name';
+  String get profileEditName => 'ስም አርትዕ';
 
   @override
-  String get profileNameLabel => 'Display name';
+  String get profileNameLabel => 'የሚታይ ስም';
 
   @override
-  String get profileNameOffline => 'No connection. Your name wasn\'t changed.';
+  String get profileNameOffline => 'ግንኙነት የለም። ስምዎ አልተቀየረም።';
 
   @override
-  String get profileNameFailed => 'Couldn\'t save your name. Try again.';
+  String get profileNameFailed => 'ስምዎን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
-  String get profileSignOut => 'Sign out';
+  String get profileSignOut => 'ውጣ';
 
   @override
-  String get profileSignOutTitle => 'Sign out?';
+  String get profileSignOutTitle => 'ይውጡ?';
 
   @override
   String get profileSignOutMessage =>
-      'Your songs, playlists and favorites stay on this phone.';
+      'መዝሙሮችዎ፣ አጫዋች ዝርዝሮችዎ እና ተወዳጆችዎ በዚህ ስልክ ላይ ይቆያሉ።';
 
   @override
-  String get profileSignedOut => 'Signed out';
+  String get profileSignedOut => 'ወጥተዋል';
 
   @override
-  String get profileDeleteAccount => 'Delete account';
+  String get profileDeleteAccount => 'መለያ ሰርዝ';
 
   @override
-  String get profileDeleteTitle => 'Delete your account?';
+  String get profileDeleteTitle => 'መለያዎን ይሰርዙ?';
 
   @override
   String get profileDeleteMessage =>
-      'This deletes your Zema account, your profile and your cloud backup. Lyrics you contributed stay, without your name.\n\nSongs, playlists and favorites on this phone stay.';
+      'ይህ የዜማ መለያዎን፣ መገለጫዎን እና የደመና ምትኬዎን ይሰርዛል። ያበረከቷቸው ግጥሞች ያለ ስምዎ ይቆያሉ።\n\nበዚህ ስልክ ላይ ያሉ መዝሙሮች፣ አጫዋች ዝርዝሮች እና ተወዳጆች ይቆያሉ።';
 
   @override
-  String get profileDeleteContinue => 'Continue';
+  String get profileDeleteContinue => 'ቀጥል';
 
   @override
-  String get profileDeleteConfirmTitle => 'This can\'t be undone';
+  String get profileDeleteConfirmTitle => 'ይህ ሊቀለበስ አይችልም';
 
   @override
   String get profileDeleteConfirmMessage =>
-      'Your account and cloud backup will be deleted now, and you\'ll be signed out.';
+      'መለያዎ እና የደመና ምትኬዎ አሁን ይሰረዛሉ፣ እና ይወጣሉ።';
 
   @override
-  String get profileDeleting => 'Deleting your account…';
+  String get profileDeleting => 'መለያዎን በመሰረዝ ላይ…';
 
   @override
-  String get profileDeleted => 'Account deleted';
+  String get profileDeleted => 'መለያው ተሰርዟል';
 
   @override
-  String get profileDeleteOffline =>
-      'No connection. Your account wasn\'t deleted.';
+  String get profileDeleteOffline => 'ግንኙነት የለም። መለያዎ አልተሰረዘም።';
 
   @override
-  String get profileDeleteFailed =>
-      'Couldn\'t delete your account. Try again later.';
+  String get profileDeleteFailed => 'መለያዎን መሰረዝ አልተቻለም። በኋላ እንደገና ይሞክሩ።';
 
   @override
-  String get signInPromptTitle => 'Sign in to continue';
+  String get signInPromptTitle => 'ለመቀጠል ይግቡ';
 
   @override
-  String get signInPromptNotNow => 'Not now';
+  String get signInPromptNotNow => 'አሁን አይደለም';
 
   @override
-  String get settingsSectionAccount => 'Account';
+  String get settingsSectionAccount => 'መለያ';
 
   @override
-  String get settingsAccountBackup => 'Account & backup';
+  String get settingsAccountBackup => 'መለያ እና ምትኬ';
 
   @override
   String get backupSignInReason =>
-      'Sign in with Google to back up your favorites, playlists and settings, and get them back on a new phone.';
+      'ተወዳጆችዎን፣ አጫዋች ዝርዝሮችዎን እና ቅንብሮችዎን ምትኬ ለመያዝ እና በአዲስ ስልክ ላይ ለመመለስ በ Google ይግቡ።';
 
   @override
-  String get backupTitle => 'Backup & sync';
+  String get backupTitle => 'ምትኬ እና ማመሳሰል';
 
   @override
-  String get backupIncludedTitle => 'What\'s backed up';
+  String get backupIncludedTitle => 'ምትኬ የሚያዝላቸው';
 
   @override
   String get backupIncluded =>
-      'Favorites, playlists, the lyrics you chose for songs, hidden folders and songs, and your settings.';
+      'ተወዳጆች፣ አጫዋች ዝርዝሮች፣ ለመዝሙሮች የመረጧቸው ግጥሞች፣ የተደበቁ አቃፊዎች እና መዝሙሮች፣ እና ቅንብሮችዎ።';
 
   @override
-  String get backupNotIncludedTitle => 'Not backed up';
+  String get backupNotIncludedTitle => 'ምትኬ የማይያዝላቸው';
 
   @override
   String get backupNotIncluded =>
-      'Your audio files, play history and downloaded lyrics. On a new phone, songs are found again by their title, artist, length and file name.';
+      'የድምጽ ፋይሎችዎ፣ የማጫወት ታሪክዎ እና የወረዱ ግጥሞች። በአዲስ ስልክ ላይ መዝሙሮች በርዕሳቸው፣ በዘማሪያቸው፣ በርዝመታቸው እና በፋይል ስማቸው እንደገና ይገኛሉ።';
 
   @override
-  String get backupSectionStatus => 'Backup';
+  String get backupSectionStatus => 'ምትኬ';
 
   @override
-  String get backupLast => 'Last backup';
+  String get backupLast => 'የመጨረሻ ምትኬ';
 
   @override
-  String get backupNever => 'Never';
+  String get backupNever => 'በጭራሽ';
 
   @override
   String backupLastAt(String date, String time) {
-    return '$date, $time';
+    return '$date፣ $time';
   }
 
   @override
-  String get backupNow => 'Back up now';
+  String get backupNow => 'አሁን ምትኬ ያዝ';
 
   @override
-  String get backupAuto => 'Auto backup';
+  String get backupAuto => 'ራስ-ሰር ምትኬ';
 
   @override
-  String get backupAutoNote => 'Daily on Wi-Fi';
+  String get backupAutoNote => 'በየቀኑ በ Wi-Fi';
 
   @override
-  String get backupErrorOffline => 'The last backup failed: no connection.';
+  String get backupErrorOffline => 'የመጨረሻው ምትኬ አልተሳካም፦ ግንኙነት የለም።';
 
   @override
-  String get backupErrorFailed => 'The last backup failed. Try again later.';
+  String get backupErrorFailed => 'የመጨረሻው ምትኬ አልተሳካም። በኋላ እንደገና ይሞክሩ።';
 
   @override
   String get backupErrorOther =>
-      'The cloud has a backup from another phone. Back up now to replace it.';
+      'ደመናው ከሌላ ስልክ የመጣ ምትኬ አለው። እሱን ለመተካት አሁን ምትኬ ይያዙ።';
 
   @override
-  String get backupDone => 'Backed up';
+  String get backupDone => 'ምትኬ ተይዟል';
 
   @override
-  String get backupOffline => 'No connection. Your backup wasn\'t changed.';
+  String get backupOffline => 'ግንኙነት የለም። ምትኬዎ አልተቀየረም።';
 
   @override
-  String get backupFailed => 'Backup failed. Your backup wasn\'t changed.';
+  String get backupFailed => 'ምትኬ አልተሳካም። ምትኬዎ አልተቀየረም።';
 
   @override
-  String get backupReplaceTitle => 'Replace the cloud backup?';
+  String get backupReplaceTitle => 'የደመናውን ምትኬ ይተኩ?';
 
   @override
   String backupReplaceMessage(String date) {
-    return 'The backup from $date was made on another phone, or kept when you started fresh. Backing up now replaces it with this phone\'s library.';
+    return 'ከ $date የመጣው ምትኬ በሌላ ስልክ የተሰራ ወይም አዲስ ሲጀምሩ የተቀመጠ ነው። አሁን ምትኬ መያዝ በዚህ ስልክ ቤተ መዛግብት ይተካዋል።';
   }
 
   @override
-  String get backupReplace => 'Replace';
+  String get backupReplace => 'ተካ';
 
   @override
-  String get restoreTitle => 'Restore';
+  String get restoreTitle => 'መልስ';
 
   @override
-  String get restoreLoading => 'Looking for your backup…';
+  String get restoreLoading => 'ምትኬዎን በመፈለግ ላይ…';
 
   @override
   String restoreFound(String date, String favorites, String playlists) {
-    return 'We found your backup from $date: $favorites, $playlists, settings.';
+    return 'ከ $date የእርስዎን ምትኬ አግኝተናል፦ $favorites፣ $playlists፣ ቅንብሮች።';
   }
 
   @override
@@ -1587,8 +1575,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count favorites',
-      one: '1 favorite',
+      other: '$count ተወዳጆች',
+      one: '1 ተወዳጅ',
     );
     return '$_temp0';
   }
@@ -1598,58 +1586,58 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count playlists',
-      one: '1 playlist',
+      other: '$count አጫዋች ዝርዝሮች',
+      one: '1 አጫዋች ዝርዝር',
     );
     return '$_temp0';
   }
 
   @override
   String get restoreMergeNote =>
-      'Restoring adds them to what\'s on this phone, and replaces your settings. Nothing here is removed.';
+      'መመለስ በዚህ ስልክ ላይ ካለው ጋር ይጨምራቸዋል፣ እና ቅንብሮችዎን ይተካል። እዚህ ያለ ምንም ነገር አይወገድም።';
 
   @override
-  String get restoreAction => 'Restore';
+  String get restoreAction => 'መልስ';
 
   @override
-  String get restoreStartFresh => 'Start fresh';
+  String get restoreStartFresh => 'አዲስ ጀምር';
 
   @override
   String get restoreStartFreshNote =>
-      'Start fresh keeps your backup in the cloud and changes nothing here.';
+      'አዲስ ጀምር ምትኬዎን በደመና ውስጥ ያቆያል እና እዚህ ምንም አይቀይርም።';
 
   @override
-  String get restoreNone => 'There\'s no backup for this account yet.';
+  String get restoreNone => 'ለዚህ መለያ ገና ምንም ምትኬ የለም።';
 
   @override
-  String get restoreOffline => 'No connection. Try again when you\'re online.';
+  String get restoreOffline => 'ግንኙነት የለም። መስመር ላይ ሲሆኑ እንደገና ይሞክሩ።';
 
   @override
-  String get restoreFailed => 'Couldn\'t restore your backup. Try again later.';
+  String get restoreFailed => 'ምትኬዎን መመለስ አልተቻለም። በኋላ እንደገና ይሞክሩ።';
 
   @override
   String get restoreNewer =>
-      'This backup was made by a newer version of Zema. Update the app to restore it.';
+      'ይህ ምትኬ በአዲስ የዜማ ስሪት የተሰራ ነው። እሱን ለመመለስ መተግበሪያውን ያዘምኑ።';
 
   @override
-  String get restoreRetry => 'Try again';
+  String get restoreRetry => 'እንደገና ሞክር';
 
   @override
-  String get restoreWaitingForScan => 'Finding the songs on this phone…';
+  String get restoreWaitingForScan => 'በዚህ ስልክ ላይ ያሉትን መዝሙሮች በመፈለግ ላይ…';
 
   @override
-  String get restoreRunning => 'Restoring…';
+  String get restoreRunning => 'በመመለስ ላይ…';
 
   @override
-  String get restoreDoneTitle => 'Restored';
+  String get restoreDoneTitle => 'ተመልሷል';
 
   @override
   String restoreDoneFavorites(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count favorites added',
-      one: '1 favorite added',
+      other: '$count ተወዳጆች ተጨምረዋል',
+      one: '1 ተወዳጅ ተጨምሯል',
     );
     return '$_temp0';
   }
@@ -1659,8 +1647,8 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs added to playlists',
-      one: '1 song added to playlists',
+      other: '$count መዝሙሮች ወደ አጫዋች ዝርዝሮች ተጨምረዋል',
+      one: '1 መዝሙር ወደ አጫዋች ዝርዝሮች ተጨምሯል',
     );
     return '$_temp0';
   }
@@ -1670,82 +1658,81 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count lyrics choices added',
-      one: '1 lyrics choice added',
+      other: '$count የግጥም ምርጫዎች ተጨምረዋል',
+      one: '1 የግጥም ምርጫ ተጨምሯል',
     );
     return '$_temp0';
   }
 
   @override
-  String get restoreDoneSettings => 'Settings restored';
+  String get restoreDoneSettings => 'ቅንብሮች ተመልሰዋል';
 
   @override
   String restoreNotFoundTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs aren\'t on this phone',
-      one: '1 song isn\'t on this phone',
+      other: '$count መዝሙሮች በዚህ ስልክ ላይ የሉም',
+      one: '1 መዝሙር በዚህ ስልክ ላይ የለም',
     );
     return '$_temp0';
   }
 
   @override
   String get restoreNotFoundNote =>
-      'They\'re kept, and added as soon as they show up on this phone.';
+      'ተጠብቀው ይቆያሉ፣ እና በዚህ ስልክ ላይ እንደታዩ ወዲያውኑ ይጨመራሉ።';
 
   @override
-  String get restoreDone => 'Done';
+  String get restoreDone => 'ተጠናቋል';
 
   @override
-  String get backupRestore => 'Restore from backup';
+  String get backupRestore => 'ከምትኬ መልስ';
 
   @override
-  String get contributeSubtitle => 'Help everyone sing along';
+  String get contributeSubtitle => 'ሁሉም ሰው አብሮ እንዲዘምር ያግዙ';
 
   @override
-  String get contributeHowTitle => 'How contributing works';
+  String get contributeHowTitle => 'አስተዋጽኦ ማድረግ እንዴት እንደሚሰራ';
 
   @override
-  String get contributeStepLyrics => 'Write the lyrics';
+  String get contributeStepLyrics => 'ግጥሙን ይጻፉ';
 
   @override
   String get contributeStepLyricsBody =>
-      'Type or paste the words. Mark verses and the chorus.';
+      'ቃላቱን ይጻፉ ወይም ይለጥፉ። አንቀጾችን እና አዝማቹን ምልክት ያድርጉ።';
 
   @override
-  String get contributeStepRecording => 'Link a recording';
+  String get contributeStepRecording => 'ቅጂ ያገናኙ';
 
   @override
   String get contributeStepRecordingBody =>
-      'A YouTube link, a Telegram audio, or a file on your phone.';
+      'የ YouTube አገናኝ፣ የ Telegram ድምጽ፣ ወይም በስልክዎ ላይ ያለ ፋይል።';
 
   @override
-  String get contributeStepSync => 'Sync the lines';
+  String get contributeStepSync => 'መስመሮቹን ያመሳስሉ';
 
   @override
-  String get contributeStepSyncBody =>
-      'Play the song and tap when each line starts.';
+  String get contributeStepSyncBody => 'መዝሙሩን ያጫውቱ እና እያንዳንዱ መስመር ሲጀምር ይንኩ።';
 
   @override
-  String get contributeStepReview => 'Review';
+  String get contributeStepReview => 'ግምገማ';
 
   @override
   String get contributeStepReviewBody =>
-      'A moderator checks it, then everyone can sing along.';
+      'አንድ አወያይ ያረጋግጠዋል፣ ከዚያ ሁሉም ሰው አብሮ መዘመር ይችላል።';
 
   @override
-  String get contributeAddLyrics => 'Add lyrics';
+  String get contributeAddLyrics => 'ግጥም ጨምር';
 
   @override
   String get contributeNoBackend =>
-      'Your lyrics stay on this phone. This version of the app can\'t send them to the online catalog.';
+      'ግጥሞችዎ በዚህ ስልክ ላይ ይቆያሉ። ይህ የመተግበሪያው ስሪት ወደ መስመር ላይ ካታሎግ መላክ አይችልም።';
 
   @override
-  String get contributeDraftsTitle => 'Drafts';
+  String get contributeDraftsTitle => 'ረቂቆች';
 
   @override
-  String get contributeDraftUntitled => 'Untitled';
+  String get contributeDraftUntitled => 'ርዕስ የሌለው';
 
   @override
   String contributeDraftSubtitle(String step, String time) {
@@ -1753,102 +1740,101 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get contributeDraftDelete => 'Delete draft';
+  String get contributeDraftDelete => 'ረቂቅ ሰርዝ';
 
   @override
-  String get contributeDraftDeleteTitle => 'Delete this draft?';
+  String get contributeDraftDeleteTitle => 'ይህ ረቂቅ ይሰረዝ?';
 
   @override
   String contributeDraftDeleteMessage(String title) {
-    return '“$title” will be deleted from this phone.';
+    return '“$title” ከዚህ ስልክ ላይ ይሰረዛል።';
   }
 
   @override
-  String get contributeDraftGone => 'This draft no longer exists.';
+  String get contributeDraftGone => 'ይህ ረቂቅ ከአሁን በኋላ የለም።';
 
   @override
-  String get contributeFieldTitle => 'Title';
+  String get contributeFieldTitle => 'ርዕስ';
 
   @override
-  String get contributeFieldTransliteration =>
-      'Title in Latin letters (optional)';
+  String get contributeFieldTransliteration => 'ርዕስ በላቲን ፊደላት (አማራጭ)';
 
   @override
-  String get contributeFieldArtist => 'Artist or choir';
+  String get contributeFieldArtist => 'ዘማሪ ወይም መዘምራን';
 
   @override
-  String get contributeFieldAlbum => 'Album (optional)';
+  String get contributeFieldAlbum => 'አልበም (አማራጭ)';
 
   @override
-  String get contributeTitleRequired => 'Enter the song\'s title';
+  String get contributeTitleRequired => 'የመዝሙሩን ርዕስ ያስገቡ';
 
   @override
-  String get contributeTitleTooLong => 'Keep the title under 200 characters';
+  String get contributeTitleTooLong => 'ርዕሱን ከ200 ፊደላት በታች ያድርጉ';
 
   @override
   String get contributeFieldTooLong =>
-      'Keep the transliteration, artist and album under 200 characters each.';
+      'የላቲን አጻጻፉን፣ ዘማሪውን እና አልበሙን እያንዳንዳቸውን ከ200 ፊደላት በታች ያድርጉ።';
 
   @override
-  String get contributeSavedOnPhone => 'Saved on this phone as you type';
+  String get contributeSavedOnPhone => 'ሲጽፉ በዚህ ስልክ ላይ ይቀመጣል';
 
   @override
   String contributeBlockVerse(int n) {
-    return 'Verse $n';
+    return 'አንቀጽ $n';
   }
 
   @override
   String contributeBlockChorusN(int n) {
-    return 'Chorus $n';
+    return 'አዝማች $n';
   }
 
   @override
-  String get contributeBlockBridge => 'Bridge';
+  String get contributeBlockBridge => 'ድልድይ';
 
   @override
   String contributeBlockBridgeN(int n) {
-    return 'Bridge $n';
+    return 'ድልድይ $n';
   }
 
   @override
-  String get contributeBlockOther => 'Other';
+  String get contributeBlockOther => 'ሌላ';
 
   @override
   String contributeBlockOtherN(int n) {
-    return 'Other $n';
+    return 'ሌላ $n';
   }
 
   @override
-  String get contributeBlockKind => 'Block type';
+  String get contributeBlockKind => 'የክፍል አይነት';
 
   @override
-  String get contributeBlockMenu => 'Block options';
+  String get contributeBlockMenu => 'የክፍል አማራጮች';
 
   @override
-  String get contributeBlockMoveUp => 'Move up';
+  String get contributeBlockMoveUp => 'ወደ ላይ ውሰድ';
 
   @override
-  String get contributeBlockMoveDown => 'Move down';
+  String get contributeBlockMoveDown => 'ወደ ታች ውሰድ';
 
   @override
-  String get contributeBlockShowLatin => 'Add Latin letters';
+  String get contributeBlockShowLatin => 'የላቲን ፊደላት ጨምር';
 
   @override
-  String get contributeBlockHideLatin => 'Hide Latin letters';
+  String get contributeBlockHideLatin => 'የላቲን ፊደላት ደብቅ';
 
   @override
-  String get contributeBlockLatin => 'In Latin letters (optional)';
+  String get contributeBlockLatin => 'በላቲን ፊደላት (አማራጭ)';
 
   @override
   String get contributeBlockLatinHelp =>
-      'One row for each line above, in the same order.';
+      'ከላይ ላለው ለእያንዳንዱ መስመር አንድ ረድፍ፣ በተመሳሳይ ቅደም ተከተል።';
 
   @override
-  String get contributeBlockDelete => 'Delete block';
+  String get contributeBlockDelete => 'ክፍል ሰርዝ';
 
   @override
   String contributeBlockDeleteTitle(String block) {
-    return 'Delete $block?';
+    return '$block ይሰረዝ?';
   }
 
   @override
@@ -1856,208 +1842,205 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Its lines will be deleted, and its $count places in the play order are taken out.',
-      one: 'Its lines will be deleted, and it\'s taken out of the play order.',
-      zero: 'Its lines will be deleted.',
+      other: 'መስመሮቹ ይሰረዛሉ፣ እና በመጫወቻ ቅደም ተከተሉ ውስጥ ያሉት $count ቦታዎቹ ይወጣሉ።',
+      one: 'መስመሮቹ ይሰረዛሉ፣ እና ከመጫወቻ ቅደም ተከተሉ ይወጣል።',
+      zero: 'መስመሮቹ ይሰረዛሉ።',
     );
     return '$_temp0';
   }
 
   @override
-  String get contributeBlockHint => 'Type the lines, one per row';
+  String get contributeBlockHint => 'መስመሮቹን ይጻፉ፣ በእያንዳንዱ ረድፍ አንድ';
 
   @override
   String get contributeBlockBlankLine =>
-      'Remove empty rows. To start a new part, add a block.';
+      'ባዶ ረድፎችን ያስወግዱ። አዲስ ክፍል ለመጀመር፣ ክፍል ይጨምሩ።';
 
   @override
   String contributeLineTooLong(int max) {
-    return 'Keep each line under $max characters';
+    return 'እያንዳንዱን መስመር ከ$max ፊደላት በታች ያድርጉ';
   }
 
   @override
   String contributeTooManyLines(int max) {
-    return 'Songs can have up to $max written lines.';
+    return 'መዝሙሮች እስከ $max የተጻፉ መስመሮች ሊኖራቸው ይችላል።';
   }
 
   @override
   String get contributeChorusHint =>
-      'Write the chorus once. Then add it to the play order every time it\'s sung.';
+      'አዝማቹን አንድ ጊዜ ይጻፉ። ከዚያ በተዘመረ ቁጥር ወደ መጫወቻ ቅደም ተከተሉ ይጨምሩት።';
 
   @override
-  String get contributeAddBlock => 'Add block';
+  String get contributeAddBlock => 'ክፍል ጨምር';
 
   @override
-  String get contributePasteAll => 'Paste all text';
+  String get contributePasteAll => 'ሁሉንም ጽሑፍ ለጥፍ';
 
   @override
   String get contributePasteHelp =>
-      'Paste the whole song. A blank line starts a new block, and a block that comes again becomes the chorus.';
+      'ሙሉውን መዝሙር ይለጥፉ። ባዶ መስመር አዲስ ክፍል ይጀምራል፣ እና እንደገና የሚመጣ ክፍል አዝማች ይሆናል።';
 
   @override
-  String get contributePasteReplaces => 'This replaces the blocks you have.';
+  String get contributePasteReplaces => 'ይህ ያሉዎትን ክፍሎች ይተካል።';
 
   @override
-  String get contributePasteSplit => 'Split into blocks';
+  String get contributePasteSplit => 'ወደ ክፍሎች ክፈል';
 
   @override
   String contributePasted(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count blocks made. Check their types and the play order.',
-      one: '1 block made. Check its type and the play order.',
+      other: '$count ክፍሎች ተሰርተዋል። አይነቶቻቸውን እና የመጫወቻ ቅደም ተከተሉን ያረጋግጡ።',
+      one: '1 ክፍል ተሰርቷል። አይነቱን እና የመጫወቻ ቅደም ተከተሉን ያረጋግጡ።',
     );
     return '$_temp0';
   }
 
   @override
-  String get contributePlayOrder => 'Play order';
+  String get contributePlayOrder => 'የመጫወቻ ቅደም ተከተል';
 
   @override
-  String get contributePlayOrderHelp => 'Tap an entry to move or remove it.';
+  String get contributePlayOrderHelp => 'ለማንቀሳቀስ ወይም ለማስወገድ አንዱን ይንኩ።';
 
   @override
   String contributePlayOrderEntry(int n) {
-    return 'Entry $n of the play order';
+    return 'የመጫወቻ ቅደም ተከተል $nኛ ክፍል';
   }
 
   @override
-  String get contributePlayOrderAdd => 'Add';
+  String get contributePlayOrderAdd => 'ጨምር';
 
   @override
-  String get contributePlayOrderEarlier => 'Move earlier';
+  String get contributePlayOrderEarlier => 'ወደ ፊት ውሰድ';
 
   @override
-  String get contributePlayOrderLater => 'Move later';
+  String get contributePlayOrderLater => 'ወደ ኋላ ውሰድ';
 
   @override
-  String get contributePlayOrderRemove => 'Remove';
+  String get contributePlayOrderRemove => 'አስወግድ';
 
   @override
-  String get contributePlayOrderEmpty =>
-      'Add at least one block to the play order.';
+  String get contributePlayOrderEmpty => 'ወደ መጫወቻ ቅደም ተከተሉ ቢያንስ አንድ ክፍል ይጨምሩ።';
 
   @override
-  String get contributeNextRecording => 'Next: link a recording';
+  String get contributeNextRecording => 'ቀጣይ፦ ቅጂ አገናኝ';
 
   @override
-  String get contributeRecordingTitle =>
-      'Which recording are these lyrics for?';
+  String get contributeRecordingTitle => 'እነዚህ ግጥሞች ለየትኛው ቅጂ ናቸው?';
 
   @override
   String get contributeRecordingBody =>
-      'Timings belong to one performance. Pick the one you\'ll sync with.';
+      'ሰዓቶች ለአንድ አቀራረብ የተወሰኑ ናቸው። የሚያመሳስሉትን ይምረጡ።';
 
   @override
-  String get contributeRecordingLocal => 'A song on this phone';
+  String get contributeRecordingLocal => 'በዚህ ስልክ ላይ ያለ መዝሙር';
 
   @override
-  String get contributeRecordingYoutube => 'A YouTube link';
+  String get contributeRecordingYoutube => 'የ YouTube አገናኝ';
 
   @override
-  String get contributeRecordingShared => 'An audio from Telegram';
+  String get contributeRecordingShared => 'ከ Telegram የመጣ ድምጽ';
 
   @override
-  String get contributeRecordingArtist => 'Artist or choir in this recording';
+  String get contributeRecordingArtist => 'በዚህ ቅጂ ውስጥ ያለ ዘማሪ ወይም መዘምራን';
 
   @override
-  String get contributeChooseSong => 'Choose a song';
+  String get contributeChooseSong => 'መዝሙር ይምረጡ';
 
   @override
-  String get contributeChange => 'Change';
+  String get contributeChange => 'ቀይር';
 
   @override
-  String get contributeNoSongs => 'No songs on this phone yet.';
+  String get contributeNoSongs => 'በዚህ ስልክ ላይ ገና መዝሙሮች የሉም።';
 
   @override
-  String get contributeYoutubeLink => 'YouTube link';
+  String get contributeYoutubeLink => 'የ YouTube አገናኝ';
 
   @override
   String get contributeYoutubeBadLink =>
-      'This isn\'t a link to one video. Copy the link from the video\'s Share button.';
+      'ይህ የአንድ ቪዲዮ አገናኝ አይደለም። አገናኙን ከቪዲዮው የማጋራት (Share) ቁልፍ ይቅዱ።';
 
   @override
-  String get contributeYoutubeTitle => 'Video title';
+  String get contributeYoutubeTitle => 'የቪዲዮ ርዕስ';
 
   @override
   String get contributeYoutubeOffline =>
-      'Couldn\'t look up the video. Type its title, or try again online.';
+      'ቪዲዮውን ማግኘት አልተቻለም። ርዕሱን ይጻፉ ወይም መስመር ላይ እንደገና ይሞክሩ።';
 
   @override
-  String get contributeYoutubeDuration => 'Length (optional)';
+  String get contributeYoutubeDuration => 'ርዝመት (አማራጭ)';
 
   @override
   String get contributeYoutubeBadDuration =>
-      'Type the length as minutes:seconds, like 4:05';
+      'ርዝመቱን እንደ ደቂቃ:ሰከንድ ይጻፉ፣ ለምሳሌ 4:05';
 
   @override
   String get contributeYoutubeNoSync =>
-      'YouTube videos can\'t be played in Zema, so they can\'t be synced. The lyrics and the link are sent without timings.';
+      'የ YouTube ቪዲዮዎች በዜማ ውስጥ ሊጫወቱ ስለማይችሉ ሊመሳሰሉ አይችሉም። ግጥሞቹ እና አገናኙ ያለ ሰዓት ይላካሉ።';
 
   @override
   String get contributeSharedHow =>
-      'In Telegram, open the audio\'s menu, tap Share, and choose Zema. It opens here.';
+      'በ Telegram ውስጥ የድምጹን ምናሌ ይክፈቱ፣ Shareን ይንኩ እና ዜማን ይምረጡ። እዚህ ይከፈታል።';
 
   @override
-  String get contributeNextSync => 'Next: sync the lines';
+  String get contributeNextSync => 'ቀጣይ፦ መስመሮቹን አመሳስል';
 
   @override
-  String get contributeNextReview => 'Next: review';
+  String get contributeNextReview => 'ቀጣይ፦ ገምግም';
 
   @override
-  String get contributeBack => 'Back';
+  String get contributeBack => 'ተመለስ';
 
   @override
-  String get contributeSkipRecording => 'Skip, lyrics only';
+  String get contributeSkipRecording => 'ዝለል፣ ግጥም ብቻ';
 
   @override
-  String get contributeLyricsFirst => 'Finish the lyrics first.';
+  String get contributeLyricsFirst => 'መጀመሪያ ግጥሞቹን ይጨርሱ።';
 
   @override
-  String get contributeStepLater => 'This step is coming in the next update.';
+  String get contributeStepLater => 'ይህ ደረጃ በሚቀጥለው ማሻሻያ ይመጣል።';
 
   @override
   String get contributeShareNeedsBackend =>
-      'Contributing needs the online catalog, which this version of the app doesn\'t have.';
+      'አስተዋጽኦ ማድረግ የመስመር ላይ ካታሎጉን ይፈልጋል፣ ይህ የመተግበሪያው ስሪት ግን የለውም።';
 
   @override
   String get contributeSyncNoAudio =>
-      'This recording isn\'t on this phone any more, so it can\'t be played for syncing.';
+      'ይህ ቅጂ ከአሁን በኋላ በዚህ ስልክ ላይ ስለሌለ ለማመሳሰል ሊጫወት አይችልም።';
 
   @override
-  String get contributeSyncChooseRecording => 'Choose another recording';
+  String get contributeSyncChooseRecording => 'ሌላ ቅጂ ይምረጡ';
 
   @override
-  String get contributeSyncTapHint => 'Tap when this line starts';
+  String get contributeSyncTapHint => 'ይህ መስመር ሲጀምር ይንኩ';
 
   @override
-  String get contributeSyncEarlier => '0.1 s earlier (hold to keep moving)';
+  String get contributeSyncEarlier => '0.1 ሰ ቀደም ብሎ (መሄዱን ለመቀጠል ይያዙ)';
 
   @override
-  String get contributeSyncLater => '0.1 s later (hold to keep moving)';
+  String get contributeSyncLater => '0.1 ሰ ዘግይቶ (መሄዱን ለመቀጠል ይያዙ)';
 
   @override
-  String get contributeSyncRedo => 'Redo from here';
+  String get contributeSyncRedo => 'ከዚህ እንደገና አድርግ';
 
   @override
-  String get contributeSyncUndo => 'Undo last tap';
+  String get contributeSyncUndo => 'የመጨረሻውን መንካት ቀልብስ';
 
   @override
-  String get contributeSyncSkip => 'Skip, send text only';
+  String get contributeSyncSkip => 'ዝለል፣ ጽሑፍ ብቻ ላክ';
 
   @override
-  String get contributeSyncTap => 'Tap — next line';
+  String get contributeSyncTap => 'ንካ — ቀጣይ መስመር';
 
   @override
-  String get contributeSyncPressPlay => 'Play to start';
+  String get contributeSyncPressPlay => 'ለመጀመር አጫውትን ይጫኑ';
 
   @override
-  String get contributeSyncBack5 => '−5 s';
+  String get contributeSyncBack5 => '−5 ሰ';
 
   @override
-  String get contributeSyncForward5 => '+5 s';
+  String get contributeSyncForward5 => '+5 ሰ';
 
   @override
   String get contributeSyncSpeedNormal => '1×';
@@ -2066,19 +2049,19 @@ class AppLocalizationsAm extends AppLocalizations {
   String get contributeSyncSpeedSlow => '0.75×';
 
   @override
-  String get contributeSyncList => 'List';
+  String get contributeSyncList => 'ዝርዝር';
 
   @override
-  String get contributeSyncFocus => 'Focus';
+  String get contributeSyncFocus => 'ትኩረት';
 
   @override
-  String get contributeSyncPreview => 'Preview';
+  String get contributeSyncPreview => 'ቅድመ እይታ';
 
   @override
-  String get contributeSyncEndPreview => 'Back to syncing';
+  String get contributeSyncEndPreview => 'ወደ ማመሳሰል ተመለስ';
 
   @override
-  String get contributeSyncHearIt => 'Tap when you hear it';
+  String get contributeSyncHearIt => 'ሲሰሙት ይንኩ';
 
   @override
   String contributeSyncTimedAt(String time) {
@@ -2086,285 +2069,282 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get contributeSyncAllTimed =>
-      'Every line has a time. Check it with Preview.';
+  String get contributeSyncAllTimed => 'እያንዳንዱ መስመር ሰዓት አለው። በቅድመ እይታ ያረጋግጡት።';
 
   @override
-  String get contributeSyncMore => 'More';
+  String get contributeSyncMore => 'ተጨማሪ';
 
   @override
   String get contributeReviewIntro =>
-      'Check everything, then send it. A moderator checks it before everyone can see it.';
+      'ሁሉንም ነገር ያረጋግጡ፣ ከዚያ ይላኩት። ሁሉም ሰው ከማየቱ በፊት አንድ አወያይ ያረጋግጠዋል።';
 
   @override
-  String get contributeReviewSong => 'Song';
+  String get contributeReviewSong => 'መዝሙር';
 
   @override
-  String get contributeReviewLyrics => 'Lyrics';
+  String get contributeReviewLyrics => 'ግጥም';
 
   @override
-  String get contributeReviewRecording => 'Recording';
+  String get contributeReviewRecording => 'ቅጂ';
 
   @override
-  String get contributeReviewSync => 'Timings';
+  String get contributeReviewSync => 'ሰዓቶች';
 
   @override
-  String get contributeReviewEdit => 'Edit';
+  String get contributeReviewEdit => 'አርትዕ';
 
   @override
-  String get contributeReviewEditSong => 'Edit song details';
+  String get contributeReviewEditSong => 'የመዝሙር ዝርዝሮችን አርትዕ';
 
   @override
-  String get contributeReviewEditLyrics => 'Edit lyrics';
+  String get contributeReviewEditLyrics => 'ግጥም አርትዕ';
 
   @override
-  String get contributeReviewEditRecording => 'Edit recording';
+  String get contributeReviewEditRecording => 'ቅጂ አርትዕ';
 
   @override
-  String get contributeReviewEditSync => 'Edit timings';
+  String get contributeReviewEditSync => 'ሰዓቶችን አርትዕ';
 
   @override
-  String get contributeReviewNoRecording => 'No recording. Lyrics only.';
+  String get contributeReviewNoRecording => 'ቅጂ የለም። ግጥም ብቻ።';
 
   @override
-  String get contributeReviewYoutubeVideo => 'YouTube video';
+  String get contributeReviewYoutubeVideo => 'የ YouTube ቪዲዮ';
 
   @override
-  String get contributeReviewSynced => 'Synced';
+  String get contributeReviewSynced => 'የተመሳሰለ';
 
   @override
-  String get contributeReviewTextOnly => 'Text only';
+  String get contributeReviewTextOnly => 'ጽሑፍ ብቻ';
 
   @override
-  String get contributeReviewYoutube => 'YouTube — not synced';
+  String get contributeReviewYoutube => 'YouTube — አልተመሳሰለም';
 
   @override
-  String get contributeSubmit => 'Submit for review';
+  String get contributeSubmit => 'ለግምገማ አስገባ';
 
   @override
-  String get contributeSubmitSending => 'Sending';
+  String get contributeSubmitSending => 'በመላክ ላይ';
 
   @override
   String get contributeSubmitSent =>
-      'Sent for review. Its lyrics show on this phone now, and for everyone once a moderator approves them.';
+      'ለግምገማ ተልኳል። ግጥሞቹ አሁን በዚህ ስልክ ላይ ይታያሉ፣ እና አወያይ ካጸደቃቸው በኋላ ለሁሉም ሰው ይታያሉ።';
 
   @override
   String get contributeSubmitOffline =>
-      'You\'re offline, so it wasn\'t sent. Your draft is kept. Try again when you\'re online.';
+      'ከመስመር ውጭ ነዎት፣ ስለዚህ አልተላከም። ረቂቅዎ ተቀምጧል። መስመር ላይ ሲሆኑ እንደገና ይሞክሩ።';
 
   @override
   String get contributeSubmitFailed =>
-      'The server had a problem, so it wasn\'t sent. Your draft is kept. Try again.';
+      'አገልጋዩ ችግር ስለነበረበት አልተላከም። ረቂቅዎ ተቀምጧል። እንደገና ይሞክሩ።';
 
   @override
   String get contributeSubmitSignIn =>
-      'You\'re signed out, so it wasn\'t sent. Sign in again, then send it. Your draft is kept.';
+      'ወጥተዋል፣ ስለዚህ አልተላከም። እንደገና ይግቡ፣ ከዚያ ይላኩት። ረቂቅዎ ተቀምጧል።';
 
   @override
   String contributeSubmitTooManyOpen(int max) {
-    return 'You already have $max contributions waiting for review, the most allowed. Send this one once some are reviewed. Your draft is kept.';
+    return 'አስቀድመው ግምገማ የሚጠባበቁ $max አስተዋጽኦዎች አሉዎት፣ ይህም የሚፈቀደው ከፍተኛው ነው። አንዳንዶቹ ከተገመገሙ በኋላ ይህንን ይላኩ። ረቂቅዎ ተቀምጧል።';
   }
 
   @override
   String contributeSubmitTooManyToday(int max) {
-    return 'You can send up to $max contributions a day. Your draft is kept. Send it tomorrow.';
+    return 'በቀን እስከ $max አስተዋጽኦዎች መላክ ይችላሉ። ረቂቅዎ ተቀምጧል። ነገ ይላኩት።';
   }
 
   @override
   String get contributeSubmitFixLyrics =>
-      'Something in the lyrics isn\'t right. Check them, then send again.';
+      'በግጥሞቹ ውስጥ የሆነ ነገር ትክክል አይደለም። ያረጋግጧቸው፣ ከዚያ እንደገና ይላኩ።';
 
   @override
   String get contributeSubmitFixRecording =>
-      'Something about the recording isn\'t right. Check it, then send again.';
+      'ስለ ቅጂው የሆነ ነገር ትክክል አይደለም። ያረጋግጡት፣ ከዚያ እንደገና ይላኩ።';
 
   @override
   String get contributeSubmitFixSync =>
-      'The timings don\'t fit the lyrics or the recording. Sync again, then send.';
+      'ሰዓቶቹ ከግጥሞቹ ወይም ከቅጂው ጋር አይጣጣሙም። እንደገና ያመሳስሉ፣ ከዚያ ይላኩ።';
 
   @override
   String get contributeSubmitRefused =>
-      'The server didn\'t accept it. Your draft is kept. Check each step and try again.';
+      'አገልጋዩ አልተቀበለውም። ረቂቅዎ ተቀምጧል። እያንዳንዱን ደረጃ ያረጋግጡ እና እንደገና ይሞክሩ።';
 
   @override
-  String get lyricsPendingReview => 'Pending review';
+  String get lyricsPendingReview => 'ግምገማ በመጠባበቅ ላይ';
 
   @override
-  String get contributeSimilarTitle => 'A similar song exists';
+  String get contributeSimilarTitle => 'ተመሳሳይ መዝሙር አለ';
 
   @override
   String get contributeSimilarHelp =>
-      'If it\'s the same song, add your recording to it or suggest a correction instead.';
+      'ተመሳሳይ መዝሙር ከሆነ፣ ቅጂዎን ይጨምሩበት ወይም በምትኩ እርማት ይጠቁሙ።';
 
   @override
-  String get contributeSimilarAddRecording => 'Add a recording';
+  String get contributeSimilarAddRecording => 'ቅጂ ጨምር';
 
   @override
-  String get contributeSimilarCorrect => 'Suggest a correction';
+  String get contributeSimilarCorrect => 'እርማት ጠቁም';
 
   @override
-  String get contributeSimilarIgnore => 'Not the same song';
+  String get contributeSimilarIgnore => 'ተመሳሳይ መዝሙር አይደለም';
 
   @override
   String get contributeSimilarUnavailable =>
-      'Couldn\'t open that song. Check your connection and try again.';
+      'ያንን መዝሙር መክፈት አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።';
 
   @override
-  String get contributeEntryAddSongLyrics => 'Add this song\'s lyrics';
+  String get contributeEntryAddSongLyrics => 'የዚህን መዝሙር ግጥም ጨምር';
 
   @override
-  String get contributeEntryLinkRecording => 'Link a recording';
+  String get contributeEntryLinkRecording => 'ቅጂ አገናኝ';
 
   @override
-  String get contributeEntrySyncRecording => 'Sync this recording';
+  String get contributeEntrySyncRecording => 'ይህን ቅጂ አመሳስል';
 
   @override
-  String get contributeCorrectionSuggest => 'Suggest a correction';
+  String get contributeCorrectionSuggest => 'እርማት ጠቁም';
 
   @override
   String get contributeCorrectionNote =>
-      'You\'re correcting the catalog\'s lyrics. Change only what\'s wrong; a moderator checks it.';
+      'የካታሎጉን ግጥም እያረሙ ነው። ስህተት የሆነውን ብቻ ይቀይሩ፤ አወያይ ያረጋግጠዋል።';
 
   @override
-  String get contributeCorrectionChanges => 'Changed lines';
+  String get contributeCorrectionChanges => 'የተቀየሩ መስመሮች';
 
   @override
-  String get contributeCorrectionNoChanges => 'No lines changed.';
+  String get contributeCorrectionNoChanges => 'ምንም መስመሮች አልተቀየሩም።';
 
   @override
-  String get contributeCorrectionAdded => 'Added';
+  String get contributeCorrectionAdded => 'የተጨመረ';
 
   @override
-  String get contributeCorrectionRemoved => 'Removed';
+  String get contributeCorrectionRemoved => 'የተወገደ';
 
   @override
-  String get contributeCorrectionChanged => 'Changed';
+  String get contributeCorrectionChanged => 'የተቀየረ';
 
   @override
   String get contributeCorrectionLosesTimings =>
-      'The number of sung lines changes, so these recordings lose their timings until someone syncs them again:';
+      'የተዘመሩት መስመሮች ብዛት ስለሚቀየር፣ እነዚህ ቅጂዎች ሰው እንደገና እስኪያመሳስላቸው ድረስ ሰዓቶቻቸውን ያጣሉ፦';
 
   @override
-  String get contributeFlowRecordingTitle => 'Link a recording';
+  String get contributeFlowRecordingTitle => 'ቅጂ አገናኝ';
 
   @override
-  String get contributeFlowSyncTitle => 'Sync a recording';
+  String get contributeFlowSyncTitle => 'ቅጂ አመሳስል';
 
   @override
-  String get myContributionsTitle => 'My contributions';
+  String get myContributionsTitle => 'የእኔ አስተዋጽኦዎች';
 
   @override
-  String get myContributionsPending => 'Pending';
+  String get myContributionsPending => 'በመጠባበቅ ላይ';
 
   @override
-  String get myContributionsApproved => 'Approved';
+  String get myContributionsApproved => 'የጸደቀ';
 
   @override
-  String get myContributionsNeedsChanges => 'Needs changes';
+  String get myContributionsNeedsChanges => 'ለውጦች ያስፈልጉታል';
 
   @override
-  String get myContributionsRejected => 'Rejected';
+  String get myContributionsRejected => 'ውድቅ የተደረገ';
 
   @override
-  String get myContributionsEmpty => 'Nothing here.';
+  String get myContributionsEmpty => 'እዚህ ምንም የለም።';
 
   @override
-  String get myContributionsOffline =>
-      'Couldn\'t load your contributions. Check your connection.';
+  String get myContributionsOffline => 'አስተዋጽኦዎችዎን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።';
 
   @override
   String myContributionsSent(String date) {
-    return 'Sent $date';
+    return '$date ተልኳል';
   }
 
   @override
   String myContributionsReviewed(String date) {
-    return 'Reviewed $date';
+    return '$date ተገምግሟል';
   }
 
   @override
   String myContributionsComment(String note) {
-    return 'Comment: $note';
+    return 'አስተያየት፦ $note';
   }
 
   @override
   String myContributionsReason(String note) {
-    return 'Reason: $note';
+    return 'ምክንያት፦ $note';
   }
 
   @override
-  String get myContributionsEdit => 'Edit and resend';
+  String get myContributionsEdit => 'አርትዕ እና እንደገና ላክ';
 
   @override
   String get myContributionsEditUnavailable =>
-      'This one can only be edited on the phone it was sent from.';
+      'ይህ ሊስተካከል የሚችለው በተላከበት ስልክ ላይ ብቻ ነው።';
 
   @override
-  String get myContributionsNew => 'New updates';
+  String get myContributionsNew => 'አዳዲስ ማሻሻያዎች';
 
   @override
-  String get contributionKindNewSong => 'New song';
+  String get contributionKindNewSong => 'አዲስ መዝሙር';
 
   @override
-  String get contributionKindCorrection => 'Correction';
+  String get contributionKindCorrection => 'እርማት';
 
   @override
-  String get contributionKindRecording => 'Recording';
+  String get contributionKindRecording => 'ቅጂ';
 
   @override
-  String get contributionKindSync => 'Sync';
+  String get contributionKindSync => 'ማመሳሰል';
 
   @override
   String contributionApprovedMessage(String title) {
-    return '“$title” was approved.';
+    return '“$title” ጸድቋል።';
   }
 
   @override
   String contributionNeedsChangesMessage(String title) {
-    return '“$title” needs changes.';
+    return '“$title” ለውጦችን ይፈልጋል።';
   }
 
   @override
   String contributionRejectedMessage(String title) {
-    return '“$title” was rejected.';
+    return '“$title” ውድቅ ተደርጓል።';
   }
 
   @override
-  String get actionView => 'View';
+  String get actionView => 'ተመልከት';
 
   @override
-  String get profileStatLyrics => 'Lyrics added';
+  String get profileStatLyrics => 'የተጨመሩ ግጥሞች';
 
   @override
-  String get profileStatSynced => 'Synced';
+  String get profileStatSynced => 'የተመሳሰሉ';
 
   @override
-  String get profileStatApproved => 'Approved';
+  String get profileStatApproved => 'የጸደቁ';
 
   @override
-  String get reviewQueueTitle => 'Review queue';
+  String get reviewQueueTitle => 'የግምገማ ወረፋ';
 
   @override
   String reviewQueueCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count to review',
-      one: '1 to review',
-      zero: 'Nothing to review',
+      other: '$count የሚገመገሙ',
+      one: '1 የሚገመገም',
+      zero: 'የሚገመገም ምንም የለም',
     );
     return '$_temp0';
   }
 
   @override
-  String get reviewQueueAll => 'All';
+  String get reviewQueueAll => 'ሁሉም';
 
   @override
-  String get reviewQueueEmpty => 'Nothing waiting for review.';
+  String get reviewQueueEmpty => 'ግምገማ የሚጠብቅ ምንም ነገር የለም።';
 
   @override
-  String get reviewQueueOffline =>
-      'Couldn\'t load the queue. Check your connection.';
+  String get reviewQueueOffline => 'ወረፋውን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።';
 
   @override
   String reviewQueueBy(String name, String date) {
@@ -2372,210 +2352,209 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get reviewQueueResent => 'Sent again after changes';
+  String get reviewQueueResent => 'ከለውጦች በኋላ እንደገና ተልኳል';
 
   @override
   String reviewItemPreviousNote(String note) {
-    return 'Last comment: $note';
+    return 'የመጨረሻ አስተያየት፦ $note';
   }
 
   @override
   String get reviewItemOlderVersion =>
-      'Based on an older version of this song. Check the changes still fit.';
+      'በዚህ መዝሙር የቆየ ስሪት ላይ የተመሰረተ ነው። ለውጦቹ አሁንም እንደሚስማሙ ያረጋግጡ።';
 
   @override
-  String get reviewItemYoutube => 'YouTube video';
+  String get reviewItemYoutube => 'የ YouTube ቪዲዮ';
 
   @override
-  String get reviewItemOpenYoutube => 'Open in YouTube';
+  String get reviewItemOpenYoutube => 'በ YouTube ክፈት';
 
   @override
-  String get reviewItemPreview => 'Preview timing';
+  String get reviewItemPreview => 'ሰዓቱን በቅድመ እይታ ተመልከት';
 
   @override
-  String get reviewItemStop => 'Stop';
+  String get reviewItemStop => 'አቁም';
 
   @override
-  String get reviewItemChecklist => 'Checklist';
+  String get reviewItemChecklist => 'የማረጋገጫ ዝርዝር';
 
   @override
-  String get reviewCheckLyrics => 'The lyrics are complete and spelled right';
+  String get reviewCheckLyrics => 'ግጥሞቹ የተሟሉ እና በትክክል የተጻፉ ናቸው';
 
   @override
-  String get reviewCheckDetails => 'The title and artist are right';
+  String get reviewCheckDetails => 'ርዕሱ እና ዘማሪው ትክክል ናቸው';
 
   @override
-  String get reviewCheckContent => 'No ads, links or personal details';
+  String get reviewCheckContent => 'ማስታወቂያዎች፣ አገናኞች ወይም የግል መረጃዎች የሉም';
 
   @override
-  String get reviewCheckRecording => 'The recording is this song';
+  String get reviewCheckRecording => 'ቅጂው የዚህ መዝሙር ነው';
 
   @override
-  String get reviewCheckTiming => 'Lines light up as they\'re sung';
+  String get reviewCheckTiming => 'መስመሮች በሚዘመሩበት ጊዜ ያበራሉ';
 
   @override
-  String get reviewApprove => 'Approve';
+  String get reviewApprove => 'አጽድቅ';
 
   @override
-  String get reviewRequestChanges => 'Request changes';
+  String get reviewRequestChanges => 'ለውጦችን ጠይቅ';
 
   @override
-  String get reviewReject => 'Reject';
+  String get reviewReject => 'ውድቅ አድርግ';
 
   @override
-  String get reviewNoteChangesTitle => 'What needs changing?';
+  String get reviewNoteChangesTitle => 'ምን መቀየር አለበት?';
 
   @override
-  String get reviewNoteRejectTitle => 'Why reject it?';
+  String get reviewNoteRejectTitle => 'ለምን ውድቅ ይደረጋል?';
 
   @override
-  String get reviewNoteHint => 'The contributor sees this.';
+  String get reviewNoteHint => 'አስተዋጽኦ አድራጊው ይህንን ያያል።';
 
   @override
-  String get reviewSend => 'Send';
+  String get reviewSend => 'ላክ';
 
   @override
-  String get reviewApproved => 'Approved.';
+  String get reviewApproved => 'ጸድቋል።';
 
   @override
-  String get reviewChangesRequested => 'Sent back for changes.';
+  String get reviewChangesRequested => 'ለለውጦች ተመልሶ ተልኳል።';
 
   @override
-  String get reviewRejected => 'Rejected.';
+  String get reviewRejected => 'ውድቅ ተደርጓል።';
 
   @override
-  String get reviewAlreadyReviewed => 'Someone else already reviewed this.';
+  String get reviewAlreadyReviewed => 'ሌላ ሰው ይህንን አስቀድሞ ገምግሞታል።';
 
   @override
-  String get reviewOffline => 'No connection. Nothing was sent.';
+  String get reviewOffline => 'ግንኙነት የለም። ምንም አልተላከም።';
 
   @override
-  String get reviewFailed => 'Couldn\'t send the review. Try again.';
+  String get reviewFailed => 'ግምገማውን መላክ አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
-  String get songInfoTitle => 'Edit song info';
+  String get songInfoTitle => 'የመዝሙር መረጃን አርትዕ';
 
   @override
-  String get songInfoFieldTitle => 'Title';
+  String get songInfoFieldTitle => 'ርዕስ';
 
   @override
-  String get songInfoFieldArtist => 'Artist';
+  String get songInfoFieldArtist => 'ዘማሪ';
 
   @override
-  String get songInfoFieldAlbum => 'Album';
+  String get songInfoFieldAlbum => 'አልበም';
 
   @override
-  String get songInfoFieldTrackNumber => 'Track number';
+  String get songInfoFieldTrackNumber => 'የትራክ ቁጥር';
 
   @override
-  String get songInfoTitleRequired => 'A song needs a title.';
+  String get songInfoTitleRequired => 'መዝሙር ርዕስ ያስፈልገዋል።';
 
   @override
-  String get songInfoChooseCover => 'Choose cover';
+  String get songInfoChooseCover => 'ሽፋን ምረጥ';
 
   @override
-  String get songInfoRemoveCover => 'Remove cover';
+  String get songInfoRemoveCover => 'ሽፋን አስወግድ';
 
   @override
-  String get songInfoReset => 'Reset to file\'s info';
+  String get songInfoReset => 'ወደ ፋይሉ መረጃ መልስ';
 
   @override
-  String get songInfoNote =>
-      'Changes stay in Zema. The file itself isn\'t changed.';
+  String get songInfoNote => 'ለውጦች በዜማ ውስጥ ይቆያሉ። ፋይሉ ራሱ አይቀየርም።';
 
   @override
-  String get songInfoSaved => 'Song info saved.';
+  String get songInfoSaved => 'የመዝሙር መረጃ ተቀምጧል።';
 
   @override
-  String get songInfoResetDone => 'Back to the file\'s info.';
+  String get songInfoResetDone => 'ወደ ፋይሉ መረጃ ተመልሷል።';
 
   @override
-  String get contributeSaveLocal => 'Save on this phone';
+  String get contributeSaveLocal => 'በዚህ ስልክ ላይ አስቀምጥ';
 
   @override
   String get contributeSavedLocal =>
-      'Saved on this phone. The lyrics show when you play this song, and only you see them.';
+      'በዚህ ስልክ ላይ ተቀምጧል። ይህን መዝሙር ሲያጫውቱ ግጥሞቹ ይታያሉ፣ እና የሚያዩት እርስዎ ብቻ ነዎት።';
 
   @override
   String get contributeReviewGuest =>
-      'You can save these lyrics on this phone without an account. To share them with everyone, sign in and send them for review.';
+      'ያለ መለያ እነዚህን ግጥሞች በዚህ ስልክ ላይ ማስቀመጥ ይችላሉ። ለሁሉም ሰው ለማጋራት፣ ይግቡ እና ለግምገማ ይላኩ።';
 
   @override
   String get contributeSendSignInReason =>
-      'Sign in with Google to send these lyrics for review. A moderator checks them before everyone can see them. Your draft is kept.';
+      'እነዚህን ግጥሞች ለግምገማ ለመላክ በ Google ይግቡ። ሁሉም ሰው ከማየቱ በፊት አወያይ ያረጋግጣቸዋል። ረቂቅዎ ተቀምጧል።';
 
   @override
   String contributeDraftSavedLocal(String time) {
-    return 'Saved on this phone · $time';
+    return 'በዚህ ስልክ ላይ ተቀምጧል · $time';
   }
 
   @override
-  String get lyricsOnThisPhone => 'On this phone';
+  String get lyricsOnThisPhone => 'በዚህ ስልክ ላይ';
 
   @override
-  String get lyricsEditLocal => 'Edit or send these lyrics';
+  String get lyricsEditLocal => 'እነዚህን ግጥሞች አርትዕ ወይም ላክ';
 
   @override
-  String get lyricsNotSynced => 'Not synced';
+  String get lyricsNotSynced => 'አልተመሳሰለም';
 
   @override
-  String get lyricsFullScreen => 'Full screen lyrics';
+  String get lyricsFullScreen => 'ሙሉ ማያ ገጽ ግጥም';
 
   @override
-  String get lyricsExitFullScreen => 'Exit full screen';
+  String get lyricsExitFullScreen => 'ከሙሉ ማያ ገጽ ውጣ';
 
   @override
-  String get listenTooltip => 'Identify a song';
+  String get listenTooltip => 'መዝሙርን ለይ';
 
   @override
-  String get listenTitle => 'Identify a song';
+  String get listenTitle => 'መዝሙርን ለይ';
 
   @override
-  String get listenStart => 'Start listening';
+  String get listenStart => 'ማዳመጥ ጀምር';
 
   @override
-  String get listenStop => 'Stop listening';
+  String get listenStop => 'ማዳመጥ አቁም';
 
   @override
-  String get listenIdleTitle => 'What\'s playing?';
+  String get listenIdleTitle => 'ምንድን ነው እየተጫወተ ያለው?';
 
   @override
   String get listenIdleMessage =>
-      'Tap the button. Zema listens for a few seconds and finds the song among the ones on this phone.';
+      'ቁልፉን ይንኩ። ዜማ ለጥቂት ሰከንዶች ያዳምጣል እና በዚህ ስልክ ላይ ካሉት መዝሙሮች መካከል ያገኘዋል።';
 
   @override
-  String get listenListening => 'Listening…';
+  String get listenListening => 'በማዳመጥ ላይ…';
 
   @override
-  String get listenNotFoundTitle => 'Couldn\'t identify this song';
+  String get listenNotFoundTitle => 'ይህን መዝሙር መለየት አልተቻለም';
 
   @override
   String get listenNotFoundMessage =>
-      'Move closer to the sound or try where it\'s quieter. Only songs on this phone can be found for now.';
+      'ወደ ድምጹ ቀረብ ይበሉ ወይም ጸጥ ባለ ቦታ ይሞክሩ። ለአሁን በዚህ ስልክ ላይ ያሉ መዝሙሮች ብቻ ሊገኙ ይችላሉ።';
 
   @override
-  String get listenDeniedTitle => 'Zema can\'t use the microphone';
+  String get listenDeniedTitle => 'ዜማ ማይክሮፎኑን መጠቀም አይችልም';
 
   @override
   String get listenDeniedMessage =>
-      'Allow the microphone in the system settings to identify songs.';
+      'መዝሙሮችን ለመለየት በስርዓት ቅንብሮች ውስጥ ማይክሮፎኑን ይፍቀዱ።';
 
   @override
-  String get listenOpenSettings => 'Open settings';
+  String get listenOpenSettings => 'ቅንብሮችን ክፈት';
 
   @override
-  String get listenNothingTitle => 'Getting your songs ready';
+  String get listenNothingTitle => 'መዝሙሮችዎን በማዘጋጀት ላይ';
 
   @override
   String get listenNothingMessage =>
-      'Zema is preparing the songs on this phone so it can recognise them. Try again in a moment.';
+      'ዜማ በዚህ ስልክ ላይ ያሉትን መዝሙሮች እንዲለያቸው እያዘጋጃቸው ነው። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።';
 
   @override
-  String get listenPlayFromHere => 'Play from here';
+  String get listenPlayFromHere => 'ከዚህ አጫውት';
 
   @override
   String listenLibraryReady(int ready, int total) {
-    return '$ready of $total songs ready to identify';
+    return 'ከ$total መዝሙሮች $ready ለመለየት ዝግጁ ናቸው';
   }
 
   @override
@@ -2583,27 +2562,27 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: '$minutes min',
-      one: '1 min',
+      other: '$minutes ደቂቃዎች',
+      one: '1 ደቂቃ',
     );
-    return '$ready of $total songs ready · about $_temp0 left';
+    return 'ከ$total መዝሙሮች $ready ዝግጁ ናቸው · ወደ $_temp0 ቀርቷል';
   }
 
   @override
-  String get listenHintCloser => 'Hold your phone near the sound';
+  String get listenHintCloser => 'ስልክዎን ወደ ድምጹ ያቅርቡ';
 
   @override
-  String get listenHintAlmost => 'Almost there…';
+  String get listenHintAlmost => 'ሊደርስ ነው…';
 
   @override
-  String get listenAgain => 'Listen again';
+  String get listenAgain => 'እንደገና አዳምጥ';
 
   @override
-  String get listenPrivacy => 'Nothing is recorded or sent';
+  String get listenPrivacy => 'ምንም ነገር አይቀረጽም ወይም አይላክም';
 
   @override
   String listenNowAt(String position) {
-    return 'Now at $position';
+    return 'አሁን በ $position';
   }
 
   @override
@@ -2611,101 +2590,100 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count songs ready to identify',
-      one: '1 song ready to identify',
+      other: '$count መዝሙሮች ለመለየት ዝግጁ ናቸው',
+      one: '1 መዝሙር ለመለየት ዝግጁ ነው',
     );
     return '$_temp0';
   }
 
   @override
-  String get listenDetailsTitle => 'Getting songs ready';
+  String get listenDetailsTitle => 'መዝሙሮችን በማዘጋጀት ላይ';
 
   @override
   String get listenDetailsMessage =>
-      'Zema reads each song once to learn how it sounds. You can leave this page; it keeps going while Zema is open.';
+      'ዜማ እንዴት እንደሚሰማ ለመማር እያንዳንዱን መዝሙር አንድ ጊዜ ያነባል። ከዚህ ገጽ መውጣት ይችላሉ፤ ዜማ ክፍት እስከሆነ ድረስ ይቀጥላል።';
 
   @override
-  String get listenDetailsReady => 'Ready';
+  String get listenDetailsReady => 'ዝግጁ';
 
   @override
-  String get listenDetailsReading => 'Reading each song';
+  String get listenDetailsReading => 'እያንዳንዱን መዝሙር ማንበብ';
 
   @override
-  String get listenDetailsFingerprinting => 'Learning each song';
+  String get listenDetailsFingerprinting => 'እያንዳንዱን መዝሙር መማር';
 
   @override
-  String get listenDetailsAtOnce => 'Songs at a time';
+  String get listenDetailsAtOnce => 'በአንድ ጊዜ የሚዘጋጁ መዝሙሮች';
 
   @override
-  String get listenDetailsCores => 'Processor cores';
+  String get listenDetailsCores => 'የፕሮሰሰር ኮሮች';
 
   @override
-  String get listenDetailsBatterySaver => 'Battery saver';
+  String get listenDetailsBatterySaver => 'የባትሪ ቆጣቢ';
 
   @override
-  String get listenDetailsOn => 'On';
+  String get listenDetailsOn => 'በርቷል';
 
   @override
-  String get listenDetailsOff => 'Off';
+  String get listenDetailsOff => 'ጠፍቷል';
 
   @override
-  String get listenDetailsDecoder => 'Decoder';
+  String get listenDetailsDecoder => 'ዲኮደር';
 
   @override
   String get listenDetailsBatterySaverTip =>
-      'Battery saver slows this down. Charging the phone or turning battery saver off makes it faster.';
+      'የባትሪ ቆጣቢ ይህንን ያዘገየዋል። ስልኩን ቻርጅ ማድረግ ወይም የባትሪ ቆጣቢውን ማጥፋት ያፈጥነዋል።';
 
   @override
   String listenDetailsSeconds(String seconds) {
-    return '$seconds s';
+    return '$seconds ሰ';
   }
 
   @override
   String listenDetailsReadyCount(int ready, int total) {
-    return '$ready of $total';
+    return '$ready ከ $total';
   }
 
   @override
-  String get listenLoading => 'Getting ready…';
+  String get listenLoading => 'በመዘጋጀት ላይ…';
 
   @override
-  String get listenDetailsUnreadable => 'Couldn\'t read';
+  String get listenDetailsUnreadable => 'ማንበብ አልተቻለም';
 
   @override
-  String get listenFailedTitle => 'Couldn\'t listen';
+  String get listenFailedTitle => 'ማዳመጥ አልተቻለም';
 
   @override
   String get listenFailedMessage =>
-      'Another app may be using the microphone. Try again in a moment.';
+      'ሌላ መተግበሪያ ማይክሮፎኑን እየተጠቀመ ሊሆን ይችላል። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።';
 
   @override
-  String get listenShowLyrics => 'Show lyrics';
+  String get listenShowLyrics => 'ግጥም አሳይ';
 
   @override
-  String get listenResync => 'Re-sync';
+  String get listenResync => 'እንደገና አመሳስል';
 
   @override
-  String get listenResyncFailed =>
-      'Couldn\'t hear the song. The lyrics keep their place.';
+  String get listenResyncFailed => 'መዝሙሩን መስማት አልተቻለም። ግጥሞቹ ቦታቸውን ይይዛሉ።';
 
   @override
-  String get keepListening => 'Keep listening';
+  String get keepListening => 'ማዳመጥ ቀጥል';
 
   @override
   String get keepListeningAbout =>
-      'Zema listens every few seconds and follows each song as it plays, even with the screen off. It stops by itself.';
+      'ዜማ በየጥቂት ሰከንዶች ያዳምጣል እና እያንዳንዱ መዝሙር ሲጫወት ይከተላል፣ ማያ ገጹ ቢጠፋም እንኳ። በራሱ ይቆማል።';
 
   @override
   String get keepListeningAboutOpen =>
-      'Zema listens every few seconds and follows each song as it plays, while Zema stays open. It stops by itself.';
+      'ዜማ ክፍት ሆኖ እስከቆየ ድረስ በየጥቂት ሰከንዶች ያዳምጣል እና እያንዳንዱ መዝሙር ሲጫወት ይከተላል። በራሱ ይቆማል።';
 
   @override
   String keepListeningMinutes(int minutes) {
     String _temp0 = intl.Intl.pluralLogic(
       minutes,
       locale: localeName,
-      other: '$minutes minutes',
-      one: '1 minute',
+      other: '$minutes ደቂቃዎች',
+      one: '1 ደቂቃ',
     );
     return '$_temp0';
   }
@@ -2715,345 +2693,344 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '$hours hours',
-      one: '1 hour',
+      other: '$hours ሰዓታት',
+      one: '1 ሰዓት',
     );
     return '$_temp0';
   }
 
   @override
   String keepListeningUntil(String time) {
-    return 'Until $time';
+    return 'እስከ $time';
   }
 
   @override
   String keepListeningOn(String time) {
-    return 'Keep listening until $time';
+    return 'እስከ $time ማዳመጥ ቀጥል';
   }
 
   @override
-  String get keepListeningStop => 'Stop';
+  String get keepListeningStop => 'አቁም';
 
   @override
-  String get keepListeningWaiting => 'Listening for songs';
+  String get keepListeningWaiting => 'መዝሙሮችን በማዳመጥ ላይ';
 
   @override
-  String get keepListeningTimeUp => 'Keep listening ended: the time was up';
+  String get keepListeningTimeUp => 'ማዳመጥ መቀጠል አብቅቷል፦ ሰዓቱ አልቋል';
 
   @override
   String get keepListeningMicrophone =>
-      'Keep listening stopped: the microphone stopped working, maybe for a call or another app';
+      'ማዳመጥ መቀጠል ቆሟል፦ ማይክሮፎኑ መስራቱን አቁሟል፣ ምናልባት ለጥሪ ወይም ለሌላ መተግበሪያ';
 
   @override
   String get listenUnsure =>
-      'This part repeats in the song, so the place may be off. Re-sync to check.';
+      'ይህ ክፍል በመዝሙሩ ውስጥ ይደገማል፣ ስለዚህ ቦታው ትክክል ላይሆን ይችላል። ለማረጋገጥ እንደገና ያመሳስሉ።';
 
   @override
-  String get listenSongEnded => 'The song has ended';
+  String get listenSongEnded => 'መዝሙሩ አልቋል';
 
   @override
-  String get playerNothingTitle => 'Nothing is playing';
+  String get playerNothingTitle => 'ምንም እየተጫወተ አይደለም';
 
   @override
   String get playerNothingMessage =>
-      'Play a song from your library, or let Zema listen to find the song playing around you.';
+      'ከቤተ መዛግብትዎ መዝሙር ያጫውቱ፣ ወይም በአካባቢዎ የሚጫወተውን መዝሙር ለማግኘት ዜማ እንዲያዳምጥ ያድርጉ።';
 
   @override
-  String get listenHistoryTitle => 'History';
+  String get listenHistoryTitle => 'ታሪክ';
 
   @override
-  String get listenHistoryEmptyTitle => 'No songs yet';
+  String get listenHistoryEmptyTitle => 'ገና መዝሙሮች የሉም';
 
   @override
   String get listenHistoryEmptyMessage =>
-      'Songs Listen identifies show here. They stay on this phone.';
+      'ማዳመጥ የለያቸው መዝሙሮች እዚህ ይታያሉ። በዚህ ስልክ ላይ ይቆያሉ።';
 
   @override
-  String get listenHistoryClear => 'Clear all';
+  String get listenHistoryClear => 'ሁሉንም አጽዳ';
 
   @override
-  String get listenHistoryClearTitle => 'Clear History?';
+  String get listenHistoryClearTitle => 'ታሪኩ ይጽዳ?';
 
   @override
   String get listenHistoryClearMessage =>
-      'Every song is removed from History. The songs stay in your library.';
+      'እያንዳንዱ መዝሙር ከታሪክ ይወገዳል። መዝሙሮቹ በቤተ መዛግብትዎ ውስጥ ይቆያሉ።';
 
   @override
-  String get listenHistoryRemove => 'Remove from History';
+  String get listenHistoryRemove => 'ከታሪክ አስወግድ';
 
   @override
   String listenHistoryAt(String date, String time) {
-    return '$date, $time';
+    return '$date፣ $time';
   }
 
   @override
-  String get listenOpenInApp => 'Open in Zema';
+  String get listenOpenInApp => 'በዜማ ውስጥ ክፈት';
 
   @override
-  String get listenAddThisSong => 'Add this song';
+  String get listenAddThisSong => 'ይህን መዝሙር ጨምር';
 
   @override
-  String get detectedChooseTitle => 'Which song is playing?';
+  String get detectedChooseTitle => 'የትኛው መዝሙር እየተጫወተ ነው?';
 
   @override
-  String get settingsSectionOtherApps => 'Other apps';
+  String get settingsSectionOtherApps => 'ሌሎች መተግበሪያዎች';
 
   @override
-  String get detectionSettingsTitle => 'Detection & floating lyrics';
+  String get detectionSettingsTitle => 'መለየት እና ተንሳፋፊ ግጥም';
 
   @override
-  String get detectionSectionPermissions => 'Permissions';
+  String get detectionSectionPermissions => 'ፈቃዶች';
 
   @override
-  String get detectionPermissionNotifications => 'Notification access';
+  String get detectionPermissionNotifications => 'የማሳወቂያ መዳረሻ';
 
   @override
-  String get detectionPermissionOverlay => 'Display over other apps';
+  String get detectionPermissionOverlay => 'በሌሎች መተግበሪያዎች ላይ አሳይ';
 
   @override
-  String get detectionPermissionMicrophone => 'Microphone';
+  String get detectionPermissionMicrophone => 'ማይክሮፎን';
 
   @override
-  String get detectionPermissionAllowed => 'Allowed';
+  String get detectionPermissionAllowed => 'ተፈቅዷል';
 
   @override
-  String get detectionPermissionFix => 'Fix';
+  String get detectionPermissionFix => 'አስተካክል';
 
   @override
-  String get detectionSectionDetection => 'Detection';
+  String get detectionSectionDetection => 'መለየት';
 
   @override
-  String get detectionEnabled => 'Detect songs in other apps';
+  String get detectionEnabled => 'በሌሎች መተግበሪያዎች ውስጥ ያሉ መዝሙሮችን ለይ';
 
   @override
-  String get detectionShowAs => 'Show lyrics as';
+  String get detectionShowAs => 'ግጥሙን እንደዚህ አሳይ';
 
   @override
-  String get detectionShowBubble => 'A small bubble';
+  String get detectionShowBubble => 'ትንሽ አረፋ';
 
   @override
-  String get detectionShowBar => 'The lyrics bar';
+  String get detectionShowBar => 'የግጥም አሞሌ';
 
   @override
-  String get detectionSectionAppearance => 'Floating lyrics';
+  String get detectionSectionAppearance => 'ተንሳፋፊ ግጥም';
 
   @override
-  String get detectionOpacity => 'Opacity';
+  String get detectionOpacity => 'ግልጽነት';
 
   @override
-  String get detectionSectionMatching => 'Matching';
+  String get detectionSectionMatching => 'ማዛመድ';
 
   @override
-  String get detectionClearMatches => 'Clear remembered matches';
+  String get detectionClearMatches => 'የተመዘገቡ ማዛመዶችን አጽዳ';
 
   @override
-  String get detectionClearMatchesTitle => 'Clear remembered matches?';
+  String get detectionClearMatchesTitle => 'የተመዘገቡ ማዛመዶች ይጽዱ?';
 
   @override
   String get detectionClearMatchesMessage =>
-      'Your answers and timing changes for videos are forgotten, so Zema may ask again.';
+      'ለቪዲዮዎች የሰጧቸው መልሶች እና የሰዓት ለውጦች ይረሳሉ፣ ስለዚህ ዜማ እንደገና ሊጠይቅ ይችላል።';
 
   @override
-  String get detectionSectionIdentification => 'Identification';
+  String get detectionSectionIdentification => 'መለየት';
 
   @override
-  String get detectionClearListenHistory => 'Clear Listen history';
+  String get detectionClearListenHistory => 'የማዳመጥ ታሪክን አጽዳ';
 
   @override
-  String get detectionClearListenHistoryTitle => 'Clear Listen history?';
+  String get detectionClearListenHistoryTitle => 'የማዳመጥ ታሪክ ይጽዳ?';
 
   @override
   String get detectionClearListenHistoryMessage =>
-      'Songs you identified by listening are removed from the history.';
+      'በማዳመጥ የለዩዋቸው መዝሙሮች ከታሪክ ይወገዳሉ።';
 
   @override
-  String get detectionClear => 'Clear';
+  String get detectionClear => 'አጽዳ';
 
   @override
-  String get detectionCleared => 'Cleared';
+  String get detectionCleared => 'ጸድቷል';
 
   @override
   String get detectionPrivacy =>
-      'Zema reads only the title and position of what plays in these apps. When identifying by sound, only fingerprints leave your phone, never the recording.';
+      'ዜማ በእነዚህ መተግበሪያዎች ውስጥ የሚጫወተውን ርዕስ እና ቦታ ብቻ ያነባል። በድምጽ ሲለይ፣ ከስልክዎ የሚወጡት የጣት አሻራዎች ብቻ ናቸው፣ ቅጂው በፍጹም አይወጣም።';
 
   @override
-  String get detectionPreviewLine => 'The line being sung';
+  String get detectionPreviewLine => 'እየተዘመረ ያለው መስመር';
 
   @override
-  String get detectionPreviewNext => 'The next line';
+  String get detectionPreviewNext => 'ቀጣዩ መስመር';
 
   @override
-  String get onboardingWelcomeTitle => 'Welcome to Zema';
+  String get onboardingWelcomeTitle => 'ወደ ዜማ እንኳን በደህና መጡ';
 
   @override
   String get onboardingWelcomeMessage =>
-      'Mezmur and the music on your phone, with lyrics. Choose your language.';
+      'መዝሙር እና በስልክዎ ላይ ያለው ሙዚቃ፣ ከግጥም ጋር። ቋንቋዎን ይምረጡ።';
 
   @override
-  String get onboardingHowTitle => 'How it works';
+  String get onboardingHowTitle => 'እንዴት እንደሚሰራ';
 
   @override
-  String get onboardingHowMessage => 'Three things Zema does for you.';
+  String get onboardingHowMessage => 'ዜማ ለእርስዎ የሚያደርጋቸው ሶስት ነገሮች።';
 
   @override
-  String get onboardingStepPlay => 'Play the songs on your phone';
+  String get onboardingStepPlay => 'በስልክዎ ላይ ያሉትን መዝሙሮች ያጫውቱ';
 
   @override
-  String get onboardingStepLyrics => 'Follow the lyrics as they\'re sung';
+  String get onboardingStepLyrics => 'ግጥሞቹ ሲዘመሩ ይከተሉ';
 
   @override
   String get onboardingStepOtherApps =>
-      'Playing a mezmur on YouTube or Telegram? Zema floats its lyrics on top';
+      'በ YouTube ወይም Telegram መዝሙር እየተጫወቱ ነው? ዜማ ግጥሙን ከላይ ያንሳፍፋል';
 
   @override
-  String get onboardingStepListen =>
-      'Hear a song nearby? Tap Listen to find it';
+  String get onboardingStepListen => 'በአቅራቢያዎ መዝሙር ሰምተዋል? እሱን ለማግኘት አዳምጥን ይንኩ';
 
   @override
-  String get onboardingPermissionsTitle => 'Allow access';
+  String get onboardingPermissionsTitle => 'መዳረሻ ፍቀድ';
 
   @override
   String get onboardingPermissionsMessage =>
-      'Each one turns on part of Zema. You can change them later in Settings.';
+      'እያንዳንዱ የዜማን አንድ ክፍል ያበራል። በኋላ በቅንብሮች ውስጥ መቀየር ይችላሉ።';
 
   @override
-  String get onboardingPermissionMusic => 'Music files';
+  String get onboardingPermissionMusic => 'የሙዚቃ ፋይሎች';
 
   @override
   String get onboardingPrivacy =>
-      'Zema reads your audio files only to play them. When you identify a song by sound, only its fingerprint leaves your phone.';
+      'ዜማ የድምጽ ፋይሎችዎን የሚያነበው እነሱን ለማጫወት ብቻ ነው። መዝሙርን በድምጽ ሲለዩ፣ ከስልክዎ የሚወጣው የጣት አሻራው ብቻ ነው።';
 
   @override
-  String get onboardingNext => 'Next';
+  String get onboardingNext => 'ቀጣይ';
 
   @override
-  String get onboardingSkip => 'Skip';
+  String get onboardingSkip => 'ዝለል';
 
   @override
-  String get onboardingContinue => 'Continue';
+  String get onboardingContinue => 'ቀጥል';
 
   @override
-  String get onboardingSkipForNow => 'Skip for now';
+  String get onboardingSkipForNow => 'ለአሁን ዝለል';
 
   @override
-  String get detectionShowOnTap => 'Only when I tap';
+  String get detectionShowOnTap => 'ስነካ ብቻ';
 
   @override
-  String get homeNowDetected => 'Now detected';
+  String get homeNowDetected => 'አሁን የተገኘ';
 
   @override
-  String get homeShowFloating => 'Show floating lyrics';
+  String get homeShowFloating => 'ተንሳፋፊ ግጥም አሳይ';
 
   @override
-  String get homeOpenLyrics => 'Open lyrics';
+  String get homeOpenLyrics => 'ግጥም ክፈት';
 
   @override
   String homeFloatingLater(String app) {
-    return 'The lyrics will float over $app when you go back to it';
+    return 'ወደ $app ሲመለሱ ግጥሞቹ በላዩ ላይ ይንሳፈፋሉ';
   }
 
   @override
   String homeDetectedAsk(String title) {
-    return 'Is this $title?';
+    return 'ይህ $title ነው?';
   }
 
   @override
-  String get homeDetectedYes => 'Yes';
+  String get homeDetectedYes => 'አዎ';
 
   @override
-  String get homeDetectedChoose => 'Choose another';
+  String get homeDetectedChoose => 'ሌላ ምረጥ';
 
   @override
   String detectedLyricsFrom(String app) {
-    return 'Following $app';
+    return '$appን በመከተል ላይ';
   }
 
   @override
   String detectedLyricsStopped(String app) {
-    return '$app stopped playing';
+    return '$app መጫወቱን አቁሟል';
   }
 
   @override
-  String get detectionPermissionBattery => 'Run in the background';
+  String get detectionPermissionBattery => 'ከበስተጀርባ አሂድ';
 
   @override
-  String get detectionSectionBackground => 'Keep detection running';
+  String get detectionSectionBackground => 'መለየት እንዲሰራ ያድርጉ';
 
   @override
-  String get detectionBatterySteps => 'Battery saver steps';
+  String get detectionBatterySteps => 'የባትሪ ቆጣቢ ደረጃዎች';
 
   @override
-  String get detectionBatteryTitle => 'Keep Zema running';
+  String get detectionBatteryTitle => 'ዜማ እንዲሰራ ያድርጉ';
 
   @override
   String get detectionBatteryIntro =>
-      'Some phones stop apps in the background to save battery, and then Zema misses songs in other apps. On your phone:';
+      'አንዳንድ ስልኮች ባትሪ ለመቆጠብ ከበስተጀርባ ያሉ መተግበሪያዎችን ያቆማሉ፣ ከዚያ ዜማ በሌሎች መተግበሪያዎች ውስጥ ያሉ መዝሙሮችን ያመልጠዋል። በስልክዎ ላይ፦';
 
   @override
-  String get detectionBatteryOpen => 'Open settings';
+  String get detectionBatteryOpen => 'ቅንብሮችን ክፈት';
 
   @override
   String get detectionBatteryXiaomi =>
-      'Turn on Autostart for Zema, then in Battery saver choose No restrictions.';
+      'ለዜማ Autostartን ያብሩ፣ ከዚያ በ Battery saver ውስጥ No restrictionsን ይምረጡ።';
 
   @override
   String get detectionBatterySamsung =>
-      'In Battery, open Background usage limits and add Zema to Never sleeping apps.';
+      'በ Battery ውስጥ Background usage limitsን ይክፈቱ እና ዜማን ወደ Never sleeping apps ይጨምሩ።';
 
   @override
   String get detectionBatteryHuawei =>
-      'In App launch, turn off Manage automatically for Zema and allow all three options.';
+      'በ App launch ውስጥ ለዜማ Manage automaticallyን ያጥፉ እና ሶስቱንም አማራጮች ይፍቀዱ።';
 
   @override
   String get detectionBatteryOppo =>
-      'Allow Zema to auto-launch, and in Battery allow background activity.';
+      'ዜማ በራሱ እንዲጀምር ይፍቀዱ፣ እና በ Battery ውስጥ ከበስተጀርባ እንቅስቃሴን ይፍቀዱ።';
 
   @override
   String get detectionBatteryVivo =>
-      'Turn on Autostart for Zema and allow high background power use.';
+      'ለዜማ Autostartን ያብሩ እና ከፍተኛ የበስተጀርባ ሃይል አጠቃቀምን ይፍቀዱ።';
 
   @override
   String get detectionBatteryOneplus =>
-      'Allow Zema to auto-launch, and in Battery optimization choose Don\'t optimize.';
+      'ዜማ በራሱ እንዲጀምር ይፍቀዱ፣ እና በ Battery optimization ውስጥ Don\'t optimizeን ይምረጡ።';
 
   @override
   String get detectionBatteryTranssion =>
-      'In Phone Master, turn on Auto-start for Zema, and lock Zema in the recent apps.';
+      'በ Phone Master ውስጥ ለዜማ Auto-startን ያብሩ፣ እና ዜማን በቅርብ ጊዜ መተግበሪያዎች ውስጥ ይቆልፉት።';
 
   @override
   String get detectionBatteryOther =>
-      'Set Zema\'s battery use to Unrestricted, and allow it to start in the background.';
+      'የዜማን የባትሪ አጠቃቀም ወደ Unrestricted ያድርጉ፣ እና ከበስተጀርባ እንዲጀምር ይፍቀዱለት።';
 
   @override
-  String get listenSavedTitle => 'You\'re offline';
+  String get listenSavedTitle => 'ከመስመር ውጭ ነዎት';
 
   @override
   String get listenSavedMessage =>
-      'Zema kept what it heard and will look it up when you\'re back online. The song will appear in History.';
+      'ዜማ የሰማውን አስቀምጧል እና መስመር ላይ ሲመለሱ ይፈልገዋል። መዝሙሩ በታሪክ ውስጥ ይታያል።';
 
   @override
   String listenFoundLater(String title) {
-    return 'Found while you were offline: $title';
+    return 'ከመስመር ውጭ እያሉ ተገኝቷል፦ $title';
   }
 
   @override
-  String get shareFingerprintsTitle => 'Help others identify songs?';
+  String get shareFingerprintsTitle => 'ሌሎች መዝሙሮችን እንዲለዩ ያግዙ?';
 
   @override
   String get shareFingerprintsMessage =>
-      'Zema can send small fingerprints of the songs in your library to the catalog, so other people\'s copies of the same songs find their lyrics, even when they are badly named. Only fingerprints leave your phone, never the audio. You can change this in Settings.';
+      'ዜማ በቤተ መዛግብትዎ ውስጥ ያሉትን መዝሙሮች ትንሽ የጣት አሻራ ወደ ካታሎጉ መላክ ይችላል፣ ስለዚህ የሌሎች ሰዎች ተመሳሳይ መዝሙሮች ስማቸው በደንብ ባይጻፍም እንኳ ግጥማቸውን ያገኛሉ። ከስልክዎ የሚወጡት የጣት አሻራዎች ብቻ ናቸው፣ ድምጹ በፍጹም አይወጣም። ይህንን በቅንብሮች ውስጥ መቀየር ይችላሉ።';
 
   @override
-  String get shareFingerprintsYes => 'Share';
+  String get shareFingerprintsYes => 'አጋራ';
 
   @override
-  String get shareFingerprintsNo => 'Not now';
+  String get shareFingerprintsNo => 'አሁን አይደለም';
 
   @override
-  String get detectionShareFingerprints => 'Share fingerprints of my songs';
+  String get detectionShareFingerprints => 'የመዝሙሮቼን የጣት አሻራዎች አጋራ';
 
   @override
-  String get reviewQueueFingerprints => 'Fingerprints from libraries';
+  String get reviewQueueFingerprints => 'ከቤተ መዛግብት የመጡ የጣት አሻራዎች';
 
   @override
   String reviewFingerprintDetail(
@@ -3064,35 +3041,35 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       phones,
       locale: localeName,
-      other: '$phones phones',
-      one: '1 phone',
+      other: '$phones ስልኮች',
+      one: '1 ስልክ',
     );
-    return '$_temp0 · file $fileLength, recording $recordingLength';
+    return '$_temp0 · ፋይል $fileLength፣ ቅጂ $recordingLength';
   }
 
   @override
-  String get reviewFingerprintPublish => 'Publish fingerprint';
+  String get reviewFingerprintPublish => 'የጣት አሻራን አትም';
 
   @override
-  String get reviewFingerprintDrop => 'Drop fingerprint';
+  String get reviewFingerprintDrop => 'የጣት አሻራን ጣል';
 
   @override
   String get reviewFingerprintFailed =>
-      'Couldn\'t save that. Check your connection and try again.';
+      'ያንን ማስቀመጥ አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።';
 
   @override
-  String get detectionOfflineIndex => 'Songs to identify offline';
+  String get detectionOfflineIndex => 'ከመስመር ውጭ የሚለዩ መዝሙሮች';
 
   @override
   String get detectionOfflineIndexNote =>
-      'Fingerprints of catalog songs kept on this phone, so Listen finds them without the internet. Your library\'s songs come first, then the most identified. Updated on Wi-Fi.';
+      'ማዳመጥ ያለ በይነመረብ እንዲያገኛቸው በዚህ ስልክ ላይ የሚቀመጡ የካታሎግ መዝሙሮች የጣት አሻራዎች። የቤተ መዛግብትዎ መዝሙሮች መጀመሪያ ይመጣሉ፣ ከዚያ በብዛት የተለዩት። በ Wi-Fi ይዘምናል።';
 
   @override
-  String get detectionOfflineLibraryOnly => 'My library\'s songs only';
+  String get detectionOfflineLibraryOnly => 'የእኔ ቤተ መዛግብት መዝሙሮች ብቻ';
 
   @override
   String detectionOfflineMegabytes(int megabytes) {
-    return 'Up to $megabytes MB';
+    return 'እስከ $megabytes MB';
   }
 
   @override
@@ -3100,10 +3077,56 @@ class AppLocalizationsAm extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       songs,
       locale: localeName,
-      other: '$songs songs · $size',
-      one: '1 song · $size',
-      zero: 'None yet',
+      other: '$songs መዝሙሮች · $size',
+      one: '1 መዝሙር · $size',
+      zero: 'ገና ምንም የለም',
     );
     return '$_temp0';
   }
+
+  @override
+  String get editorHint => 'ግጥሙን እዚህ ይጻፉ ወይም ይለጥፉ።\n\nበአንቀጾች መካከል ባዶ መስመር ይተዉ።';
+
+  @override
+  String get editorSyncLine => 'ይህን መስመር አመሳስል';
+
+  @override
+  String get editorSyncBack => 'ወደ ቀዳሚው መስመር';
+
+  @override
+  String get editorSyncStart => 'መዝሙሩን ያጫውቱ፤ እያንዳንዱ መስመር ሲጀምር የታች ቀስቱን ይንኩ።';
+
+  @override
+  String get editorSyncDone => 'ሁሉም መስመሮች ተመሳስለዋል። ለማስተካከል ሰዓቱን ይንኩ።';
+
+  @override
+  String get editorPlayLine => 'ከዚህ መስመር ጀምሮ አጫውት';
+
+  @override
+  String get playerSyncInvite => 'ከሙዚቃው ጋር አብረው እንዲሄዱ እነዚህን ግጥሞች ያመሳስሉ።';
+
+  @override
+  String get playerSyncAction => 'ግጥሙን አመሳስል';
+
+  @override
+  String get editorSavedDraft => 'ስራዎ በዚህ ስልክ ላይ ተቀምጧል። በማንኛውም ጊዜ ካቆሙበት ይቀጥሉ።';
+
+  @override
+  String get draftResumeTitle => 'ረቂቅዎን ይቀጥሉ?';
+
+  @override
+  String get draftResumeBody =>
+      'በዚህ መዝሙር ላይ ቀደም ብለው ጀምረዋል። ካቆሙበት ይቀጥሉ፣ ወይም ያንን ረቂቅ ሰርዘው እንደገና ይጀምሩ።';
+
+  @override
+  String get draftResumeContinue => 'ቀጥል';
+
+  @override
+  String get draftResumeStartOver => 'እንደገና ጀምር';
+
+  @override
+  String get editorLeaveTitle => 'ይህን ረቂቅ ያስቀምጡ?';
+
+  @override
+  String get editorLeaveKeep => 'ረቂቁን አስቀምጥ';
 }

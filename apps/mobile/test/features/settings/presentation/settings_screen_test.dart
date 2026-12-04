@@ -88,7 +88,7 @@ void main() {
       await _openSettings(tester);
 
       expect(_rowValue(tester, 'Language'), 'English');
-      expect(_rowValue(tester, 'Appearance'), 'Night Vigil · System');
+      expect(_rowValue(tester, 'Appearance'), 'Navy · System');
       expect(_rowValue(tester, 'Version'), '1.0.0 (1)');
       Finder chevronIn(String label) => find.descendant(
         of: _row(label),
@@ -212,10 +212,7 @@ void main() {
         {ThemeMode.system},
       );
       expect(find.byType(PalettePreviewCard), findsNWidgets(2));
-      expect(
-        tester.widget<PalettePreviewCard>(card('Night Vigil')).selected,
-        isTrue,
-      );
+      expect(tester.widget<PalettePreviewCard>(card('Navy')).selected, isTrue);
       expect(tester.widget<PalettePreviewCard>(card('Wine')).selected, isFalse);
       expect(find.text('Done'), findsOneWidget);
     });
@@ -258,7 +255,7 @@ void main() {
 
       expect(
         _colorsOf(tester, find.byType(SettingsScreen)),
-        ZemaColors.nightVigilLight,
+        ZemaColors.navyLight,
       );
       expect((await savedPreferences()).getString('themeMode'), 'light');
       // Preview cards follow the mode on screen.
@@ -269,7 +266,7 @@ void main() {
 
       await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
-      expect(_rowValue(tester, 'Appearance'), 'Night Vigil · Light');
+      expect(_rowValue(tester, 'Appearance'), 'Navy · Light');
     });
 
     testWidgets('Dark keeps the app dark on a light phone', (tester) async {
@@ -277,17 +274,14 @@ void main() {
       await _openSettings(tester);
       expect(
         _colorsOf(tester, find.byType(SettingsScreen)),
-        ZemaColors.nightVigilLight,
+        ZemaColors.navyLight,
       );
       await openAppearance(tester);
 
       await tester.tap(segment('Dark'));
       await tester.pumpAndSettle();
 
-      expect(
-        _colorsOf(tester, find.byType(SettingsScreen)),
-        ZemaColors.nightVigil,
-      );
+      expect(_colorsOf(tester, find.byType(SettingsScreen)), ZemaColors.navy);
       expect((await savedPreferences()).getString('themeMode'), 'dark');
     });
 
@@ -295,21 +289,15 @@ void main() {
       tester,
     ) async {
       await pumpZemaApp(tester, phoneBrightness: Brightness.light);
-      expect(
-        _colorsOf(tester, find.byType(HomeScreen)),
-        ZemaColors.nightVigilLight,
-      );
+      expect(_colorsOf(tester, find.byType(HomeScreen)), ZemaColors.navyLight);
 
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
       await tester.pumpAndSettle();
-      expect(_colorsOf(tester, find.byType(HomeScreen)), ZemaColors.nightVigil);
+      expect(_colorsOf(tester, find.byType(HomeScreen)), ZemaColors.navy);
 
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
       await tester.pumpAndSettle();
-      expect(
-        _colorsOf(tester, find.byType(HomeScreen)),
-        ZemaColors.nightVigilLight,
-      );
+      expect(_colorsOf(tester, find.byType(HomeScreen)), ZemaColors.navyLight);
     });
 
     testWidgets('palette cards are selectable buttons for screen readers', (
@@ -321,9 +309,9 @@ void main() {
       await openAppearance(tester);
 
       expect(
-        tester.getSemantics(card('Night Vigil')),
+        tester.getSemantics(card('Navy')),
         isSemantics(
-          label: 'Night Vigil',
+          label: 'Navy',
           isButton: true,
           isSelected: true,
           hasTapAction: true,
@@ -482,7 +470,7 @@ void main() {
         tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
         ThemeMode.system,
       );
-      expect(_colorsOf(tester, find.byType(HomeScreen)), ZemaColors.nightVigil);
+      expect(_colorsOf(tester, find.byType(HomeScreen)), ZemaColors.navy);
       expect(find.text('Home'), findsOneWidget);
     });
 

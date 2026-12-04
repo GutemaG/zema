@@ -52,10 +52,12 @@ const lyrics = Song(
   playOrder: ['v1', 'c1', 'c1'],
 );
 
+/// A Telegram audio, so the draft opens in the step-by-step flow (songs on
+/// the phone open in the lyrics editor).
 const onPhone = Recording(
   id: 'rec-1',
   songId: '',
-  source: RecordingSource.localFile,
+  source: RecordingSource.telegram,
   duration: Duration(minutes: 3, seconds: 5),
   fileName: 'Selam.mp3',
 );

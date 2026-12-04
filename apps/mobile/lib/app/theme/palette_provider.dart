@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../features/settings/application/settings_controller.dart';
 import 'zema_palette.dart';
 
-/// The active palette, from the user's settings (Night Vigil by default).
+/// The active palette, from the user's settings (Navy by default).
 final paletteProvider = Provider<ZemaPalette>(
   (ref) => ref.watch(settingsProvider.select((s) => s.palette)),
 );

@@ -18,7 +18,7 @@ void main() {
       final repository = await _repository();
 
       expect(repository.load(), const AppSettings());
-      expect(repository.load().palette, ZemaPalette.nightVigil);
+      expect(repository.load().palette, ZemaPalette.navy);
       expect(repository.load().themeMode, ThemeMode.system);
       expect(repository.load().languageCode, isNull);
     });
@@ -92,10 +92,10 @@ void main() {
       );
     });
 
-    test('falls back to Night Vigil for an unknown saved palette', () async {
+    test('falls back to Navy for an unknown saved palette', () async {
       final repository = await _repository({'paletteId': 'purple'});
 
-      expect(repository.load().palette, ZemaPalette.nightVigil);
+      expect(repository.load().palette, ZemaPalette.navy);
     });
   });
 

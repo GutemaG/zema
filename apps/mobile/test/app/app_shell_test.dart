@@ -151,7 +151,7 @@ void main() {
             routerConfig: router,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            theme: ThemeData(extensions: const [ZemaColors.nightVigil]),
+            theme: ThemeData(extensions: const [ZemaColors.navy]),
           ),
         ),
       );

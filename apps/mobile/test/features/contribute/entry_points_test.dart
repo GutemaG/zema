@@ -267,12 +267,11 @@ void main() {
       );
       await tap(tester, find.text('Kidus').first);
       await tap(tester, find.byType(MiniPlayer));
-      await tap(tester, find.byTooltip(_l10n.playerShowLyrics));
-      expect(find.text(_l10n.playerNoLyrics), findsOneWidget);
+      expect(find.text(_l10n.playerNoLyricsInvite), findsOneWidget);
     }
 
     Finder addLyrics() =>
-        find.widgetWithText(OutlinedButton, _l10n.contributeAddLyrics);
+        find.widgetWithText(FilledButton, _l10n.contributeAddLyrics);
 
     testWidgets('Add lyrics opens S19 with its title, artist and track', (
       tester,
@@ -300,7 +299,6 @@ void main() {
 
     testWidgets('without a backend lyrics can still be added', (tester) async {
       await nowPlaying(tester, backendConfigured: false);
-      expect(find.text(_l10n.songMatchLyrics), findsOneWidget);
       await tap(tester, addLyrics());
       expect(await savedDrafts(tester), hasLength(1));
     });

@@ -26,15 +26,19 @@ ContributionDraft newSongDraftFor(Track track) => ContributionDraft(
     artist: track.artist,
     sections: const [],
   ),
-  recording: Recording(
-    id: newRecordingId(),
-    songId: '',
-    source: RecordingSource.localFile,
-    artist: track.artist,
-    duration: track.duration,
-    fileName: p.basename(track.path),
-  ),
+  recording: localRecordingOf(track),
   trackId: track.id,
+);
+
+/// A new recording of song [songId] (empty for a new song): library
+/// [track], which the phone plays.
+Recording localRecordingOf(Track track, {String songId = ''}) => Recording(
+  id: newRecordingId(),
+  songId: songId,
+  source: RecordingSource.localFile,
+  artist: track.artist,
+  duration: track.duration,
+  fileName: p.basename(track.path),
 );
 
 /// A catalog recording the phone can time, and the track that plays it.

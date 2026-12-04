@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
@@ -17,61 +16,22 @@ import '../../player/application/player_providers.dart';
 import '../application/lyrics_links.dart';
 import '../application/lyrics_prefs.dart';
 import '../application/track_lyrics.dart';
-import 'lyrics_options_sheet.dart';
-import 'match_lyrics_sheet.dart';
 
 /// The lyrics of [track] (C06): the line being sung highlighted and kept in
-/// view, past lines faint, choruses marked; tapping a line seeks to it.
-/// Above them, a row says whose lyrics they are and whether they're synced,
-/// with full screen ([onFullScreen]) and the options. Plain lyrics show
-/// without highlight; an unlinked track offers Match lyrics; lyrics that
-/// can't be downloaded show C07 with Try again.
+/// view, the others dim; tapping a line seeks to it. Plain lyrics show
+/// without highlight; a track without lyrics invites the user to add them;
+/// lyrics that can't be downloaded show C07 with Try again.
 class LyricsView extends ConsumerWidget {
-  const LyricsView({
-    super.key,
-    required this.track,
-    this.fullScreen = false,
-    this.onFullScreen,
-  });
+  const LyricsView({super.key, required this.track});
 
   final Track track;
 
-  /// Whether the lyrics fill the screen; [onFullScreen] switches.
-  final bool fullScreen;
-  final VoidCallback? onFullScreen;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
     return switch (ref.watch(trackLyricsProvider(track.id))) {
-      AsyncData(value: final lyrics?) when lyrics.lines.isNotEmpty => Column(
-        children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: ZemaSpacing.screenSide,
-            ),
-            child: Row(
-              children: [
-                Expanded(child: _Status(lyrics: lyrics)),
-                if (onFullScreen case final onFullScreen?)
-                  IconButton(
-                    tooltip: fullScreen
-                        ? l10n.lyricsExitFullScreen
-                        : l10n.lyricsFullScreen,
-                    icon: Icon(
-                      fullScreen ? Icons.fullscreen_exit : Icons.fullscreen,
-                      color: context.zemaColors.muted,
-                    ),
-                    onPressed: onFullScreen,
-                  ),
-                _OptionsButton(lyrics: lyrics),
-              ],
-            ),
-          ),
-          Expanded(
-            child: _Lines(track: track, lyrics: lyrics),
-          ),
-        ],
+      AsyncData(value: final lyrics?) when lyrics.lines.isNotEmpty => _Lines(
+        track: track,
+        lyrics: lyrics,
       ),
       AsyncData() => NoLyrics(track: track),
       AsyncError(:final error) => LyricsUnavailable(error: error),
@@ -81,30 +41,13 @@ class LyricsView extends ConsumerWidget {
 }
 
 /// Whose lyrics these are, when they aren't the catalog's (waiting for
-/// review, or on this phone only), and "Not synced" for plain lyrics.
-class _Status extends StatelessWidget {
-  const _Status({required this.lyrics});
-
-  final TrackLyrics lyrics;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.zemaColors;
-    final parts = [
-      if (lyrics.pending) l10n.lyricsPendingReview,
-      if (lyrics.localDraftId != null) l10n.lyricsOnThisPhone,
-      if (lyrics.synced == null) l10n.lyricsNotSynced,
-    ];
-    return Text(
-      parts.join(' · '),
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: Theme.of(context).textTheme.labelMedium
-          ?.copyWith(color: colors.muted),
-    );
-  }
-}
+/// review, or on this phone only), and "Not synced" for plain lyrics; empty
+/// for synced catalog lyrics.
+String lyricsStatus(AppLocalizations l10n, TrackLyrics lyrics) => [
+  if (lyrics.pending) l10n.lyricsPendingReview,
+  if (lyrics.localDraftId != null) l10n.lyricsOnThisPhone,
+  if (lyrics.synced == null) l10n.lyricsNotSynced,
+].join(' · ');
 
 /// C07 for lyrics that couldn't be loaded: offline for a
 /// [NetworkFailure], an error otherwise. Try again downloads again.
@@ -130,8 +73,8 @@ class LyricsUnavailable extends ConsumerWidget {
   }
 }
 
-/// The "No lyrics" state with a Match lyrics button, and Add lyrics (when
-/// the build has a backend) to contribute them.
+/// The "No lyrics" state: an invitation to be the first to add them, with
+/// one Add lyrics button (Match lyrics is in the song menu).
 class NoLyrics extends ConsumerWidget {
   const NoLyrics({super.key, required this.track});
 
@@ -141,22 +84,20 @@ class NoLyrics extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
+    final textTheme = Theme.of(context).textTheme;
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(ZemaSpacing.screenSide),
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.lyrics_outlined, size: 40, color: colors.faint),
-            const SizedBox(height: 12),
             Text(
-              l10n.playerNoLyrics,
+              l10n.playerNoLyricsInvite,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyLarge
-                  ?.copyWith(color: colors.muted),
+              style: textTheme.headlineSmall?.copyWith(color: colors.text),
             ),
             if (ref.watch(identifyingTrackProvider) == track.id) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -168,22 +109,22 @@ class NoLyrics extends ConsumerWidget {
                   Flexible(
                     child: Text(
                       l10n.playerFindingLyrics,
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: colors.muted),
+                      style: textTheme.bodySmall?.copyWith(color: colors.muted),
                     ),
                   ),
                 ],
               ),
             ],
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.link),
-              label: Text(l10n.songMatchLyrics),
-              onPressed: () => unawaited(showMatchLyricsSheet(context, track)),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.edit_note),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.line,
+                foregroundColor: colors.text,
+                minimumSize: const Size(0, 52),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                textStyle: textTheme.titleMedium,
+              ),
+              icon: const Icon(Icons.add),
               label: Text(l10n.contributeAddLyrics),
               onPressed: () => unawaited(
                 startContribution(context, ref, draft: newSongDraftFor(track)),
@@ -192,21 +133,6 @@ class NoLyrics extends ConsumerWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _OptionsButton extends StatelessWidget {
-  const _OptionsButton({required this.lyrics});
-
-  final TrackLyrics lyrics;
-
-  @override
-  Widget build(BuildContext context) {
-    return IconButton(
-      tooltip: AppLocalizations.of(context).lyricsOptions,
-      icon: Icon(Icons.tune, color: context.zemaColors.muted),
-      onPressed: () => unawaited(showLyricsOptionsSheet(context, lyrics)),
     );
   }
 }
@@ -226,7 +152,6 @@ class _Lines extends ConsumerWidget {
     return LyricsLines(
       lines: lyrics.lines,
       synced: synced != null,
-      focus: true,
       current: ref.watch(currentLineProvider(track.id)),
       display: ref.watch(lyricsDisplayProvider),
       onTapLine: synced == null
@@ -244,12 +169,11 @@ class _Lines extends ConsumerWidget {
   }
 }
 
-/// The shared lyrics view (C06): [lines], centered, scrolled so the
-/// [current] one sits a third of the way down, past lines faint, choruses
-/// marked. Plain lyrics ([synced] false) show without highlight. With
-/// [focus], the current line is larger and the others blur more the
-/// further they are, until the user scrolls. Used for a playing song
-/// and for the sync editor's preview.
+/// The shared lyrics view (C06): [lines] large and bold from the start
+/// edge, scrolled so the [current] one sits a third of the way down and
+/// bright, the others dim, choruses marked; they fade out at the top and
+/// bottom. Plain lyrics ([synced] false) are all bright. Used for a playing
+/// song and for the sync editor's preview.
 class LyricsLines extends StatefulWidget {
   const LyricsLines({
     super.key,
@@ -258,7 +182,6 @@ class LyricsLines extends StatefulWidget {
     required this.current,
     required this.display,
     this.onTapLine,
-    this.focus = false,
   });
 
   final List<LineOccurrence> lines;
@@ -266,7 +189,6 @@ class LyricsLines extends StatefulWidget {
   final int? current;
   final LyricsDisplay display;
   final ValueChanged<int>? onTapLine;
-  final bool focus;
 
   @override
   State<LyricsLines> createState() => _LyricsLinesState();
@@ -279,12 +201,15 @@ class _LyricsLinesState extends State<LyricsLines> {
   /// Where the current line is kept: a third of the way down.
   static const alignment = 0.33;
 
-  /// Height of the fade at the top.
-  static const fadeHeight = 48.0;
+  /// Height of the fade at the top and bottom.
+  static const fadeHeight = 56.0;
 
   final _scroll = ScrollController();
   late List<GlobalKey> _keys = _newKeys();
   Timer? _resume;
+
+  /// Lines up the current line again once a text size change has animated.
+  Timer? _resized;
   var _userScrolling = false;
 
   List<GlobalKey> _newKeys() => [
@@ -299,6 +224,11 @@ class _LyricsLinesState extends State<LyricsLines> {
     }
     if (old.display.textScale != widget.display.textScale) {
       _followSoon(animate: false);
+      _resized?.cancel();
+      _resized = Timer(
+        _Line.resize + const Duration(milliseconds: 50),
+        () => _followSoon(animate: false),
+      );
     } else if (old.current != widget.current) {
       _followSoon();
     }
@@ -313,6 +243,7 @@ class _LyricsLinesState extends State<LyricsLines> {
   @override
   void dispose() {
     _resume?.cancel();
+    _resized?.cancel();
     _scroll.dispose();
     super.dispose();
   }
@@ -347,7 +278,6 @@ class _LyricsLinesState extends State<LyricsLines> {
       _resume?.cancel();
       _resume = Timer(resumeAfter, () {
         if (!mounted) return;
-        // Blurred lines sharpen while the user reads ahead.
         setState(() => _userScrolling = false);
         _followSoon();
       });
@@ -367,15 +297,22 @@ class _LyricsLinesState extends State<LyricsLines> {
       builder: (context, constraints) =>
           NotificationListener<UserScrollNotification>(
             onNotification: _onScroll,
-            // Lines fade out at the top, under the title and options button.
             child: ShaderMask(
               blendMode: BlendMode.dstIn,
-              shaderCallback: (bounds) => LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: const [Colors.transparent, Colors.black],
-                stops: [0, (fadeHeight / bounds.height).clamp(0, 1)],
-              ).createShader(bounds),
+              shaderCallback: (bounds) {
+                final fade = (fadeHeight / bounds.height).clamp(0.0, 0.5);
+                return LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: const [
+                    Colors.transparent,
+                    Colors.black,
+                    Colors.black,
+                    Colors.transparent,
+                  ],
+                  stops: [0, fade, 1 - fade, 1],
+                ).createShader(bounds);
+              },
               child: SingleChildScrollView(
                 controller: _scroll,
                 // Room above the first and below the last line so either can sit
@@ -393,14 +330,6 @@ class _LyricsLinesState extends State<LyricsLines> {
                       _Line(
                         key: _keys[i],
                         line: line,
-                        blur:
-                            !widget.focus ||
-                                !synced ||
-                                current == null ||
-                                _userScrolling
-                            ? 0
-                            : 0.4 * ((i - current).abs() - 1).clamp(0, 2),
-                        large: widget.focus && synced && i == current,
                         state: !synced || current == null
                             ? (!synced ? _LineState.plain : _LineState.ahead)
                             : i == current
@@ -429,17 +358,12 @@ class _Line extends StatelessWidget {
     required this.state,
     required this.display,
     required this.onTap,
-    this.blur = 0,
-    this.large = false,
   });
 
+  /// How long a line takes to change size and colour.
+  static const resize = Duration(milliseconds: 200);
+
   final LineOccurrence line;
-
-  /// How much the line is blurred (0: sharp).
-  final double blur;
-
-  /// Larger, for the current line in focus.
-  final bool large;
   final _LineState state;
   final LyricsDisplay display;
   final VoidCallback? onTap;
@@ -449,12 +373,11 @@ class _Line extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
     final textTheme = Theme.of(context).textTheme;
-    final base = textTheme.titleLarge!;
+    final base = textTheme.headlineSmall!;
     final color = switch (state) {
       _LineState.plain => colors.text,
-      _LineState.past => colors.faint,
       _LineState.current => colors.primaryText,
-      _LineState.ahead => colors.muted,
+      _LineState.past || _LineState.ahead => colors.faint,
     };
     final transliteration = line.line.transliteration;
     final chorusStart =
@@ -465,15 +388,15 @@ class _Line extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(ZemaRadius.small),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 10),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (chorusStart)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 2),
                   child: Text(
                     l10n.lyricsChorus,
-                    textAlign: TextAlign.center,
                     style: textTheme.labelMedium?.copyWith(
                       color: colors.muted,
                       fontStyle: FontStyle.italic,
@@ -481,24 +404,16 @@ class _Line extends StatelessWidget {
                   ),
                 ),
               AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 200),
+                duration: resize,
                 style: base.copyWith(
                   color: color,
-                  fontSize:
-                      base.fontSize! * display.textScale * (large ? 1.2 : 1),
-                  fontWeight: state == _LineState.current
-                      ? FontWeight.w700
-                      : FontWeight.w500,
+                  fontSize: base.fontSize! * display.textScale,
                 ),
-                child: _Blurred(
-                  sigma: blur,
-                  child: Text(line.line.text, textAlign: TextAlign.center),
-                ),
+                child: Text(line.line.text),
               ),
               if (display.showTransliteration && transliteration != null)
                 Text(
                   transliteration,
-                  textAlign: TextAlign.center,
                   style: textTheme.bodyMedium?.copyWith(
                     color: color,
                     fontSize:
@@ -506,71 +421,6 @@ class _Line extends StatelessWidget {
                   ),
                 ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// [child] blurred by [sigma]; as is when it is 0.
-class _Blurred extends StatelessWidget {
-  const _Blurred({required this.sigma, required this.child});
-
-  final double sigma;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => sigma == 0
-      ? child
-      : ImageFiltered(
-          imageFilter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
-          child: child,
-        );
-}
-
-/// The line being sung, or the first line, for the small panel under the
-/// artwork; "No lyrics" when there are none, or why they couldn't load. Tapping it calls [onTap].
-class LyricsPreview extends ConsumerWidget {
-  const LyricsPreview({super.key, required this.track, required this.onTap});
-
-  final Track track;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.zemaColors;
-    final state = ref.watch(trackLyricsProvider(track.id));
-    final current = ref.watch(currentLineProvider(track.id));
-    final line = switch (state.value) {
-      final TrackLyrics l when l.lines.isNotEmpty =>
-        l.lines[current ?? 0].line.text,
-      _ => null,
-    };
-    final none = switch (state) {
-      AsyncError(error: NetworkFailure()) => l10n.lyricsPreviewOffline,
-      AsyncError() => l10n.lyricsLoadFailedTitle,
-      _ => l10n.playerNoLyrics,
-    };
-    return Material(
-      color: colors.surface,
-      borderRadius: BorderRadius.circular(ZemaRadius.medium),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(ZemaRadius.medium),
-        onTap: onTap,
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              line ?? none,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: line == null ? colors.muted : colors.primaryText,
-              ),
-            ),
           ),
         ),
       ),

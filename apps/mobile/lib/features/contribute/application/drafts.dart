@@ -30,11 +30,31 @@ Future<int> startDraft(
   ContributionDraft draft = const ContributionDraft(),
 }) => ref.read(databaseProvider).draftsDao.create(draft, now: clock.now());
 
+/// The draft already doing what [draft] would for the same song on the
+/// phone (same kind, track and catalog song), the last changed; null when
+/// there is none or [draft] has no track.
+Future<SavedDraft?> sameDraft(WidgetRef ref, ContributionDraft draft) async {
+  final trackId = draft.trackId;
+  if (trackId == null) return null;
+  final same = [
+    for (final saved in await ref.read(databaseProvider).draftsDao.all())
+      if (saved.draft.kind == draft.kind &&
+          saved.draft.trackId == trackId &&
+          saved.draft.songId == draft.songId)
+        saved,
+  ]..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+  return same.firstOrNull;
+}
+
 /// Deletes draft [id] with the lyrics saved from it on this phone only, and
 /// Zema's copy of a file shared for it unless a contribution sent with it
 /// still keeps it.
-Future<void> deleteDraft(WidgetRef ref, int id) async {
-  final database = ref.read(databaseProvider);
+Future<void> deleteDraft(WidgetRef ref, int id) =>
+    deleteDraftIn(ref.read(databaseProvider), id);
+
+/// [deleteDraft] in [database], for callers that may be gone before it
+/// finishes.
+Future<void> deleteDraftIn(ZemaDatabase database, int id) async {
   final path = (await database.draftsDao.get(id))?.draft.audioPath;
   await database.transaction(() async {
     await database.ownCopiesDao.remove(localCopyId(id));

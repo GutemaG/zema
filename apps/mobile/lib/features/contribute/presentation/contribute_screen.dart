@@ -13,7 +13,9 @@ import '../../account/presentation/backup_screen.dart';
 import '../application/drafts.dart';
 import '../application/moderation.dart';
 import '../application/own_copies.dart';
+import '../application/contribution_starts.dart';
 import 'my_contributions_screen.dart';
+import 'recording_step.dart';
 import 'start_contribution.dart';
 
 /// S05: how contributing works, Add lyrics, the drafts (guests' too, since
@@ -59,12 +61,40 @@ class ContributeScreen extends ConsumerWidget {
             const _HowItWorks(),
             const SizedBox(height: 16),
             FilledButton.icon(
-              onPressed: () => startContribution(context, ref),
+              onPressed: () async {
+                final track = await pickTrack(context);
+                if (track == null || !context.mounted) return;
+                await startContribution(
+                  context,
+                  ref,
+                  draft: newSongDraftFor(track),
+                );
+              },
               icon: const Icon(Icons.edit_note),
               label: Text(l10n.contributeAddLyrics),
               style: FilledButton.styleFrom(
                 backgroundColor: colors.primary,
                 foregroundColor: colors.onPrimary,
+                minimumSize: const Size.fromHeight(52),
+                shape: const StadiumBorder(),
+              ),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => startContribution(
+                context,
+                ref,
+                draft: ContributionDraft(
+                  recording: Recording(
+                    id: newRecordingId(),
+                    songId: '',
+                    source: RecordingSource.youtube,
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.smart_display_outlined),
+              label: Text(l10n.contributeRecordingYoutube),
+              style: OutlinedButton.styleFrom(
                 minimumSize: const Size.fromHeight(52),
                 shape: const StadiumBorder(),
               ),

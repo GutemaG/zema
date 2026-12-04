@@ -37,11 +37,11 @@ object LyricsOverlay {
 
     private const val PREFS = "zema_overlay"
     private val STARTS = setOf("bubble", "bar", "tap")
-    private const val SURFACE = 0xFF1C1613.toInt()
-    private const val LINE = 0xFF2F2622.toInt()
-    private const val TEXT = 0xFFF2E8D7.toInt()
-    private const val MUTED = 0xFFA39586.toInt()
-    private const val PRIMARY = 0xFFE3AE4A.toInt()
+    private const val SURFACE = 0xFF1C2638.toInt()
+    private const val LINE = 0xFF2C3850.toInt()
+    private const val TEXT = 0xFFF4F6FA.toInt()
+    private const val MUTED = 0xFF9BA7BA.toInt()
+    private const val PRIMARY = 0xFF6EA8FF.toInt()
     private const val TOUCH_THROUGH_ALPHA = 0.8f
     private const val SYNC_STEP_MS = 500L
     private const val FOLLOW_AFTER_SCROLL_MS = 3000L
