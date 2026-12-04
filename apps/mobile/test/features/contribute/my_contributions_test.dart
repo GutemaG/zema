@@ -11,7 +11,7 @@ import 'package:zema/features/account/application/sign_in.dart';
 import 'package:zema/features/contribute/application/drafts.dart';
 import 'package:zema/features/contribute/application/my_contributions.dart';
 import 'package:zema/features/contribute/data/contribution_seen.dart';
-import 'package:zema/features/contribute/presentation/lyrics_step.dart';
+import 'package:zema/features/contribute/presentation/lyrics_editor_screen.dart';
 import 'package:zema/features/contribute/presentation/my_contributions_screen.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 import 'package:zema_core/zema_core.dart';
@@ -235,10 +235,10 @@ void main() {
     await open(tester, AppRoutes.myContributions);
     await tap(tester, find.text(_l10n.myContributionsNeedsChanges));
     await tap(tester, find.text(_l10n.myContributionsEdit));
-    expect(find.byType(LyricsStep), findsOneWidget);
-    await tap(tester, find.byType(CloseButton));
+    expect(find.byType(LyricsEditorScreen), findsOneWidget);
+    await tap(tester, find.byType(BackButton));
     await tap(tester, find.text(_l10n.myContributionsEdit));
-    expect(find.byType(LyricsStep), findsOneWidget);
+    expect(find.byType(LyricsEditorScreen), findsOneWidget);
     await tester.pump(draftSaveDelay * 2);
     final rows = await db.select(db.drafts).get();
     expect(rows, hasLength(1), reason: 'the same draft again');
@@ -254,10 +254,7 @@ void main() {
         .copyWith(step: DraftStep.review);
     final draftId = await db.draftsDao.create(draft, now: DateTime.utc(2026));
     await open(tester, AppRoutes.draft(draftId));
-    await tap(
-      tester,
-      find.widgetWithText(FilledButton, _l10n.contributeSubmit),
-    );
+    await tap(tester, find.text(_l10n.reviewSend));
     final all = contributions.all;
     expect(all, hasLength(1));
     expect(all.single.status, ContributionStatus.pending);

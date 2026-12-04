@@ -2842,9 +2842,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detectionSectionAppearance => 'Floating lyrics';
 
   @override
-  String get detectionOpacity => 'Opacity';
-
-  @override
   String get detectionSectionMatching => 'Matching';
 
   @override

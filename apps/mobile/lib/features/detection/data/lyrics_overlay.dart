@@ -194,39 +194,27 @@ enum OverlayStart { bubble, bar, tap }
 class OverlayAppearance {
   const OverlayAppearance({
     this.textSize = 18,
-    this.opacity = 1,
     this.start = OverlayStart.bubble,
   });
 
   static const minText = 12.0;
   static const maxText = 30.0;
-  static const minOpacity = 0.4;
 
   final double textSize;
-  final double opacity;
   final OverlayStart start;
 
-  OverlayAppearance copyWith({
-    double? textSize,
-    double? opacity,
-    OverlayStart? start,
-  }) => OverlayAppearance(
-    textSize: textSize ?? this.textSize,
-    opacity: opacity ?? this.opacity,
-    start: start ?? this.start,
-  );
+  OverlayAppearance copyWith({double? textSize, OverlayStart? start}) =>
+      OverlayAppearance(
+        textSize: textSize ?? this.textSize,
+        start: start ?? this.start,
+      );
 
-  Map<String, Object?> toMap() => {
-    'textSp': textSize,
-    'opacity': opacity,
-    'start': start.name,
-  };
+  Map<String, Object?> toMap() => {'textSp': textSize, 'start': start.name};
 
   static OverlayAppearance fromMap(Object? value) {
     if (value is! Map) return const OverlayAppearance();
     return OverlayAppearance(
       textSize: (value['textSp'] as num?)?.toDouble() ?? 18,
-      opacity: (value['opacity'] as num?)?.toDouble() ?? 1,
       start:
           OverlayStart.values.asNameMap()[value['start']] ??
           OverlayStart.bubble,
@@ -237,11 +225,10 @@ class OverlayAppearance {
   bool operator ==(Object other) =>
       other is OverlayAppearance &&
       other.textSize == textSize &&
-      other.opacity == opacity &&
       other.start == start;
 
   @override
-  int get hashCode => Object.hash(textSize, opacity, start);
+  int get hashCode => Object.hash(textSize, start);
 }
 
 abstract interface class LyricsOverlay {

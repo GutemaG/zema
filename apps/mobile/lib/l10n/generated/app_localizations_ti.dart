@@ -2811,9 +2811,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get detectionSectionAppearance => 'ዝንሳፈፍ ግጥሚ';
 
   @override
-  String get detectionOpacity => 'ርኡይነት';
-
-  @override
   String get detectionSectionMatching => 'ምዝማድ';
 
   @override

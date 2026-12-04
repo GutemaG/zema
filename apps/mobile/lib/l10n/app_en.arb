@@ -3708,11 +3708,7 @@
   },
   "detectionSectionAppearance": "Floating lyrics",
   "@detectionSectionAppearance": {
-    "description": "Heading of the floating lyrics' text size and opacity, with a preview"
-  },
-  "detectionOpacity": "Opacity",
-  "@detectionOpacity": {
-    "description": "Slider label for how see-through the floating lyrics are"
+    "description": "Heading of the floating lyrics' text size, with a preview"
   },
   "detectionSectionMatching": "Matching",
   "@detectionSectionMatching": {

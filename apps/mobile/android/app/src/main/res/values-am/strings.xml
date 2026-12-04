@@ -18,7 +18,6 @@
     <string name="overlay_open_app">በዜማ ውስጥ ክፈት</string>
     <string name="overlay_text_smaller">ትንሽ ጽሑፍ</string>
     <string name="overlay_text_bigger">ትልቅ ጽሑፍ</string>
-    <string name="overlay_opacity">ግልጽነት</string>
     <string name="overlay_sync_later">ግጥም ዘግይቶ</string>
     <string name="overlay_sync_earlier">ግጥም ቀድሞ</string>
     <string name="overlay_sync">ሰዓት %1$s ሰ</string>

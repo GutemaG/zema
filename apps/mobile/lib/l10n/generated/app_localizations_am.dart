@@ -2816,9 +2816,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get detectionSectionAppearance => 'ተንሳፋፊ ግጥም';
 
   @override
-  String get detectionOpacity => 'ግልጽነት';
-
-  @override
   String get detectionSectionMatching => 'ማዛመድ';
 
   @override

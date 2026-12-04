@@ -342,8 +342,10 @@ class _SyncInvite extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+          OverflowBar(
+            alignment: MainAxisAlignment.end,
+            overflowAlignment: OverflowBarAlignment.end,
+            spacing: 8,
             children: [
               TextButton(
                 onPressed: () => ref
@@ -351,7 +353,6 @@ class _SyncInvite extends ConsumerWidget {
                     .dismiss(track.id),
                 child: Text(l10n.signInPromptNotNow),
               ),
-              const SizedBox(width: 8),
               FilledButton(
                 onPressed: sync,
                 style: FilledButton.styleFrom(

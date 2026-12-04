@@ -2880,9 +2880,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get detectionSectionAppearance => 'Walaloo bololi\'aa';
 
   @override
-  String get detectionOpacity => 'Iftoomina';
-
-  @override
   String get detectionSectionMatching => 'Walqabsiisuu';
 
   @override

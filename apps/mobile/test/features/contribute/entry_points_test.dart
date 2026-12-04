@@ -9,9 +9,8 @@ import 'package:zema/features/account/application/sign_in.dart';
 import 'package:zema/features/account/presentation/widgets/sign_in_prompt.dart';
 import 'package:zema/features/contribute/application/contribution_starts.dart';
 import 'package:zema/features/contribute/application/drafts.dart';
-import 'package:zema/features/contribute/presentation/lyrics_step.dart';
+import 'package:zema/features/contribute/presentation/lyrics_editor_screen.dart';
 import 'package:zema/features/contribute/presentation/recording_step.dart';
-import 'package:zema/features/contribute/presentation/sync_step.dart';
 import 'package:zema/features/library/application/library_access_controller.dart';
 import 'package:zema/features/lyrics/application/track_lyrics.dart';
 import 'package:zema/features/player/presentation/mini_player.dart';
@@ -211,7 +210,7 @@ void main() {
 
     Finder addSong() => find.text(_l10n.contributeEntryAddSongLyrics);
 
-    testWidgets('Add this song\'s lyrics opens S19 with the title', (
+    testWidgets('Add this song\'s lyrics opens the editor with the title', (
       tester,
     ) async {
       await start(tester, location: AppRoutes.search);
@@ -219,19 +218,11 @@ void main() {
       expect(find.text(_l10n.libraryNoResultsTitle), findsOneWidget);
 
       await tap(tester, addSong());
-      expect(find.byType(LyricsStep), findsOneWidget);
+      expect(find.byType(LyricsEditorScreen), findsOneWidget);
       final draft = (await savedDrafts(tester)).single;
       expect(draft.kind, ContributionKind.newSong);
       expect(draft.title, 'Mezmur zelealem');
-      expect(
-        tester
-            .widget<TextField>(
-              find.widgetWithText(TextField, _l10n.contributeFieldTitle),
-            )
-            .controller!
-            .text,
-        'Mezmur zelealem',
-      );
+      expect(find.text('Mezmur zelealem'), findsOneWidget);
     });
 
     testWidgets('a guest starts without signing in', (tester) async {
@@ -240,7 +231,7 @@ void main() {
       await search(tester, 'Mezmur zelealem');
       await tap(tester, addSong());
       expect(find.byType(SignInPrompt), findsNothing);
-      expect(find.byType(LyricsStep), findsOneWidget);
+      expect(find.byType(LyricsEditorScreen), findsOneWidget);
       expect((await savedDrafts(tester)).single.title, 'Mezmur zelealem');
     });
 
@@ -248,7 +239,7 @@ void main() {
       await start(tester, location: AppRoutes.search, backendConfigured: false);
       await search(tester, 'Mezmur zelealem');
       await tap(tester, addSong());
-      expect(find.byType(LyricsStep), findsOneWidget);
+      expect(find.byType(LyricsEditorScreen), findsOneWidget);
     });
   });
 
@@ -273,21 +264,22 @@ void main() {
     Finder addLyrics() =>
         find.widgetWithText(FilledButton, _l10n.contributeAddLyrics);
 
-    testWidgets('Add lyrics opens S19 with its title, artist and track', (
-      tester,
-    ) async {
-      await nowPlaying(tester);
-      await tap(tester, addLyrics());
+    testWidgets(
+      'Add lyrics opens the editor with its title, artist and track',
+      (tester) async {
+        await nowPlaying(tester);
+        await tap(tester, addLyrics());
 
-      expect(find.byType(LyricsStep), findsOneWidget);
-      final draft = (await savedDrafts(tester)).single;
-      final tracks = (await tester.runAsync(db.libraryDao.allTracks))!;
-      expect(draft.title, 'Kidus');
-      expect(draft.song.artist, 'Ze');
-      expect(draft.trackId, tracks.single.id);
-      expect(draft.recording!.source, RecordingSource.localFile);
-      expect(draft.recording!.fileName, 'Kidus.mp3');
-    });
+        expect(find.byType(LyricsEditorScreen), findsOneWidget);
+        final draft = (await savedDrafts(tester)).single;
+        final tracks = (await tester.runAsync(db.libraryDao.allTracks))!;
+        expect(draft.title, 'Kidus');
+        expect(draft.song.artist, 'Ze');
+        expect(draft.trackId, tracks.single.id);
+        expect(draft.recording!.source, RecordingSource.localFile);
+        expect(draft.recording!.fileName, 'Kidus.mp3');
+      },
+    );
 
     testWidgets('a guest starts without signing in', (tester) async {
       auth = FakeAuthRepository();
@@ -336,15 +328,17 @@ void main() {
       expect(find.text(_l10n.reportLyrics), findsOneWidget);
     });
 
-    testWidgets('Suggest a correction opens S19 filled with the song', (
+    testWidgets('Suggest a correction opens the editor filled with the song', (
       tester,
     ) async {
       await detail(tester);
       await tap(tester, find.text(_l10n.contributeCorrectionSuggest));
 
-      expect(find.byType(LyricsStep), findsOneWidget);
-      expect(find.text(_l10n.contributeCorrectionNote), findsOneWidget);
-      expect(find.text('Selam lezih bet\nSelam lekulu'), findsOneWidget);
+      expect(find.byType(LyricsEditorScreen), findsOneWidget);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        'Selam lezih bet\nSelam lekulu',
+      );
       final draft = (await savedDrafts(tester)).single;
       expect(draft.kind, ContributionKind.editLyrics);
       expect(draft.songId, selam.id);
@@ -368,20 +362,24 @@ void main() {
       expect(draft.step, DraftStep.recording);
     });
 
-    testWidgets('Sync this recording opens S21 for the phone\'s recording '
-        'without timings', (tester) async {
-      await detail(tester);
-      await tap(tester, find.text(_l10n.contributeEntrySyncRecording));
+    testWidgets(
+      'Sync this recording opens the editor at Sync for the phone\'s recording '
+      'without timings',
+      (tester) async {
+        await detail(tester);
+        await tap(tester, find.text(_l10n.contributeEntrySyncRecording));
 
-      expect(find.byType(SyncStep), findsOneWidget);
-      final draft = (await savedDrafts(tester)).single;
-      final tracks = (await tester.runAsync(db.libraryDao.allTracks))!;
-      expect(draft.kind, ContributionKind.syncTiming);
-      expect(draft.songId, selam.id);
-      expect(draft.recording, local);
-      expect(draft.trackId, tracks.single.id);
-      expect(draft.step, DraftStep.sync);
-    });
+        expect(find.byType(LyricsEditorScreen), findsOneWidget);
+        expect(find.byTooltip(_l10n.editorSyncLine), findsOneWidget);
+        final draft = (await savedDrafts(tester)).single;
+        final tracks = (await tester.runAsync(db.libraryDao.allTracks))!;
+        expect(draft.kind, ContributionKind.syncTiming);
+        expect(draft.songId, selam.id);
+        expect(draft.recording, local);
+        expect(draft.trackId, tracks.single.id);
+        expect(draft.step, DraftStep.sync);
+      },
+    );
 
     testWidgets('no Sync this recording when the recording has a timing', (
       tester,

@@ -192,33 +192,6 @@ class _DetectionSettingsScreenState
                       )
                     : null,
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: ZemaSpacing.screenSide,
-                ),
-                child: Row(
-                  children: [
-                    Text(
-                      l10n.detectionOpacity,
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                    Expanded(
-                      child: Slider(
-                        value: appearance.opacity,
-                        min: OverlayAppearance.minOpacity,
-                        divisions: 6,
-                        onChanged: settings == null
-                            ? null
-                            : (value) => unawaited(
-                                controller.setAppearance(
-                                  appearance.copyWith(opacity: value),
-                                ),
-                              ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             ],
           ),
           SettingsGroup(
@@ -324,35 +297,32 @@ class _Preview extends StatelessWidget {
       horizontal: ZemaSpacing.screenSide,
       vertical: 8,
     ),
-    child: Opacity(
-      opacity: appearance.opacity,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: OverlayColors.surface,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              AppLocalizations.of(context).detectionPreviewLine,
-              style: TextStyle(
-                color: OverlayColors.text,
-                fontSize: appearance.textSize,
-                fontWeight: FontWeight.w600,
-              ),
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: OverlayColors.surface,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            AppLocalizations.of(context).detectionPreviewLine,
+            style: TextStyle(
+              color: OverlayColors.text,
+              fontSize: appearance.textSize,
+              fontWeight: FontWeight.w600,
             ),
-            const SizedBox(height: 4),
-            Text(
-              AppLocalizations.of(context).detectionPreviewNext,
-              style: TextStyle(
-                color: OverlayColors.muted,
-                fontSize: appearance.textSize * 0.8,
-              ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            AppLocalizations.of(context).detectionPreviewNext,
+            style: TextStyle(
+              color: OverlayColors.muted,
+              fontSize: appearance.textSize * 0.8,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     ),
   );

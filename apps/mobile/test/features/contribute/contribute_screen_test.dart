@@ -8,8 +8,8 @@ import 'package:zema/app/routes.dart';
 import 'package:zema/features/account/application/sign_in.dart';
 import 'package:zema/features/account/presentation/widgets/sign_in_prompt.dart';
 import 'package:zema/features/contribute/application/drafts.dart';
-import 'package:zema/features/contribute/presentation/contribute_flow_screen.dart';
 import 'package:zema/features/contribute/presentation/contribute_screen.dart';
+import 'package:zema/features/contribute/presentation/lyrics_editor_screen.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 import 'package:zema_core/zema_core.dart';
 
@@ -57,6 +57,9 @@ void main() {
       googlePicker: FakeGoogleAccountPicker(),
       phoneBrightness: brightness,
       savedPrefs: {AccountChoiceController.key: true},
+      libraryScanner: FakeLibraryScanner([
+        scannedAudio(1, '/music/Selam.mp3', title: 'Selam', artist: 'Choir'),
+      ]),
     );
   }
 
@@ -69,6 +72,26 @@ void main() {
 
   Finder addLyrics() =>
       find.widgetWithText(FilledButton, _l10n.contributeAddLyrics);
+
+  /// Add lyrics, then the song on the phone they are for.
+  Future<void> addLyricsForSelam(WidgetTester tester) async {
+    await tap(tester, addLyrics());
+    await tap(
+      tester,
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.text('Selam'),
+      ),
+    );
+  }
+
+  Finder lyricsField() => find.byType(TextField);
+
+  /// Back from the editor; after changes, Keep in the leave dialog.
+  Future<void> leaveKeeping(WidgetTester tester) async {
+    await tap(tester, find.byType(BackButton));
+    await tap(tester, find.text(_l10n.editorLeaveKeep));
+  }
 
   Finder field(String label) => find.widgetWithText(TextField, label);
 
@@ -101,9 +124,9 @@ void main() {
       expect(find.text('Kept'), findsOneWidget);
       expect(find.text(_l10n.myContributionsTitle), findsNothing);
 
-      await tap(tester, addLyrics());
+      await addLyricsForSelam(tester);
       expect(find.byType(SignInPrompt), findsNothing);
-      expect(find.byType(ContributeFlowScreen), findsOneWidget);
+      expect(find.byType(LyricsEditorScreen), findsOneWidget);
       expect(await savedDrafts(), hasLength(2));
     });
   });
@@ -114,8 +137,8 @@ void main() {
     await start(tester, backendConfigured: false);
     expect(find.text(_l10n.contributeHowTitle), findsOneWidget);
     expect(find.text(_l10n.contributeNoBackend), findsOneWidget);
-    await tap(tester, addLyrics());
-    expect(find.byType(ContributeFlowScreen), findsOneWidget);
+    await addLyricsForSelam(tester);
+    expect(find.byType(LyricsEditorScreen), findsOneWidget);
     expect(await savedDrafts(), hasLength(1));
   });
 
@@ -124,41 +147,39 @@ void main() {
       tester,
     ) async {
       await start(tester);
-      await tap(tester, addLyrics());
-      expect(find.byType(ContributeFlowScreen), findsOneWidget);
+      await addLyricsForSelam(tester);
+      expect(find.byType(LyricsEditorScreen), findsOneWidget);
 
-      await tester.enterText(field(_l10n.contributeFieldTitle), 'Selam');
-      await tester.enterText(field(_l10n.contributeFieldArtist), 'Choir');
+      await tester.enterText(lyricsField(), 'Line one');
       await tester.pump(draftSaveDelay ~/ 2);
-      expect(await savedTitles(), [''], reason: 'not yet');
+      expect(sungLineCount((await savedDrafts()).single.song), 0);
       await tester.pump(draftSaveDelay);
       final saved = (await savedDrafts()).single;
       expect(saved.song.title, 'Selam');
       expect(saved.song.artist, 'Choir');
+      expect(sungLineCount(saved.song), 1);
 
-      await tap(tester, find.byType(CloseButton));
+      await leaveKeeping(tester);
       expect(find.byType(ContributeScreen), findsOneWidget);
       expect(find.text('Selam'), findsOneWidget);
-      expect(find.textContaining(_l10n.contributeStepLyrics), findsWidgets);
     });
 
-    testWidgets('a change is saved when the flow closes at once', (
+    testWidgets('a change is saved when the editor closes at once', (
       tester,
     ) async {
       await start(tester);
-      await tap(tester, addLyrics());
-      await tester.enterText(field(_l10n.contributeFieldTitle), 'Tizita');
-      await tap(tester, find.byType(CloseButton));
-      await tester.pump(draftSaveDelay);
-      expect(await savedTitles(), ['Tizita']);
+      await addLyricsForSelam(tester);
+      await tester.enterText(lyricsField(), 'Line one');
+      await leaveKeeping(tester);
+      expect(sungLineCount((await savedDrafts()).single.song), 1);
     });
 
     testWidgets(
       'a change is saved at once when the app goes to the background',
       (tester) async {
         await start(tester);
-        await tap(tester, addLyrics());
-        await tester.enterText(field(_l10n.contributeFieldTitle), 'Paused');
+        await addLyricsForSelam(tester);
+        await tester.enterText(lyricsField(), 'Line one');
         // Into the background and back with no time passing (frames stop
         // while paused).
         for (final state in [
@@ -172,7 +193,11 @@ void main() {
           tester.binding.handleAppLifecycleStateChanged(state);
         }
         await tester.pump();
-        expect(await savedTitles(), ['Paused'], reason: 'before the delay');
+        expect(
+          sungLineCount((await savedDrafts()).single.song),
+          1,
+          reason: 'before the delay',
+        );
       },
     );
 
@@ -192,14 +217,8 @@ void main() {
       expect(newer, lessThan(older));
 
       await tap(tester, find.text('Older'));
-      expect(find.byType(ContributeFlowScreen), findsOneWidget);
-      expect(
-        tester
-            .widget<TextField>(field(_l10n.contributeFieldTitle))
-            .controller!
-            .text,
-        'Older',
-      );
+      expect(find.byType(LyricsEditorScreen), findsOneWidget);
+      expect(find.text('Older'), findsOneWidget);
     });
 
     testWidgets('an untitled draft is listed as Untitled', (tester) async {
@@ -228,19 +247,20 @@ void main() {
 
     testWidgets('a saved draft is there in a new app instance', (tester) async {
       await start(tester);
-      await tap(tester, addLyrics());
-      await tester.enterText(field(_l10n.contributeFieldTitle), 'Kept');
+      await addLyricsForSelam(tester);
+      await tester.enterText(lyricsField(), 'Line one');
       await tester.pump(draftSaveDelay * 2);
 
       // As after the app was killed: the same database, a new app.
       await tester.pumpWidget(const SizedBox());
       await start(tester);
-      expect(find.text('Kept'), findsOneWidget);
+      expect(find.text('Selam'), findsOneWidget);
     });
 
     testWidgets('a title over 200 characters is flagged', (tester) async {
       await start(tester);
-      await tap(tester, addLyrics());
+      await addLyricsForSelam(tester);
+      await tap(tester, find.text('Selam').first);
       await tester.enterText(field(_l10n.contributeFieldTitle), 't' * 201);
       await tester.pump();
       expect(find.text(_l10n.contributeTitleTooLong), findsOneWidget);
@@ -299,7 +319,7 @@ void main() {
       expect(tester.takeException(), isNull);
 
       await tap(tester, find.textContaining('ሰላም ለዚህ ቤት'));
-      expect(find.byType(ContributeFlowScreen), findsOneWidget);
+      expect(find.byType(LyricsEditorScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

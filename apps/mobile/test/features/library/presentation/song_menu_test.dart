@@ -73,7 +73,14 @@ Future<void> _openMenu(WidgetTester tester, String title) async {
 
 Future<void> _choose(WidgetTester tester, String title, String item) async {
   await _openMenu(tester, title);
-  await tester.tap(find.text(item));
+  final menu = find.byType(SongMenu);
+  final target = find.descendant(of: menu, matching: find.text(item));
+  await tester.scrollUntilVisible(
+    target,
+    100,
+    scrollable: find.descendant(of: menu, matching: find.byType(Scrollable)),
+  );
+  await tester.tap(target);
   await tester.pumpAndSettle();
 }
 

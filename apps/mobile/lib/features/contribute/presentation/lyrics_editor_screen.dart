@@ -308,6 +308,9 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     if (draft.lyricsErrors.isNotEmpty) {
       return _tell(l10n.contributeSubmitFixLyrics);
     }
+    if (draft.kind == ContributionKind.editLyrics && !_hasWork(draft)) {
+      return _tell(l10n.contributeCorrectionNoChanges);
+    }
     if (ref.read(authRepositoryProvider)?.currentUser == null) {
       final signedIn = await showSignInPrompt(
         context,
@@ -555,8 +558,10 @@ class _DetailsDialogState extends State<_DetailsDialog> {
     super.dispose();
   }
 
+  bool get _tooLong => _title.text.trim().length > maxTitleLength;
+
   void _save() {
-    if (_title.text.trim().isEmpty) return;
+    if (_title.text.trim().isEmpty || _tooLong) return;
     Navigator.pop(context, (title: _title.text, artist: _artist.text));
   }
 
@@ -572,7 +577,11 @@ class _DetailsDialogState extends State<_DetailsDialog> {
             controller: _title,
             autofocus: widget.title.isEmpty,
             textInputAction: TextInputAction.next,
-            decoration: InputDecoration(labelText: l10n.contributeFieldTitle),
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              labelText: l10n.contributeFieldTitle,
+              errorText: _tooLong ? l10n.contributeTitleTooLong : null,
+            ),
           ),
           const SizedBox(height: 12),
           TextField(

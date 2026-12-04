@@ -13,7 +13,7 @@ import 'package:zema/features/contribute/application/drafts.dart';
 import 'package:zema/features/contribute/presentation/contribute_screen.dart';
 import 'package:zema/features/contribute/presentation/lyrics_step.dart';
 import 'package:zema/features/contribute/presentation/recording_step.dart';
-import 'package:zema/features/contribute/presentation/correction_changes.dart';
+import 'package:zema/features/contribute/presentation/lyrics_editor_screen.dart';
 import 'package:zema/features/contribute/presentation/review_step.dart';
 import 'package:zema/features/contribute/presentation/sync_step.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
@@ -176,7 +176,7 @@ void main() {
     expect(submit(), findsOneWidget);
   });
 
-  testWidgets('text only, YouTube and no recording', (tester) async {
+  testWidgets('text only and YouTube', (tester) async {
     await open(tester, draft: syncedDraft.copyWith(starts: [s(1), null]));
     expect(find.text(_l10n.contributeReviewTextOnly), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
@@ -197,15 +197,6 @@ void main() {
     );
     expect(find.text(_l10n.contributeReviewYoutube), findsOneWidget);
     expect(find.text('Selam (live)'), findsOneWidget);
-    await tester.pumpWidget(const SizedBox());
-    await db.delete(db.drafts).go();
-
-    await open(
-      tester,
-      draft: syncedDraft.copyWith(recording: () => null, starts: const []),
-    );
-    expect(find.text(_l10n.contributeReviewNoRecording), findsOneWidget);
-    expect(find.text(_l10n.contributeReviewTextOnly), findsOneWidget);
   });
 
   group('Edit goes to its step', () {
@@ -313,43 +304,6 @@ void main() {
       await tap(tester, save());
       expect(await copies(), isEmpty);
       expect(find.text(_l10n.contributeSubmitFixLyrics), findsOneWidget);
-    });
-
-    testWidgets('lyrics started from a song save for it at once', (
-      tester,
-    ) async {
-      await open(
-        tester,
-        draft: syncedDraft.copyWith(recording: () => null, starts: const []),
-      );
-      await tap(tester, save());
-      expect(find.text(_l10n.contributeChooseSong), findsNothing);
-      final copy = (await copies()).single;
-      expect(copy.trackId, 7);
-      expect(copy.timing, isNull);
-    });
-
-    testWidgets('without a song on the phone it asks which one', (
-      tester,
-    ) async {
-      await open(
-        tester,
-        auth: FakeAuthRepository(),
-        draft: syncedDraft.copyWith(
-          trackId: () => null,
-          recording: () => null,
-          starts: const [],
-        ),
-      );
-      await tap(tester, save());
-      expect(find.text(_l10n.contributeChooseSong), findsOneWidget);
-      await tap(tester, find.text('Tizita'));
-
-      final tracks = (await tester.runAsync(db.libraryDao.allTracks))!;
-      final copy = (await copies()).single;
-      expect(copy.trackId, tracks.single.id);
-      expect(copy.timing, isNull);
-      expect((await drafts(tester)).single.trackId, tracks.single.id);
     });
 
     testWidgets('closing the song list saves nothing', (tester) async {
@@ -610,23 +564,17 @@ void main() {
       await tap(tester, find.text('Selam'));
     }
 
-    testWidgets('with nothing changed, Submit is off', (tester) async {
-      await openCorrection(tester, base);
-      expect(find.text(_l10n.contributeCorrectionNoChanges), findsOneWidget);
-      expect(
-        tester
-            .widget<FilledButton>(
-              find.widgetWithText(FilledButton, _l10n.contributeSubmit),
-            )
-            .onPressed,
-        isNull,
-      );
-      expect(find.text(_l10n.contributeCorrectionSuggest), findsOneWidget);
-    });
-
-    testWidgets('shows the changed lines and the recordings losing timings', (
+    testWidgets('with nothing changed, Send says so and sends nothing', (
       tester,
     ) async {
+      await openCorrection(tester, base);
+      expect(find.byType(LyricsEditorScreen), findsOneWidget);
+      await tap(tester, find.text(_l10n.reviewSend));
+      expect(find.text(_l10n.contributeCorrectionNoChanges), findsOneWidget);
+      expect(contributions.calls, 0);
+    });
+
+    testWidgets('a changed correction is sent', (tester) async {
       await openCorrection(
         tester,
         const Song(
@@ -642,17 +590,8 @@ void main() {
           playOrder: ['v1'],
         ),
       );
-      expect(find.byType(CorrectionChanges), findsOneWidget);
-      expect(find.text(_l10n.contributeCorrectionLosesTimings), findsOneWidget);
-      expect(find.textContaining('Sunday Choir'), findsOneWidget);
-      expect(
-        tester
-            .widget<FilledButton>(
-              find.widgetWithText(FilledButton, _l10n.contributeSubmit),
-            )
-            .onPressed,
-        isNotNull,
-      );
+      await tap(tester, find.text(_l10n.reviewSend));
+      expect(contributions.calls, 1);
     });
   });
 

@@ -14,6 +14,7 @@ import 'package:zema/features/contribute/application/drafts.dart';
 import 'package:zema/features/contribute/data/shared_audio.dart';
 import 'package:zema/features/contribute/data/youtube_info.dart';
 import 'package:zema/features/contribute/presentation/contribute_flow_screen.dart';
+import 'package:zema/features/contribute/presentation/lyrics_editor_screen.dart';
 import 'package:zema/features/contribute/presentation/recording_step.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 import 'package:zema_core/zema_core.dart';
@@ -165,7 +166,7 @@ void main() {
   }
 
   testWidgets('a song on the phone: searched, picked, its file and length '
-      'kept, the artist filled in', (tester) async {
+      'kept, then the lyrics editor opens', (tester) async {
     await openDraft(tester);
     expect(enabled(tester, _l10n.contributeNextSync), isFalse);
 
@@ -193,44 +194,7 @@ void main() {
     expect(draft.recording?.duration, const Duration(seconds: 245));
     expect(draft.recording?.artist, 'Mulatu');
     expect(draft.trackId, await trackId('Tizita'));
-    expect(
-      tester
-          .widget<TextField>(field(_l10n.contributeRecordingArtist))
-          .controller!
-          .text,
-      'Mulatu',
-    );
-    expect(find.text('Tizita.mp3 · 4:05'), findsOneWidget);
-
-    await tap(tester, next(_l10n.contributeNextSync));
-    expect((await saved(tester)).step, DraftStep.sync);
-  });
-
-  testWidgets('the track that opened the flow is marked in the picker', (
-    tester,
-  ) async {
-    await start(tester);
-    final id = await trackId('Selam');
-    await tester.pumpWidget(const SizedBox());
-    await openDraft(
-      tester,
-      draft: ContributionDraft(
-        song: lyrics,
-        trackId: id,
-        step: DraftStep.recording,
-      ),
-    );
-    await tap(tester, find.text(_l10n.contributeRecordingLocal));
-    expect(
-      find.descendant(
-        of: find.ancestor(
-          of: find.text('Selam').last,
-          matching: find.byType(Semantics),
-        ),
-        matching: find.byIcon(Icons.check),
-      ),
-      findsWidgets,
-    );
+    expect(find.byType(LyricsEditorScreen), findsOneWidget);
   });
 
   testWidgets('lyrics saved for a song without timings open with that song '
@@ -249,8 +213,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(BottomSheet), findsNothing);
-    expect(find.text('Tizita.mp3 · 4:05'), findsOneWidget);
-    expect(enabled(tester, _l10n.contributeNextSync), isTrue);
+    expect(find.byType(LyricsEditorScreen), findsOneWidget);
     final draft = await saved(tester);
     expect(draft.recording?.source, RecordingSource.localFile);
     expect(draft.recording?.fileName, 'Tizita.mp3');
@@ -273,8 +236,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Tizita.mp3 · 4:05'), findsOneWidget);
-    expect(enabled(tester, _l10n.contributeNextSync), isTrue);
+    expect(find.byType(LyricsEditorScreen), findsOneWidget);
     expect((await saved(tester)).recording?.fileName, 'Tizita.mp3');
   });
 
@@ -334,19 +296,13 @@ void main() {
     expect(draft.videoTitle, 'Selam live');
   });
 
-  testWidgets('a new song can skip the recording, even one chosen', (
+  testWidgets('a new song can skip the recording, then the editor opens', (
     tester,
   ) async {
     await openDraft(tester);
-    await tap(tester, find.text(_l10n.contributeRecordingLocal));
-    await tap(tester, find.text('Tizita'));
-    expect((await saved(tester)).recording, isNotNull);
-    final trackId = (await saved(tester)).trackId;
     await tap(tester, find.text(_l10n.contributeSkipRecording));
-    final draft = await saved(tester);
-    expect(draft.recording, isNull);
-    expect(draft.trackId, trackId, reason: 'still for that song');
-    expect(draft.step, DraftStep.review);
+    expect((await saved(tester)).recording, isNull);
+    expect(find.byType(LyricsEditorScreen), findsOneWidget);
   });
 
   testWidgets('a correction has no Skip', (tester) async {
@@ -362,35 +318,11 @@ void main() {
     expect(find.text(_l10n.contributeSkipRecording), findsNothing);
   });
 
-  testWidgets('Next with lyrics still to fix goes back to them', (
-    tester,
-  ) async {
-    await openDraft(
-      tester,
-      draft: const ContributionDraft(step: DraftStep.recording),
-    );
-    await tap(tester, find.text(_l10n.contributeRecordingLocal));
-    await tap(tester, find.text('Tizita'));
-    await tap(tester, next(_l10n.contributeNextSync));
-    expect(find.text(_l10n.contributeLyricsFirst), findsOneWidget);
-    expect((await saved(tester)).step, DraftStep.lyrics);
-  });
-
-  testWidgets('Back and the step strip go to the lyrics', (tester) async {
+  testWidgets('Back goes to the lyrics editor', (tester) async {
     await openDraft(tester);
     await tap(tester, find.text(_l10n.contributeBack));
     expect((await saved(tester)).step, DraftStep.lyrics);
-    await tap(tester, next(_l10n.contributeNextRecording));
-    expect(find.byType(RecordingStep), findsOneWidget);
-
-    await tap(
-      tester,
-      find.descendant(
-        of: find.byType(StepStrip),
-        matching: find.text(_l10n.contributeStepLyrics),
-      ),
-    );
-    expect((await saved(tester)).step, DraftStep.lyrics);
+    expect(find.byType(LyricsEditorScreen), findsOneWidget);
   });
 
   group('shared audio', () {

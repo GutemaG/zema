@@ -324,7 +324,7 @@ object LyricsOverlay {
         p.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
             (if (locked) WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE else 0)
-        p.alpha = if (locked) minOf(opacity(), TOUCH_THROUGH_ALPHA) else opacity()
+        p.alpha = if (locked) TOUCH_THROUGH_ALPHA else 1f
     }
 
     private fun clamp(
@@ -490,31 +490,9 @@ object LyricsOverlay {
         panelScroll = scroll
         panelLines = if (current.timed) lineViews else emptyList()
 
-        val opacity = SeekBar(themed).apply {
-            max = 60
-            progress = ((opacity() * 100).roundToInt() - 40).coerceIn(0, 60)
-            progressTintList = ColorStateList.valueOf(PRIMARY)
-            thumbTintList = ColorStateList.valueOf(PRIMARY)
-            contentDescription = app.getString(R.string.overlay_opacity)
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(bar: SeekBar, value: Int, fromUser: Boolean) {
-                    if (!fromUser) return
-                    prefs.edit().putFloat("opacity", (value + 40) / 100f).apply()
-                    val p = params ?: return
-                    applyTouch(p)
-                    root?.let { windows.updateViewLayout(it, p) }
-                }
-
-                override fun onStartTrackingTouch(bar: SeekBar) {}
-
-                override fun onStopTrackingTouch(bar: SeekBar) {}
-            })
-        }
         val looks = row(
             chip("A−", R.string.overlay_text_smaller) { textSize(-2f) },
             chip("A+", R.string.overlay_text_bigger) { textSize(2f) },
-            opacity,
         )
 
         val label = text(12f, MUTED).apply {
@@ -625,16 +603,15 @@ object LyricsOverlay {
         attach(context)
         return mapOf(
             "textSp" to textSp().toDouble(),
-            "opacity" to opacity().toDouble(),
             "start" to start(),
         )
     }
 
-    fun setAppearance(context: Context, textSp: Float?, opacity: Float?, start: String?) {
+    fun setAppearance(context: Context, textSp: Float?, start: String?) {
         attach(context)
         prefs.edit().apply {
             textSp?.let { putFloat("text_sp", it.coerceIn(12f, 30f)) }
-            opacity?.let { putFloat("opacity", it.coerceIn(0.4f, 1f)) }
+            remove("opacity")
             start?.takeIf { it in STARTS }?.let { putString("start", it) }
         }.apply()
         if (root != null) build()
@@ -650,8 +627,6 @@ object LyricsOverlay {
     private fun startMode() = if (start() == "bar") Mode.BAR else Mode.BUBBLE
 
     private fun textSp() = prefs.getFloat("text_sp", 18f)
-
-    private fun opacity() = prefs.getFloat("opacity", 1f)
 
     private fun draggable(view: View, name: String) {
         val slop = ViewConfiguration.get(app).scaledTouchSlop

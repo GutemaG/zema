@@ -36,7 +36,6 @@ class OverlayChannel(private val context: Context, messenger: BinaryMessenger) {
                     LyricsOverlay.setAppearance(
                         context,
                         (args["textSp"] as? Number)?.toFloat(),
-                        (args["opacity"] as? Number)?.toFloat(),
                         args["start"] as? String,
                     )
                     result.success(null)

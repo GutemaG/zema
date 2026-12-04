@@ -4818,17 +4818,11 @@ abstract class AppLocalizations {
   /// **'The lyrics bar'**
   String get detectionShowBar;
 
-  /// Heading of the floating lyrics' text size and opacity, with a preview
+  /// Heading of the floating lyrics' text size, with a preview
   ///
   /// In en, this message translates to:
   /// **'Floating lyrics'**
   String get detectionSectionAppearance;
-
-  /// Slider label for how see-through the floating lyrics are
-  ///
-  /// In en, this message translates to:
-  /// **'Opacity'**
-  String get detectionOpacity;
 
   /// Heading of the matching options
   ///

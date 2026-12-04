@@ -32,6 +32,8 @@ Future<void> showSongMenu(
   Track track, {
   bool inPlayer = false,
 }) {
+  final messenger = ScaffoldMessenger.of(context);
+  final router = GoRouter.of(context);
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -48,6 +50,8 @@ Future<void> showSongMenu(
       builder: (_, scroll) => SongMenu(
         track: track,
         host: context,
+        messenger: messenger,
+        router: router,
         inPlayer: inPlayer,
         scrollController: scroll,
       ),
@@ -80,12 +84,19 @@ class SongMenu extends ConsumerWidget {
     super.key,
     required this.track,
     required this.host,
+    required this.messenger,
+    required this.router,
     this.inPlayer = false,
     this.scrollController,
   });
 
   final Track track;
   final BuildContext host;
+
+  /// [host]'s messenger and router, found when the menu opened: an action
+  /// can take [host]'s row away while the menu is still closing.
+  final ScaffoldMessengerState messenger;
+  final GoRouter router;
 
   /// Scrolls the menu inside its draggable sheet.
   final ScrollController? scrollController;
@@ -100,8 +111,6 @@ class SongMenu extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final favorite = ref.watch(isFavoriteProvider(track.id));
     final sharing = ref.watch(audioShareServiceProvider);
-    final messenger = ScaffoldMessenger.of(host);
-    final router = GoRouter.of(host);
 
     /// Closes the menu, then runs [action].
     VoidCallback close(Future<void> Function() action) => () {

@@ -18,7 +18,6 @@
     <string name="overlay_open_app">ኣብ ዜማ ክፈት</string>
     <string name="overlay_text_smaller">ንእሽቶ ጽሑፍ</string>
     <string name="overlay_text_bigger">ዓቢ ጽሑፍ</string>
-    <string name="overlay_opacity">ርኡይነት</string>
     <string name="overlay_sync_later">ግጥሚ ደንጒዩ</string>
     <string name="overlay_sync_earlier">ግጥሚ ቅድም ኢሉ</string>
     <string name="overlay_sync">ሰዓት %1$s ካ</string>

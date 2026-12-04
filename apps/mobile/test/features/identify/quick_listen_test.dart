@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zema/app/database/zema_database.dart';
 import 'package:zema/app/routes.dart';
-import 'package:zema/features/contribute/presentation/lyrics_step.dart';
+import 'package:zema/features/contribute/presentation/lyrics_editor_screen.dart';
 import 'package:zema/features/identify/application/listen_controller.dart';
 import 'package:zema/features/identify/application/quick_listen.dart';
 import 'package:zema/features/identify/data/microphone.dart';
@@ -251,7 +251,7 @@ void main() {
 
     await tester.tap(find.text(_l10n.listenAddThisSong));
     await settle(tester);
-    expect(find.byType(LyricsStep), findsOneWidget);
+    expect(find.byType(LyricsEditorScreen), findsOneWidget);
     final drafts = (await tester.runAsync(() => db.select(db.drafts).get()))!;
     expect(drafts, hasLength(1));
   });
