@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
@@ -13,12 +16,42 @@ void main() {
       );
     });
 
-    test('translated languages fall back to English for missing keys', () {
+    test('all supported languages translate keys without falling back', () {
       final en = lookupAppLocalizations(const Locale('en'));
       for (final code in ['am', 'om', 'ti']) {
         final l10n = lookupAppLocalizations(Locale(code));
         expect(l10n.navHome, isNot(en.navHome), reason: code);
-        expect(l10n.errorNotFoundTitle, en.errorNotFoundTitle, reason: code);
+        expect(
+          l10n.errorNotFoundTitle,
+          isNot(en.errorNotFoundTitle),
+          reason: code,
+        );
+        expect(l10n.settingsTitle, isNot(en.settingsTitle), reason: code);
+        expect(l10n.clipMake, isNot(en.clipMake), reason: code);
+        expect(
+          l10n.detectionSettingsTitle,
+          isNot(en.detectionSettingsTitle),
+          reason: code,
+        );
+      }
+    });
+
+    test('every ARB file defines all keys from app_en.arb', () {
+      final enJson = jsonDecode(
+        File('lib/l10n/app_en.arb').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final enKeys = enJson.keys.where((k) => !k.startsWith('@')).toSet();
+
+      for (final code in ['am', 'om', 'ti']) {
+        final json = jsonDecode(
+          File('lib/l10n/app_$code.arb').readAsStringSync(),
+        ) as Map<String, dynamic>;
+        final keys = json.keys.where((k) => !k.startsWith('@')).toSet();
+        expect(
+          enKeys.difference(keys),
+          isEmpty,
+          reason: 'Missing keys in app_$code.arb',
+        );
       }
     });
   });
@@ -29,8 +62,8 @@ void main() {
 
       expect(find.text('ዋና ገጽ'), findsOneWidget);
       expect(find.text('ፍለጋ'), findsOneWidget);
-      // Not translated yet, so English.
-      expect(find.byTooltip('Search'), findsOneWidget);
+      expect(find.byTooltip('ፍለጋ'), findsOneWidget);
+      expect(find.byTooltip('ቅንብሮች'), findsOneWidget);
     });
 
     testWidgets('UI is English when the device is set to fr', (tester) async {

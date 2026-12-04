@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="listen_tile_label">Faarfannaa adda baasi</string>
+    <string name="listen_widget_label">Faarfannaa adda baasi</string>
+    <string name="listen_widget_title">Faarfannaa adda baasi</string>
+    <string name="listen_widget_none">Faarfannaa taphachaa jiru argachuuf maayikii tuqi</string>
+    <string name="listen_widget_last">Faarfannaa dhumaa adda bahe</string>
+    <string name="listen_widget_last_by">Faarfannaa dhumaa adda bahe · %1$s</string>
+    <string name="listen_widget_mic">Faarfannaa adda baasi</string>
+    <string name="detection_service_label">Walaloo faarfannaawwan appiiwwan biroo keessaa</string>
+    <string name="overlay_show">Walaloo agarsiisi</string>
+    <string name="overlay_lock">Tuquun akka darbu hayyami</string>
+    <string name="overlay_unlock">Walaloo bani</string>
+    <string name="overlay_expand">Walaloo bal\'isi</string>
+    <string name="overlay_collapse">Walaloo xiqqaa</string>
+    <string name="overlay_minimize">Walaloo xiqqeessi</string>
+    <string name="overlay_close">Walaloo cufi</string>
+    <string name="overlay_open_app">Zema keessatti bani</string>
+    <string name="overlay_text_smaller">Barreeffama xiqqaa</string>
+    <string name="overlay_text_bigger">Barreeffama guddaa</string>
+    <string name="overlay_opacity">Iftoomina</string>
+    <string name="overlay_sync_later">Walaloo boodatti</string>
+    <string name="overlay_sync_earlier">Walaloo dursii</string>
+    <string name="overlay_sync">Yeroo %1$s sek</string>
+    <string name="overlay_resize">Hanga jijjiiri</string>
+    <string name="overlay_not_synced">Walaloon ammallee yerootti hin qindaa\'in. Dubbisuuf bal\'isi.</string>
+    <string name="overlay_no_lyrics">Faarfannaa kanaaf ammallee walaloon hin jiru</string>
+    <string name="overlay_failed">Walaloo fe\'uun hin danda\'amne. Quunnamtii kee mirkaneessi.</string>
+    <string name="overlay_question">Faarfannichi kanaa?</string>
+    <string name="overlay_yes">Eeyyee</string>
+    <string name="overlay_choose">Kan biraa filadhu</string>
+    <string name="overlay_not_mezmur">Faarfannaa miti</string>
+    <string name="overlay_listen">Dhaggeeffachuun adda baasi</string>
+    <string name="keep_listening_channel">Dhaggeeffachuu itti fufi</string>
+</resources>

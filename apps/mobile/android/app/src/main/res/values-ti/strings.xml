@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="listen_tile_label">መዝሙር ኣለሊ</string>
+    <string name="listen_widget_label">መዝሙር ኣለሊ</string>
+    <string name="listen_widget_title">መዝሙር ኣለሊ</string>
+    <string name="listen_widget_none">ዝጻወት ዘሎ መዝሙር ንምርካብ ማይክ ጠውቕ</string>
+    <string name="listen_widget_last">መወዳእታ ዝተለለየ መዝሙር</string>
+    <string name="listen_widget_last_by">መወዳእታ ዝተለለየ መዝሙር · %1$s</string>
+    <string name="listen_widget_mic">መዝሙር ኣለሊ</string>
+    <string name="detection_service_label">ግጥሚ ንመዝሙራት ኣብ ካልኦት መተግበሪታት</string>
+    <string name="overlay_show">ግጥሚ ኣርኢ</string>
+    <string name="overlay_lock">ምትንካፍ ክሓልፍ ፍቐድ</string>
+    <string name="overlay_unlock">ግጥሚ ክፈት</string>
+    <string name="overlay_expand">ግጥሚ ኣስፍሕ</string>
+    <string name="overlay_collapse">ንእሽቶ ግጥሚ</string>
+    <string name="overlay_minimize">ግጥሚ ንእሽቶ ግበር</string>
+    <string name="overlay_close">ግጥሚ ዕጸው</string>
+    <string name="overlay_open_app">ኣብ ዜማ ክፈት</string>
+    <string name="overlay_text_smaller">ንእሽቶ ጽሑፍ</string>
+    <string name="overlay_text_bigger">ዓቢ ጽሑፍ</string>
+    <string name="overlay_opacity">ርኡይነት</string>
+    <string name="overlay_sync_later">ግጥሚ ደንጒዩ</string>
+    <string name="overlay_sync_earlier">ግጥሚ ቅድም ኢሉ</string>
+    <string name="overlay_sync">ሰዓት %1$s ካ</string>
+    <string name="overlay_resize">ዓቐን ቀይር</string>
+    <string name="overlay_not_synced">ግጥምታት ገና ብግዜ ኣይተሰርዑን። ንምንባብ ኣስፍሓዮም።</string>
+    <string name="overlay_no_lyrics">ነዚ መዝሙር ገና ግጥሚ የብሉን</string>
+    <string name="overlay_failed">ግጥሚ ምጽዓን ኣይተኻእለን። ምትእስሳርካ ኣረጋግጽ።</string>
+    <string name="overlay_question">እቲ መዝሙር እዚ ድዩ?</string>
+    <string name="overlay_yes">እወ</string>
+    <string name="overlay_choose">ካልእ ምረጽ</string>
+    <string name="overlay_not_mezmur">መዝሙር ኣይኮነን</string>
+    <string name="overlay_listen">ብምስማዕ ኣለሊ</string>
+    <string name="keep_listening_channel">ምስማዕ ቀጽል</string>
+</resources>

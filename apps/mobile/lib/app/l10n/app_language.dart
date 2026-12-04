@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// UI languages the app ships. English is complete; the others fall back to
-/// English for strings that are not translated yet.
+/// UI languages the app ships.
 enum AppLanguage {
   en('English'),
   am('አማርኛ'),

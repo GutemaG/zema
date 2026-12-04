@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="listen_tile_label">መዝሙር ለይ</string>
+    <string name="listen_widget_label">መዝሙርን ለይ</string>
+    <string name="listen_widget_title">መዝሙርን ለይ</string>
+    <string name="listen_widget_none">እየተጫወተ ያለውን መዝሙር ለማግኘት ማይኩን ይንኩ</string>
+    <string name="listen_widget_last">መጨረሻ የተለየ መዝሙር</string>
+    <string name="listen_widget_last_by">መጨረሻ የተለየ መዝሙር · %1$s</string>
+    <string name="listen_widget_mic">መዝሙርን ለይ</string>
+    <string name="detection_service_label">በሌሎች መተግበሪያዎች ውስጥ ላሉ መዝሙሮች ግጥም</string>
+    <string name="overlay_show">ግጥም አሳይ</string>
+    <string name="overlay_lock">ንክኪዎች እንዲያልፉ ፍቀድ</string>
+    <string name="overlay_unlock">ግጥም ክፈት</string>
+    <string name="overlay_expand">ግጥም ዘርጋ</string>
+    <string name="overlay_collapse">ትንሽ ግጥም</string>
+    <string name="overlay_minimize">ግጥም አሳንስ</string>
+    <string name="overlay_close">ግጥም ዝጋ</string>
+    <string name="overlay_open_app">በዜማ ውስጥ ክፈት</string>
+    <string name="overlay_text_smaller">ትንሽ ጽሑፍ</string>
+    <string name="overlay_text_bigger">ትልቅ ጽሑፍ</string>
+    <string name="overlay_opacity">ግልጽነት</string>
+    <string name="overlay_sync_later">ግጥም ዘግይቶ</string>
+    <string name="overlay_sync_earlier">ግጥም ቀድሞ</string>
+    <string name="overlay_sync">ሰዓት %1$s ሰ</string>
+    <string name="overlay_resize">መጠን ቀይር</string>
+    <string name="overlay_not_synced">ግጥሞቹ ገና አልተመሳሰሉም። ለማንበብ ይዘርጉዋቸው።</string>
+    <string name="overlay_no_lyrics">ለዚህ መዝሙር ገና ግጥም የለም</string>
+    <string name="overlay_failed">ግጥሙን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።</string>
+    <string name="overlay_question">መዝሙሩ ይህ ነው?</string>
+    <string name="overlay_yes">አዎ</string>
+    <string name="overlay_choose">ሌላ ምረጥ</string>
+    <string name="overlay_not_mezmur">መዝሙር አይደለም</string>
+    <string name="overlay_listen">በማዳመጥ ለይ</string>
+    <string name="keep_listening_channel">ማዳመጥ ቀጥል</string>
+</resources>
