@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:zema/features/lyrics/application/lyrics_prefs.dart';
 import 'package:zema/app/database/own_copies_dao.dart';
 import 'package:zema/app/database/zema_database.dart';
@@ -582,12 +583,53 @@ void main() {
       await addCopy(tester, db, 'Galatoomi', contributionId: localCopyId(3));
       expect(find.text('Own line one'), findsOneWidget);
 
-      await tester.tap(find.text(_l10n.navContribute));
+      expect(find.text(_l10n.navContribute), findsNothing);
+      expect(find.text(_l10n.lyricsSendAction), findsOneWidget);
+      await tester.tap(find.byTooltip(_l10n.songMenu('Galatoomi')));
       await _settle(tester);
-      expect(find.text(_l10n.lyricsOnThisPhone), findsOneWidget);
+      expect(find.text(_l10n.lyricsNotSent), findsOneWidget);
       expect(find.text(_l10n.lyricsPendingReview), findsNothing);
-      expect(find.text(_l10n.lyricsEditLocal), findsOneWidget);
-      expect(find.text(_l10n.reportLyrics), findsNothing);
+    });
+
+    testWidgets('a synced draft not sent yet: its timing plays, with Send', (
+      tester,
+    ) async {
+      final db = memoryDatabase();
+      final app = await _pump(tester, database: db);
+      final tracks = (await tester.runAsync(db.libraryDao.allTracks))!;
+      final id = (await tester.runAsync(
+        () => db.draftsDao.create(
+          ContributionDraft(
+            kind: ContributionKind.newSong,
+            song: own,
+            recording: const Recording(
+              id: 'rec-own',
+              songId: 'galatoomi-2',
+              source: RecordingSource.localFile,
+              fileName: 'Galatoomi.mp3',
+            ),
+            starts: const [Duration(seconds: 1), null],
+            trackId: tracks.single.id,
+          ),
+          now: DateTime.utc(2026, 11, 2),
+        ),
+      ))!;
+      await _settle(tester);
+
+      expect(find.text(_first), findsNothing);
+      await app.at(tester, 3000);
+      expect(_style(tester, 'Own line one').color, _colors(tester).primaryText);
+      expect(find.text(_l10n.lyricsSendAction), findsOneWidget);
+
+      await tester.tap(find.text(_l10n.lyricsSendAction));
+      await _settle(tester);
+      expect(
+        GoRouter.of(tester.element(find.byType(Scaffold).last))
+            .state
+            .uri
+            .toString(),
+        AppRoutes.draft(id),
+      );
     });
 
     testWidgets('saved part-way synced: the timed lines follow the song', (

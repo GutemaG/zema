@@ -699,7 +699,6 @@
   "contributeReviewGuest": "ብዘይ ሕሳብ ነዞም ግጥምታት ኣብዚ ስልኪ ክትዕቅቦም ትኽእል ኢኻ። ንኹሉ ሰብ ንምክፋል፡ እቶ እሞ ንገምጋም ስደድ።",
   "contributeSendSignInReason": "ነዞም ግጥምታት ንገምጋም ንምስዳድ ብ Google እቶ። ኩሉ ሰብ ቅድሚ ምርኣዩ ተቆጻጻሪ የረጋግጾም። ረቂቕካ ተዓቂቡ ኣሎ።",
   "contributeDraftSavedLocal": "ኣብዚ ስልኪ ተዓቂቡ · {time}",
-  "lyricsOnThisPhone": "ኣብዚ ስልኪ",
   "lyricsEditLocal": "ነዞም ግጥምታት ኣርም ወይ ስደድ",
   "lyricsNotSynced": "ኣይተኣሳሰረን",
   "lyricsFullScreen": "ምሉእ ስክሪን ግጥሚ",
@@ -895,5 +894,7 @@
   "playerBackgroundColor": "ሕብሪ {number}",
   "lyricsTextSmall": "ንእሽቶ ጽሑፍ",
   "lyricsTextMedium": "ማእከላይ ጽሑፍ",
-  "lyricsTextLarge": "ዓቢ ጽሑፍ"
+  "lyricsTextLarge": "ዓቢ ጽሑፍ",
+  "lyricsNotSent": "ገና ኣይተላእከን",
+  "lyricsSendAction": "ግጥምታት ስደድ"
 }

@@ -2517,9 +2517,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lyricsOnThisPhone => 'On this phone';
-
-  @override
   String get lyricsEditLocal => 'Edit or send these lyrics';
 
   @override
@@ -3230,4 +3227,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lyricsTextLarge => 'Large text';
+
+  @override
+  String get lyricsNotSent => 'Not sent yet';
+
+  @override
+  String get lyricsSendAction => 'Send lyrics';
 }

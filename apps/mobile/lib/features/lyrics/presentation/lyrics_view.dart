@@ -41,11 +41,11 @@ class LyricsView extends ConsumerWidget {
 }
 
 /// Whose lyrics these are, when they aren't the catalog's (waiting for
-/// review, or on this phone only), and "Not synced" for plain lyrics; empty
+/// review, or not sent yet), and "Not synced" for plain lyrics; empty
 /// for synced catalog lyrics.
 String lyricsStatus(AppLocalizations l10n, TrackLyrics lyrics) => [
   if (lyrics.pending) l10n.lyricsPendingReview,
-  if (lyrics.localDraftId != null) l10n.lyricsOnThisPhone,
+  if (lyrics.localDraftId != null) l10n.lyricsNotSent,
   if (lyrics.synced == null) l10n.lyricsNotSynced,
 ].join(' · ');
 

@@ -3288,10 +3288,6 @@
       }
     }
   },
-  "lyricsOnThisPhone": "On this phone",
-  "@lyricsOnThisPhone": {
-    "description": "Chip on lyrics saved on this phone only"
-  },
   "lyricsEditLocal": "Edit or send these lyrics",
   "@lyricsEditLocal": {
     "description": "Lyrics options: opens the draft of lyrics saved on this phone"
@@ -4166,5 +4162,13 @@
   "lyricsTextLarge": "Large text",
   "@lyricsTextLarge": {
     "description": "Text size choice in the player's song menu."
+  },
+  "lyricsNotSent": "Not sent yet",
+  "lyricsSendAction": "Send lyrics",
+  "@lyricsNotSent": {
+    "description": "Status of the user's own lyrics or sync that are only a draft on this phone"
+  },
+  "@lyricsSendAction": {
+    "description": "Player button and menu item: opens the draft so the user can send it for review"
   }
 }

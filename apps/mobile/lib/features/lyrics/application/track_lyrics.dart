@@ -5,6 +5,8 @@ import 'package:logging/logging.dart';
 import 'package:zema_core/zema_core.dart';
 
 import '../../../app/database/own_copies_dao.dart';
+import '../../../app/database/drafts_dao.dart';
+import '../../contribute/application/drafts.dart';
 import '../../contribute/application/own_copies.dart';
 import '../../player/application/player_providers.dart';
 import '../../catalog/data/catalog_lyrics_repository.dart';
@@ -55,7 +57,8 @@ Recording? usedRecording(List<Recording> recordings) => recordings.firstOrNull;
 
 /// The lyrics of track [trackId], or null when it isn't linked to a song.
 /// The user's own contribution for the track, while it waits for review,
-/// or lyrics saved for it on this phone only, come before the linked song. Fails when the song can't be downloaded
+/// lyrics saved for it on this phone only, or else its latest draft with
+/// lines timed, come before the linked song. Fails when the song can't be downloaded
 /// (see [songProvider]).
 final trackLyricsProvider = FutureProvider.family<TrackLyrics?, int>((
   ref,
@@ -69,6 +72,12 @@ final trackLyricsProvider = FutureProvider.family<TrackLyrics?, int>((
     _ => await Completer<OwnCopy?>().future,
   };
   if (own != null) return _pendingLyrics(own);
+  final draft = switch (ref.watch(trackDraftProvider(trackId))) {
+    AsyncData(:final value) => value,
+    AsyncError() => null,
+    _ => await Completer<SavedDraft?>().future,
+  };
+  if (draft != null) return _pendingLyrics(localCopyOf(draft.id, draft.draft)!);
   final song = switch (ref.watch(trackSongProvider(trackId))) {
     AsyncData(:final value) => value,
     AsyncError(:final error, :final stackTrace) => Error.throwWithStackTrace(

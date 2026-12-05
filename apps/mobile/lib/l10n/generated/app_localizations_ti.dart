@@ -2489,9 +2489,6 @@ class AppLocalizationsTi extends AppLocalizations {
   }
 
   @override
-  String get lyricsOnThisPhone => 'ኣብዚ ስልኪ';
-
-  @override
   String get lyricsEditLocal => 'ነዞም ግጥምታት ኣርም ወይ ስደድ';
 
   @override
@@ -3196,4 +3193,10 @@ class AppLocalizationsTi extends AppLocalizations {
 
   @override
   String get lyricsTextLarge => 'ዓቢ ጽሑፍ';
+
+  @override
+  String get lyricsNotSent => 'ገና ኣይተላእከን';
+
+  @override
+  String get lyricsSendAction => 'ግጥምታት ስደድ';
 }

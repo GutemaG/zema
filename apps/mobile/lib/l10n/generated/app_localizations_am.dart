@@ -2493,9 +2493,6 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get lyricsOnThisPhone => 'በዚህ ስልክ ላይ';
-
-  @override
   String get lyricsEditLocal => 'እነዚህን ግጥሞች አርትዕ ወይም ላክ';
 
   @override
@@ -3200,4 +3197,10 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get lyricsTextLarge => 'ትልቅ ጽሑፍ';
+
+  @override
+  String get lyricsNotSent => 'ገና አልተላከም';
+
+  @override
+  String get lyricsSendAction => 'ግጥሞቹን ላክ';
 }

@@ -17,6 +17,7 @@ import '../../detection/application/lyrics_overlay_sync.dart';
 import '../../detection/application/player_overlay.dart';
 import '../../lyrics/application/lyrics_links.dart';
 import '../../lyrics/application/lyrics_prefs.dart';
+import '../../lyrics/application/track_lyrics.dart';
 import '../../lyrics/presentation/match_lyrics_sheet.dart';
 import '../../player/application/player_providers.dart';
 import '../../player/presentation/queue_sheet.dart';
@@ -146,6 +147,10 @@ class SongMenu extends ConsumerWidget {
     final linked = linkedSong != null;
     final hasLyrics =
         linked || ref.watch(trackOwnCopyProvider(track.id)).value != null;
+    final unsentDraft = ref
+        .watch(trackLyricsProvider(track.id))
+        .value
+        ?.localDraftId;
     final overlay = ref.read(lyricsOverlayProvider);
     final choices = ref.read(overlayChoicesProvider.notifier);
     final queue = ref.read(playerStateProvider).value;
@@ -196,6 +201,16 @@ class SongMenu extends ConsumerWidget {
               ),
             ),
             Divider(height: 1, color: colors.line),
+            if (unsentDraft != null)
+              ListTile(
+                leading: Icon(Icons.send_outlined, color: colors.text),
+                title: Text(l10n.lyricsSendAction),
+                subtitle: Text(l10n.lyricsNotSent),
+                onTap: close(
+                  () async =>
+                      unawaited(router.push(AppRoutes.draft(unsentDraft))),
+                ),
+              ),
             if (inPlayer) ...[
               _SectionTitle(l10n.songDetailLyricsTab),
               const _TextSizes(),

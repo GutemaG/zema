@@ -4296,12 +4296,6 @@ abstract class AppLocalizations {
   /// **'Saved on this phone · {time}'**
   String contributeDraftSavedLocal(String time);
 
-  /// Chip on lyrics saved on this phone only
-  ///
-  /// In en, this message translates to:
-  /// **'On this phone'**
-  String get lyricsOnThisPhone;
-
   /// Lyrics options: opens the draft of lyrics saved on this phone
   ///
   /// In en, this message translates to:
@@ -5481,6 +5475,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Large text'**
   String get lyricsTextLarge;
+
+  /// Status of the user's own lyrics or sync that are only a draft on this phone
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent yet'**
+  String get lyricsNotSent;
+
+  /// Player button and menu item: opens the draft so the user can send it for review
+  ///
+  /// In en, this message translates to:
+  /// **'Send lyrics'**
+  String get lyricsSendAction;
 }
 
 class _AppLocalizationsDelegate

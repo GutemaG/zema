@@ -699,7 +699,6 @@
   "contributeReviewGuest": "ያለ መለያ እነዚህን ግጥሞች በዚህ ስልክ ላይ ማስቀመጥ ይችላሉ። ለሁሉም ሰው ለማጋራት፣ ይግቡ እና ለግምገማ ይላኩ።",
   "contributeSendSignInReason": "እነዚህን ግጥሞች ለግምገማ ለመላክ በ Google ይግቡ። ሁሉም ሰው ከማየቱ በፊት አወያይ ያረጋግጣቸዋል። ረቂቅዎ ተቀምጧል።",
   "contributeDraftSavedLocal": "በዚህ ስልክ ላይ ተቀምጧል · {time}",
-  "lyricsOnThisPhone": "በዚህ ስልክ ላይ",
   "lyricsEditLocal": "እነዚህን ግጥሞች አርትዕ ወይም ላክ",
   "lyricsNotSynced": "አልተመሳሰለም",
   "lyricsFullScreen": "ሙሉ ማያ ገጽ ግጥም",
@@ -895,5 +894,7 @@
   "playerBackgroundColor": "ቀለም {number}",
   "lyricsTextSmall": "ትንሽ ጽሑፍ",
   "lyricsTextMedium": "መካከለኛ ጽሑፍ",
-  "lyricsTextLarge": "ትልቅ ጽሑፍ"
+  "lyricsTextLarge": "ትልቅ ጽሑፍ",
+  "lyricsNotSent": "ገና አልተላከም",
+  "lyricsSendAction": "ግጥሞቹን ላክ"
 }

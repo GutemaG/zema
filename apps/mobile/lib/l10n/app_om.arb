@@ -699,7 +699,6 @@
   "contributeReviewGuest": "Akkaawuntii malee walaloo kana bilbila kana irratti olkaa'uu dandeessa. Nama hundaaf qooduuf, seeniitii sakatta'iinsaaf ergi.",
   "contributeSendSignInReason": "Walaloo kana sakatta'iinsaaf erguuf Google'n seeni. Namni hundi osoo hin argin to'ataan ni mirkaneessa. Qophaa'inni kee olkaa'ameera.",
   "contributeDraftSavedLocal": "Bilbila kana irratti olkaa'ameera · {time}",
-  "lyricsOnThisPhone": "Bilbila kana irra",
   "lyricsEditLocal": "Walaloo kana gulaali ykn ergi",
   "lyricsNotSynced": "Hin walsimne",
   "lyricsFullScreen": "Walaloo iskiriinii guutuu",
@@ -895,5 +894,7 @@
   "playerBackgroundColor": "Halluu {number}",
   "lyricsTextSmall": "Barreeffama xiqqaa",
   "lyricsTextMedium": "Barreeffama giddugaleessaa",
-  "lyricsTextLarge": "Barreeffama guddaa"
+  "lyricsTextLarge": "Barreeffama guddaa",
+  "lyricsNotSent": "Ammallee hin ergamne",
+  "lyricsSendAction": "Walaloo ergi"
 }

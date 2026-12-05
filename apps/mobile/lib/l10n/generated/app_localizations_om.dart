@@ -2550,9 +2550,6 @@ class AppLocalizationsOm extends AppLocalizations {
   }
 
   @override
-  String get lyricsOnThisPhone => 'Bilbila kana irra';
-
-  @override
   String get lyricsEditLocal => 'Walaloo kana gulaali ykn ergi';
 
   @override
@@ -3275,4 +3272,10 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get lyricsTextLarge => 'Barreeffama guddaa';
+
+  @override
+  String get lyricsNotSent => 'Ammallee hin ergamne';
+
+  @override
+  String get lyricsSendAction => 'Walaloo ergi';
 }

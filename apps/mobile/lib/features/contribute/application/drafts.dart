@@ -23,6 +23,23 @@ final draftsProvider = StreamProvider<List<SavedDraft>>(
   (ref) => ref.watch(databaseProvider).draftsDao.watchAll(),
 );
 
+/// The latest draft for track [trackId] with lines timed and lyrics that
+/// are fine, or null: the player shows its sync before it is sent.
+final trackDraftProvider = Provider.family<AsyncValue<SavedDraft?>, int>(
+  (ref, trackId) => ref
+      .watch(draftsProvider)
+      .whenData(
+        (drafts) => drafts
+            .where(
+              (d) =>
+                  d.draft.trackId == trackId &&
+                  d.draft.lyricsErrors.isEmpty &&
+                  localCopyOf(d.id, d.draft)?.timing != null,
+            )
+            .firstOrNull,
+      ),
+);
+
 /// Starts a new draft (a new song, unless [draft] says otherwise) and
 /// returns its id.
 Future<int> startDraft(
