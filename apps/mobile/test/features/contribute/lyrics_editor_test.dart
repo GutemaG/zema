@@ -12,7 +12,10 @@ import 'package:zema/features/library/data/music_file_tags.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 import 'package:zema_core/zema_core.dart';
 
+import 'package:zema/features/lyrics/application/translation_languages.dart';
+
 import '../../helpers/fake_auth.dart';
+import '../../helpers/fake_catalog.dart';
 import '../../helpers/fake_contribute.dart';
 import '../../helpers/fake_contributions.dart';
 import '../../helpers/fake_library.dart';
@@ -123,6 +126,7 @@ void main() {
       ContributionDraft draft, {
       bool sync = false,
       FakeMusicFileTags? fileTags,
+      FakeCatalogRepository? catalog,
     }) async {
       useScreen(tester, size: const Size(400, 900));
       final id = await db.draftsDao.create(
@@ -143,6 +147,7 @@ void main() {
         syncPlayer: player,
         contributions: contributions,
         fileTags: fileTags,
+        catalog: catalog,
         libraryScanner: FakeLibraryScanner([
           scannedAudio(1, '/music/Selam.mp3', title: 'Selam'),
         ]),
@@ -385,25 +390,35 @@ void main() {
       expect(await saved(tester), isNull);
     });
 
+    const catalogSong = Song(
+      id: 'selam',
+      title: 'Selam',
+      sections: [
+        LyricSection(
+          id: 'v1',
+          kind: SectionKind.verse,
+          lines: [LyricLine('Verse one'), LyricLine('Verse two')],
+        ),
+        LyricSection(
+          id: 'c1',
+          kind: SectionKind.chorus,
+          lines: [LyricLine('The chorus')],
+        ),
+      ],
+      playOrder: ['v1', 'c1', 'c1'],
+    );
+
+    Future<void> chooseLanguage(WidgetTester tester, String search) async {
+      await tester.tap(find.text(_l10n.translateInto));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, search);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(ListTile).last);
+      await tester.pumpAndSettle();
+    }
+
     testWidgets('a translation: each line once with a box; Send sends the '
         'translated lines and keeps a copy for the player', (tester) async {
-      const catalogSong = Song(
-        id: 'selam',
-        title: 'Selam',
-        sections: [
-          LyricSection(
-            id: 'v1',
-            kind: SectionKind.verse,
-            lines: [LyricLine('Verse one'), LyricLine('Verse two')],
-          ),
-          LyricSection(
-            id: 'c1',
-            kind: SectionKind.chorus,
-            lines: [LyricLine('The chorus')],
-          ),
-        ],
-        playOrder: ['v1', 'c1', 'c1'],
-      );
       contributions.songs['selam'] = const SongDocument(song: catalogSong);
       await open(
         tester,
@@ -420,6 +435,7 @@ void main() {
 
       await tester.enterText(find.byType(TextField).at(1), ' Second ');
       await tester.pumpAndSettle();
+      expect(find.text(_l10n.translateProgress(1, 3)), findsOneWidget);
       expect((await saved(tester))!.translation!.of('Verse two'), 'Second');
       await tester.tap(find.text(_l10n.reviewSend));
       await tester.pumpAndSettle();
@@ -430,6 +446,74 @@ void main() {
       final copy = (await tester.runAsync(db.ownCopiesDao.all))!.single;
       expect(copy.kind, ContributionKind.translation);
       expect(copy.translation?.of('Verse two'), 'Second');
+      expect(await saved(tester), isNull);
+    });
+
+    testWidgets('switching language keeps each language\'s lines; Send asks '
+        'which to send and sends each on its own', (tester) async {
+      contributions.songs['selam'] = const SongDocument(song: catalogSong);
+      await open(
+        tester,
+        translationDraft(catalogSong, language: 'en', trackId: 1),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'One');
+      await tester.pumpAndSettle();
+
+      await chooseLanguage(tester, 'oromo');
+      expect(find.text('One'), findsNothing);
+      await tester.enterText(find.byType(TextField).first, 'Tokko');
+      await tester.pumpAndSettle();
+
+      await chooseLanguage(tester, 'english');
+      expect(find.text('One'), findsOneWidget, reason: 'kept');
+      expect(
+        (await saved(tester))!.translatedLanguages.map((t) => t.language),
+        unorderedEquals(['en', 'om']),
+      );
+
+      await tester.tap(find.text(_l10n.reviewSend));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.translateSendTitle), findsOneWidget);
+      await tester.tap(find.text('Afaan Oromoo'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.reviewSend).last);
+      await tester.pumpAndSettle();
+      expect(contributions.sent.single.translation!.language, 'en');
+      expect(
+        (await saved(tester))!.translatedLanguages.single.language,
+        'om',
+        reason: 'the one not sent stays',
+      );
+    });
+
+    testWidgets('the language list can be searched, and lists one the '
+        'catalog added', (tester) async {
+      await open(
+        tester,
+        translationDraft(catalogSong, language: 'en', trackId: 1),
+        catalog: FakeCatalogRepository()
+          ..languageList = [
+            ...builtInLanguages,
+            const TranslationLanguage(
+              code: 'gru',
+              english: 'Gurage',
+              native: 'ጉራጊና',
+            ),
+          ],
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.translateInto));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, 'gurage');
+      await tester.pumpAndSettle();
+      expect(find.text('ጉራጊና'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).last, 'swah');
+      await tester.pumpAndSettle();
+      expect(find.text('Kiswahili'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).last, 'zzz');
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.translateLanguageNoMatch), findsOneWidget);
     });
 
     testWidgets('Send sends it for review and the draft is gone', (

@@ -156,6 +156,9 @@ abstract interface class CatalogRepository {
   /// Approved songs matching [query] by title or a lyric line, best first.
   Future<List<CatalogSearchHit>> search(String query);
 
+  /// The languages songs can be translated into, in the picker's order.
+  Future<List<TranslationLanguage>> languages();
+
   /// Reports song [songId]'s lyrics for moderators. [installId] identifies
   /// this install for the daily limit ([RateLimitFailure] past it).
   /// [reportId], a UUID made once per report, makes sending it again safe:

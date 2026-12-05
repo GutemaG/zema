@@ -115,10 +115,42 @@ void main() {
         kind: ContributionKind.translation,
         songId: 'selam',
         song: _song,
-        translation: t.withLine('gone', 'Gone'),
+        translations: [t.withLine('gone', 'Gone')],
+        translationLanguage: 'en',
       );
       expect(draft.toContribution().translation, t);
       expect(ContributionDraft.fromJson(draft.toJson()), draft);
+    });
+
+    test('a draft keeps every language; switching keeps the others', () {
+      var draft = const ContributionDraft(
+        kind: ContributionKind.translation,
+        songId: 'selam',
+        song: _song,
+        translations: [t],
+        translationLanguage: 'en',
+      );
+      draft = draft.copyWith(
+        translation: const SongTranslation(language: 'om'),
+      );
+      expect(draft.translation, const SongTranslation(language: 'om'));
+      expect(draft.translatedLanguages, [t], reason: 'English is kept');
+      draft = draft.copyWith(
+        translation: draft.translation!.withLine('ሰላም ለዚህ ቤት', 'Nagaa'),
+      );
+      expect(draft.translatedLanguages.map((t) => t.language), ['en', 'om']);
+      expect(draft.translationContribution('en').translation, t);
+      expect(ContributionDraft.fromJson(draft.toJson()), draft);
+    });
+
+    test('a draft saved with one translation still reads', () {
+      final read = ContributionDraft.fromJson({
+        'format': 1,
+        'kind': 'translation',
+        'song': _song.toJson(),
+        'translation': t.toJson(),
+      });
+      expect(read.translation, t);
     });
 
     test('song documents carry translations', () {

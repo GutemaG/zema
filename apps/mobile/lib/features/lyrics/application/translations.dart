@@ -13,23 +13,56 @@ import 'track_lyrics.dart';
 
 final _log = Logger('lyrics.translations');
 
-/// The catalog's translation of song `key.$1` into language `key.$2`, or
-/// null; read from the song's cached document, so it works offline once
-/// the song was opened.
-final catalogTranslationProvider =
-    FutureProvider.family<SongTranslation?, (String, String)>((ref, key) async {
-      final (songId, language) = key;
+/// The catalog's translations of song [songId], one per language; read
+/// from the song's cached document, so they work offline once the song was
+/// opened. Empty when there are none or the song can't be read.
+final catalogTranslationsProvider =
+    FutureProvider.family<List<SongTranslation>, String>((ref, songId) async {
       try {
         await ref.watch(songProvider(songId).future);
         final document = await ref
             .watch(lyricsRepositoryProvider)
             .document(songId);
-        return document?.translation(language);
+        return document?.translations ?? const [];
       } on ZemaFailure catch (e) {
-        _log.info('No translation of $songId: ${e.message}');
-        return null;
+        _log.info('No translations of $songId: ${e.message}');
+        return const [];
       }
     });
+
+/// The catalog's translation of song `key.$1` into language `key.$2`, or
+/// null.
+final catalogTranslationProvider =
+    FutureProvider.family<SongTranslation?, (String, String)>((ref, key) async {
+      final (songId, language) = key;
+      final all = await ref.watch(catalogTranslationsProvider(songId).future);
+      return all.where((t) => t.language == language).firstOrNull;
+    });
+
+/// The user's own translations of song [songId] with lines in them, newest
+/// first: those sent and waiting for review, then those not sent yet.
+List<SongTranslation> _own(Ref ref, String songId) => [
+  for (final copy in ref.watch(ownCopiesProvider).value ?? const <OwnCopy>[])
+    if (copy.kind == ContributionKind.translation && copy.song.id == songId)
+      if (copy.translation case final t? when t.lines.isNotEmpty) t,
+  for (final saved in ref.watch(draftsProvider).value ?? const <SavedDraft>[])
+    if (saved.draft.kind == ContributionKind.translation &&
+        saved.draft.songId == songId)
+      ...saved.draft.translatedLanguages,
+];
+
+/// The languages song [songId] can be shown in: the catalog's translations
+/// and the user's own, each once.
+final songTranslationLanguagesProvider = Provider.family<List<String>, String>((
+  ref,
+  songId,
+) {
+  final catalog = ref.watch(catalogTranslationsProvider(songId)).value;
+  return {
+    for (final t in _own(ref, songId)) t.language,
+    for (final t in catalog ?? const <SongTranslation>[]) t.language,
+  }.toList();
+});
 
 /// The translation of song `key.$1` into language `key.$2`: the user's
 /// own, newest first (one sent and waiting for review, else one not sent
@@ -37,26 +70,11 @@ final catalogTranslationProvider =
 final songTranslationProvider =
     Provider.family<SongTranslation?, (String, String)>((ref, key) {
       final (songId, language) = key;
-      bool same(SongTranslation? t) =>
-          t != null && t.language == language && t.lines.isNotEmpty;
-      for (final copy
-          in ref.watch(ownCopiesProvider).value ?? const <OwnCopy>[]) {
-        if (copy.kind == ContributionKind.translation &&
-            copy.song.id == songId &&
-            same(copy.translation)) {
-          return copy.translation;
-        }
-      }
-      for (final saved
-          in ref.watch(draftsProvider).value ?? const <SavedDraft>[]) {
-        final draft = saved.draft;
-        if (draft.kind == ContributionKind.translation &&
-            draft.songId == songId &&
-            same(draft.translation)) {
-          return draft.translation;
-        }
-      }
-      return ref.watch(catalogTranslationProvider(key)).value;
+      return _own(
+            ref,
+            songId,
+          ).where((t) => t.language == language).firstOrNull ??
+          ref.watch(catalogTranslationProvider(key)).value;
     });
 
 /// The translation shown under track [trackId]'s lyrics, in the language

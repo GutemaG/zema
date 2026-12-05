@@ -3292,11 +3292,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get lyricsTranslationOff => 'Dhaamsameera';
 
   @override
-  String lyricsTranslationNone(String language) {
-    return 'Hanga ammaatti hiikni $language hin jiru';
-  }
-
-  @override
   String get translateLanguageTitle => 'Gara hiiki';
 
   @override
@@ -3318,11 +3313,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get translateNothingYet => 'Dura yoo xiqqaate sarara tokko hiiki';
 
   @override
-  String translateIntro(String language) {
-    return 'Sarara tokkoon tokkoon ${language}n barreessi. Irra darbuuf sarara duwwaa dhiisi.';
-  }
-
-  @override
   String reviewTranslationInto(String language) {
     return 'Gara $language';
   }
@@ -3332,14 +3322,27 @@ class AppLocalizationsOm extends AppLocalizations {
       'Hiikni waan sarari tokkoon tokkoon jedhu ibsa';
 
   @override
-  String translateSwitchTitle(String language) {
-    return '${language}n irra deebi\'ee jalqabi?';
+  String translateProgress(int done, int total) {
+    return 'Sarara $total keessaa $done hiikameera';
   }
 
   @override
-  String get translateSwitchBody =>
-      'Sararoonni hanga ammaatti hiikaman ni haqamu.';
+  String get translateInto => 'Gara hiiki';
 
   @override
-  String get translateSwitchAction => 'Irra deebi\'i jalqabi';
+  String get lyricsTranslationNoneYet =>
+      'Faarfannaan kun hanga ammaatti hiika hin qabu.';
+
+  @override
+  String get lyricsTranslateAnother => 'Gara afaan biraatti hiiki';
+
+  @override
+  String get translateLanguageStarted => 'Wixineessa kana keessa';
+
+  @override
+  String get translateSendTitle => 'Hiikota kamiin ergita?';
+
+  @override
+  String get translateSendBody =>
+      'Afaan tokkoon tokkoon kophaatti sakatta\'ama.';
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:zema/features/lyrics/application/translation_languages.dart';
 import 'package:zema_core/zema_core.dart';
 
 /// A catalog served from memory. By default its index lists the songs of a
@@ -93,6 +94,15 @@ class FakeCatalogRepository implements CatalogRepository {
       timings: [for (final r in recordings) ?await lyrics.timing(r.id)],
       translations: translations[id] ?? const [],
     );
+  }
+
+  /// What [languages] answers; the built-in list unless set.
+  List<TranslationLanguage> languageList = builtInLanguages;
+
+  @override
+  Future<List<TranslationLanguage>> languages() async {
+    if (failure case final failure?) throw failure;
+    return languageList;
   }
 
   @override

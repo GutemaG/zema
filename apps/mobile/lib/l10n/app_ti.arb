@@ -901,7 +901,6 @@
   "lyricsTranslate": "ግጥሚ ተርጉም",
   "lyricsTranslation": "ትርጉም",
   "lyricsTranslationOff": "ጠፊኡ",
-  "lyricsTranslationNone": "ክሳብ ሕጂ ናይ {language} ትርጉም የለን",
   "translateLanguageTitle": "ናብ ተርጉም",
   "translateLanguageSearch": "ቋንቋታት ድለ",
   "translateLanguageNoMatch": "ዝሰማማዕ ቋንቋ የለን",
@@ -909,10 +908,13 @@
   "translateLanguageAll": "ኩሎም ቋንቋታት",
   "translateLineHint": "ትርጉም",
   "translateNothingYet": "መጀመርታ እንተወሓደ ሓደ መስመር ተርጉም",
-  "translateIntro": "ነፍሲ ወከፍ መስመር ብ{language} ጽሓፍ። ንምሕላፍ መስመር ባዶ ግደፎ።",
   "reviewTranslationInto": "ናብ {language}",
   "reviewCheckTranslation": "ትርጉም ነፍሲ ወከፍ መስመር ዝብሎ ይገልጽ",
-  "translateSwitchTitle": "ብ{language} እንደገና ክትጅምር?",
-  "translateSwitchBody": "ክሳብ ሕጂ ዝተተርጎሙ መስመራት ክእለዩ እዮም።",
-  "translateSwitchAction": "እንደገና ጀምር"
+  "translateProgress": "ካብ {total} መስመራት {done} ተተርጒሞም",
+  "translateInto": "ናብ ተርጉም",
+  "lyricsTranslationNoneYet": "እዚ መዝሙር ክሳብ ሕጂ ትርጉም የብሉን።",
+  "lyricsTranslateAnother": "ናብ ካልእ ቋንቋ ተርጉም",
+  "translateLanguageStarted": "ኣብዚ ንድፊ",
+  "translateSendTitle": "ኣየኖት ትርጉማት ክልኣኽ?",
+  "translateSendBody": "ነፍሲ ወከፍ ቋንቋ በበይኑ ይግምገም።"
 }

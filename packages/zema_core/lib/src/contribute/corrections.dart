@@ -251,6 +251,7 @@ ContributionDraft translationDraft(
   kind: ContributionKind.translation,
   songId: song.id,
   song: song,
-  translation: existing ?? SongTranslation(language: language),
+  translations: [?existing],
+  translationLanguage: language,
   trackId: trackId,
 );

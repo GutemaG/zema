@@ -3213,11 +3213,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get lyricsTranslationOff => 'ጠፊኡ';
 
   @override
-  String lyricsTranslationNone(String language) {
-    return 'ክሳብ ሕጂ ናይ $language ትርጉም የለን';
-  }
-
-  @override
   String get translateLanguageTitle => 'ናብ ተርጉም';
 
   @override
@@ -3239,11 +3234,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get translateNothingYet => 'መጀመርታ እንተወሓደ ሓደ መስመር ተርጉም';
 
   @override
-  String translateIntro(String language) {
-    return 'ነፍሲ ወከፍ መስመር ብ$language ጽሓፍ። ንምሕላፍ መስመር ባዶ ግደፎ።';
-  }
-
-  @override
   String reviewTranslationInto(String language) {
     return 'ናብ $language';
   }
@@ -3252,13 +3242,25 @@ class AppLocalizationsTi extends AppLocalizations {
   String get reviewCheckTranslation => 'ትርጉም ነፍሲ ወከፍ መስመር ዝብሎ ይገልጽ';
 
   @override
-  String translateSwitchTitle(String language) {
-    return 'ብ$language እንደገና ክትጅምር?';
+  String translateProgress(int done, int total) {
+    return 'ካብ $total መስመራት $done ተተርጒሞም';
   }
 
   @override
-  String get translateSwitchBody => 'ክሳብ ሕጂ ዝተተርጎሙ መስመራት ክእለዩ እዮም።';
+  String get translateInto => 'ናብ ተርጉም';
 
   @override
-  String get translateSwitchAction => 'እንደገና ጀምር';
+  String get lyricsTranslationNoneYet => 'እዚ መዝሙር ክሳብ ሕጂ ትርጉም የብሉን።';
+
+  @override
+  String get lyricsTranslateAnother => 'ናብ ካልእ ቋንቋ ተርጉም';
+
+  @override
+  String get translateLanguageStarted => 'ኣብዚ ንድፊ';
+
+  @override
+  String get translateSendTitle => 'ኣየኖት ትርጉማት ክልኣኽ?';
+
+  @override
+  String get translateSendBody => 'ነፍሲ ወከፍ ቋንቋ በበይኑ ይግምገም።';
 }

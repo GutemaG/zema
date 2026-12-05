@@ -178,6 +178,36 @@ Future<String> submitDraft(
   return contributionId;
 }
 
+/// Sends the translation into [language] of translation draft [draft] for
+/// review, keeps it as the user's own copy (shown under the lyrics until it
+/// is reviewed), and returns the contribution's id. The draft is left as it
+/// is. Throws like [submitDraft].
+Future<String> submitTranslation(
+  WidgetRef ref,
+  ContributionDraft draft,
+  String language,
+) async {
+  final repository =
+      ref.read(contributionRepositoryProvider) ??
+      (throw const AuthFailure('No backend'));
+  final contribution = draft.translationContribution(language);
+  final id = await repository.submit(contribution);
+  await ref
+      .read(databaseProvider)
+      .ownCopiesDao
+      .add(
+        OwnCopy(
+          contributionId: id,
+          kind: ContributionKind.translation,
+          song: draft.song,
+          translation: contribution.translation,
+          trackId: draft.trackId,
+          submittedAt: clock.now(),
+        ),
+      );
+  return id;
+}
+
 final _log = Logger('OwnCopies');
 
 /// Applies reviews to the own copies (see [OwnCopyReconciler]).

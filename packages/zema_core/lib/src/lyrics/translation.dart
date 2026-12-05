@@ -107,3 +107,54 @@ final _language = RegExp(r'^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$');
 /// [SongTranslation.language]).
 bool isValidLanguageCode(String code) =>
     code.length <= 35 && _language.hasMatch(code);
+
+/// A language songs can be translated into, as the catalog lists it.
+class TranslationLanguage {
+  const TranslationLanguage({
+    required this.code,
+    required this.english,
+    required this.native,
+  });
+
+  /// Reads `{"code", "english", "native"}`. Throws [LyricsFormatFailure]
+  /// when it is malformed.
+  factory TranslationLanguage.fromJson(Object? json) => switch (json) {
+    {
+      'code': final String code,
+      'english': final String english,
+      'native': final String native,
+    } =>
+      TranslationLanguage(code: code, english: english, native: native),
+    _ => throw const LyricsFormatFailure(
+      'A language needs "code", "english" and "native"',
+    ),
+  };
+
+  /// See [SongTranslation.language].
+  final String code;
+
+  /// Its name in English.
+  final String english;
+
+  /// Its name in itself.
+  final String native;
+
+  Map<String, Object?> toJson() => {
+    'code': code,
+    'english': english,
+    'native': native,
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      other is TranslationLanguage &&
+      other.code == code &&
+      other.english == english &&
+      other.native == native;
+
+  @override
+  int get hashCode => Object.hash(code, english, native);
+
+  @override
+  String toString() => 'TranslationLanguage($code)';
+}

@@ -185,16 +185,15 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
   /// correction that differs from the catalog's song, or a line timed.
   bool _hasWork(ContributionDraft draft) {
     if (draft.starts.any((s) => s != null)) return true;
-    if (draft.translation case final translation?
-        when draft.kind == ContributionKind.translation) {
-      final mine = translation.forSong(draft.song);
-      return switch (ref.read(
-        catalogTranslationProvider((draft.songId ?? '', translation.language)),
-      )) {
-        AsyncData(:final value) =>
-          mine.lines.isNotEmpty && mine != value?.forSong(draft.song),
-        _ => _changed,
-      };
+    if (draft.kind == ContributionKind.translation) {
+      return draft.translatedLanguages.any(
+        (mine) => switch (ref.read(
+          catalogTranslationProvider((draft.songId ?? '', mine.language)),
+        )) {
+          AsyncData(:final value) => mine != value?.forSong(draft.song),
+          _ => true,
+        },
+      );
     }
     return switch (draft.kind) {
       ContributionKind.newSong => sungLineCount(draft.song) > 0,
@@ -286,45 +285,93 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     );
   }
 
-  /// Chooses the translation's language; lines already translated are
-  /// removed, after asking. Starts from the catalog's translation into it.
+  /// Shows another language of the translation: the lines already
+  /// translated into it in this draft, else the catalog's translation into
+  /// it. Every language's lines stay in the draft.
   Future<void> _chooseLanguage() async {
-    final l10n = AppLocalizations.of(context);
-    final current = widget.draft.translation;
+    final draft = widget.draft;
+    final total = writtenLineTexts(draft.song).length;
     final choice = await showTranslationLanguageSheet(
       context,
-      current: current?.language,
+      current: draft.translationLanguage,
+      progress: {
+        for (final t in draft.translatedLanguages)
+          t.language: '${t.lines.length}/$total',
+      },
     );
     final code = choice?.code;
-    if (code == null || code == current?.language || !mounted) return;
-    if (current != null && current.lines.isNotEmpty) {
-      final restart = await showDialog<bool>(
-        context: context,
-        builder: (dialog) => AlertDialog(
-          title: Text(l10n.translateSwitchTitle(languageLabel(code))),
-          content: Text(l10n.translateSwitchBody),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialog, false),
-              child: Text(l10n.actionCancel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialog, true),
-              child: Text(l10n.translateSwitchAction),
-            ),
-          ],
-        ),
-      );
-      if (restart != true || !mounted) return;
-    }
-    final existing = await ref.read(
-      catalogTranslationProvider((widget.draft.songId ?? '', code)).future,
-    );
+    if (code == null || code == draft.translationLanguage || !mounted) return;
+    final started = draft.translations
+        .where((t) => t.language == code)
+        .firstOrNull;
+    final existing =
+        started ??
+        await ref.read(
+          catalogTranslationProvider((draft.songId ?? '', code)).future,
+        );
     if (!mounted) return;
-    _changed = true;
     _edit(
       (d) =>
           d.copyWith(translation: existing ?? SongTranslation(language: code)),
+    );
+  }
+
+  /// Asks which of [languages] to send; all are ticked at first. Null when
+  /// the user cancels.
+  Future<List<SongTranslation>?> _pickTranslations(
+    List<SongTranslation> languages,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final known = ref.read(translationLanguagesProvider);
+    final chosen = {for (final t in languages) t.language};
+    return showDialog<List<SongTranslation>>(
+      context: context,
+      builder: (dialog) => StatefulBuilder(
+        builder: (dialog, setState) => AlertDialog(
+          title: Text(l10n.translateSendTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.translateSendBody),
+              const SizedBox(height: 8),
+              for (final t in languages)
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  value: chosen.contains(t.language),
+                  title: Text(languageLabel(t.language, known)),
+                  subtitle: Text(
+                    l10n.translateProgress(
+                      t.lines.length,
+                      writtenLineTexts(widget.draft.song).length,
+                    ),
+                  ),
+                  onChanged: (on) => setState(
+                    () => on ?? false
+                        ? chosen.add(t.language)
+                        : chosen.remove(t.language),
+                  ),
+                ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog),
+              child: Text(l10n.actionCancel),
+            ),
+            FilledButton(
+              onPressed: chosen.isEmpty
+                  ? null
+                  : () => Navigator.pop(dialog, [
+                      for (final t in languages)
+                        if (chosen.contains(t.language)) t,
+                    ]),
+              child: Text(l10n.reviewSend),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -443,9 +490,11 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     final l10n = AppLocalizations.of(context);
     final router = GoRouter.of(context);
     final draft = widget.draft;
-    if (draft.kind == ContributionKind.translation &&
-        (draft.translation?.forSong(draft.song).lines.isEmpty ?? true)) {
-      return _tell(l10n.translateNothingYet);
+    if (draft.kind == ContributionKind.translation) {
+      if (draft.translatedLanguages.isEmpty) {
+        return _tell(l10n.translateNothingYet);
+      }
+      if (draft.resubmitId == null) return _sendTranslations();
     }
     if (draft.title.isEmpty) {
       _tell(l10n.contributeTitleRequired);
@@ -480,6 +529,62 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     }
     unawaited(ref.read(myContributionsProvider.notifier).check());
     if (!mounted) return;
+    _tell(
+      l10n.contributeSubmitSent,
+      action: SnackBarAction(
+        label: l10n.actionView,
+        onPressed: () => router.push(AppRoutes.myContributions),
+      ),
+    );
+    _close();
+  }
+
+  /// Sends the translation's languages for review, each on its own; with
+  /// more than one, the user picks which. Those sent leave the draft, which
+  /// goes when none is left.
+  Future<void> _sendTranslations() async {
+    final l10n = AppLocalizations.of(context);
+    final router = GoRouter.of(context);
+    final ready = widget.draft.translatedLanguages;
+    final chosen = ready.length == 1 ? ready : await _pickTranslations(ready);
+    if (chosen == null || chosen.isEmpty || !mounted) return;
+    if (ref.read(authRepositoryProvider)?.currentUser == null) {
+      final signedIn = await showSignInPrompt(
+        context,
+        reason: l10n.contributeSendSignInReason,
+      );
+      if (!signedIn || !mounted) return;
+    }
+    setState(() => _sending = true);
+    final editor = ref.read(draftEditorProvider(widget.id).notifier);
+    await editor.flush();
+    final draft = widget.draft;
+    final sent = <String>{};
+    Object? problem;
+    for (final t in chosen) {
+      try {
+        await submitTranslation(ref, draft, t.language);
+        sent.add(t.language);
+      } on Object catch (e) {
+        problem = e;
+        break;
+      }
+    }
+    final left = draft.withoutTranslations(sent);
+    if (left.translatedLanguages.isEmpty) {
+      await deleteDraftIn(ref.read(databaseProvider), widget.id);
+    } else if (sent.isNotEmpty) {
+      editor.edit((d) => d.withoutTranslations(sent));
+      await editor.flush();
+    }
+    if (sent.isNotEmpty) {
+      unawaited(ref.read(myContributionsProvider.notifier).check());
+    }
+    if (!mounted) return;
+    if (problem != null) {
+      setState(() => _sending = false);
+      return _tell(submitProblem(l10n, problem));
+    }
     _tell(
       l10n.contributeSubmitSent,
       action: SnackBarAction(
@@ -1438,9 +1543,10 @@ class _PlayerStrip extends StatelessWidget {
   }
 }
 
-/// The translation page: the language (tap to change), then each written
-/// line once with a box for its translation, saved as it is typed.
-class _TranslatePane extends StatefulWidget {
+/// The translation page: the language to translate into (tap to change)
+/// and how far it is, then each written line once, the line small and its
+/// translation large under it, saved as it is typed.
+class _TranslatePane extends ConsumerStatefulWidget {
   const _TranslatePane({
     super.key,
     required this.draft,
@@ -1455,10 +1561,10 @@ class _TranslatePane extends StatefulWidget {
   final VoidCallback onLanguage;
 
   @override
-  State<_TranslatePane> createState() => _TranslatePaneState();
+  ConsumerState<_TranslatePane> createState() => _TranslatePaneState();
 }
 
-class _TranslatePaneState extends State<_TranslatePane> {
+class _TranslatePaneState extends ConsumerState<_TranslatePane> {
   late final _lines = writtenLineTexts(widget.draft.song);
   late final _boxes = [
     for (final text in _lines)
@@ -1478,52 +1584,114 @@ class _TranslatePaneState extends State<_TranslatePane> {
     final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
     final textTheme = Theme.of(context).textTheme;
-    final language = languageLabel(widget.draft.translation?.language ?? 'en');
+    final language = languageLabel(
+      widget.draft.translation?.language ?? 'en',
+      ref.watch(translationLanguagesProvider),
+    );
+    final done = [
+      for (final box in _boxes)
+        if (box.text.trim().isNotEmpty) box,
+    ].length;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
       children: [
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton.icon(
-            onPressed: widget.onLanguage,
-            icon: const Icon(Icons.translate),
-            label: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [Text(language), const Icon(Icons.arrow_drop_down)],
+        Semantics(
+          button: true,
+          child: InkWell(
+            onTap: widget.onLanguage,
+            borderRadius: BorderRadius.circular(ZemaRadius.medium),
+            child: Ink(
+              padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
+              decoration: BoxDecoration(
+                border: Border.all(color: colors.line),
+                borderRadius: BorderRadius.circular(ZemaRadius.medium),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.translate, color: colors.muted),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.translateInto,
+                          style: textTheme.labelMedium?.copyWith(
+                            color: colors.muted,
+                          ),
+                        ),
+                        Text(
+                          language,
+                          style: textTheme.titleMedium?.copyWith(
+                            color: colors.text,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.expand_more, color: colors.text),
+                ],
+              ),
             ),
           ),
         ),
-        const SizedBox(height: 8),
-        Text(
-          l10n.translateIntro(language),
-          style: textTheme.bodyMedium?.copyWith(color: colors.muted),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 10, 4, 4),
+          child: Text(
+            l10n.translateProgress(done, _lines.length),
+            style: textTheme.bodySmall?.copyWith(color: colors.muted),
+          ),
         ),
         for (final (i, text) in _lines.indexed) ...[
-          const SizedBox(height: 20),
-          Text(
-            text,
-            style: textTheme.titleMedium?.copyWith(
-              color: colors.text,
-              fontWeight: FontWeight.w600,
+          if (i > 0) Divider(height: 1, color: colors.line),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 18, 4, 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  text,
+                  style: textTheme.bodyLarge?.copyWith(color: colors.muted),
+                ),
+                TextField(
+                  controller: _boxes[i],
+                  onChanged: (value) {
+                    widget.onChanged(text, value);
+                    setState(() {});
+                  },
+                  minLines: 1,
+                  maxLines: null,
+                  maxLength: maxLineLength,
+                  buildCounter: (
+                    _, {
+                    required currentLength,
+                    required isFocused,
+                    maxLength,
+                  }) => null,
+                  textInputAction: i == _lines.length - 1
+                      ? TextInputAction.done
+                      : TextInputAction.next,
+                  style: textTheme.titleLarge?.copyWith(
+                    color: colors.text,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: l10n.translateLineHint,
+                    hintStyle: textTheme.titleLarge?.copyWith(
+                      color: colors.faint,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    filled: false,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                  ),
+                ),
+              ],
             ),
-          ),
-          TextField(
-            controller: _boxes[i],
-            onChanged: (value) => widget.onChanged(text, value),
-            minLines: 1,
-            maxLines: null,
-            maxLength: maxLineLength,
-            buildCounter: (
-              _, {
-              required currentLength,
-              required isFocused,
-              maxLength,
-            }) => null,
-            textInputAction: i == _lines.length - 1
-                ? TextInputAction.done
-                : TextInputAction.next,
-            style: textTheme.bodyLarge?.copyWith(color: colors.text),
-            decoration: InputDecoration(hintText: l10n.translateLineHint),
           ),
         ],
       ],

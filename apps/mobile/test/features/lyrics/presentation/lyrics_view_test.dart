@@ -772,28 +772,17 @@ void main() {
       );
     });
 
-    testWidgets('no translation in the language: says so, offers Translate', (
-      tester,
-    ) async {
-      await _pump(tester, catalog: catalog());
-      await choose(tester, 'ትግርኛ');
-      expect(find.text(_l10n.lyricsTranslationNone('ትግርኛ')), findsOneWidget);
-      expect(find.text(_l10n.lyricsTranslate), findsOneWidget);
-    });
-
-    testWidgets('the language list can be searched', (tester) async {
+    testWidgets('the choice lists only the song\'s languages, and Translate '
+        'into another language', (tester) async {
       await _pump(tester, catalog: catalog());
       await tester.tap(find.byTooltip(_l10n.lyricsOptions));
       await _settle(tester);
       await tester.tap(find.text(_l10n.lyricsTranslation));
       await _settle(tester);
-      await tester.enterText(find.byType(TextField), 'swah');
-      await _settle(tester);
-      expect(find.text('Kiswahili'), findsOneWidget);
-      expect(find.text('English'), findsNothing);
-      await tester.enterText(find.byType(TextField), 'zzz');
-      await _settle(tester);
-      expect(find.text(_l10n.translateLanguageNoMatch), findsOneWidget);
+      expect(find.text('English'), findsOneWidget);
+      expect(find.text('ትግርኛ'), findsNothing);
+      expect(find.byType(TextField), findsNothing, reason: 'no search');
+      expect(find.text(_l10n.lyricsTranslateAnother), findsOneWidget);
     });
   });
 }

@@ -172,7 +172,12 @@ class _ReviewItemScreenState extends ConsumerState<ReviewItemScreen> {
           ],
           if (c.translation case final translation?) ...[
             heading(
-              l10n.reviewTranslationInto(languageLabel(translation.language)),
+              l10n.reviewTranslationInto(
+                languageLabel(
+                  translation.language,
+                  ref.watch(translationLanguagesProvider),
+                ),
+              ),
             ),
             for (final MapEntry(key: text, value: translated)
                 in (song == null ? translation : translation.forSong(song))

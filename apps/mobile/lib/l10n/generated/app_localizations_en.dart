@@ -3247,11 +3247,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lyricsTranslationOff => 'Off';
 
   @override
-  String lyricsTranslationNone(String language) {
-    return 'No $language translation yet';
-  }
-
-  @override
   String get translateLanguageTitle => 'Translate into';
 
   @override
@@ -3273,11 +3268,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translateNothingYet => 'Translate at least one line first';
 
   @override
-  String translateIntro(String language) {
-    return 'Write each line in $language. Leave a line empty to skip it.';
-  }
-
-  @override
   String reviewTranslationInto(String language) {
     return 'Into $language';
   }
@@ -3287,13 +3277,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'The translation means what each line says';
 
   @override
-  String translateSwitchTitle(String language) {
-    return 'Start again in $language?';
+  String translateProgress(int done, int total) {
+    return '$done of $total lines translated';
   }
 
   @override
-  String get translateSwitchBody => 'The lines translated so far are removed.';
+  String get translateInto => 'Translate into';
 
   @override
-  String get translateSwitchAction => 'Start again';
+  String get lyricsTranslationNoneYet => 'This song has no translations yet.';
+
+  @override
+  String get lyricsTranslateAnother => 'Translate into another language';
+
+  @override
+  String get translateLanguageStarted => 'In this draft';
+
+  @override
+  String get translateSendTitle => 'Send which translations?';
+
+  @override
+  String get translateSendBody => 'Each language is reviewed on its own.';
 }

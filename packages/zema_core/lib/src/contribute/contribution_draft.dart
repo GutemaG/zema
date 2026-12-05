@@ -26,7 +26,8 @@ class ContributionDraft {
     this.videoTitle,
     this.step = DraftStep.lyrics,
     this.resubmitId,
-    this.translation,
+    this.translations = const [],
+    this.translationLanguage,
   });
 
   /// Reads [json] (see [toJson]). Throws [LyricsFormatFailure] when it is
@@ -58,9 +59,16 @@ class ContributionDraft {
       videoTitle: json['videoTitle'] as String?,
       step: DraftStep.values.asNameMap()[json['step']] ?? DraftStep.lyrics,
       resubmitId: json['resubmitId'] as String?,
-      translation: json['translation'] == null
-          ? null
-          : SongTranslation.fromJson(json['translation']),
+      translations: [
+        for (final t in switch (json['translations']) {
+          final List<Object?> list => list,
+          _ => [?json['translation']],
+        })
+          SongTranslation.fromJson(t),
+      ],
+      translationLanguage:
+          json['translationLanguage'] as String? ??
+          (json['translation'] as Map?)?['language'] as String?,
     );
   }
 
@@ -93,8 +101,37 @@ class ContributionDraft {
   /// null for a new one.
   final String? resubmitId;
 
-  /// For a [ContributionKind.translation], the lines translated so far.
-  final SongTranslation? translation;
+  /// For a [ContributionKind.translation], each language worked on so far:
+  /// one draft can translate the song into several.
+  final List<SongTranslation> translations;
+
+  /// The language of [translation], the one being shown.
+  final String? translationLanguage;
+
+  /// The translation into [translationLanguage] (empty when nothing is
+  /// translated into it yet); null without a language.
+  SongTranslation? get translation => switch (translationLanguage) {
+    null => null,
+    final language =>
+      translations.where((t) => t.language == language).firstOrNull ??
+          SongTranslation(language: language),
+  };
+
+  /// The translations with at least one of the song's lines translated.
+  List<SongTranslation> get translatedLanguages => [
+    for (final t in translations)
+      if (t.forSong(song).lines.isNotEmpty) t.forSong(song),
+  ];
+
+  /// What sending the translation into [language] would send.
+  Contribution translationContribution(String language) =>
+      Contribution.translation(
+        songId: songId ?? '',
+        translation:
+            (translations.where((t) => t.language == language).firstOrNull ??
+                    SongTranslation(language: language))
+                .forSong(song),
+      );
 
   /// The title as shown in lists; empty until typed.
   String get title => song.title.trim();
@@ -203,8 +240,41 @@ class ContributionDraft {
     videoTitle: videoTitle == null ? this.videoTitle : videoTitle(),
     step: step ?? this.step,
     resubmitId: resubmitId,
-    translation: translation ?? this.translation,
+    translations: translation == null
+        ? translations
+        : [
+            for (final t in translations)
+              if (t.language != translation.language) t,
+            translation,
+          ],
+    translationLanguage: translation?.language ?? translationLanguage,
   );
+
+  /// This draft without its translations into [languages] (sent): the
+  /// language shown moves to one left, if any.
+  ContributionDraft withoutTranslations(Set<String> languages) {
+    final left = [
+      for (final t in translations)
+        if (!languages.contains(t.language)) t,
+    ];
+    return ContributionDraft(
+      kind: kind,
+      songId: songId,
+      baseVersion: baseVersion,
+      song: song,
+      recording: recording,
+      starts: starts,
+      trackId: trackId,
+      audioPath: audioPath,
+      videoTitle: videoTitle,
+      step: step,
+      resubmitId: resubmitId,
+      translations: left,
+      translationLanguage: languages.contains(translationLanguage)
+          ? left.firstOrNull?.language
+          : translationLanguage,
+    );
+  }
 
   Map<String, Object?> toJson() => {
     'format': draftFormat,
@@ -220,7 +290,9 @@ class ContributionDraft {
     'videoTitle': ?videoTitle,
     'step': step.name,
     'resubmitId': ?resubmitId,
-    'translation': ?translation?.toJson(),
+    if (translations.isNotEmpty)
+      'translations': [for (final t in translations) t.toJson()],
+    'translationLanguage': ?translationLanguage,
   };
 
   @override
@@ -237,7 +309,8 @@ class ContributionDraft {
       other.videoTitle == videoTitle &&
       other.step == step &&
       other.resubmitId == resubmitId &&
-      other.translation == translation;
+      _sameTranslations(other.translations, translations) &&
+      other.translationLanguage == translationLanguage;
 
   @override
   int get hashCode => Object.hash(
@@ -252,7 +325,8 @@ class ContributionDraft {
     videoTitle,
     step,
     resubmitId,
-    translation,
+    Object.hashAllUnordered(translations),
+    translationLanguage,
   );
 }
 
@@ -276,7 +350,8 @@ ContributionDraft resubmitDraft(
     song: c.song ?? song ?? const Song(id: '', title: '', sections: []),
     recording: c.recording ?? recording,
     starts: [...?c.timing?.starts],
-    translation: c.translation,
+    translations: [?c.translation],
+    translationLanguage: c.translation?.language,
     trackId: trackId,
     audioPath: audioPath,
     step: switch (c.kind) {
@@ -294,6 +369,9 @@ String? _blankToNull(String? text) {
   final trimmed = text?.trim();
   return trimmed == null || trimmed.isEmpty ? null : trimmed;
 }
+
+bool _sameTranslations(List<SongTranslation> a, List<SongTranslation> b) =>
+    a.length == b.length && a.every(b.contains);
 
 bool _sameStarts(List<Duration?> a, List<Duration?> b) {
   if (a.length != b.length) return false;

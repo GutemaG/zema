@@ -52,6 +52,17 @@ class SupabaseCatalogRepository
   }
 
   @override
+  Future<List<TranslationLanguage>> languages() async {
+    final rows = await _call('translation_languages');
+    return _parse(
+      () => [
+        for (final row in rows! as List<Object?>)
+          TranslationLanguage.fromJson(row),
+      ],
+    );
+  }
+
+  @override
   Future<void> report({
     required String songId,
     required ReportReason reason,

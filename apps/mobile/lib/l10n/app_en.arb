@@ -4187,15 +4187,6 @@
   "@lyricsTranslationOff": {
     "description": "Lyrics options: no translation shown"
   },
-  "lyricsTranslationNone": "No {language} translation yet",
-  "@lyricsTranslationNone": {
-    "description": "Lyrics options: the song has no translation in the chosen language",
-    "placeholders": {
-      "language": {
-        "type": "String"
-      }
-    }
-  },
   "translateLanguageTitle": "Translate into",
   "@translateLanguageTitle": {
     "description": "Title of the language picker for translations"
@@ -4224,15 +4215,6 @@
   "@translateNothingYet": {
     "description": "Send pressed with no line translated"
   },
-  "translateIntro": "Write each line in {language}. Leave a line empty to skip it.",
-  "@translateIntro": {
-    "description": "Top of the Translate editor",
-    "placeholders": {
-      "language": {
-        "type": "String"
-      }
-    }
-  },
   "reviewTranslationInto": "Into {language}",
   "@reviewTranslationInto": {
     "description": "Review screen: the language a translation is in",
@@ -4246,21 +4228,40 @@
   "@reviewCheckTranslation": {
     "description": "Moderator checklist item for a translation"
   },
-  "translateSwitchTitle": "Start again in {language}?",
-  "@translateSwitchTitle": {
-    "description": "Dialog: switching the language of a translation being written",
+  "translateProgress": "{done} of {total} lines translated",
+  "@translateProgress": {
+    "description": "Translate page: how far the translation is",
     "placeholders": {
-      "language": {
-        "type": "String"
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
       }
     }
   },
-  "translateSwitchBody": "The lines translated so far are removed.",
-  "@translateSwitchBody": {
-    "description": "Dialog body when switching a translation's language"
+  "translateInto": "Translate into",
+  "@translateInto": {
+    "description": "Translate page: label above the chosen language"
   },
-  "translateSwitchAction": "Start again",
-  "@translateSwitchAction": {
-    "description": "Dialog button: switch the translation's language"
+  "lyricsTranslationNoneYet": "This song has no translations yet.",
+  "@lyricsTranslationNoneYet": {
+    "description": "Translation choice: the song has none"
+  },
+  "lyricsTranslateAnother": "Translate into another language",
+  "@lyricsTranslateAnother": {
+    "description": "Translation choice: start a translation of this song"
+  },
+  "translateLanguageStarted": "In this draft",
+  "@translateLanguageStarted": {
+    "description": "Language picker heading: languages already started in the draft"
+  },
+  "translateSendTitle": "Send which translations?",
+  "@translateSendTitle": {
+    "description": "Dialog: choose which languages of a draft to send"
+  },
+  "translateSendBody": "Each language is reviewed on its own.",
+  "@translateSendBody": {
+    "description": "Dialog body: each language is a separate review"
   }
 }

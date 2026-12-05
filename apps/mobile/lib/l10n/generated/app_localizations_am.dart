@@ -3217,11 +3217,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get lyricsTranslationOff => 'ጠፍቷል';
 
   @override
-  String lyricsTranslationNone(String language) {
-    return 'እስካሁን የ$language ትርጉም የለም';
-  }
-
-  @override
   String get translateLanguageTitle => 'ወደ ተርጉም';
 
   @override
@@ -3243,11 +3238,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get translateNothingYet => 'መጀመሪያ ቢያንስ አንድ መስመር ተርጉም';
 
   @override
-  String translateIntro(String language) {
-    return 'እያንዳንዱን መስመር በ$language ጻፍ። ለመዝለል መስመሩን ባዶ ተው።';
-  }
-
-  @override
   String reviewTranslationInto(String language) {
     return 'ወደ $language';
   }
@@ -3256,13 +3246,25 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewCheckTranslation => 'ትርጉሙ እያንዳንዱ መስመር የሚለውን ይገልጻል';
 
   @override
-  String translateSwitchTitle(String language) {
-    return 'በ$language እንደገና ይጀምሩ?';
+  String translateProgress(int done, int total) {
+    return 'ከ$total መስመሮች $done ተተርጉመዋል';
   }
 
   @override
-  String get translateSwitchBody => 'እስካሁን የተተረጎሙት መስመሮች ይወገዳሉ።';
+  String get translateInto => 'ወደ ተርጉም';
 
   @override
-  String get translateSwitchAction => 'እንደገና ጀምር';
+  String get lyricsTranslationNoneYet => 'ይህ መዝሙር እስካሁን ትርጉም የለውም።';
+
+  @override
+  String get lyricsTranslateAnother => 'ወደ ሌላ ቋንቋ ተርጉም';
+
+  @override
+  String get translateLanguageStarted => 'በዚህ ረቂቅ ውስጥ';
+
+  @override
+  String get translateSendTitle => 'የትኞቹን ትርጉሞች ልላክ?';
+
+  @override
+  String get translateSendBody => 'እያንዳንዱ ቋንቋ ለብቻው ይገመገማል።';
 }

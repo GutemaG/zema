@@ -901,7 +901,6 @@
   "lyricsTranslate": "ግጥሙን ተርጉም",
   "lyricsTranslation": "ትርጉም",
   "lyricsTranslationOff": "ጠፍቷል",
-  "lyricsTranslationNone": "እስካሁን የ{language} ትርጉም የለም",
   "translateLanguageTitle": "ወደ ተርጉም",
   "translateLanguageSearch": "ቋንቋዎችን ፈልግ",
   "translateLanguageNoMatch": "የሚዛመድ ቋንቋ የለም",
@@ -909,10 +908,13 @@
   "translateLanguageAll": "ሁሉም ቋንቋዎች",
   "translateLineHint": "ትርጉም",
   "translateNothingYet": "መጀመሪያ ቢያንስ አንድ መስመር ተርጉም",
-  "translateIntro": "እያንዳንዱን መስመር በ{language} ጻፍ። ለመዝለል መስመሩን ባዶ ተው።",
   "reviewTranslationInto": "ወደ {language}",
   "reviewCheckTranslation": "ትርጉሙ እያንዳንዱ መስመር የሚለውን ይገልጻል",
-  "translateSwitchTitle": "በ{language} እንደገና ይጀምሩ?",
-  "translateSwitchBody": "እስካሁን የተተረጎሙት መስመሮች ይወገዳሉ።",
-  "translateSwitchAction": "እንደገና ጀምር"
+  "translateProgress": "ከ{total} መስመሮች {done} ተተርጉመዋል",
+  "translateInto": "ወደ ተርጉም",
+  "lyricsTranslationNoneYet": "ይህ መዝሙር እስካሁን ትርጉም የለውም።",
+  "lyricsTranslateAnother": "ወደ ሌላ ቋንቋ ተርጉም",
+  "translateLanguageStarted": "በዚህ ረቂቅ ውስጥ",
+  "translateSendTitle": "የትኞቹን ትርጉሞች ልላክ?",
+  "translateSendBody": "እያንዳንዱ ቋንቋ ለብቻው ይገመገማል።"
 }

@@ -332,7 +332,9 @@ class _DraftTile extends ConsumerWidget {
                 formatBackupTime(context, saved.updatedAt),
               )
             : l10n.contributeDraftSubtitle(
-                draftStepName(l10n, saved.draft.step),
+                saved.draft.kind == ContributionKind.translation
+                    ? l10n.contributionKindTranslation
+                    : draftStepName(l10n, saved.draft.step),
                 formatBackupTime(context, saved.updatedAt),
               ),
         maxLines: 2,

@@ -901,7 +901,6 @@
   "lyricsTranslate": "Walaloo hiiki",
   "lyricsTranslation": "Hiika",
   "lyricsTranslationOff": "Dhaamsameera",
-  "lyricsTranslationNone": "Hanga ammaatti hiikni {language} hin jiru",
   "translateLanguageTitle": "Gara hiiki",
   "translateLanguageSearch": "Afaanota barbaadi",
   "translateLanguageNoMatch": "Afaan walsimu hin jiru",
@@ -909,10 +908,13 @@
   "translateLanguageAll": "Afaanota hunda",
   "translateLineHint": "Hiika",
   "translateNothingYet": "Dura yoo xiqqaate sarara tokko hiiki",
-  "translateIntro": "Sarara tokkoon tokkoon {language}n barreessi. Irra darbuuf sarara duwwaa dhiisi.",
   "reviewTranslationInto": "Gara {language}",
   "reviewCheckTranslation": "Hiikni waan sarari tokkoon tokkoon jedhu ibsa",
-  "translateSwitchTitle": "{language}n irra deebi'ee jalqabi?",
-  "translateSwitchBody": "Sararoonni hanga ammaatti hiikaman ni haqamu.",
-  "translateSwitchAction": "Irra deebi'i jalqabi"
+  "translateProgress": "Sarara {total} keessaa {done} hiikameera",
+  "translateInto": "Gara hiiki",
+  "lyricsTranslationNoneYet": "Faarfannaan kun hanga ammaatti hiika hin qabu.",
+  "lyricsTranslateAnother": "Gara afaan biraatti hiiki",
+  "translateLanguageStarted": "Wixineessa kana keessa",
+  "translateSendTitle": "Hiikota kamiin ergita?",
+  "translateSendBody": "Afaan tokkoon tokkoon kophaatti sakatta'ama."
 }

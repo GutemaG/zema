@@ -5512,12 +5512,6 @@ abstract class AppLocalizations {
   /// **'Off'**
   String get lyricsTranslationOff;
 
-  /// Lyrics options: the song has no translation in the chosen language
-  ///
-  /// In en, this message translates to:
-  /// **'No {language} translation yet'**
-  String lyricsTranslationNone(String language);
-
   /// Title of the language picker for translations
   ///
   /// In en, this message translates to:
@@ -5560,12 +5554,6 @@ abstract class AppLocalizations {
   /// **'Translate at least one line first'**
   String get translateNothingYet;
 
-  /// Top of the Translate editor
-  ///
-  /// In en, this message translates to:
-  /// **'Write each line in {language}. Leave a line empty to skip it.'**
-  String translateIntro(String language);
-
   /// Review screen: the language a translation is in
   ///
   /// In en, this message translates to:
@@ -5578,23 +5566,47 @@ abstract class AppLocalizations {
   /// **'The translation means what each line says'**
   String get reviewCheckTranslation;
 
-  /// Dialog: switching the language of a translation being written
+  /// Translate page: how far the translation is
   ///
   /// In en, this message translates to:
-  /// **'Start again in {language}?'**
-  String translateSwitchTitle(String language);
+  /// **'{done} of {total} lines translated'**
+  String translateProgress(int done, int total);
 
-  /// Dialog body when switching a translation's language
+  /// Translate page: label above the chosen language
   ///
   /// In en, this message translates to:
-  /// **'The lines translated so far are removed.'**
-  String get translateSwitchBody;
+  /// **'Translate into'**
+  String get translateInto;
 
-  /// Dialog button: switch the translation's language
+  /// Translation choice: the song has none
   ///
   /// In en, this message translates to:
-  /// **'Start again'**
-  String get translateSwitchAction;
+  /// **'This song has no translations yet.'**
+  String get lyricsTranslationNoneYet;
+
+  /// Translation choice: start a translation of this song
+  ///
+  /// In en, this message translates to:
+  /// **'Translate into another language'**
+  String get lyricsTranslateAnother;
+
+  /// Language picker heading: languages already started in the draft
+  ///
+  /// In en, this message translates to:
+  /// **'In this draft'**
+  String get translateLanguageStarted;
+
+  /// Dialog: choose which languages of a draft to send
+  ///
+  /// In en, this message translates to:
+  /// **'Send which translations?'**
+  String get translateSendTitle;
+
+  /// Dialog body: each language is a separate review
+  ///
+  /// In en, this message translates to:
+  /// **'Each language is reviewed on its own.'**
+  String get translateSendBody;
 }
 
 class _AppLocalizationsDelegate
