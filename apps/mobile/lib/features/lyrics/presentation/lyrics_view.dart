@@ -384,6 +384,9 @@ class _Line extends StatelessWidget {
   /// How long a line takes to change size and colour.
   static const resize = Duration(milliseconds: 200);
 
+  /// How much bigger the current line is than the others.
+  static const currentGrowth = 1.2;
+
   final LineOccurrence line;
   final _LineState state;
   final LyricsDisplay display;
@@ -431,7 +434,10 @@ class _Line extends StatelessWidget {
                 duration: resize,
                 style: base.copyWith(
                   color: color,
-                  fontSize: base.fontSize! * display.textScale,
+                  fontSize:
+                      base.fontSize! *
+                      display.textScale *
+                      (state == _LineState.current ? currentGrowth : 1),
                 ),
                 child: Text(line.line.text),
               ),
