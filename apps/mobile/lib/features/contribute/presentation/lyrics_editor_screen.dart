@@ -16,6 +16,9 @@ import '../../account/presentation/widgets/sign_in_prompt.dart';
 import '../../library/application/song_info.dart';
 import '../../library/data/music_file_tags.dart';
 import '../../library/presentation/widgets/music_file_section.dart';
+import '../../lyrics/application/translation_languages.dart';
+import '../../lyrics/application/translations.dart';
+import '../../lyrics/presentation/translation_language_sheet.dart';
 import '../../player/application/player_providers.dart';
 import '../application/contribution_starts.dart';
 import '../application/drafts.dart';
@@ -95,7 +98,8 @@ Song songWithText(Song song, String text) {
 
 /// Adding or fixing a song's lyrics in one place: the Lyrics tab is one
 /// text box for the whole song, the Sync tab plays the song and times each
-/// line, and Send sends it for review. Everything is saved on the phone as
+/// line, and Send sends it for review. A translation has one page instead:
+/// each line with a box for its translation. Everything is saved on the phone as
 /// it changes, and a new song's lyrics show in the player at once.
 class LyricsEditorScreen extends ConsumerStatefulWidget {
   const LyricsEditorScreen({
@@ -115,7 +119,7 @@ class LyricsEditorScreen extends ConsumerStatefulWidget {
   ConsumerState<LyricsEditorScreen> createState() => _LyricsEditorState();
 }
 
-enum _Tab { lyrics, sync, info }
+enum _Tab { lyrics, sync, info, translate }
 
 class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
   late final _text = TextEditingController(
@@ -131,7 +135,9 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
   late final _year = TextEditingController(
     text: widget.draft.song.year?.toString(),
   );
-  late var _tab = !_writes
+  late var _tab = _translates
+      ? _Tab.translate
+      : !_writes
       ? _Tab.sync
       : _syncs &&
             (widget.sync || widget.draft.step == DraftStep.sync) &&
@@ -151,6 +157,9 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     ContributionKind.newSong || ContributionKind.editLyrics => true,
     _ => false,
   };
+
+  /// Whether the draft translates a catalog song.
+  bool get _translates => widget.draft.kind == ContributionKind.translation;
 
   /// Whether there is a Sync tab: a new song's. A correction is sent
   /// without timings.
@@ -176,6 +185,17 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
   /// correction that differs from the catalog's song, or a line timed.
   bool _hasWork(ContributionDraft draft) {
     if (draft.starts.any((s) => s != null)) return true;
+    if (draft.translation case final translation?
+        when draft.kind == ContributionKind.translation) {
+      final mine = translation.forSong(draft.song);
+      return switch (ref.read(
+        catalogTranslationProvider((draft.songId ?? '', translation.language)),
+      )) {
+        AsyncData(:final value) =>
+          mine.lines.isNotEmpty && mine != value?.forSong(draft.song),
+        _ => _changed,
+      };
+    }
     return switch (draft.kind) {
       ContributionKind.newSong => sungLineCount(draft.song) > 0,
       ContributionKind.editLyrics => switch (ref
@@ -254,6 +274,58 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
         }),
       );
     }
+  }
+
+  void _translationChanged(String text, String translation) {
+    _changed = true;
+    _edit(
+      (d) => d.copyWith(
+        translation: (d.translation ?? const SongTranslation(language: 'en'))
+            .withLine(text, translation),
+      ),
+    );
+  }
+
+  /// Chooses the translation's language; lines already translated are
+  /// removed, after asking. Starts from the catalog's translation into it.
+  Future<void> _chooseLanguage() async {
+    final l10n = AppLocalizations.of(context);
+    final current = widget.draft.translation;
+    final choice = await showTranslationLanguageSheet(
+      context,
+      current: current?.language,
+    );
+    final code = choice?.code;
+    if (code == null || code == current?.language || !mounted) return;
+    if (current != null && current.lines.isNotEmpty) {
+      final restart = await showDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(l10n.translateSwitchTitle(languageLabel(code))),
+          content: Text(l10n.translateSwitchBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: Text(l10n.actionCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(l10n.translateSwitchAction),
+            ),
+          ],
+        ),
+      );
+      if (restart != true || !mounted) return;
+    }
+    final existing = await ref.read(
+      catalogTranslationProvider((widget.draft.songId ?? '', code)).future,
+    );
+    if (!mounted) return;
+    _changed = true;
+    _edit(
+      (d) =>
+          d.copyWith(translation: existing ?? SongTranslation(language: code)),
+    );
   }
 
   void _textChanged(String text) {
@@ -371,6 +443,10 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     final l10n = AppLocalizations.of(context);
     final router = GoRouter.of(context);
     final draft = widget.draft;
+    if (draft.kind == ContributionKind.translation &&
+        (draft.translation?.forSong(draft.song).lines.isEmpty ?? true)) {
+      return _tell(l10n.translateNothingYet);
+    }
     if (draft.title.isEmpty) {
       _tell(l10n.contributeTitleRequired);
       return _showTab(_Tab.info);
@@ -424,6 +500,11 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     // Kept loaded: leaving compares a correction with it.
     if (draft.kind == ContributionKind.editLyrics) {
       ref.watch(correctionBaseProvider(draft.songId ?? ''));
+    }
+    if (draft.translation case final translation? when _translates) {
+      ref.watch(
+        catalogTranslationProvider((draft.songId ?? '', translation.language)),
+      );
     }
     return PopScope(
       canPop: false,
@@ -497,6 +578,12 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
         body: SafeArea(
           top: false,
           child: switch (_tab) {
+            _Tab.translate => _TranslatePane(
+              key: ValueKey(draft.translation?.language),
+              draft: draft,
+              onChanged: _translationChanged,
+              onLanguage: () => unawaited(_chooseLanguage()),
+            ),
             _Tab.sync => _SyncPane(
               id: widget.id,
               draft: draft,
@@ -575,6 +662,7 @@ class _Tabs extends StatelessWidget {
         _Tab.lyrics => (Icons.notes, l10n.songDetailLyricsTab),
         _Tab.sync => (Icons.touch_app_outlined, l10n.contributionKindSync),
         _Tab.info => (Icons.info_outline, l10n.songDetailInfoTab),
+        _Tab.translate => (Icons.translate, l10n.lyricsTranslation),
       };
       return Expanded(
         child: Semantics(
@@ -1346,6 +1434,99 @@ class _PlayerStrip extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The translation page: the language (tap to change), then each written
+/// line once with a box for its translation, saved as it is typed.
+class _TranslatePane extends StatefulWidget {
+  const _TranslatePane({
+    super.key,
+    required this.draft,
+    required this.onChanged,
+    required this.onLanguage,
+  });
+
+  final ContributionDraft draft;
+
+  /// A line's text and its new translation.
+  final void Function(String text, String translation) onChanged;
+  final VoidCallback onLanguage;
+
+  @override
+  State<_TranslatePane> createState() => _TranslatePaneState();
+}
+
+class _TranslatePaneState extends State<_TranslatePane> {
+  late final _lines = writtenLineTexts(widget.draft.song);
+  late final _boxes = [
+    for (final text in _lines)
+      TextEditingController(text: widget.draft.translation?.of(text)),
+  ];
+
+  @override
+  void dispose() {
+    for (final box in _boxes) {
+      box.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final textTheme = Theme.of(context).textTheme;
+    final language = languageLabel(widget.draft.translation?.language ?? 'en');
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            onPressed: widget.onLanguage,
+            icon: const Icon(Icons.translate),
+            label: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [Text(language), const Icon(Icons.arrow_drop_down)],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          l10n.translateIntro(language),
+          style: textTheme.bodyMedium?.copyWith(color: colors.muted),
+        ),
+        for (final (i, text) in _lines.indexed) ...[
+          const SizedBox(height: 20),
+          Text(
+            text,
+            style: textTheme.titleMedium?.copyWith(
+              color: colors.text,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          TextField(
+            controller: _boxes[i],
+            onChanged: (value) => widget.onChanged(text, value),
+            minLines: 1,
+            maxLines: null,
+            maxLength: maxLineLength,
+            buildCounter: (
+              _, {
+              required currentLength,
+              required isFocused,
+              maxLength,
+            }) => null,
+            textInputAction: i == _lines.length - 1
+                ? TextInputAction.done
+                : TextInputAction.next,
+            style: textTheme.bodyLarge?.copyWith(color: colors.text),
+            decoration: InputDecoration(hintText: l10n.translateLineHint),
+          ),
+        ],
+      ],
     );
   }
 }

@@ -105,6 +105,7 @@ String contributionKindName(AppLocalizations l10n, ContributionKind kind) =>
       ContributionKind.editLyrics => l10n.contributionKindCorrection,
       ContributionKind.recording => l10n.contributionKindRecording,
       ContributionKind.syncTiming => l10n.contributionKindSync,
+      ContributionKind.translation => l10n.contributionKindTranslation,
     };
 
 /// The song [c] is about: its own title, the catalog's, or this phone's own

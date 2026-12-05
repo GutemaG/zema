@@ -244,6 +244,9 @@ class OwnCopies extends Table {
   /// reviewed.
   TextColumn get audioPath => text().nullable()();
   DateTimeColumn get submittedAt => dateTime()();
+
+  /// [SongTranslation.toJson], for a translation.
+  TextColumn get translation => text().nullable()();
 }
 
 /// Song info the user edited (S09) over a track's own tags: shown, sorted,

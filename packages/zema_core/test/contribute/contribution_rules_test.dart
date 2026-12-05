@@ -375,6 +375,7 @@ void main() {
         for (final name in [
           '20261102000100_submit_contributions.sql',
           '20261102010000_review_contributions.sql',
+          '20261205000100_translations.sql',
         ])
           File('${migrations.path}/$name')
               .readAsLinesSync()

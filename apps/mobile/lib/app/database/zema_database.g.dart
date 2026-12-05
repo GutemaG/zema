@@ -5196,6 +5196,17 @@ class $OwnCopiesTable extends OwnCopies
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _translationMeta = const VerificationMeta(
+    'translation',
+  );
+  @override
+  late final GeneratedColumn<String> translation = GeneratedColumn<String>(
+    'translation',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -5207,6 +5218,7 @@ class $OwnCopiesTable extends OwnCopies
     trackId,
     audioPath,
     submittedAt,
+    translation,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5285,6 +5297,15 @@ class $OwnCopiesTable extends OwnCopies
     } else if (isInserting) {
       context.missing(_submittedAtMeta);
     }
+    if (data.containsKey('translation')) {
+      context.handle(
+        _translationMeta,
+        translation.isAcceptableOrUnknown(
+          data['translation']!,
+          _translationMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -5330,6 +5351,10 @@ class $OwnCopiesTable extends OwnCopies
         DriftSqlType.dateTime,
         data['${effectivePrefix}submitted_at'],
       )!,
+      translation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}translation'],
+      ),
     );
   }
 
@@ -5362,6 +5387,9 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
   /// reviewed.
   final String? audioPath;
   final DateTime submittedAt;
+
+  /// [SongTranslation.toJson], for a translation.
+  final String? translation;
   const OwnCopyRow({
     required this.id,
     required this.contributionId,
@@ -5372,6 +5400,7 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
     this.trackId,
     this.audioPath,
     required this.submittedAt,
+    this.translation,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5393,6 +5422,9 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
       map['audio_path'] = Variable<String>(audioPath);
     }
     map['submitted_at'] = Variable<DateTime>(submittedAt);
+    if (!nullToAbsent || translation != null) {
+      map['translation'] = Variable<String>(translation);
+    }
     return map;
   }
 
@@ -5415,6 +5447,9 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
           ? const Value.absent()
           : Value(audioPath),
       submittedAt: Value(submittedAt),
+      translation: translation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(translation),
     );
   }
 
@@ -5433,6 +5468,7 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
       trackId: serializer.fromJson<int?>(json['trackId']),
       audioPath: serializer.fromJson<String?>(json['audioPath']),
       submittedAt: serializer.fromJson<DateTime>(json['submittedAt']),
+      translation: serializer.fromJson<String?>(json['translation']),
     );
   }
   @override
@@ -5448,6 +5484,7 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
       'trackId': serializer.toJson<int?>(trackId),
       'audioPath': serializer.toJson<String?>(audioPath),
       'submittedAt': serializer.toJson<DateTime>(submittedAt),
+      'translation': serializer.toJson<String?>(translation),
     };
   }
 
@@ -5461,6 +5498,7 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
     Value<int?> trackId = const Value.absent(),
     Value<String?> audioPath = const Value.absent(),
     DateTime? submittedAt,
+    Value<String?> translation = const Value.absent(),
   }) => OwnCopyRow(
     id: id ?? this.id,
     contributionId: contributionId ?? this.contributionId,
@@ -5471,6 +5509,7 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
     trackId: trackId.present ? trackId.value : this.trackId,
     audioPath: audioPath.present ? audioPath.value : this.audioPath,
     submittedAt: submittedAt ?? this.submittedAt,
+    translation: translation.present ? translation.value : this.translation,
   );
   OwnCopyRow copyWithCompanion(OwnCopiesCompanion data) {
     return OwnCopyRow(
@@ -5487,6 +5526,9 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
       submittedAt: data.submittedAt.present
           ? data.submittedAt.value
           : this.submittedAt,
+      translation: data.translation.present
+          ? data.translation.value
+          : this.translation,
     );
   }
 
@@ -5501,7 +5543,8 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
           ..write('timing: $timing, ')
           ..write('trackId: $trackId, ')
           ..write('audioPath: $audioPath, ')
-          ..write('submittedAt: $submittedAt')
+          ..write('submittedAt: $submittedAt, ')
+          ..write('translation: $translation')
           ..write(')'))
         .toString();
   }
@@ -5517,6 +5560,7 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
     trackId,
     audioPath,
     submittedAt,
+    translation,
   );
   @override
   bool operator ==(Object other) =>
@@ -5530,7 +5574,8 @@ class OwnCopyRow extends DataClass implements Insertable<OwnCopyRow> {
           other.timing == this.timing &&
           other.trackId == this.trackId &&
           other.audioPath == this.audioPath &&
-          other.submittedAt == this.submittedAt);
+          other.submittedAt == this.submittedAt &&
+          other.translation == this.translation);
 }
 
 class OwnCopiesCompanion extends UpdateCompanion<OwnCopyRow> {
@@ -5543,6 +5588,7 @@ class OwnCopiesCompanion extends UpdateCompanion<OwnCopyRow> {
   final Value<int?> trackId;
   final Value<String?> audioPath;
   final Value<DateTime> submittedAt;
+  final Value<String?> translation;
   const OwnCopiesCompanion({
     this.id = const Value.absent(),
     this.contributionId = const Value.absent(),
@@ -5553,6 +5599,7 @@ class OwnCopiesCompanion extends UpdateCompanion<OwnCopyRow> {
     this.trackId = const Value.absent(),
     this.audioPath = const Value.absent(),
     this.submittedAt = const Value.absent(),
+    this.translation = const Value.absent(),
   });
   OwnCopiesCompanion.insert({
     this.id = const Value.absent(),
@@ -5564,6 +5611,7 @@ class OwnCopiesCompanion extends UpdateCompanion<OwnCopyRow> {
     this.trackId = const Value.absent(),
     this.audioPath = const Value.absent(),
     required DateTime submittedAt,
+    this.translation = const Value.absent(),
   }) : contributionId = Value(contributionId),
        kind = Value(kind),
        song = Value(song),
@@ -5578,6 +5626,7 @@ class OwnCopiesCompanion extends UpdateCompanion<OwnCopyRow> {
     Expression<int>? trackId,
     Expression<String>? audioPath,
     Expression<DateTime>? submittedAt,
+    Expression<String>? translation,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -5589,6 +5638,7 @@ class OwnCopiesCompanion extends UpdateCompanion<OwnCopyRow> {
       if (trackId != null) 'track_id': trackId,
       if (audioPath != null) 'audio_path': audioPath,
       if (submittedAt != null) 'submitted_at': submittedAt,
+      if (translation != null) 'translation': translation,
     });
   }
 
@@ -5602,6 +5652,7 @@ class OwnCopiesCompanion extends UpdateCompanion<OwnCopyRow> {
     Value<int?>? trackId,
     Value<String?>? audioPath,
     Value<DateTime>? submittedAt,
+    Value<String?>? translation,
   }) {
     return OwnCopiesCompanion(
       id: id ?? this.id,
@@ -5613,6 +5664,7 @@ class OwnCopiesCompanion extends UpdateCompanion<OwnCopyRow> {
       trackId: trackId ?? this.trackId,
       audioPath: audioPath ?? this.audioPath,
       submittedAt: submittedAt ?? this.submittedAt,
+      translation: translation ?? this.translation,
     );
   }
 
@@ -5646,6 +5698,9 @@ class OwnCopiesCompanion extends UpdateCompanion<OwnCopyRow> {
     if (submittedAt.present) {
       map['submitted_at'] = Variable<DateTime>(submittedAt.value);
     }
+    if (translation.present) {
+      map['translation'] = Variable<String>(translation.value);
+    }
     return map;
   }
 
@@ -5660,7 +5715,8 @@ class OwnCopiesCompanion extends UpdateCompanion<OwnCopyRow> {
           ..write('timing: $timing, ')
           ..write('trackId: $trackId, ')
           ..write('audioPath: $audioPath, ')
-          ..write('submittedAt: $submittedAt')
+          ..write('submittedAt: $submittedAt, ')
+          ..write('translation: $translation')
           ..write(')'))
         .toString();
   }
@@ -13550,6 +13606,7 @@ typedef $$OwnCopiesTableCreateCompanionBuilder = OwnCopiesCompanion Function({
   Value<int?> trackId,
   Value<String?> audioPath,
   required DateTime submittedAt,
+  Value<String?> translation,
 });
 typedef $$OwnCopiesTableUpdateCompanionBuilder = OwnCopiesCompanion Function({
   Value<int> id,
@@ -13561,6 +13618,7 @@ typedef $$OwnCopiesTableUpdateCompanionBuilder = OwnCopiesCompanion Function({
   Value<int?> trackId,
   Value<String?> audioPath,
   Value<DateTime> submittedAt,
+  Value<String?> translation,
 });
 
 class $$OwnCopiesTableFilterComposer
@@ -13614,6 +13672,11 @@ class $$OwnCopiesTableFilterComposer
 
   ColumnFilters<DateTime> get submittedAt => $composableBuilder(
     column: $table.submittedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get translation => $composableBuilder(
+    column: $table.translation,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -13671,6 +13734,11 @@ class $$OwnCopiesTableOrderingComposer
     column: $table.submittedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get translation => $composableBuilder(
+    column: $table.translation,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$OwnCopiesTableAnnotationComposer
@@ -13710,6 +13778,11 @@ class $$OwnCopiesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get submittedAt => $composableBuilder(
     column: $table.submittedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get translation => $composableBuilder(
+    column: $table.translation,
     builder: (column) => column,
   );
 }
@@ -13754,6 +13827,7 @@ class $$OwnCopiesTableTableManager
                 Value<int?> trackId = const Value.absent(),
                 Value<String?> audioPath = const Value.absent(),
                 Value<DateTime> submittedAt = const Value.absent(),
+                Value<String?> translation = const Value.absent(),
               }) => OwnCopiesCompanion(
                 id: id,
                 contributionId: contributionId,
@@ -13764,6 +13838,7 @@ class $$OwnCopiesTableTableManager
                 trackId: trackId,
                 audioPath: audioPath,
                 submittedAt: submittedAt,
+                translation: translation,
               ),
           createCompanionCallback:
               ({
@@ -13776,6 +13851,7 @@ class $$OwnCopiesTableTableManager
                 Value<int?> trackId = const Value.absent(),
                 Value<String?> audioPath = const Value.absent(),
                 required DateTime submittedAt,
+                Value<String?> translation = const Value.absent(),
               }) => OwnCopiesCompanion.insert(
                 id: id,
                 contributionId: contributionId,
@@ -13786,6 +13862,7 @@ class $$OwnCopiesTableTableManager
                 trackId: trackId,
                 audioPath: audioPath,
                 submittedAt: submittedAt,
+                translation: translation,
               ),
           withReferenceMapper: (p0) => p0
               .map(

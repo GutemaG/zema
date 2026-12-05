@@ -385,6 +385,53 @@ void main() {
       expect(await saved(tester), isNull);
     });
 
+    testWidgets('a translation: each line once with a box; Send sends the '
+        'translated lines and keeps a copy for the player', (tester) async {
+      const catalogSong = Song(
+        id: 'selam',
+        title: 'Selam',
+        sections: [
+          LyricSection(
+            id: 'v1',
+            kind: SectionKind.verse,
+            lines: [LyricLine('Verse one'), LyricLine('Verse two')],
+          ),
+          LyricSection(
+            id: 'c1',
+            kind: SectionKind.chorus,
+            lines: [LyricLine('The chorus')],
+          ),
+        ],
+        playOrder: ['v1', 'c1', 'c1'],
+      );
+      contributions.songs['selam'] = const SongDocument(song: catalogSong);
+      await open(
+        tester,
+        translationDraft(catalogSong, language: 'en', trackId: 1),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('The chorus'), findsOneWidget, reason: 'once');
+      expect(find.byType(TextField), findsNWidgets(3));
+
+      await tester.tap(find.text(_l10n.reviewSend));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.translateNothingYet), findsOneWidget);
+      expect(contributions.sent, isEmpty);
+
+      await tester.enterText(find.byType(TextField).at(1), ' Second ');
+      await tester.pumpAndSettle();
+      expect((await saved(tester))!.translation!.of('Verse two'), 'Second');
+      await tester.tap(find.text(_l10n.reviewSend));
+      await tester.pumpAndSettle();
+      expect(
+        contributions.sent.single.translation,
+        const SongTranslation(language: 'en', lines: {'Verse two': 'Second'}),
+      );
+      final copy = (await tester.runAsync(db.ownCopiesDao.all))!.single;
+      expect(copy.kind, ContributionKind.translation);
+      expect(copy.translation?.of('Verse two'), 'Second');
+    });
+
     testWidgets('Send sends it for review and the draft is gone', (
       tester,
     ) async {

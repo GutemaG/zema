@@ -41,6 +41,7 @@ export 'src/lyrics/track_matching.dart';
 export 'src/lyrics/track_tags.dart';
 export 'src/lyrics/play_order.dart';
 export 'src/lyrics/sync_engine.dart';
+export 'src/lyrics/translation.dart';
 export 'src/moderation/moderation.dart';
 export 'src/player/play_queue.dart';
 export 'src/search/normalize.dart';

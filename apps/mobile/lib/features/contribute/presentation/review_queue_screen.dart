@@ -145,6 +145,7 @@ class _QueueTile extends StatelessWidget {
           ContributionKind.editLyrics => Icons.edit_note,
           ContributionKind.recording => Icons.link,
           ContributionKind.syncTiming => Icons.timer_outlined,
+          ContributionKind.translation => Icons.translate,
         }),
       ),
       title: Text(

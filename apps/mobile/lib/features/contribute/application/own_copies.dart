@@ -20,12 +20,19 @@ final ownCopiesProvider = StreamProvider<List<OwnCopy>>(
   (ref) => ref.watch(databaseProvider).ownCopiesDao.watchAll(),
 );
 
-/// The latest own copy made for track [trackId], or null.
+/// The latest own copy of lyrics made for track [trackId], or null.
+/// Translations don't count: they show under the lyrics instead.
 final trackOwnCopyProvider = Provider.family<AsyncValue<OwnCopy?>, int>(
   (ref, trackId) => ref
       .watch(ownCopiesProvider)
       .whenData(
-        (copies) => copies.where((c) => c.trackId == trackId).firstOrNull,
+        (copies) => copies
+            .where(
+              (c) =>
+                  c.trackId == trackId &&
+                  c.kind != ContributionKind.translation,
+            )
+            .firstOrNull,
       ),
 );
 
@@ -153,6 +160,7 @@ Future<String> submitDraft(
         trackId: draft.trackId,
         audioPath: draft.audioPath,
         submittedAt: clock.now(),
+        translation: contribution.translation,
       ),
     );
     await database.ownCopiesDao.remove(localCopyId(id));

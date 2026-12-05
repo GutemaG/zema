@@ -497,6 +497,9 @@ class _BottomActions extends ConsumerWidget {
     final actions = lyrics == null
         ? const <LyricsContributeAction>[]
         : lyricsContributeActions(context, ref, track, lyrics);
+    final translate = lyrics == null
+        ? null
+        : lyricsTranslateAction(context, ref, track, lyrics);
     final style = IconButton.styleFrom(
       backgroundColor: colors.line.withValues(alpha: colors.line.a * 0.7),
       foregroundColor: colors.text,
@@ -513,7 +516,11 @@ class _BottomActions extends ConsumerWidget {
                   style: style,
                   icon: const Icon(Icons.text_fields),
                   onPressed: () => unawaited(
-                    showLyricsOptionsSheet(_SheetHost.of(context), lyrics),
+                    showLyricsOptionsSheet(
+                      _SheetHost.of(context),
+                      lyrics,
+                      onTranslate: translate,
+                    ),
                   ),
                 ),
         ),

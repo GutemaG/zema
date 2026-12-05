@@ -3233,4 +3233,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lyricsSendAction => 'Send lyrics';
+
+  @override
+  String get contributionKindTranslation => 'Translation';
+
+  @override
+  String get lyricsTranslate => 'Translate lyrics';
+
+  @override
+  String get lyricsTranslation => 'Translation';
+
+  @override
+  String get lyricsTranslationOff => 'Off';
+
+  @override
+  String lyricsTranslationNone(String language) {
+    return 'No $language translation yet';
+  }
+
+  @override
+  String get translateLanguageTitle => 'Translate into';
+
+  @override
+  String get translateLanguageSearch => 'Search languages';
+
+  @override
+  String get translateLanguageNoMatch => 'No language matches';
+
+  @override
+  String get translateLanguageSuggested => 'Suggested';
+
+  @override
+  String get translateLanguageAll => 'All languages';
+
+  @override
+  String get translateLineHint => 'Translation';
+
+  @override
+  String get translateNothingYet => 'Translate at least one line first';
+
+  @override
+  String translateIntro(String language) {
+    return 'Write each line in $language. Leave a line empty to skip it.';
+  }
+
+  @override
+  String reviewTranslationInto(String language) {
+    return 'Into $language';
+  }
+
+  @override
+  String get reviewCheckTranslation =>
+      'The translation means what each line says';
+
+  @override
+  String translateSwitchTitle(String language) {
+    return 'Start again in $language?';
+  }
+
+  @override
+  String get translateSwitchBody => 'The lines translated so far are removed.';
+
+  @override
+  String get translateSwitchAction => 'Start again';
 }

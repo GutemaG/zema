@@ -16,6 +16,7 @@ import '../../player/application/player_providers.dart';
 import '../application/lyrics_links.dart';
 import '../application/lyrics_prefs.dart';
 import '../application/track_lyrics.dart';
+import '../application/translations.dart';
 
 /// The lyrics of [track] (C06): the line being sung highlighted and kept in
 /// view, the others dim; tapping a line seeks to it. Plain lyrics show
@@ -154,6 +155,7 @@ class _Lines extends ConsumerWidget {
       synced: synced != null,
       current: ref.watch(currentLineProvider(track.id)),
       instrumental: ref.watch(instrumentalProvider(track.id)),
+      translation: ref.watch(trackTranslationProvider(track.id)),
       display: ref.watch(lyricsDisplayProvider),
       onTapLine: synced == null
           ? null
@@ -184,10 +186,14 @@ class LyricsLines extends StatefulWidget {
     required this.current,
     required this.display,
     this.instrumental = false,
+    this.translation,
     this.onTapLine,
   });
 
   final List<LineOccurrence> lines;
+
+  /// Shown under each line it translates.
+  final SongTranslation? translation;
   final bool synced;
   final int? current;
   final bool instrumental;
@@ -348,6 +354,7 @@ class _LyricsLinesState extends State<LyricsLines> {
                             ? _LineState.past
                             : _LineState.ahead,
                         display: widget.display,
+                        translation: widget.translation?.of(line.line.text),
                         onTap: onTapLine == null ? null : () => onTapLine(i),
                       ),
                       if (synced && i == current)
@@ -371,6 +378,7 @@ class _Line extends StatelessWidget {
     required this.state,
     required this.display,
     required this.onTap,
+    this.translation,
   });
 
   /// How long a line takes to change size and colour.
@@ -380,6 +388,9 @@ class _Line extends StatelessWidget {
   final _LineState state;
   final LyricsDisplay display;
   final VoidCallback? onTap;
+
+  /// The line in the listener's translation language, shown under it.
+  final String? translation;
 
   @override
   Widget build(BuildContext context) {
@@ -431,6 +442,24 @@ class _Line extends StatelessWidget {
                     color: color,
                     fontSize:
                         textTheme.bodyMedium!.fontSize! * display.textScale,
+                  ),
+                ),
+              if (translation case final translation?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: AnimatedDefaultTextStyle(
+                    duration: resize,
+                    style: textTheme.titleMedium!.copyWith(
+                      color:
+                          state == _LineState.current ||
+                              state == _LineState.plain
+                          ? colors.muted
+                          : color,
+                      fontWeight: FontWeight.w400,
+                      fontSize:
+                          textTheme.titleMedium!.fontSize! * display.textScale,
+                    ),
+                    child: Text(translation),
                   ),
                 ),
             ],

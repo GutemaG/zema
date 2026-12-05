@@ -1,5 +1,6 @@
 import '../failures.dart';
 import '../lyrics/lyrics_models.dart';
+import '../lyrics/translation.dart';
 
 /// One approved song in the catalog's index: enough to link tracks and find
 /// songs by title, without the lyrics.
@@ -66,9 +67,10 @@ class SongDocument {
     required this.song,
     this.recordings = const [],
     this.timings = const [],
+    this.translations = const [],
   });
 
-  /// Parses `{"song", "recordings"?, "timings"?}` (see `CatalogSong.toDocument`).
+  /// Parses `{"song", "recordings"?, "timings"?, "translations"?}` (see `CatalogSong.toDocument`).
   ///
   /// Throws [LyricsFormatFailure] when it is malformed.
   factory SongDocument.fromJson(Object? json) {
@@ -84,6 +86,9 @@ class SongDocument {
       song: Song.fromJson(json['song']),
       recordings: [for (final r in list('recordings')) Recording.fromJson(r)],
       timings: [for (final t in list('timings')) SyncTiming.fromJson(t)],
+      translations: [
+        for (final t in list('translations')) SongTranslation.fromJson(t),
+      ],
     );
   }
 
@@ -91,10 +96,19 @@ class SongDocument {
   final List<Recording> recordings;
   final List<SyncTiming> timings;
 
+  /// The song's approved translations, one per language.
+  final List<SongTranslation> translations;
+
+  /// The translation into [language], or null.
+  SongTranslation? translation(String language) =>
+      translations.where((t) => t.language == language).firstOrNull;
+
   Map<String, Object?> toJson() => {
     'song': song.toJson(),
     'recordings': [for (final r in recordings) r.toJson()],
     'timings': [for (final t in timings) t.toJson()],
+    if (translations.isNotEmpty)
+      'translations': [for (final t in translations) t.toJson()],
   };
 
   @override

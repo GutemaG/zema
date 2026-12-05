@@ -166,6 +166,7 @@ void main() {
         'edit_lyrics',
         'recording',
         'sync_timing',
+        'translation',
       ]);
       expect(
         ContributionKind.fromWire('sync_timing'),

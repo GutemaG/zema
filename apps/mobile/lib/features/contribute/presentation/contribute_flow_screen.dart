@@ -52,6 +52,7 @@ class ContributeFlowScreen extends ConsumerWidget {
           ContributionKind.editLyrics => l10n.contributeCorrectionSuggest,
           ContributionKind.recording => l10n.contributeFlowRecordingTitle,
           ContributionKind.syncTiming => l10n.contributeFlowSyncTitle,
+          ContributionKind.translation => l10n.lyricsTranslate,
           _ => l10n.contributeAddLyrics,
         }),
       ),

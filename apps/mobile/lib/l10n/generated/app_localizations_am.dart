@@ -3203,4 +3203,66 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get lyricsSendAction => 'ግጥሞቹን ላክ';
+
+  @override
+  String get contributionKindTranslation => 'ትርጉም';
+
+  @override
+  String get lyricsTranslate => 'ግጥሙን ተርጉም';
+
+  @override
+  String get lyricsTranslation => 'ትርጉም';
+
+  @override
+  String get lyricsTranslationOff => 'ጠፍቷል';
+
+  @override
+  String lyricsTranslationNone(String language) {
+    return 'እስካሁን የ$language ትርጉም የለም';
+  }
+
+  @override
+  String get translateLanguageTitle => 'ወደ ተርጉም';
+
+  @override
+  String get translateLanguageSearch => 'ቋንቋዎችን ፈልግ';
+
+  @override
+  String get translateLanguageNoMatch => 'የሚዛመድ ቋንቋ የለም';
+
+  @override
+  String get translateLanguageSuggested => 'የሚመከሩ';
+
+  @override
+  String get translateLanguageAll => 'ሁሉም ቋንቋዎች';
+
+  @override
+  String get translateLineHint => 'ትርጉም';
+
+  @override
+  String get translateNothingYet => 'መጀመሪያ ቢያንስ አንድ መስመር ተርጉም';
+
+  @override
+  String translateIntro(String language) {
+    return 'እያንዳንዱን መስመር በ$language ጻፍ። ለመዝለል መስመሩን ባዶ ተው።';
+  }
+
+  @override
+  String reviewTranslationInto(String language) {
+    return 'ወደ $language';
+  }
+
+  @override
+  String get reviewCheckTranslation => 'ትርጉሙ እያንዳንዱ መስመር የሚለውን ይገልጻል';
+
+  @override
+  String translateSwitchTitle(String language) {
+    return 'በ$language እንደገና ይጀምሩ?';
+  }
+
+  @override
+  String get translateSwitchBody => 'እስካሁን የተተረጎሙት መስመሮች ይወገዳሉ።';
+
+  @override
+  String get translateSwitchAction => 'እንደገና ጀምር';
 }

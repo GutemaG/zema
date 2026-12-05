@@ -1,5 +1,6 @@
 import '../failures.dart';
 import '../lyrics/lyrics_models.dart';
+import '../lyrics/translation.dart';
 import 'contribution.dart';
 import 'contribution_rules.dart';
 import 'song_slug.dart';
@@ -25,6 +26,7 @@ class ContributionDraft {
     this.videoTitle,
     this.step = DraftStep.lyrics,
     this.resubmitId,
+    this.translation,
   });
 
   /// Reads [json] (see [toJson]). Throws [LyricsFormatFailure] when it is
@@ -56,6 +58,9 @@ class ContributionDraft {
       videoTitle: json['videoTitle'] as String?,
       step: DraftStep.values.asNameMap()[json['step']] ?? DraftStep.lyrics,
       resubmitId: json['resubmitId'] as String?,
+      translation: json['translation'] == null
+          ? null
+          : SongTranslation.fromJson(json['translation']),
     );
   }
 
@@ -87,6 +92,9 @@ class ContributionDraft {
   /// The contribution a moderator sent back that this draft sends again;
   /// null for a new one.
   final String? resubmitId;
+
+  /// For a [ContributionKind.translation], the lines translated so far.
+  final SongTranslation? translation;
 
   /// The title as shown in lists; empty until typed.
   String get title => song.title.trim();
@@ -158,6 +166,11 @@ class ContributionDraft {
             timing ??
             SyncTiming(recordingId: recording?.id ?? '', starts: const []),
       ),
+      ContributionKind.translation => Contribution.translation(
+        songId: id,
+        translation: (translation ?? const SongTranslation(language: ''))
+            .forSong(song),
+      ),
     };
   }
 
@@ -177,6 +190,7 @@ class ContributionDraft {
     String? Function()? audioPath,
     String? Function()? videoTitle,
     DraftStep? step,
+    SongTranslation? translation,
   }) => ContributionDraft(
     kind: kind,
     songId: songId,
@@ -189,6 +203,7 @@ class ContributionDraft {
     videoTitle: videoTitle == null ? this.videoTitle : videoTitle(),
     step: step ?? this.step,
     resubmitId: resubmitId,
+    translation: translation ?? this.translation,
   );
 
   Map<String, Object?> toJson() => {
@@ -205,6 +220,7 @@ class ContributionDraft {
     'videoTitle': ?videoTitle,
     'step': step.name,
     'resubmitId': ?resubmitId,
+    'translation': ?translation?.toJson(),
   };
 
   @override
@@ -220,7 +236,8 @@ class ContributionDraft {
       other.audioPath == audioPath &&
       other.videoTitle == videoTitle &&
       other.step == step &&
-      other.resubmitId == resubmitId;
+      other.resubmitId == resubmitId &&
+      other.translation == translation;
 
   @override
   int get hashCode => Object.hash(
@@ -235,6 +252,7 @@ class ContributionDraft {
     videoTitle,
     step,
     resubmitId,
+    translation,
   );
 }
 
@@ -258,6 +276,7 @@ ContributionDraft resubmitDraft(
     song: c.song ?? song ?? const Song(id: '', title: '', sections: []),
     recording: c.recording ?? recording,
     starts: [...?c.timing?.starts],
+    translation: c.translation,
     trackId: trackId,
     audioPath: audioPath,
     step: switch (c.kind) {
@@ -265,6 +284,7 @@ ContributionDraft resubmitDraft(
       ContributionKind.editLyrics => DraftStep.lyrics,
       ContributionKind.recording => DraftStep.recording,
       ContributionKind.syncTiming => DraftStep.sync,
+      ContributionKind.translation => DraftStep.lyrics,
     },
     resubmitId: submitted.id,
   );

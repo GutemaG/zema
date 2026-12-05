@@ -5487,6 +5487,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send lyrics'**
   String get lyricsSendAction;
+
+  /// Contribution kind: lyrics in another language
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get contributionKindTranslation;
+
+  /// Action: start translating the song's lyrics
+  ///
+  /// In en, this message translates to:
+  /// **'Translate lyrics'**
+  String get lyricsTranslate;
+
+  /// Lyrics options: which language each line's translation shows in
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get lyricsTranslation;
+
+  /// Lyrics options: no translation shown
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get lyricsTranslationOff;
+
+  /// Lyrics options: the song has no translation in the chosen language
+  ///
+  /// In en, this message translates to:
+  /// **'No {language} translation yet'**
+  String lyricsTranslationNone(String language);
+
+  /// Title of the language picker for translations
+  ///
+  /// In en, this message translates to:
+  /// **'Translate into'**
+  String get translateLanguageTitle;
+
+  /// Hint of the language search box
+  ///
+  /// In en, this message translates to:
+  /// **'Search languages'**
+  String get translateLanguageSearch;
+
+  /// Language search found nothing
+  ///
+  /// In en, this message translates to:
+  /// **'No language matches'**
+  String get translateLanguageNoMatch;
+
+  /// Language picker heading: the app's four languages
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get translateLanguageSuggested;
+
+  /// Language picker heading: every language
+  ///
+  /// In en, this message translates to:
+  /// **'All languages'**
+  String get translateLanguageAll;
+
+  /// Hint of the box under each line in the Translate editor
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get translateLineHint;
+
+  /// Send pressed with no line translated
+  ///
+  /// In en, this message translates to:
+  /// **'Translate at least one line first'**
+  String get translateNothingYet;
+
+  /// Top of the Translate editor
+  ///
+  /// In en, this message translates to:
+  /// **'Write each line in {language}. Leave a line empty to skip it.'**
+  String translateIntro(String language);
+
+  /// Review screen: the language a translation is in
+  ///
+  /// In en, this message translates to:
+  /// **'Into {language}'**
+  String reviewTranslationInto(String language);
+
+  /// Moderator checklist item for a translation
+  ///
+  /// In en, this message translates to:
+  /// **'The translation means what each line says'**
+  String get reviewCheckTranslation;
+
+  /// Dialog: switching the language of a translation being written
+  ///
+  /// In en, this message translates to:
+  /// **'Start again in {language}?'**
+  String translateSwitchTitle(String language);
+
+  /// Dialog body when switching a translation's language
+  ///
+  /// In en, this message translates to:
+  /// **'The lines translated so far are removed.'**
+  String get translateSwitchBody;
+
+  /// Dialog button: switch the translation's language
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get translateSwitchAction;
 }
 
 class _AppLocalizationsDelegate

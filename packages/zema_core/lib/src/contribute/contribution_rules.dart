@@ -1,6 +1,7 @@
 import '../failures.dart';
 import '../lyrics/lyrics_models.dart';
 import '../lyrics/play_order.dart';
+import '../lyrics/translation.dart';
 import 'contribution.dart';
 
 /// Why the backend refuses a contribution or a review. [code] is the
@@ -26,6 +27,9 @@ enum ContributionError {
   missingSong('missing_song'),
   missingRecording('missing_recording'),
   missingTiming('missing_timing'),
+  missingTranslation('missing_translation'),
+  badLanguage('bad_language'),
+  emptyTranslation('empty_translation'),
   songNotAllowed('song_not_allowed'),
   unknownSong('unknown_song'),
   unknownRecording('unknown_recording'),
@@ -189,6 +193,34 @@ List<ContributionError> timingErrors(
   return errors.toList();
 }
 
+/// The rules [translation] breaks as a translation of [song]: lines [song]
+/// doesn't write are dropped when it is published, so at least one must be
+/// a line of it.
+List<ContributionError> translationErrors(
+  SongTranslation translation, {
+  required Song song,
+}) {
+  final errors = <ContributionError>{};
+  if (!isValidLanguageCode(translation.language)) {
+    errors.add(ContributionError.badLanguage);
+  }
+  if (translation.lines.values.any((t) => t.trim().isEmpty)) {
+    errors.add(ContributionError.badPayload);
+  }
+  if (translation.lines.entries.any(
+    (e) => e.key.length > maxLineLength || e.value.length > maxLineLength,
+  )) {
+    errors.add(ContributionError.fieldTooLong);
+  }
+  if (translation.lines.length > maxWrittenLines) {
+    errors.add(ContributionError.tooManyLines);
+  }
+  if (translation.forSong(song).lines.isEmpty) {
+    errors.add(ContributionError.emptyTranslation);
+  }
+  return errors.toList();
+}
+
 /// The rules [contribution] breaks, in the backend's order; empty when the
 /// backend would accept it (apart from what only it knows, such as limits).
 ///
@@ -251,5 +283,8 @@ List<ContributionError> contributionErrors(
         recording: existingRecording,
         sungLines: sungLineCount(currentSong),
       );
+    case ContributionKind.translation:
+      if (currentSong == null) return const [];
+      return translationErrors(contribution.translation!, song: currentSong);
   }
 }

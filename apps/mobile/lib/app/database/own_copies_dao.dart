@@ -28,6 +28,7 @@ class OwnCopy {
     this.timing,
     this.trackId,
     this.audioPath,
+    this.translation,
   });
 
   final String contributionId;
@@ -44,6 +45,9 @@ class OwnCopy {
   /// Zema's copy of a file shared to it, if any.
   final String? audioPath;
   final DateTime submittedAt;
+
+  /// For a [ContributionKind.translation], the translation sent.
+  final SongTranslation? translation;
 
   /// The draft lyrics saved on this phone only were saved from; null for a
   /// contribution sent for review.
@@ -75,6 +79,7 @@ class OwnCopiesDao extends DatabaseAccessor<ZemaDatabase>
       trackId: Value(copy.trackId),
       audioPath: Value(copy.audioPath),
       submittedAt: copy.submittedAt.toUtc(),
+      translation: Value(_encode(copy.translation?.toJson())),
     );
     return into(ownCopies).insert(
       row,
@@ -142,6 +147,10 @@ class OwnCopiesDao extends DatabaseAccessor<ZemaDatabase>
         trackId: row.trackId,
         audioPath: row.audioPath,
         submittedAt: row.submittedAt.toUtc(),
+        translation: switch (row.translation) {
+          null => null,
+          final json => SongTranslation.fromJson(jsonDecode(json)),
+        },
       );
     } on Object {
       return null;

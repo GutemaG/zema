@@ -1,4 +1,5 @@
 import '../lyrics/lyrics_models.dart';
+import '../lyrics/translation.dart';
 import 'contribution.dart';
 import 'contribution_draft.dart';
 import 'contribution_rules.dart';
@@ -237,3 +238,19 @@ ContributionDraft syncDraft(Song song, Recording recording, {int? trackId}) =>
       trackId: trackId,
       step: DraftStep.sync,
     );
+
+/// A draft translating catalog [song] into [language], starting from
+/// [existing] (the catalog's translation into it, if any), from the
+/// library track [trackId].
+ContributionDraft translationDraft(
+  Song song, {
+  required String language,
+  SongTranslation? existing,
+  int? trackId,
+}) => ContributionDraft(
+  kind: ContributionKind.translation,
+  songId: song.id,
+  song: song,
+  translation: existing ?? SongTranslation(language: language),
+  trackId: trackId,
+);

@@ -3278,4 +3278,68 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get lyricsSendAction => 'Walaloo ergi';
+
+  @override
+  String get contributionKindTranslation => 'Hiika';
+
+  @override
+  String get lyricsTranslate => 'Walaloo hiiki';
+
+  @override
+  String get lyricsTranslation => 'Hiika';
+
+  @override
+  String get lyricsTranslationOff => 'Dhaamsameera';
+
+  @override
+  String lyricsTranslationNone(String language) {
+    return 'Hanga ammaatti hiikni $language hin jiru';
+  }
+
+  @override
+  String get translateLanguageTitle => 'Gara hiiki';
+
+  @override
+  String get translateLanguageSearch => 'Afaanota barbaadi';
+
+  @override
+  String get translateLanguageNoMatch => 'Afaan walsimu hin jiru';
+
+  @override
+  String get translateLanguageSuggested => 'Kan yaadame';
+
+  @override
+  String get translateLanguageAll => 'Afaanota hunda';
+
+  @override
+  String get translateLineHint => 'Hiika';
+
+  @override
+  String get translateNothingYet => 'Dura yoo xiqqaate sarara tokko hiiki';
+
+  @override
+  String translateIntro(String language) {
+    return 'Sarara tokkoon tokkoon ${language}n barreessi. Irra darbuuf sarara duwwaa dhiisi.';
+  }
+
+  @override
+  String reviewTranslationInto(String language) {
+    return 'Gara $language';
+  }
+
+  @override
+  String get reviewCheckTranslation =>
+      'Hiikni waan sarari tokkoon tokkoon jedhu ibsa';
+
+  @override
+  String translateSwitchTitle(String language) {
+    return '${language}n irra deebi\'ee jalqabi?';
+  }
+
+  @override
+  String get translateSwitchBody =>
+      'Sararoonni hanga ammaatti hiikaman ni haqamu.';
+
+  @override
+  String get translateSwitchAction => 'Irra deebi\'i jalqabi';
 }

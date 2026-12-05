@@ -74,6 +74,22 @@ void main() {
     expect(await dao.audioPaths(), ['/files/shared_audio/b.ogg']);
   });
 
+  test('keeps a translation\'s translation', () async {
+    const translation = SongTranslation(language: 'am', lines: {'One': 'አንድ'});
+    await db.ownCopiesDao.add(
+      OwnCopy(
+        contributionId: 't',
+        kind: ContributionKind.translation,
+        song: _song,
+        translation: translation,
+        submittedAt: DateTime.utc(2026, 12, 5),
+      ),
+    );
+    final read = (await db.ownCopiesDao.all()).single;
+    expect(read.kind, ContributionKind.translation);
+    expect(read.translation, translation);
+  });
+
   test('the same contribution again replaces its copy', () async {
     final dao = db.ownCopiesDao;
     await dao.add(copy('a', trackId: 7));

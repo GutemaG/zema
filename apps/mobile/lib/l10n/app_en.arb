@@ -4170,5 +4170,97 @@
   },
   "@lyricsSendAction": {
     "description": "Player button and menu item: opens the draft so the user can send it for review"
+  },
+  "contributionKindTranslation": "Translation",
+  "@contributionKindTranslation": {
+    "description": "Contribution kind: lyrics in another language"
+  },
+  "lyricsTranslate": "Translate lyrics",
+  "@lyricsTranslate": {
+    "description": "Action: start translating the song's lyrics"
+  },
+  "lyricsTranslation": "Translation",
+  "@lyricsTranslation": {
+    "description": "Lyrics options: which language each line's translation shows in"
+  },
+  "lyricsTranslationOff": "Off",
+  "@lyricsTranslationOff": {
+    "description": "Lyrics options: no translation shown"
+  },
+  "lyricsTranslationNone": "No {language} translation yet",
+  "@lyricsTranslationNone": {
+    "description": "Lyrics options: the song has no translation in the chosen language",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "translateLanguageTitle": "Translate into",
+  "@translateLanguageTitle": {
+    "description": "Title of the language picker for translations"
+  },
+  "translateLanguageSearch": "Search languages",
+  "@translateLanguageSearch": {
+    "description": "Hint of the language search box"
+  },
+  "translateLanguageNoMatch": "No language matches",
+  "@translateLanguageNoMatch": {
+    "description": "Language search found nothing"
+  },
+  "translateLanguageSuggested": "Suggested",
+  "@translateLanguageSuggested": {
+    "description": "Language picker heading: the app's four languages"
+  },
+  "translateLanguageAll": "All languages",
+  "@translateLanguageAll": {
+    "description": "Language picker heading: every language"
+  },
+  "translateLineHint": "Translation",
+  "@translateLineHint": {
+    "description": "Hint of the box under each line in the Translate editor"
+  },
+  "translateNothingYet": "Translate at least one line first",
+  "@translateNothingYet": {
+    "description": "Send pressed with no line translated"
+  },
+  "translateIntro": "Write each line in {language}. Leave a line empty to skip it.",
+  "@translateIntro": {
+    "description": "Top of the Translate editor",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewTranslationInto": "Into {language}",
+  "@reviewTranslationInto": {
+    "description": "Review screen: the language a translation is in",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCheckTranslation": "The translation means what each line says",
+  "@reviewCheckTranslation": {
+    "description": "Moderator checklist item for a translation"
+  },
+  "translateSwitchTitle": "Start again in {language}?",
+  "@translateSwitchTitle": {
+    "description": "Dialog: switching the language of a translation being written",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "translateSwitchBody": "The lines translated so far are removed.",
+  "@translateSwitchBody": {
+    "description": "Dialog body when switching a translation's language"
+  },
+  "translateSwitchAction": "Start again",
+  "@translateSwitchAction": {
+    "description": "Dialog button: switch the translation's language"
   }
 }

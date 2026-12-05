@@ -1,13 +1,15 @@
 import '../catalog/catalog.dart';
 import '../failures.dart';
 import '../lyrics/lyrics_models.dart';
+import '../lyrics/translation.dart';
 
 /// What a contribution adds to the catalog. [wire] is the backend's name.
 enum ContributionKind {
   newSong('new_song'),
   editLyrics('edit_lyrics'),
   recording('recording'),
-  syncTiming('sync_timing');
+  syncTiming('sync_timing'),
+  translation('translation');
 
   const ContributionKind(this.wire);
 
@@ -63,11 +65,13 @@ enum ReviewDecision {
 /// - [Contribution.recording]: a recording of song [songId], maybe with its
 ///   timing
 /// - [Contribution.syncTiming]: a timing for an existing recording
+/// - [Contribution.translation]: song [songId]'s lyrics in one language
 class Contribution {
   const Contribution.newSong(Song this.song, {this.recording, this.timing})
     : kind = ContributionKind.newSong,
       songId = null,
-      baseVersion = null;
+      baseVersion = null,
+      translation = null;
 
   const Contribution.editLyrics({
     required String this.songId,
@@ -75,7 +79,8 @@ class Contribution {
     required Song this.song,
   }) : kind = ContributionKind.editLyrics,
        recording = null,
-       timing = null;
+       timing = null,
+       translation = null;
 
   const Contribution.recording({
     required String this.songId,
@@ -83,7 +88,8 @@ class Contribution {
     this.timing,
   }) : kind = ContributionKind.recording,
        song = null,
-       baseVersion = null;
+       baseVersion = null,
+       translation = null;
 
   const Contribution.syncTiming({
     required String this.songId,
@@ -91,6 +97,16 @@ class Contribution {
   }) : kind = ContributionKind.syncTiming,
        song = null,
        recording = null,
+       baseVersion = null,
+       translation = null;
+
+  const Contribution.translation({
+    required String this.songId,
+    required SongTranslation this.translation,
+  }) : kind = ContributionKind.translation,
+       song = null,
+       recording = null,
+       timing = null,
        baseVersion = null;
 
   /// Reads [payload] as a [kind] contribution. Throws [LyricsFormatFailure]
@@ -120,6 +136,10 @@ class Contribution {
       null => null,
       final json => SyncTiming.fromJson(json),
     };
+    final translation = switch (first('translations')) {
+      null => null,
+      final json => SongTranslation.fromJson(json),
+    };
     T need<T>(T? value, String what) =>
         value ??
         (throw LyricsFormatFailure('A ${kind.wire} contribution needs $what'));
@@ -143,6 +163,10 @@ class Contribution {
         songId: need(songId, 'a song id'),
         timing: need(timing, 'a timing'),
       ),
+      ContributionKind.translation => Contribution.translation(
+        songId: need(songId, 'a song id'),
+        translation: need(translation, 'a translation'),
+      ),
     };
   }
 
@@ -156,12 +180,15 @@ class Contribution {
   final Song? song;
   final Recording? recording;
   final SyncTiming? timing;
+  final SongTranslation? translation;
 
   /// The JSON the backend stores, without the parts this kind doesn't have.
   Map<String, Object?> toPayload() => {
     if (song case final song?) 'song': song.toJson(),
     if (recording case final recording?) 'recordings': [recording.toJson()],
     if (timing case final timing?) 'timings': [timing.toJson()],
+    if (translation case final translation?)
+      'translations': [translation.toJson()],
   };
 
   @override
@@ -172,11 +199,19 @@ class Contribution {
       other.baseVersion == baseVersion &&
       other.song == song &&
       other.recording == recording &&
-      other.timing == timing;
+      other.timing == timing &&
+      other.translation == translation;
 
   @override
-  int get hashCode =>
-      Object.hash(kind, songId, baseVersion, song, recording, timing);
+  int get hashCode => Object.hash(
+    kind,
+    songId,
+    baseVersion,
+    song,
+    recording,
+    timing,
+    translation,
+  );
 
   @override
   String toString() => 'Contribution(${kind.wire}, ${songId ?? song?.id})';

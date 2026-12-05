@@ -13,10 +13,10 @@ void main() {
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
   group('ZemaDatabase schema', () {
-    test('is version 17', () {
+    test('is version 18', () {
       final db = ZemaDatabase(NativeDatabase.memory());
       addTearDown(db.close);
-      expect(db.schemaVersion, 17);
+      expect(db.schemaVersion, 18);
     });
 
     // Migrations between versions are tested in zema/migration_test.dart,

@@ -7,6 +7,7 @@ import 'package:zema_core/zema_core.dart';
 
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
+import '../../lyrics/application/translation_languages.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/moderation.dart';
 import 'correction_changes.dart';
@@ -112,6 +113,10 @@ class _ReviewItemScreenState extends ConsumerState<ReviewItemScreen> {
       ],
       if (c.recording != null) l10n.reviewCheckRecording,
       if (timing != null) l10n.reviewCheckTiming,
+      if (c.translation != null) ...[
+        l10n.reviewCheckTranslation,
+        l10n.reviewCheckContent,
+      ],
     ];
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.only(top: 20, bottom: 6),
@@ -165,7 +170,30 @@ class _ReviewItemScreenState extends ConsumerState<ReviewItemScreen> {
             heading(l10n.contributeReviewRecording),
             _RecordingSource(recording),
           ],
-          if (song != null) ...[
+          if (c.translation case final translation?) ...[
+            heading(
+              l10n.reviewTranslationInto(languageLabel(translation.language)),
+            ),
+            for (final MapEntry(key: text, value: translated)
+                in (song == null ? translation : translation.forSong(song))
+                    .lines
+                    .entries)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(text, style: textTheme.bodyLarge),
+                    Text(
+                      translated,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: colors.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ] else if (song != null) ...[
             heading(l10n.contributeReviewLyrics),
             _Lyrics(song: song, starts: timing?.starts),
           ],

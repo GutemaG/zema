@@ -624,9 +624,7 @@ void main() {
       await tester.tap(find.text(_l10n.lyricsSendAction));
       await _settle(tester);
       expect(
-        GoRouter.of(tester.element(find.byType(Scaffold).last))
-            .state
-            .uri
+        GoRouter.of(tester.element(find.byType(Scaffold).last)).state.uri
             .toString(),
         AppRoutes.draft(id),
       );
@@ -732,6 +730,70 @@ void main() {
         tester.getTopLeft(dots).dy,
         lessThan(tester.getTopLeft(find.text('Plain one')).dy),
       );
+    });
+  });
+
+  group('Translation', () {
+    FakeCatalogRepository catalog() =>
+        FakeCatalogRepository(
+            lyrics: BundledLyricsRepository(DiskAssetBundle()),
+          )
+          ..translations['galatoomi'] = [
+            const SongTranslation(
+              language: 'en',
+              lines: {_first: 'God loved us'},
+            ),
+          ];
+
+    Future<void> choose(WidgetTester tester, String language) async {
+      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+      await _settle(tester);
+      await tester.tap(find.text(_l10n.lyricsTranslation));
+      await _settle(tester);
+      await tester.tap(find.text(language).last);
+      await _settle(tester);
+    }
+
+    testWidgets('off at first; a chosen language shows under its lines', (
+      tester,
+    ) async {
+      await _pump(tester, catalog: catalog());
+      expect(find.text(_first), findsOneWidget);
+      expect(find.text('God loved us'), findsNothing);
+
+      await choose(tester, 'English');
+      expect(find.text('English'), findsOneWidget, reason: 'the row says it');
+      await tester.tapAt(const Offset(200, 20));
+      await _settle(tester);
+      expect(find.text('God loved us'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('God loved us')).dy,
+        greaterThan(tester.getTopLeft(find.text(_first)).dy),
+      );
+    });
+
+    testWidgets('no translation in the language: says so, offers Translate', (
+      tester,
+    ) async {
+      await _pump(tester, catalog: catalog());
+      await choose(tester, 'ትግርኛ');
+      expect(find.text(_l10n.lyricsTranslationNone('ትግርኛ')), findsOneWidget);
+      expect(find.text(_l10n.lyricsTranslate), findsOneWidget);
+    });
+
+    testWidgets('the language list can be searched', (tester) async {
+      await _pump(tester, catalog: catalog());
+      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+      await _settle(tester);
+      await tester.tap(find.text(_l10n.lyricsTranslation));
+      await _settle(tester);
+      await tester.enterText(find.byType(TextField), 'swah');
+      await _settle(tester);
+      expect(find.text('Kiswahili'), findsOneWidget);
+      expect(find.text('English'), findsNothing);
+      await tester.enterText(find.byType(TextField), 'zzz');
+      await _settle(tester);
+      expect(find.text(_l10n.translateLanguageNoMatch), findsOneWidget);
     });
   });
 }

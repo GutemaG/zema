@@ -11,19 +11,26 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../catalog/application/report_sender.dart';
 import '../application/lyrics_prefs.dart';
 import '../application/track_lyrics.dart';
+import '../application/translation_languages.dart';
+import '../application/translations.dart';
 import 'report_lyrics_sheet.dart';
+import 'translation_language_sheet.dart';
 
-/// Opens the lyrics options: transliteration, text size, for synced
-/// lyrics the sync offset of their recording, and for catalog songs Report
-/// wrong lyrics, which closes the options and opens the report sheet.
+/// Opens the lyrics options: transliteration, the translation language,
+/// text size, for synced lyrics the sync offset of their recording, and for
+/// catalog songs Report wrong lyrics, which closes the options and opens
+/// the report sheet. When the song has no translation in the chosen
+/// language, [onTranslate] (if any) is offered, after closing the options.
 Future<void> showLyricsOptionsSheet(
   BuildContext context,
-  TrackLyrics lyrics,
-) async {
+  TrackLyrics lyrics, {
+  VoidCallback? onTranslate,
+}) async {
   final report = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
-    builder: (_) => LyricsOptionsSheet(lyrics: lyrics),
+    builder: (_) =>
+        LyricsOptionsSheet(lyrics: lyrics, onTranslate: onTranslate),
   );
   if (report != true || !context.mounted) return;
   await showReportLyricsSheet(
@@ -45,9 +52,12 @@ String formatOffset(Duration offset) {
 }
 
 class LyricsOptionsSheet extends ConsumerWidget {
-  const LyricsOptionsSheet({super.key, required this.lyrics});
+  const LyricsOptionsSheet({super.key, required this.lyrics, this.onTranslate});
 
   final TrackLyrics lyrics;
+
+  /// Starts translating the song; see [showLyricsOptionsSheet].
+  final VoidCallback? onTranslate;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -82,6 +92,58 @@ class LyricsOptionsSheet extends ConsumerWidget {
               onChanged: (show) =>
                   unawaited(displayController.setTransliteration(show: show)),
             ),
+            ListTile(
+              leading: const Icon(Icons.translate),
+              title: Text(l10n.lyricsTranslation),
+              trailing: Text(switch (display.translationLanguage) {
+                final code? => languageLabel(code),
+                null => l10n.lyricsTranslationOff,
+              }, style: textTheme.bodyMedium?.copyWith(color: colors.muted)),
+              onTap: () async {
+                final choice = await showTranslationLanguageSheet(
+                  context,
+                  current: display.translationLanguage,
+                  allowOff: true,
+                );
+                if (choice != null) {
+                  await displayController.setTranslationLanguage(choice.code);
+                }
+              },
+            ),
+            if (display.translationLanguage case final language?
+                when lyrics.song.id.isNotEmpty &&
+                    ref.watch(
+                          songTranslationProvider((lyrics.song.id, language)),
+                        ) ==
+                        null)
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  ZemaSpacing.screenSide + 40,
+                  0,
+                  ZemaSpacing.screenSide - 8,
+                  4,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.lyricsTranslationNone(languageLabel(language)),
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.muted,
+                        ),
+                      ),
+                    ),
+                    if (onTranslate case final translate?)
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                          translate();
+                        },
+                        child: Text(l10n.lyricsTranslate),
+                      ),
+                  ],
+                ),
+              ),
             LyricsStepper(
               label: l10n.lyricsTextSize,
               value: '${(display.textScale * 100).round()}%',

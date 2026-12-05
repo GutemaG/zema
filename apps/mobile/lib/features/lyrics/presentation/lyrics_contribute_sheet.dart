@@ -13,7 +13,9 @@ import '../../account/application/account_providers.dart';
 import '../../catalog/application/report_sender.dart';
 import '../../contribute/application/contribution_starts.dart';
 import '../../contribute/presentation/start_contribution.dart';
+import '../application/lyrics_prefs.dart';
 import '../application/track_lyrics.dart';
+import '../application/translations.dart';
 import 'lyrics_view.dart';
 import 'report_lyrics_sheet.dart';
 
@@ -50,6 +52,7 @@ List<LyricsContributeAction> lyricsContributeActions(
       ? ref.watch(catalogEntryProvider(song.id))
       : null;
   final sync = lyricsSyncAction(context, ref, track, lyrics);
+  final translate = lyricsTranslateAction(context, ref, track, lyrics);
   return [
     if (entry != null)
       (
@@ -69,6 +72,8 @@ List<LyricsContributeAction> lyricsContributeActions(
       ),
     if (sync != null)
       (icon: Icons.touch_app_outlined, label: l10n.playerSyncAction, run: sync),
+    if (translate != null)
+      (icon: Icons.translate, label: l10n.lyricsTranslate, run: translate),
     if (ref.watch(canReportProvider(song.id)))
       (
         icon: Icons.flag_outlined,
@@ -117,6 +122,51 @@ VoidCallback? lyricsSyncAction(
               trackId: track.id,
             ).copyWith(step: DraftStep.sync)
           : syncDraft(song, syncable.recording, trackId: syncable.track.id),
+    ),
+  );
+}
+
+/// What Translate lyrics opens for catalog [lyrics] of [track]: a draft
+/// translating them into the listener's translation language (English
+/// when none is chosen), starting from the catalog's translation into it.
+/// Null when the lyrics aren't the catalog's or accounts aren't available.
+/// Call from a build method.
+VoidCallback? lyricsTranslateAction(
+  BuildContext context,
+  WidgetRef ref,
+  Track track,
+  TrackLyrics lyrics,
+) {
+  if (lyrics.pending ||
+      lyrics.localDraftId != null ||
+      lyrics.lines.isEmpty ||
+      !ref.watch(accountsAvailableProvider) ||
+      ref.watch(catalogEntryProvider(lyrics.song.id)) == null) {
+    return null;
+  }
+  return () => unawaited(startTranslation(context, ref, lyrics.song, track));
+}
+
+/// Starts translating catalog [song] (see [lyricsTranslateAction]).
+Future<void> startTranslation(
+  BuildContext context,
+  WidgetRef ref,
+  Song song,
+  Track? track,
+) async {
+  final language = ref.read(lyricsDisplayProvider).translationLanguage ?? 'en';
+  final existing = await ref.read(
+    catalogTranslationProvider((song.id, language)).future,
+  );
+  if (!context.mounted) return;
+  await startContribution(
+    context,
+    ref,
+    draft: translationDraft(
+      song,
+      language: language,
+      existing: existing,
+      trackId: track?.id,
     ),
   );
 }

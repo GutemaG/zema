@@ -11,6 +11,7 @@ class LyricsDisplay {
     this.textScale = 1,
     this.defaultOffset = Duration.zero,
     this.background = PlayerBackground.cover,
+    this.translationLanguage,
   });
 
   static const double minScale = 0.8;
@@ -30,6 +31,10 @@ class LyricsDisplay {
   /// What Now Playing shows behind the lyrics.
   final PlayerBackground background;
 
+  /// The language each line's translation shows in, below it; null shows
+  /// the lyrics only.
+  final String? translationLanguage;
+
   bool get canShrink => textScale > minScale + 0.001;
   bool get canGrow => textScale < maxScale - 0.001;
 
@@ -38,11 +43,15 @@ class LyricsDisplay {
     double? textScale,
     Duration? defaultOffset,
     PlayerBackground? background,
+    String? Function()? translationLanguage,
   }) => LyricsDisplay(
     showTransliteration: showTransliteration ?? this.showTransliteration,
     textScale: textScale ?? this.textScale,
     defaultOffset: defaultOffset ?? this.defaultOffset,
     background: background ?? this.background,
+    translationLanguage: translationLanguage == null
+        ? this.translationLanguage
+        : translationLanguage(),
   );
 
   @override
@@ -51,11 +60,17 @@ class LyricsDisplay {
       other.showTransliteration == showTransliteration &&
       other.textScale == textScale &&
       other.defaultOffset == defaultOffset &&
-      other.background == background;
+      other.background == background &&
+      other.translationLanguage == translationLanguage;
 
   @override
-  int get hashCode =>
-      Object.hash(showTransliteration, textScale, defaultOffset, background);
+  int get hashCode => Object.hash(
+    showTransliteration,
+    textScale,
+    defaultOffset,
+    background,
+    translationLanguage,
+  );
 }
 
 final lyricsDisplayProvider =
@@ -68,6 +83,7 @@ class LyricsDisplayController extends Notifier<LyricsDisplay> {
   static const scaleKey = 'lyricsTextScale';
   static const defaultOffsetKey = 'lyricsDefaultOffset';
   static const backgroundKey = 'playerBackground';
+  static const translationKey = 'lyricsTranslation';
 
   @override
   LyricsDisplay build() {
@@ -81,7 +97,19 @@ class LyricsDisplayController extends Notifier<LyricsDisplay> {
       background:
           PlayerBackground.values.asNameMap()[prefs.getString(backgroundKey)] ??
           PlayerBackground.cover,
+      translationLanguage: prefs.getString(translationKey),
     );
+  }
+
+  /// Shows each line's translation into [language], or none when null.
+  Future<void> setTranslationLanguage(String? language) async {
+    state = state.copyWith(translationLanguage: () => language);
+    final prefs = ref.read(sharedPreferencesProvider);
+    if (language == null) {
+      await prefs.remove(translationKey);
+    } else {
+      await prefs.setString(translationKey, language);
+    }
   }
 
   Future<void> setBackground(PlayerBackground background) async {

@@ -385,7 +385,7 @@ uploaded" rule below, and only with the user's consent.
 
 ---
 
-### Stage 14 — `014-lyrics-translation` ★★★★☆ (future)
+### Stage 14 — `014-lyrics-translation` ★★★★☆ (first version built)
 
 **Goal:** show a song's lyrics translated into the language each listener prefers, from
 any language into any language, line by line under the original.
@@ -409,8 +409,11 @@ any language into any language, line by line under the original.
 - A listener who picks English sees an approved English translation under each line of
   an Amharic mezmur, in time, and can switch to another language or turn it off.
 
-**Open questions:** which languages to suggest first; people-only or machine drafts
-that people fix; whether translations show in the floating lyrics and in clips.
+**Decided (first version):** people only, no machine drafts; English, Amharic, Afaan
+Oromo and Tigrinya suggested first, then every language with search; the player only
+(not floating lyrics or clips yet); off until the listener picks a language. Lines are
+matched by their text, so a correction that keeps a line keeps its translation. The
+translation page is its own editor (a catalog song only), not a third tab of new songs.
 
 Needs 003 (display), 004 (catalog) and 006 (contributions).
 

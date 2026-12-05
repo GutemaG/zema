@@ -29,6 +29,9 @@ class FakeCatalogRepository implements CatalogRepository {
   /// not listed).
   final versions = <String, int>{};
 
+  /// The approved translations each song's document carries, by song id.
+  final translations = <String, List<SongTranslation>>{};
+
   /// How many times [index] was called.
   var indexCalls = 0;
 
@@ -88,6 +91,7 @@ class FakeCatalogRepository implements CatalogRepository {
       song: song,
       recordings: recordings,
       timings: [for (final r in recordings) ?await lyrics.timing(r.id)],
+      translations: translations[id] ?? const [],
     );
   }
 
