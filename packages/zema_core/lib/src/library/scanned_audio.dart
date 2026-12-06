@@ -18,6 +18,7 @@ class ScannedAudio {
     this.albumArtist,
     this.trackNumber,
     this.year,
+    this.genre,
   });
 
   /// The media index's own ID. Can change when the index is rebuilt, so Zema
@@ -40,6 +41,7 @@ class ScannedAudio {
   final String? albumArtist;
   final int? trackNumber;
   final int? year;
+  final String? genre;
   final Duration duration;
   final int sizeBytes;
   final DateTime dateAdded;
@@ -57,6 +59,7 @@ class ScannedAudio {
       other.albumArtist == albumArtist &&
       other.trackNumber == trackNumber &&
       other.year == year &&
+      other.genre == genre &&
       other.duration == duration &&
       other.sizeBytes == sizeBytes &&
       other.dateAdded == dateAdded;
@@ -73,6 +76,7 @@ class ScannedAudio {
     albumArtist,
     trackNumber,
     year,
+    genre,
     duration,
     sizeBytes,
     dateAdded,

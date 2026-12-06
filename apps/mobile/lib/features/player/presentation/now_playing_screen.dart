@@ -540,23 +540,14 @@ class _BottomActions extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 28),
                       textStyle: Theme.of(context).textTheme.titleMedium,
                     ),
-                    onPressed: switch (lyrics.localDraftId) {
-                      final draftId? => () => unawaited(
-                        context.push<void>(AppRoutes.draft(draftId)),
+                    onPressed: () => unawaited(
+                      showLyricsContributeSheet(
+                        _SheetHost.of(context),
+                        lyrics,
+                        actions,
                       ),
-                      null => () => unawaited(
-                        showLyricsContributeSheet(
-                          _SheetHost.of(context),
-                          lyrics,
-                          actions,
-                        ),
-                      ),
-                    },
-                    child: Text(
-                      lyrics.localDraftId == null
-                          ? l10n.navContribute
-                          : l10n.lyricsSendAction,
                     ),
+                    child: Text(l10n.navContribute),
                   ),
           ),
         ),

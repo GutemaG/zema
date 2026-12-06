@@ -9,9 +9,11 @@ import '../../../../app/routes.dart';
 import '../../../../app/theme/zema_colors.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../player/application/player_providers.dart';
+import '../../application/delete_tracks.dart';
 import '../../application/favorites.dart';
 import '../../application/library_providers.dart';
 import '../../application/track_selection.dart';
+import '../../data/music_file_tags.dart';
 import '../add_to_playlist_sheet.dart';
 
 /// Shown in Tracks while selecting, in place of the search field and the
@@ -58,23 +60,16 @@ class TrackSelectionBar extends ConsumerWidget {
       final result = await showAddTracksToPlaylistSheet(context, selected);
       if (result == null) return;
       selection.end();
-      notify(l10n.selectionAddedToPlaylist(result.added, result.name));
     }
 
     Future<void> addToQueue() async {
       selection.end();
       await player.addAllToQueue(selected);
-      notify(l10n.selectionAddedToQueue(selected.length));
     }
 
     Future<void> favorite() async {
       selection.end();
       await favorites.setAll(ids, favorite: !allFavorite);
-      notify(
-        allFavorite
-            ? l10n.selectionUnfavorited(ids.length)
-            : l10n.selectionFavorited(ids.length),
-      );
     }
 
     Future<void> hide() async {
@@ -138,6 +133,10 @@ class TrackSelectionBar extends ConsumerWidget {
               favorite,
             ),
             action(Icons.visibility_off_outlined, l10n.songHide, hide),
+            if (ref.watch(musicFileTagsProvider).supported)
+              action(Icons.delete_outline, l10n.songDelete, () async {
+                if (await deleteTracks(context, selected)) selection.end();
+              }),
             if (selected.length == 1)
               action(Icons.edit_outlined, l10n.songInfoTitle, () async {
                 // The bar goes once selection ends, so the router is read

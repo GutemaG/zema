@@ -169,7 +169,7 @@ void main() {
 
       expect(_value(tester, _l10n.settingsRescan), isNull);
       // Three long enough songs; the voice note is too short.
-      expect(find.text(_l10n.settingsRescanDone(3)), findsOneWidget);
+      expect(find.text(_l10n.settingsRescanDone(3)), findsNothing);
     });
 
     testWidgets('a failed rescan offers Try again', (tester) async {
@@ -182,7 +182,7 @@ void main() {
       app.scanner.error = null;
       await tester.tap(find.text(_l10n.actionTryAgain));
       await tester.pumpAndSettle();
-      expect(find.text(_l10n.settingsRescanDone(2)), findsOneWidget);
+      expect(find.text(_l10n.settingsRescanDone(2)), findsNothing);
     });
 
     testWidgets('Rescan with no access opens the permission flow', (

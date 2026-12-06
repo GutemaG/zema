@@ -53,6 +53,10 @@ class LibraryRepository {
   /// Hides several songs at once.
   Future<void> hideTracks(List<int> trackIds) => _dao.hideTracks(trackIds);
 
+  /// Takes tracks [trackIds] out of the library, as their files were
+  /// deleted; a rescan would find the same.
+  Future<void> removeDeleted(List<int> trackIds) => _dao.markMissing(trackIds);
+
   Future<void> unhideTracks(List<int> trackIds) => _dao.unhideTracks(trackIds);
 
   /// Hidden folders, by path.

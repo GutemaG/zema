@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:zema/app/database/own_copies_dao.dart';
 import 'package:zema/app/database/zema_database.dart';
 import 'package:zema/app/routes.dart';
@@ -128,7 +129,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('a review since the last check: a message, the badge, the '
+  testWidgets('a review since the last check: the badge, the '
       'own copy applied; opening S23 clears the badge', (tester) async {
     final old = await contributions.submit(newSong('Old'));
     await contributions.decide(old, ReviewDecision.approve);
@@ -151,10 +152,6 @@ void main() {
     await contributions.decide(id, ReviewDecision.approve);
     await check(tester);
     expect(
-      find.text(_l10n.contributionApprovedMessage('Selam')),
-      findsOneWidget,
-    );
-    expect(
       catalog.indexCalls,
       fetched + 1,
       reason: 'the song index is fetched at once, for the new song',
@@ -167,14 +164,14 @@ void main() {
     );
 
     await check(tester);
+    expect(find.byType(SnackBar), findsNothing, reason: 'approvals are quiet');
 
-    await tap(tester, find.text(_l10n.actionView));
-    expect(find.byType(MyContributionsScreen), findsOneWidget);
-    expect(
-      find.byType(SnackBar),
-      findsNothing,
-      reason: 'told once, though checked twice',
+    unawaited(
+      GoRouter.of(tester.element(find.byType(Scaffold).first))
+          .push<void>(AppRoutes.myContributions),
     );
+    await tester.pumpAndSettle();
+    expect(find.byType(MyContributionsScreen), findsOneWidget);
     await tap(tester, find.text(_l10n.myContributionsApproved));
     expect(find.text('Selam'), findsOneWidget);
     expect(find.text('Old'), findsOneWidget);

@@ -176,7 +176,7 @@ void main() {
       expect(auth.idTokens, ['google-id-token']);
       expect(auth.currentUser, testUser);
       expect(find.byType(HomeScreen), findsOneWidget);
-      expect(find.text('Signed in as Abebe Bikila'), findsOneWidget);
+      expect(find.text('Signed in as Abebe Bikila'), findsNothing);
     });
 
     testWidgets('signed in, it goes back to the screen underneath', (
@@ -209,7 +209,7 @@ void main() {
       auth.signInAs = const AuthUser(id: 'u2', email: 'tigist@example.com');
       await start(tester, choiceMade: true, location: AppRoutes.signIn);
       await tapText(tester, 'Continue with Google');
-      expect(find.text('Signed in as tigist@example.com'), findsOneWidget);
+      expect(find.text('Signed in as tigist@example.com'), findsNothing);
     });
 
     testWidgets('a cancelled picker stays on S24 with no message', (

@@ -10,6 +10,10 @@ class FakeMusicFileTags implements MusicFileTags {
   final writes = <(String, FileTags)>[];
   FileTagsWrite answer = FileTagsWrite.saved;
 
+  /// How deletes go, and the paths deleted.
+  FileDelete deleteAnswer = FileDelete.deleted;
+  final deleted = <String>[];
+
   @override
   final bool supported;
 
@@ -23,5 +27,13 @@ class FakeMusicFileTags implements MusicFileTags {
       files[track.path] = (files[track.path] ?? const FileTags()).merge(tags);
     }
     return answer;
+  }
+
+  @override
+  Future<FileDelete> delete(List<Track> tracks) async {
+    if (deleteAnswer == FileDelete.deleted) {
+      deleted.addAll([for (final t in tracks) t.path]);
+    }
+    return deleteAnswer;
   }
 }

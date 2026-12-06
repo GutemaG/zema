@@ -1506,12 +1506,6 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get clipSave;
 
-  /// Snackbar when the video was saved to the gallery.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved to Movies/Zema'**
-  String get clipSaved;
-
   /// Snackbar when saving the video failed.
   ///
   /// In en, this message translates to:
@@ -1941,7 +1935,7 @@ abstract class AppLocalizations {
   /// Switch: show each lyric line in Latin letters below it.
   ///
   /// In en, this message translates to:
-  /// **'Show transliteration'**
+  /// **'Show Translations'**
   String get lyricsShowTransliteration;
 
   /// Lyrics options row for the size of the lyrics text.
@@ -1991,12 +1985,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Float lyrics'**
   String get songFloatLyrics;
-
-  /// Snackbar after Float lyrics: the floating window appears once the user goes to another app or the home screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Lyrics float when you leave Zema'**
-  String get songFloatLyricsOn;
 
   /// Snackbar after Float lyrics when the display-over-other-apps permission is missing; Android's settings for it have just opened.
   ///
@@ -2436,12 +2424,6 @@ abstract class AppLocalizations {
   /// **'Couldn\'t sign in. Try again.'**
   String get signInFailed;
 
-  /// Snackbar after a successful sign-in, with the account's name or email.
-  ///
-  /// In en, this message translates to:
-  /// **'Signed in as {name}'**
-  String signInDone(String name);
-
   /// Home header button that opens Profile (S25).
   ///
   /// In en, this message translates to:
@@ -2538,12 +2520,6 @@ abstract class AppLocalizations {
   /// **'Your songs, playlists and favorites stay on this phone.'**
   String get profileSignOutMessage;
 
-  /// Snackbar after signing out.
-  ///
-  /// In en, this message translates to:
-  /// **'Signed out'**
-  String get profileSignedOut;
-
   /// Profile row that starts deleting the account.
   ///
   /// In en, this message translates to:
@@ -2585,12 +2561,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleting your account…'**
   String get profileDeleting;
-
-  /// Snackbar after the account is deleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Account deleted'**
-  String get profileDeleted;
 
   /// Snackbar when deleting fails because the phone is offline.
   ///
@@ -4170,12 +4140,6 @@ abstract class AppLocalizations {
   /// **'Sent back for changes.'**
   String get reviewChangesRequested;
 
-  /// S23m: after rejecting
-  ///
-  /// In en, this message translates to:
-  /// **'Rejected.'**
-  String get reviewRejected;
-
   /// S23m: another moderator decided first
   ///
   /// In en, this message translates to:
@@ -4878,12 +4842,6 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get detectionClear;
 
-  /// Snack bar after clearing
-  ///
-  /// In en, this message translates to:
-  /// **'Cleared'**
-  String get detectionCleared;
-
   /// Privacy note at the bottom of the detection settings
   ///
   /// In en, this message translates to:
@@ -5022,12 +4980,6 @@ abstract class AppLocalizations {
   /// **'Open lyrics'**
   String get homeOpenLyrics;
 
-  /// Shown after Show floating lyrics, while Zema is open
-  ///
-  /// In en, this message translates to:
-  /// **'The lyrics will float over {app} when you go back to it'**
-  String homeFloatingLater(String app);
-
   /// The Now detected card asks if the best match is the song playing
   ///
   /// In en, this message translates to:
@@ -5154,12 +5106,6 @@ abstract class AppLocalizations {
   /// **'Zema kept what it heard and will look it up when you\'re back online. The song will appear in History.'**
   String get listenSavedMessage;
 
-  /// In-app notice when a song heard offline is identified later
-  ///
-  /// In en, this message translates to:
-  /// **'Found while you were offline: {title}'**
-  String listenFoundLater(String title);
-
   /// Asked once: share library fingerprints (intent 009 FR-2)
   ///
   /// In en, this message translates to:
@@ -5277,12 +5223,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play the song and tap the down arrow when each line starts.'**
   String get editorSyncStart;
-
-  /// No description provided for @editorSyncNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next line'**
-  String get editorSyncNext;
 
   /// No description provided for @editorSyncDone.
   ///
@@ -5607,6 +5547,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each language is reviewed on its own.'**
   String get translateSendBody;
+
+  /// Song menu and selection bar: delete the music file from the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get songDelete;
+
+  /// Title of the dialog confirming a song file deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete from your phone?'**
+  String get songDeleteTitle;
+
+  /// Body of the delete dialog for one song.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” will be deleted from this phone. This can\'t be undone.'**
+  String songDeleteMessage(String title);
+
+  /// Body of the delete dialog for several selected songs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 song} other{{count} songs}} will be deleted from this phone. This can\'t be undone.'**
+  String songDeleteManyMessage(int count);
+
+  /// Shown when deleting a music file failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the file.'**
+  String get songDeleteFailed;
+
+  /// Library tab listing music genres.
+  ///
+  /// In en, this message translates to:
+  /// **'Genres'**
+  String get libraryTabGenres;
+
+  /// Name shown for songs with no genre tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown genre'**
+  String get unknownGenre;
+
+  /// Count above the Genres list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 genre} other{{count} genres}}'**
+  String genreCount(int count);
+
+  /// Genres tab when no song has a genre.
+  ///
+  /// In en, this message translates to:
+  /// **'No genres yet'**
+  String get genresEmptyTitle;
+
+  /// Explains where genres come from.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs show here by the genre saved in their files.'**
+  String get genresEmptyMessage;
+
+  /// Genre page when the genre is gone from the library.
+  ///
+  /// In en, this message translates to:
+  /// **'Genre not found'**
+  String get genreGoneTitle;
+
+  /// Body of the genre-gone state.
+  ///
+  /// In en, this message translates to:
+  /// **'None of your songs has this genre any more.'**
+  String get genreGoneMessage;
 }
 
 class _AppLocalizationsDelegate

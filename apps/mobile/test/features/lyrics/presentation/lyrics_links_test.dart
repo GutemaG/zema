@@ -155,7 +155,7 @@ void main() {
       await _settle(tester);
 
       expect(find.byType(MatchLyricsSheet), findsNothing);
-      expect(find.text(_l10n.songLyricsLinked('ሰላም ለዚህ ቤት')), findsOneWidget);
+      expect(find.text(_l10n.songLyricsLinked('ሰላም ለዚህ ቤት')), findsNothing);
       expect(await _linked(tester, app, 'Amlak'), 'selam-lezih-bet');
       expect((await _rows(tester, app))[app.ids['Amlak']], (
         'selam-lezih-bet',
@@ -233,7 +233,7 @@ void main() {
       await _menu(tester, 'ብርሃን ሆንልን', _l10n.songUnlinkLyrics);
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await _settle(tester);
-      expect(find.text(_l10n.songLyricsUnlinked('ብርሃን ሆንልን')), findsOneWidget);
+      expect(find.text(_l10n.songLyricsUnlinked('ብርሃን ሆንልን')), findsNothing);
       expect(await _linked(tester, app, 'ብርሃን ሆንልን'), isNull);
 
       await _rescan(tester);

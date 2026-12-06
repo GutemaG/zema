@@ -124,6 +124,12 @@ class LibraryDao extends DatabaseAccessor<ZemaDatabase> with _$LibraryDaoMixin {
     return row.read<int>('n');
   }
 
+  /// Marks tracks [ids] missing, as their files were deleted.
+  Future<void> markMissing(List<int> ids) =>
+      (update(tracks)..where((t) => t.id.isIn(ids))).write(
+        const TracksCompanion(missing: Value(true)),
+      );
+
   /// Applies a rescan in one transaction: either all of it lands or none.
   Future<void> applyReconciliation(TrackReconciliation changes) {
     return transaction(() async {
@@ -223,6 +229,7 @@ class LibraryDao extends DatabaseAccessor<ZemaDatabase> with _$LibraryDaoMixin {
     albumArtist: Value(audio.albumArtist),
     trackNumber: Value(audio.trackNumber),
     year: Value(audio.year),
+    genre: Value(audio.genre),
     durationMs: audio.duration.inMilliseconds,
     sizeBytes: audio.sizeBytes,
     dateAdded: audio.dateAdded,
@@ -240,6 +247,7 @@ class LibraryDao extends DatabaseAccessor<ZemaDatabase> with _$LibraryDaoMixin {
     albumArtist: t.albumArtist,
     trackNumber: t.trackNumber,
     year: t.year,
+    genre: t.genre,
     durationMs: t.duration.inMilliseconds,
     sizeBytes: t.sizeBytes,
     dateAdded: t.dateAdded,
@@ -257,6 +265,7 @@ class LibraryDao extends DatabaseAccessor<ZemaDatabase> with _$LibraryDaoMixin {
     albumArtist: r.albumArtist,
     trackNumber: r.trackNumber,
     year: r.year,
+    genre: r.genre,
     duration: Duration(milliseconds: r.durationMs),
     sizeBytes: r.sizeBytes,
     // Dates are stored as UTC text and come back as UTC; toUtc() guards rows

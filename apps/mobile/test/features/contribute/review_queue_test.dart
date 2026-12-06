@@ -196,7 +196,7 @@ void main() {
     expect(find.text('Second line'), findsOneWidget);
     expect(find.text(_l10n.reviewCheckLyrics), findsOneWidget);
     await tap(tester, find.text(_l10n.reviewApprove));
-    expect(find.text(_l10n.reviewApproved), findsOneWidget);
+    expect(find.text(_l10n.reviewApproved), findsNothing);
     expect(find.byType(ReviewQueueScreen), findsOneWidget);
     expect(find.text('First'), findsNothing);
     expect(contributions.all.single.status, ContributionStatus.approved);
@@ -215,7 +215,7 @@ void main() {
     await tester.enterText(find.byType(TextField), ' Fix line two ');
     await tester.pump();
     await tap(tester, send());
-    expect(find.text(_l10n.reviewChangesRequested), findsOneWidget);
+    expect(find.text(_l10n.reviewChangesRequested), findsNothing);
     final first = contributions.all.firstWhere((c) => c.id == a);
     expect(first.status, ContributionStatus.changesRequested);
     expect(first.reviewNote, 'Fix line two');

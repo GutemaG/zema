@@ -155,6 +155,7 @@ class _Lines extends ConsumerWidget {
       synced: synced != null,
       current: ref.watch(currentLineProvider(track.id)),
       instrumental: ref.watch(instrumentalProvider(track.id)),
+      musicBefore: synced?.engine.musicBefore ?? const {},
       translation: ref.watch(trackTranslationProvider(track.id)),
       display: ref.watch(lyricsDisplayProvider),
       onTapLine: synced == null
@@ -175,8 +176,9 @@ class _Lines extends ConsumerWidget {
 /// The shared lyrics view (C06): [lines] large and bold from the start
 /// edge, scrolled so the [current] one sits a third of the way down and
 /// bright, the others dim, choruses marked; they fade out at the top and
-/// bottom. Plain lyrics ([synced] false) are all bright. While only music
-/// plays ([instrumental]) a dim "• • •" lights up after the last sung line.
+/// bottom. Plain lyrics ([synced] false) are all bright. A dim "• • •"
+/// stands before each line in [musicBefore], and lights up while that music
+/// plays ([instrumental]).
 /// Used for a playing song and for the sync editor's preview.
 class LyricsLines extends StatefulWidget {
   const LyricsLines({
@@ -186,6 +188,7 @@ class LyricsLines extends StatefulWidget {
     required this.current,
     required this.display,
     this.instrumental = false,
+    this.musicBefore = const {},
     this.translation,
     this.onTapLine,
   });
@@ -197,6 +200,9 @@ class LyricsLines extends StatefulWidget {
   final bool synced;
   final int? current;
   final bool instrumental;
+
+  /// The lines that only music comes before (see [musicBreaks]).
+  final Set<int> musicBefore;
   final LyricsDisplay display;
   final ValueChanged<int>? onTapLine;
 
@@ -337,12 +343,12 @@ class _LyricsLinesState extends State<LyricsLines> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (synced)
-                      _Instrumental(
-                        showing: music && current == null,
-                        display: widget.display,
-                      ),
                     for (final (i, line) in widget.lines.indexed) ...[
+                      if (synced && widget.musicBefore.contains(i))
+                        _Instrumental(
+                          lit: music && i == (current ?? -1) + 1,
+                          display: widget.display,
+                        ),
                       _Line(
                         key: _keys[i],
                         line: line,
@@ -357,8 +363,6 @@ class _LyricsLinesState extends State<LyricsLines> {
                         translation: widget.translation?.of(line.line.text),
                         onTap: onTapLine == null ? null : () => onTapLine(i),
                       ),
-                      if (synced && i == current)
-                        _Instrumental(showing: music, display: widget.display),
                     ],
                   ],
                 ),
@@ -384,8 +388,8 @@ class _Line extends StatelessWidget {
   /// How long a line takes to change size and colour.
   static const resize = Duration(milliseconds: 200);
 
-  /// How much bigger the current line is than the others.
-  static const currentGrowth = 1.2;
+  /// Space above and below each line.
+  static const gap = 16.0;
 
   final LineOccurrence line;
   final _LineState state;
@@ -415,7 +419,7 @@ class _Line extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(ZemaRadius.small),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
+          padding: const EdgeInsets.symmetric(vertical: gap),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -434,10 +438,7 @@ class _Line extends StatelessWidget {
                 duration: resize,
                 style: base.copyWith(
                   color: color,
-                  fontSize:
-                      base.fontSize! *
-                      display.textScale *
-                      (state == _LineState.current ? currentGrowth : 1),
+                  fontSize: base.fontSize! * display.textScale,
                 ),
                 child: Text(line.line.text),
               ),
@@ -476,11 +477,15 @@ class _Line extends StatelessWidget {
   }
 }
 
-/// "• • •" where only music plays: it opens up and lights while [showing].
+/// "• • •" where only music plays: dim, and lit while that music plays
+/// ([lit]).
 class _Instrumental extends StatelessWidget {
-  const _Instrumental({required this.showing, required this.display});
+  const _Instrumental({required this.lit, required this.display});
 
-  final bool showing;
+  /// The mark; not words, so the same in every language.
+  static const dots = '• • •';
+
+  final bool lit;
   final LyricsDisplay display;
 
   @override
@@ -488,26 +493,21 @@ class _Instrumental extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
     final base = Theme.of(context).textTheme.headlineSmall!;
-    return AnimatedSize(
-      duration: _Line.resize,
-      alignment: Alignment.topLeft,
-      child: showing
-          ? Semantics(
-              label: l10n.lyricsInstrumental,
-              excludeSemantics: true,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Text(
-                  '• • •',
-                  style: base.copyWith(
-                    color: colors.primaryText,
-                    fontSize: base.fontSize! * display.textScale,
-                    letterSpacing: 4,
-                  ),
-                ),
-              ),
-            )
-          : const SizedBox(width: double.infinity),
+    return Semantics(
+      label: l10n.lyricsInstrumental,
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: _Line.gap),
+        child: AnimatedDefaultTextStyle(
+          duration: _Line.resize,
+          style: base.copyWith(
+            color: lit ? colors.primaryText : colors.faint,
+            fontSize: base.fontSize! * display.textScale,
+            letterSpacing: 4,
+          ),
+          child: const Text(dots),
+        ),
+      ),
     );
   }
 }

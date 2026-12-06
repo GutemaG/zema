@@ -174,9 +174,7 @@ class _Body extends ConsumerWidget {
                           label: Text(l10n.clipSave),
                           onPressed: () async {
                             final saved = await controller.save();
-                            notify(
-                              saved ? l10n.clipSaved : l10n.clipSaveFailed,
-                            );
+                            if (!saved) notify(l10n.clipSaveFailed);
                           },
                         ),
                       ),

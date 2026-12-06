@@ -37,7 +37,6 @@ class _DetectionSettingsScreenState
     Future<void> Function() clear,
   ) async {
     final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -57,9 +56,6 @@ class _DetectionSettingsScreenState
     );
     if (confirmed != true) return;
     await clear();
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l10n.detectionCleared)));
   }
 
   @override

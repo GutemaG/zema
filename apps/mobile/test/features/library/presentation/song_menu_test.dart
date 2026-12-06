@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zema/features/library/data/music_file_tags.dart';
 import 'package:zema/app/database/own_copies_dao.dart';
 import 'package:zema/app/database/zema_database.dart' show ZemaDatabase;
 import 'package:zema/app/routes.dart';
@@ -22,6 +23,7 @@ import 'package:zema/features/player/presentation/now_playing_screen.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 import 'package:zema_core/zema_core.dart';
 
+import '../../../helpers/fake_music_file_tags.dart';
 import '../../../helpers/fake_library.dart';
 import '../../../helpers/fake_player.dart';
 import '../../../helpers/pump_app.dart';
@@ -49,6 +51,7 @@ Future<_App> _pump(
   WidgetTester tester, {
   Brightness phoneBrightness = Brightness.dark,
   List<Override> overrides = const [],
+  MusicFileTags? fileTags,
 }) async {
   useScreen(tester, size: const Size(360, 900));
   final app = _App(
@@ -66,6 +69,7 @@ Future<_App> _pump(
     phoneBrightness: phoneBrightness,
     savedPrefs: {LibraryAccessController.explainedKey: true},
     overrides: overrides,
+    fileTags: fileTags,
   );
   return app;
 }
@@ -180,11 +184,11 @@ void main() {
 
       await _choose(tester, 'Tselot', _l10n.songPlayNext);
       expect(app.queue(), ['Amlak', 'Tselot', 'Kidus', 'Tselot']);
-      expect(find.text(_l10n.songPlayingNext('Tselot')), findsOneWidget);
+      expect(find.text(_l10n.songPlayingNext('Tselot')), findsNothing);
 
       await _choose(tester, 'Amlak', _l10n.songAddToQueue);
       expect(app.queue(), ['Amlak', 'Tselot', 'Kidus', 'Tselot', 'Amlak']);
-      expect(find.text(_l10n.songAddedToQueue('Amlak')), findsOneWidget);
+      expect(find.text(_l10n.songAddedToQueue('Amlak')), findsNothing);
       expect(app.handler.snapshot.current?.title, 'Amlak');
     });
 
@@ -206,7 +210,7 @@ void main() {
       await _pump(tester);
 
       await _choose(tester, 'Kidus', _l10n.songFavorite);
-      expect(find.text(_l10n.songFavorited('Kidus')), findsOneWidget);
+      expect(find.text(_l10n.songFavorited('Kidus')), findsNothing);
       // Let the snackbar time out so it doesn't cover Now Playing's buttons.
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
@@ -251,6 +255,40 @@ void main() {
       expect(app.handler.snapshot.current?.title, 'Kidus');
       expect(app.handler.snapshot.playing, isTrue);
       expect(app.queue(), ['Amlak', 'Kidus', 'Tselot']);
+    });
+
+    testWidgets('Delete, once confirmed, deletes the file; the song leaves '
+        'the library and the queue', (tester) async {
+      final files = FakeMusicFileTags();
+      final app = await _pump(tester, fileTags: files);
+      await tester.tap(find.text('Kidus'));
+      await tester.pumpAndSettle();
+
+      await _choose(tester, 'Kidus', _l10n.songDelete);
+      expect(find.text(_l10n.songDeleteMessage('Kidus')), findsOneWidget);
+      await tester.tap(find.text(_l10n.actionCancel));
+      await tester.pumpAndSettle();
+      expect(files.deleted, isEmpty);
+
+      await _choose(tester, 'Kidus', _l10n.songDelete);
+      await tester.tap(find.text(_l10n.songDelete).last);
+      await tester.pumpAndSettle();
+      expect(files.deleted, hasLength(1));
+      expect(_rowTitles(tester), ['Amlak', 'Tselot']);
+      expect(app.queue(), ['Amlak', 'Tselot']);
+      expect(app.handler.snapshot.current?.title, 'Tselot');
+    });
+
+    testWidgets('Delete says so when the file could not be deleted', (
+      tester,
+    ) async {
+      final files = FakeMusicFileTags()..deleteAnswer = FileDelete.failed;
+      await _pump(tester, fileTags: files);
+      await _choose(tester, 'Kidus', _l10n.songDelete);
+      await tester.tap(find.text(_l10n.songDelete).last);
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.songDeleteFailed), findsOneWidget);
+      expect(_rowTitles(tester), ['Amlak', 'Kidus', 'Tselot']);
     });
 
     testWidgets('Share hands the song to the share sheet', (tester) async {

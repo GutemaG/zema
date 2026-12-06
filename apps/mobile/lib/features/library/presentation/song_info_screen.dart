@@ -109,8 +109,6 @@ class _FormState extends ConsumerState<_Form> {
   Future<void> _save() async {
     setState(() => _tried = true);
     if (_title.text.trim().isEmpty || _saving) return;
-    final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     setState(() => _saving = true);
     await saveSongInfo(ref, widget.file, (
@@ -121,7 +119,6 @@ class _FormState extends ConsumerState<_Form> {
       coverPath: _cover,
     ), oldCover: widget.edit?.coverPath);
     _picked.remove(_cover);
-    messenger.showSnackBar(SnackBar(content: Text(l10n.songInfoSaved)));
     router.pop();
   }
 
@@ -138,11 +135,8 @@ class _FormState extends ConsumerState<_Form> {
   }
 
   Future<void> _reset() async {
-    final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     await resetSongInfo(ref, widget.file.id);
-    messenger.showSnackBar(SnackBar(content: Text(l10n.songInfoResetDone)));
     router.pop();
   }
 

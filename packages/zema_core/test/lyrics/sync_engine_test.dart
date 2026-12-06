@@ -121,6 +121,17 @@ void main() {
     });
   });
 
+  group('musicBreaks', () {
+    test('marks a late first line and each long gap', () {
+      expect(musicBreaks([_s(5), _s(8), _s(20), _s(25)]), {0, 2});
+    });
+
+    test('marks nothing when the lines follow closely', () {
+      expect(musicBreaks([_s(1), _s(4), _s(13)]), isEmpty);
+      expect(SyncEngine([_s(0), _s(10)]).musicBefore, {1});
+    });
+  });
+
   group('SyncEngine.startOf', () {
     test('is where tapping a line seeks, with the same offset', () {
       expect(_engine.startOf(1), _s(10));

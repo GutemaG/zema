@@ -84,7 +84,7 @@ class _StatusGroup extends ConsumerWidget {
       result = await controller.backUpNow(replace: true);
     }
     final message = switch (result?.outcome) {
-      BackupOutcome.done || BackupOutcome.unchanged => l10n.backupDone,
+      BackupOutcome.done || BackupOutcome.unchanged => null,
       BackupOutcome.offline => l10n.backupOffline,
       BackupOutcome.failed => l10n.backupFailed,
       BackupOutcome.otherBackup || null => null,

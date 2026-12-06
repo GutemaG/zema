@@ -822,9 +822,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clipSave => 'Save';
 
   @override
-  String get clipSaved => 'Saved to Movies/Zema';
-
-  @override
   String get clipSaveFailed => 'Couldn\'t save the video';
 
   @override
@@ -1122,7 +1119,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lyricsOptions => 'Lyrics options';
 
   @override
-  String get lyricsShowTransliteration => 'Show transliteration';
+  String get lyricsShowTransliteration => 'Show Translations';
 
   @override
   String get lyricsTextSize => 'Text size';
@@ -1147,9 +1144,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get songFloatLyrics => 'Float lyrics';
-
-  @override
-  String get songFloatLyricsOn => 'Lyrics float when you leave Zema';
 
   @override
   String get songFloatLyricsAllow =>
@@ -1402,11 +1396,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInFailed => 'Couldn\'t sign in. Try again.';
 
   @override
-  String signInDone(String name) {
-    return 'Signed in as $name';
-  }
-
-  @override
   String get homeProfileTooltip => 'Profile';
 
   @override
@@ -1456,9 +1445,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your songs, playlists and favorites stay on this phone.';
 
   @override
-  String get profileSignedOut => 'Signed out';
-
-  @override
   String get profileDeleteAccount => 'Delete account';
 
   @override
@@ -1480,9 +1466,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileDeleting => 'Deleting your account…';
-
-  @override
-  String get profileDeleted => 'Account deleted';
 
   @override
   String get profileDeleteOffline =>
@@ -2448,9 +2431,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewChangesRequested => 'Sent back for changes.';
 
   @override
-  String get reviewRejected => 'Rejected.';
-
-  @override
   String get reviewAlreadyReviewed => 'Someone else already reviewed this.';
 
   @override
@@ -2871,9 +2851,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detectionClear => 'Clear';
 
   @override
-  String get detectionCleared => 'Cleared';
-
-  @override
   String get detectionPrivacy =>
       'Zema reads only the title and position of what plays in these apps. When identifying by sound, only fingerprints leave your phone, never the recording.';
 
@@ -2947,11 +2924,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeOpenLyrics => 'Open lyrics';
-
-  @override
-  String homeFloatingLater(String app) {
-    return 'The lyrics will float over $app when you go back to it';
-  }
 
   @override
   String homeDetectedAsk(String title) {
@@ -3031,11 +3003,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get listenSavedMessage =>
       'Zema kept what it heard and will look it up when you\'re back online. The song will appear in History.';
-
-  @override
-  String listenFoundLater(String title) {
-    return 'Found while you were offline: $title';
-  }
 
   @override
   String get shareFingerprintsTitle => 'Help others identify songs?';
@@ -3121,9 +3088,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get editorSyncStart =>
       'Play the song and tap the down arrow when each line starts.';
-
-  @override
-  String get editorSyncNext => 'Next line';
 
   @override
   String get editorSyncDone =>
@@ -3298,4 +3262,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get translateSendBody => 'Each language is reviewed on its own.';
+
+  @override
+  String get songDelete => 'Delete';
+
+  @override
+  String get songDeleteTitle => 'Delete from your phone?';
+
+  @override
+  String songDeleteMessage(String title) {
+    return '“$title” will be deleted from this phone. This can\'t be undone.';
+  }
+
+  @override
+  String songDeleteManyMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count songs',
+      one: '1 song',
+    );
+    return '$_temp0 will be deleted from this phone. This can\'t be undone.';
+  }
+
+  @override
+  String get songDeleteFailed => 'Couldn\'t delete the file.';
+
+  @override
+  String get libraryTabGenres => 'Genres';
+
+  @override
+  String get unknownGenre => 'Unknown genre';
+
+  @override
+  String genreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count genres',
+      one: '1 genre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get genresEmptyTitle => 'No genres yet';
+
+  @override
+  String get genresEmptyMessage =>
+      'Songs show here by the genre saved in their files.';
+
+  @override
+  String get genreGoneTitle => 'Genre not found';
+
+  @override
+  String get genreGoneMessage => 'None of your songs has this genre any more.';
 }

@@ -238,8 +238,11 @@ void main() {
       _l10n.libraryTabArtists,
       _l10n.libraryTabFavorites,
       _l10n.libraryTabPlaylists,
+      _l10n.libraryTabGenres,
       _l10n.libraryTabTracks,
     ]) {
+      await tester.ensureVisible(find.text(tab));
+      await tester.pumpAndSettle();
       await tap(tester, find.text(tab));
       expectNoPrompt(tab);
     }

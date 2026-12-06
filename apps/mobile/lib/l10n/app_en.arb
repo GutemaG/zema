@@ -1118,10 +1118,6 @@
   "@clipSave": {
     "description": "Button that saves the video to the gallery."
   },
-  "clipSaved": "Saved to Movies/Zema",
-  "@clipSaved": {
-    "description": "Snackbar when the video was saved to the gallery."
-  },
   "clipSaveFailed": "Couldn't save the video",
   "@clipSaveFailed": {
     "description": "Snackbar when saving the video failed."
@@ -1474,7 +1470,7 @@
   "@lyricsOptions": {
     "description": "Button and sheet title for how lyrics show."
   },
-  "lyricsShowTransliteration": "Show transliteration",
+  "lyricsShowTransliteration": "Show Translations",
   "@lyricsShowTransliteration": {
     "description": "Switch: show each lyric line in Latin letters below it."
   },
@@ -1509,10 +1505,6 @@
   "songFloatLyrics": "Float lyrics",
   "@songFloatLyrics": {
     "description": "Song menu item (Android): show the song's lyrics in a floating window over other apps while it plays."
-  },
-  "songFloatLyricsOn": "Lyrics float when you leave Zema",
-  "@songFloatLyricsOn": {
-    "description": "Snackbar after Float lyrics: the floating window appears once the user goes to another app or the home screen."
   },
   "songFloatLyricsAllow": "Allow Zema to display over other apps, then try again",
   "@songFloatLyricsAllow": {
@@ -1852,16 +1844,6 @@
   "@signInFailed": {
     "description": "Snackbar when Google or the server refuses the sign-in."
   },
-  "signInDone": "Signed in as {name}",
-  "@signInDone": {
-    "description": "Snackbar after a successful sign-in, with the account's name or email.",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Abebe Bikila"
-      }
-    }
-  },
   "homeProfileTooltip": "Profile",
   "@homeProfileTooltip": {
     "description": "Home header button that opens Profile (S25)."
@@ -1926,10 +1908,6 @@
   "@profileSignOutMessage": {
     "description": "Sign-out confirmation text."
   },
-  "profileSignedOut": "Signed out",
-  "@profileSignedOut": {
-    "description": "Snackbar after signing out."
-  },
   "profileDeleteAccount": "Delete account",
   "@profileDeleteAccount": {
     "description": "Profile row that starts deleting the account."
@@ -1957,10 +1935,6 @@
   "profileDeleting": "Deleting your account…",
   "@profileDeleting": {
     "description": "Shown while the account is being deleted."
-  },
-  "profileDeleted": "Account deleted",
-  "@profileDeleted": {
-    "description": "Snackbar after the account is deleted."
   },
   "profileDeleteOffline": "No connection. Your account wasn't deleted.",
   "@profileDeleteOffline": {
@@ -3199,10 +3173,6 @@
   "@reviewChangesRequested": {
     "description": "S23m: after requesting changes"
   },
-  "reviewRejected": "Rejected.",
-  "@reviewRejected": {
-    "description": "S23m: after rejecting"
-  },
   "reviewAlreadyReviewed": "Someone else already reviewed this.",
   "@reviewAlreadyReviewed": {
     "description": "S23m: another moderator decided first"
@@ -3746,10 +3716,6 @@
   "@detectionClear": {
     "description": "Confirm button of a clear dialog"
   },
-  "detectionCleared": "Cleared",
-  "@detectionCleared": {
-    "description": "Snack bar after clearing"
-  },
   "detectionPrivacy": "Zema reads only the title and position of what plays in these apps. When identifying by sound, only fingerprints leave your phone, never the recording.",
   "@detectionPrivacy": {
     "description": "Privacy note at the bottom of the detection settings"
@@ -3841,15 +3807,6 @@
   "homeOpenLyrics": "Open lyrics",
   "@homeOpenLyrics": {
     "description": "Button on the Now detected card that opens lyrics following the other app"
-  },
-  "homeFloatingLater": "The lyrics will float over {app} when you go back to it",
-  "@homeFloatingLater": {
-    "description": "Shown after Show floating lyrics, while Zema is open",
-    "placeholders": {
-      "app": {
-        "type": "String"
-      }
-    }
   },
   "homeDetectedAsk": "Is this {title}?",
   "@homeDetectedAsk": {
@@ -3950,15 +3907,6 @@
   "@listenSavedMessage": {
     "description": "Under listenSavedTitle"
   },
-  "listenFoundLater": "Found while you were offline: {title}",
-  "@listenFoundLater": {
-    "description": "In-app notice when a song heard offline is identified later",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
   "shareFingerprintsTitle": "Help others identify songs?",
   "@shareFingerprintsTitle": {
     "description": "Asked once: share library fingerprints (intent 009 FR-2)"
@@ -4056,7 +4004,6 @@
     "description": "The up-arrow button: takes the last line's time off."
   },
   "editorSyncStart": "Play the song and tap the down arrow when each line starts.",
-  "editorSyncNext": "Next line",
   "editorSyncDone": "Every line is synced. Use − and + to move a line, or tap its time to play from there.",
   "editorPlayLine": "Play from this line",
   "playerSyncInvite": "Sync these lyrics to enjoy them in time with the music.",
@@ -4263,5 +4210,68 @@
   "translateSendBody": "Each language is reviewed on its own.",
   "@translateSendBody": {
     "description": "Dialog body: each language is a separate review"
+  },
+  "songDelete": "Delete",
+  "@songDelete": {
+    "description": "Song menu and selection bar: delete the music file from the phone."
+  },
+  "songDeleteTitle": "Delete from your phone?",
+  "@songDeleteTitle": {
+    "description": "Title of the dialog confirming a song file deletion."
+  },
+  "songDeleteMessage": "“{title}” will be deleted from this phone. This can't be undone.",
+  "@songDeleteMessage": {
+    "description": "Body of the delete dialog for one song.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "songDeleteManyMessage": "{count, plural, =1{1 song} other{{count} songs}} will be deleted from this phone. This can't be undone.",
+  "@songDeleteManyMessage": {
+    "description": "Body of the delete dialog for several selected songs.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "songDeleteFailed": "Couldn't delete the file.",
+  "@songDeleteFailed": {
+    "description": "Shown when deleting a music file failed."
+  },
+  "libraryTabGenres": "Genres",
+  "@libraryTabGenres": {
+    "description": "Library tab listing music genres."
+  },
+  "unknownGenre": "Unknown genre",
+  "@unknownGenre": {
+    "description": "Name shown for songs with no genre tag."
+  },
+  "genreCount": "{count, plural, =1{1 genre} other{{count} genres}}",
+  "@genreCount": {
+    "description": "Count above the Genres list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "genresEmptyTitle": "No genres yet",
+  "@genresEmptyTitle": {
+    "description": "Genres tab when no song has a genre."
+  },
+  "genresEmptyMessage": "Songs show here by the genre saved in their files.",
+  "@genresEmptyMessage": {
+    "description": "Explains where genres come from."
+  },
+  "genreGoneTitle": "Genre not found",
+  "@genreGoneTitle": {
+    "description": "Genre page when the genre is gone from the library."
+  },
+  "genreGoneMessage": "None of your songs has this genre any more.",
+  "@genreGoneMessage": {
+    "description": "Body of the genre-gone state."
   }
 }

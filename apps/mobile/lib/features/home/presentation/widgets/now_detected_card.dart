@@ -33,16 +33,12 @@ class NowDetectedCard extends ConsumerWidget {
     final shape = BorderRadius.circular(ZemaRadius.small);
 
     Future<void> float() async {
-      final messenger = ScaffoldMessenger.of(context);
       final overlay = ref.read(lyricsOverlayProvider);
       if (!await overlay.canShow()) {
         await overlay.openSettings();
         return;
       }
       ref.read(overlayChoicesProvider.notifier).open(detected.key);
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.homeFloatingLater(app))));
     }
 
     void open() => unawaited(context.push<void>(AppRoutes.detectedLyrics));

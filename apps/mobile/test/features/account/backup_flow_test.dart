@@ -97,7 +97,7 @@ void main() {
     await tap(tester, find.text(_l10n.backupNow));
 
     expect(backups.saves.single.favorites.single.track.title, 'Tizita');
-    expect(find.text(_l10n.backupDone), findsOneWidget);
+    expect(find.text(_l10n.backupDone), findsNothing);
     expect(find.text(_l10n.backupNever), findsNothing);
     final context = tester.element(find.byType(BackupScreen));
     expect(
@@ -187,7 +187,7 @@ void main() {
       await tap(tester, find.text(_l10n.backupReplace));
 
       expect(backups.saves.single.favorites, hasLength(1));
-      expect(find.text(_l10n.backupDone), findsOneWidget);
+      expect(find.text(_l10n.backupDone), findsNothing);
       expect(find.text(_l10n.backupErrorOther), findsNothing);
 
       // Now it's this phone's backup: no more asking.

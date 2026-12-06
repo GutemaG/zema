@@ -814,9 +814,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get clipSave => 'አስቀምጥ';
 
   @override
-  String get clipSaved => 'በ Movies/Zema ውስጥ ተቀምጧል';
-
-  @override
   String get clipSaveFailed => 'ቪዲዮውን ማስቀመጥ አልተቻለም';
 
   @override
@@ -1140,9 +1137,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get songFloatLyrics => 'ተንሳፋፊ ግጥም';
 
   @override
-  String get songFloatLyricsOn => 'ከዜማ ሲወጡ ግጥሞች ይንሳፈፋሉ';
-
-  @override
   String get songFloatLyricsAllow =>
       'ዜማ በሌሎች መተግበሪያዎች ላይ እንዲታይ ይፍቀዱ፣ ከዚያ እንደገና ይሞክሩ';
 
@@ -1388,11 +1382,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get signInFailed => 'መግባት አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
-  String signInDone(String name) {
-    return 'እንደ $name ገብተዋል';
-  }
-
-  @override
   String get homeProfileTooltip => 'መገለጫ';
 
   @override
@@ -1442,9 +1431,6 @@ class AppLocalizationsAm extends AppLocalizations {
       'መዝሙሮችዎ፣ አጫዋች ዝርዝሮችዎ እና ተወዳጆችዎ በዚህ ስልክ ላይ ይቆያሉ።';
 
   @override
-  String get profileSignedOut => 'ወጥተዋል';
-
-  @override
   String get profileDeleteAccount => 'መለያ ሰርዝ';
 
   @override
@@ -1466,9 +1452,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get profileDeleting => 'መለያዎን በመሰረዝ ላይ…';
-
-  @override
-  String get profileDeleted => 'መለያው ተሰርዟል';
 
   @override
   String get profileDeleteOffline => 'ግንኙነት የለም። መለያዎ አልተሰረዘም።';
@@ -2424,9 +2407,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewChangesRequested => 'ለለውጦች ተመልሶ ተልኳል።';
 
   @override
-  String get reviewRejected => 'ውድቅ ተደርጓል።';
-
-  @override
   String get reviewAlreadyReviewed => 'ሌላ ሰው ይህንን አስቀድሞ ገምግሞታል።';
 
   @override
@@ -2846,9 +2826,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get detectionClear => 'አጽዳ';
 
   @override
-  String get detectionCleared => 'ጸድቷል';
-
-  @override
   String get detectionPrivacy =>
       'ዜማ በእነዚህ መተግበሪያዎች ውስጥ የሚጫወተውን ርዕስ እና ቦታ ብቻ ያነባል። በድምጽ ሲለይ፣ ከስልክዎ የሚወጡት የጣት አሻራዎች ብቻ ናቸው፣ ቅጂው በፍጹም አይወጣም።';
 
@@ -2921,11 +2898,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get homeOpenLyrics => 'ግጥም ክፈት';
-
-  @override
-  String homeFloatingLater(String app) {
-    return 'ወደ $app ሲመለሱ ግጥሞቹ በላዩ ላይ ይንሳፈፋሉ';
-  }
 
   @override
   String homeDetectedAsk(String title) {
@@ -3005,11 +2977,6 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String get listenSavedMessage =>
       'ዜማ የሰማውን አስቀምጧል እና መስመር ላይ ሲመለሱ ይፈልገዋል። መዝሙሩ በታሪክ ውስጥ ይታያል።';
-
-  @override
-  String listenFoundLater(String title) {
-    return 'ከመስመር ውጭ እያሉ ተገኝቷል፦ $title';
-  }
 
   @override
   String get shareFingerprintsTitle => 'ሌሎች መዝሙሮችን እንዲለዩ ያግዙ?';
@@ -3093,9 +3060,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get editorSyncStart => 'መዝሙሩን ያጫውቱ፤ እያንዳንዱ መስመር ሲጀምር የታች ቀስቱን ይንኩ።';
-
-  @override
-  String get editorSyncNext => 'ቀጣዩ መስመር';
 
   @override
   String get editorSyncDone =>
@@ -3267,4 +3231,58 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get translateSendBody => 'እያንዳንዱ ቋንቋ ለብቻው ይገመገማል።';
+
+  @override
+  String get songDelete => 'ሰርዝ';
+
+  @override
+  String get songDeleteTitle => 'ከስልክዎ ይሰረዝ?';
+
+  @override
+  String songDeleteMessage(String title) {
+    return '“$title” ከዚህ ስልክ ይሰረዛል። ይህ መመለስ አይቻልም።';
+  }
+
+  @override
+  String songDeleteManyMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ዘፈኖች',
+      one: '1 ዘፈን',
+    );
+    return '$_temp0 ከዚህ ስልክ ይሰረዛሉ። ይህ መመለስ አይቻልም።';
+  }
+
+  @override
+  String get songDeleteFailed => 'ፋይሉን መሰረዝ አልተቻለም።';
+
+  @override
+  String get libraryTabGenres => 'ዘውጎች';
+
+  @override
+  String get unknownGenre => 'ያልታወቀ ዘውግ';
+
+  @override
+  String genreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ዘውጎች',
+      one: '1 ዘውግ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get genresEmptyTitle => 'ገና ዘውግ የለም';
+
+  @override
+  String get genresEmptyMessage => 'ዘፈኖች በፋይላቸው ውስጥ በተቀመጠው ዘውግ እዚህ ይታያሉ።';
+
+  @override
+  String get genreGoneTitle => 'ዘውጉ አልተገኘም';
+
+  @override
+  String get genreGoneMessage => 'ከዘፈኖችዎ ይህ ዘውግ ያለው የለም።';
 }

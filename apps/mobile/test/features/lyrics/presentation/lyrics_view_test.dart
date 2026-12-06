@@ -492,7 +492,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, _l10n.reportSend));
       await _settle(tester);
 
-      expect(find.text(_l10n.reportSent), findsOneWidget);
+      expect(find.text(_l10n.reportSent), findsNothing);
       final sent = catalog.reports.single;
       expect(sent.songId, 'galatoomi');
       expect(sent.recordingId, 'galatoomi');
@@ -575,60 +575,69 @@ void main() {
       expect(find.text(_l10n.lyricsPendingReview), findsNothing);
     });
 
-    testWidgets('saved on this phone: marked so, with Edit or send', (
-      tester,
-    ) async {
-      final db = memoryDatabase();
-      await _pump(tester, database: db);
-      await addCopy(tester, db, 'Galatoomi', contributionId: localCopyId(3));
-      expect(find.text('Own line one'), findsOneWidget);
+    testWidgets(
+      'saved on this phone: marked so; Contribute offers Send and Edit',
+      (tester) async {
+        final db = memoryDatabase();
+        await _pump(tester, database: db);
+        await addCopy(tester, db, 'Galatoomi', contributionId: localCopyId(3));
+        expect(find.text('Own line one'), findsOneWidget);
 
-      expect(find.text(_l10n.navContribute), findsNothing);
-      expect(find.text(_l10n.lyricsSendAction), findsOneWidget);
-      await tester.tap(find.byTooltip(_l10n.songMenu('Galatoomi')));
-      await _settle(tester);
-      expect(find.text(_l10n.lyricsNotSent), findsOneWidget);
-      expect(find.text(_l10n.lyricsPendingReview), findsNothing);
-    });
+        await tester.tap(find.text(_l10n.navContribute));
+        await _settle(tester);
+        expect(find.text(_l10n.lyricsSendAction), findsOneWidget);
+        expect(find.text(_l10n.lyricsEditLocal), findsOneWidget);
+        await tester.tapAt(const Offset(10, 10));
+        await _settle(tester);
+        await tester.tap(find.byTooltip(_l10n.songMenu('Galatoomi')));
+        await _settle(tester);
+        expect(find.text(_l10n.lyricsNotSent), findsOneWidget);
+        expect(find.text(_l10n.lyricsPendingReview), findsNothing);
+      },
+    );
 
-    testWidgets('a synced draft not sent yet: its timing plays, with Send', (
-      tester,
-    ) async {
-      final db = memoryDatabase();
-      final app = await _pump(tester, database: db);
-      final tracks = (await tester.runAsync(db.libraryDao.allTracks))!;
-      final id = (await tester.runAsync(
-        () => db.draftsDao.create(
-          ContributionDraft(
-            kind: ContributionKind.newSong,
-            song: own,
-            recording: const Recording(
-              id: 'rec-own',
-              songId: 'galatoomi-2',
-              source: RecordingSource.localFile,
-              fileName: 'Galatoomi.mp3',
+    testWidgets(
+      'a synced draft not sent yet: its timing plays, sent from Contribute',
+      (tester) async {
+        final db = memoryDatabase();
+        final app = await _pump(tester, database: db);
+        final tracks = (await tester.runAsync(db.libraryDao.allTracks))!;
+        final id = (await tester.runAsync(
+          () => db.draftsDao.create(
+            ContributionDraft(
+              kind: ContributionKind.newSong,
+              song: own,
+              recording: const Recording(
+                id: 'rec-own',
+                songId: 'galatoomi-2',
+                source: RecordingSource.localFile,
+                fileName: 'Galatoomi.mp3',
+              ),
+              starts: const [Duration(seconds: 1), null],
+              trackId: tracks.single.id,
             ),
-            starts: const [Duration(seconds: 1), null],
-            trackId: tracks.single.id,
+            now: DateTime.utc(2026, 11, 2),
           ),
-          now: DateTime.utc(2026, 11, 2),
-        ),
-      ))!;
-      await _settle(tester);
+        ))!;
+        await _settle(tester);
 
-      expect(find.text(_first), findsNothing);
-      await app.at(tester, 3000);
-      expect(_style(tester, 'Own line one').color, _colors(tester).primaryText);
-      expect(find.text(_l10n.lyricsSendAction), findsOneWidget);
-
-      await tester.tap(find.text(_l10n.lyricsSendAction));
-      await _settle(tester);
-      expect(
-        GoRouter.of(tester.element(find.byType(Scaffold).last)).state.uri
-            .toString(),
-        AppRoutes.draft(id),
-      );
-    });
+        expect(find.text(_first), findsNothing);
+        await app.at(tester, 3000);
+        expect(
+          _style(tester, 'Own line one').color,
+          _colors(tester).primaryText,
+        );
+        await tester.tap(find.text(_l10n.navContribute));
+        await _settle(tester);
+        await tester.tap(find.text(_l10n.lyricsSendAction));
+        await _settle(tester);
+        expect(
+          GoRouter.of(tester.element(find.byType(Scaffold).last)).state.uri
+              .toString(),
+          AppRoutes.draft(id),
+        );
+      },
+    );
 
     testWidgets('saved part-way synced: the timed lines follow the song', (
       tester,
@@ -692,43 +701,60 @@ void main() {
         synced: true,
         current: current,
         instrumental: music,
+        musicBefore: const {0, 1},
         display: const LyricsDisplay(),
       ),
     );
     final dots = find.text('\u2022 \u2022 \u2022');
+    Color dotsColor(WidgetTester tester) => tester
+        .widget<DefaultTextStyle>(
+          find
+              .ancestor(of: dots.at(1), matching: find.byType(DefaultTextStyle))
+              .first,
+        )
+        .style
+        .color!;
 
-    testWidgets('• • • lights after the last line, which dims', (tester) async {
+    testWidgets('• • • stands dim before each music break, always', (
+      tester,
+    ) async {
       await pumpLines(tester, current: 0);
-      expect(dots, findsNothing);
+      expect(dots, findsNWidgets(2));
+      expect(
+        tester.getTopLeft(dots.first).dy,
+        lessThan(tester.getTopLeft(find.text('Plain one')).dy),
+      );
+      expect(
+        tester.getTopLeft(dots.at(1)).dy,
+        greaterThan(tester.getTopLeft(find.text('Plain one')).dy),
+      );
+      expect(
+        tester.getTopLeft(dots.at(1)).dy,
+        lessThan(tester.getTopLeft(find.text('Plain two')).dy),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        dotsColor(tester),
+        tester.element(find.byType(LyricsLines)).zemaColors.faint,
+      );
       expect(
         _style(tester, 'Plain one').color,
         tester.element(find.byType(LyricsLines)).zemaColors.primaryText,
       );
+    });
 
+    testWidgets('• • • lights while its music plays; the line before dims', (
+      tester,
+    ) async {
       await pumpLines(tester, current: 0, music: true);
-      expect(dots, findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(
+        dotsColor(tester),
+        tester.element(find.byType(LyricsLines)).zemaColors.primaryText,
+      );
       expect(
         _style(tester, 'Plain one').color,
         tester.element(find.byType(LyricsLines)).zemaColors.faint,
-      );
-      expect(
-        tester.getTopLeft(dots).dy,
-        greaterThan(tester.getTopLeft(find.text('Plain one')).dy),
-      );
-      expect(
-        tester.getTopLeft(dots).dy,
-        lessThan(tester.getTopLeft(find.text('Plain two')).dy),
-      );
-    });
-
-    testWidgets('• • • shows above the first line in the intro', (
-      tester,
-    ) async {
-      await pumpLines(tester, music: true);
-      expect(dots, findsOneWidget);
-      expect(
-        tester.getTopLeft(dots).dy,
-        lessThan(tester.getTopLeft(find.text('Plain one')).dy),
       );
     });
   });

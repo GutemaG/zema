@@ -196,7 +196,7 @@ void main() {
       await _sendReport(tester, note: '  Line 2 is wrong  ');
 
       expect(find.byType(ReportLyricsSheet), findsNothing);
-      expect(find.text(_l10n.reportSent), findsOneWidget);
+      expect(find.text(_l10n.reportSent), findsNothing);
       final sent = app.catalog.reports.single;
       expect(sent.songId, 'two-takes');
       expect(sent.reason, ReportReason.wrongWords);
@@ -218,7 +218,7 @@ void main() {
       await _openReport(tester);
       await _sendReport(tester);
 
-      expect(find.text(_l10n.reportQueued), findsOneWidget);
+      expect(find.text(_l10n.reportQueued), findsNothing);
       expect(await tester.runAsync(app.queued), ['two-takes']);
     });
 
@@ -274,7 +274,7 @@ void main() {
 
       gate.complete();
       await _settle(tester);
-      expect(find.text(_l10n.reportSent), findsOneWidget);
+      expect(find.text(_l10n.reportSent), findsNothing);
     });
 
     testWidgets('Cancel closes without sending', (tester) async {

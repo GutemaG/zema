@@ -99,10 +99,6 @@ void main() {
 
     await tester.tap(find.text('Show floating lyrics'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('The lyrics will float over YouTube when you go back to it'),
-      findsOneWidget,
-    );
     final container = ProviderScope.containerOf(
       tester.element(find.byType(NowDetectedCard)),
     );

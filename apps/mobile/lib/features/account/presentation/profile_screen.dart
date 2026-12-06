@@ -313,10 +313,7 @@ class _AccountGroup extends ConsumerWidget {
       action: l10n.profileSignOut,
     );
     if (!confirmed || !context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
-    if (await ref.read(accountActionsProvider.notifier).signOut()) {
-      _show(messenger, l10n.profileSignedOut);
-    }
+    await ref.read(accountActionsProvider.notifier).signOut();
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
@@ -342,7 +339,7 @@ class _AccountGroup extends ConsumerWidget {
       final deleted = await ref
           .read(accountActionsProvider.notifier)
           .deleteAccount();
-      if (deleted) message = l10n.profileDeleted;
+      if (deleted) return;
     } on Object catch (e) {
       message = e is NetworkFailure
           ? l10n.profileDeleteOffline

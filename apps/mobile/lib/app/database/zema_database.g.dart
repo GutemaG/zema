@@ -118,6 +118,15 @@ class $TracksTable extends Tracks with TableInfo<$TracksTable, TrackRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _genreMeta = const VerificationMeta('genre');
+  @override
+  late final GeneratedColumn<String> genre = GeneratedColumn<String>(
+    'genre',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _durationMsMeta = const VerificationMeta(
     'durationMs',
   );
@@ -179,6 +188,7 @@ class $TracksTable extends Tracks with TableInfo<$TracksTable, TrackRow> {
     albumArtist,
     trackNumber,
     year,
+    genre,
     durationMs,
     sizeBytes,
     dateAdded,
@@ -278,6 +288,12 @@ class $TracksTable extends Tracks with TableInfo<$TracksTable, TrackRow> {
         year.isAcceptableOrUnknown(data['year']!, _yearMeta),
       );
     }
+    if (data.containsKey('genre')) {
+      context.handle(
+        _genreMeta,
+        genre.isAcceptableOrUnknown(data['genre']!, _genreMeta),
+      );
+    }
     if (data.containsKey('duration_ms')) {
       context.handle(
         _durationMsMeta,
@@ -361,6 +377,10 @@ class $TracksTable extends Tracks with TableInfo<$TracksTable, TrackRow> {
         DriftSqlType.int,
         data['${effectivePrefix}year'],
       ),
+      genre: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}genre'],
+      ),
       durationMs: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}duration_ms'],
@@ -401,6 +421,7 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
   final String? albumArtist;
   final int? trackNumber;
   final int? year;
+  final String? genre;
   final int durationMs;
   final int sizeBytes;
   final DateTime dateAdded;
@@ -417,6 +438,7 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
     this.albumArtist,
     this.trackNumber,
     this.year,
+    this.genre,
     required this.durationMs,
     required this.sizeBytes,
     required this.dateAdded,
@@ -446,6 +468,9 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
     if (!nullToAbsent || year != null) {
       map['year'] = Variable<int>(year);
     }
+    if (!nullToAbsent || genre != null) {
+      map['genre'] = Variable<String>(genre);
+    }
     map['duration_ms'] = Variable<int>(durationMs);
     map['size_bytes'] = Variable<int>(sizeBytes);
     map['date_added'] = Variable<DateTime>(dateAdded);
@@ -474,6 +499,9 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
           ? const Value.absent()
           : Value(trackNumber),
       year: year == null && nullToAbsent ? const Value.absent() : Value(year),
+      genre: genre == null && nullToAbsent
+          ? const Value.absent()
+          : Value(genre),
       durationMs: Value(durationMs),
       sizeBytes: Value(sizeBytes),
       dateAdded: Value(dateAdded),
@@ -498,6 +526,7 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
       albumArtist: serializer.fromJson<String?>(json['albumArtist']),
       trackNumber: serializer.fromJson<int?>(json['trackNumber']),
       year: serializer.fromJson<int?>(json['year']),
+      genre: serializer.fromJson<String?>(json['genre']),
       durationMs: serializer.fromJson<int>(json['durationMs']),
       sizeBytes: serializer.fromJson<int>(json['sizeBytes']),
       dateAdded: serializer.fromJson<DateTime>(json['dateAdded']),
@@ -519,6 +548,7 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
       'albumArtist': serializer.toJson<String?>(albumArtist),
       'trackNumber': serializer.toJson<int?>(trackNumber),
       'year': serializer.toJson<int?>(year),
+      'genre': serializer.toJson<String?>(genre),
       'durationMs': serializer.toJson<int>(durationMs),
       'sizeBytes': serializer.toJson<int>(sizeBytes),
       'dateAdded': serializer.toJson<DateTime>(dateAdded),
@@ -538,6 +568,7 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
     Value<String?> albumArtist = const Value.absent(),
     Value<int?> trackNumber = const Value.absent(),
     Value<int?> year = const Value.absent(),
+    Value<String?> genre = const Value.absent(),
     int? durationMs,
     int? sizeBytes,
     DateTime? dateAdded,
@@ -554,6 +585,7 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
     albumArtist: albumArtist.present ? albumArtist.value : this.albumArtist,
     trackNumber: trackNumber.present ? trackNumber.value : this.trackNumber,
     year: year.present ? year.value : this.year,
+    genre: genre.present ? genre.value : this.genre,
     durationMs: durationMs ?? this.durationMs,
     sizeBytes: sizeBytes ?? this.sizeBytes,
     dateAdded: dateAdded ?? this.dateAdded,
@@ -578,6 +610,7 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
           ? data.trackNumber.value
           : this.trackNumber,
       year: data.year.present ? data.year.value : this.year,
+      genre: data.genre.present ? data.genre.value : this.genre,
       durationMs: data.durationMs.present
           ? data.durationMs.value
           : this.durationMs,
@@ -601,6 +634,7 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
           ..write('albumArtist: $albumArtist, ')
           ..write('trackNumber: $trackNumber, ')
           ..write('year: $year, ')
+          ..write('genre: $genre, ')
           ..write('durationMs: $durationMs, ')
           ..write('sizeBytes: $sizeBytes, ')
           ..write('dateAdded: $dateAdded, ')
@@ -622,6 +656,7 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
     albumArtist,
     trackNumber,
     year,
+    genre,
     durationMs,
     sizeBytes,
     dateAdded,
@@ -642,6 +677,7 @@ class TrackRow extends DataClass implements Insertable<TrackRow> {
           other.albumArtist == this.albumArtist &&
           other.trackNumber == this.trackNumber &&
           other.year == this.year &&
+          other.genre == this.genre &&
           other.durationMs == this.durationMs &&
           other.sizeBytes == this.sizeBytes &&
           other.dateAdded == this.dateAdded &&
@@ -660,6 +696,7 @@ class TracksCompanion extends UpdateCompanion<TrackRow> {
   final Value<String?> albumArtist;
   final Value<int?> trackNumber;
   final Value<int?> year;
+  final Value<String?> genre;
   final Value<int> durationMs;
   final Value<int> sizeBytes;
   final Value<DateTime> dateAdded;
@@ -676,6 +713,7 @@ class TracksCompanion extends UpdateCompanion<TrackRow> {
     this.albumArtist = const Value.absent(),
     this.trackNumber = const Value.absent(),
     this.year = const Value.absent(),
+    this.genre = const Value.absent(),
     this.durationMs = const Value.absent(),
     this.sizeBytes = const Value.absent(),
     this.dateAdded = const Value.absent(),
@@ -693,6 +731,7 @@ class TracksCompanion extends UpdateCompanion<TrackRow> {
     this.albumArtist = const Value.absent(),
     this.trackNumber = const Value.absent(),
     this.year = const Value.absent(),
+    this.genre = const Value.absent(),
     required int durationMs,
     required int sizeBytes,
     required DateTime dateAdded,
@@ -717,6 +756,7 @@ class TracksCompanion extends UpdateCompanion<TrackRow> {
     Expression<String>? albumArtist,
     Expression<int>? trackNumber,
     Expression<int>? year,
+    Expression<String>? genre,
     Expression<int>? durationMs,
     Expression<int>? sizeBytes,
     Expression<DateTime>? dateAdded,
@@ -734,6 +774,7 @@ class TracksCompanion extends UpdateCompanion<TrackRow> {
       if (albumArtist != null) 'album_artist': albumArtist,
       if (trackNumber != null) 'track_number': trackNumber,
       if (year != null) 'year': year,
+      if (genre != null) 'genre': genre,
       if (durationMs != null) 'duration_ms': durationMs,
       if (sizeBytes != null) 'size_bytes': sizeBytes,
       if (dateAdded != null) 'date_added': dateAdded,
@@ -753,6 +794,7 @@ class TracksCompanion extends UpdateCompanion<TrackRow> {
     Value<String?>? albumArtist,
     Value<int?>? trackNumber,
     Value<int?>? year,
+    Value<String?>? genre,
     Value<int>? durationMs,
     Value<int>? sizeBytes,
     Value<DateTime>? dateAdded,
@@ -770,6 +812,7 @@ class TracksCompanion extends UpdateCompanion<TrackRow> {
       albumArtist: albumArtist ?? this.albumArtist,
       trackNumber: trackNumber ?? this.trackNumber,
       year: year ?? this.year,
+      genre: genre ?? this.genre,
       durationMs: durationMs ?? this.durationMs,
       sizeBytes: sizeBytes ?? this.sizeBytes,
       dateAdded: dateAdded ?? this.dateAdded,
@@ -813,6 +856,9 @@ class TracksCompanion extends UpdateCompanion<TrackRow> {
     if (year.present) {
       map['year'] = Variable<int>(year.value);
     }
+    if (genre.present) {
+      map['genre'] = Variable<String>(genre.value);
+    }
     if (durationMs.present) {
       map['duration_ms'] = Variable<int>(durationMs.value);
     }
@@ -842,6 +888,7 @@ class TracksCompanion extends UpdateCompanion<TrackRow> {
           ..write('albumArtist: $albumArtist, ')
           ..write('trackNumber: $trackNumber, ')
           ..write('year: $year, ')
+          ..write('genre: $genre, ')
           ..write('durationMs: $durationMs, ')
           ..write('sizeBytes: $sizeBytes, ')
           ..write('dateAdded: $dateAdded, ')
@@ -9102,6 +9149,7 @@ typedef $$TracksTableCreateCompanionBuilder = TracksCompanion Function({
   Value<String?> albumArtist,
   Value<int?> trackNumber,
   Value<int?> year,
+  Value<String?> genre,
   required int durationMs,
   required int sizeBytes,
   required DateTime dateAdded,
@@ -9119,6 +9167,7 @@ typedef $$TracksTableUpdateCompanionBuilder = TracksCompanion Function({
   Value<String?> albumArtist,
   Value<int?> trackNumber,
   Value<int?> year,
+  Value<String?> genre,
   Value<int> durationMs,
   Value<int> sizeBytes,
   Value<DateTime> dateAdded,
@@ -9381,6 +9430,11 @@ class $$TracksTableFilterComposer
 
   ColumnFilters<int> get year => $composableBuilder(
     column: $table.year,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get genre => $composableBuilder(
+    column: $table.genre,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -9719,6 +9773,11 @@ class $$TracksTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get genre => $composableBuilder(
+    column: $table.genre,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get durationMs => $composableBuilder(
     column: $table.durationMs,
     builder: (column) => ColumnOrderings(column),
@@ -9787,6 +9846,9 @@ class $$TracksTableAnnotationComposer
 
   GeneratedColumn<int> get year =>
       $composableBuilder(column: $table.year, builder: (column) => column);
+
+  GeneratedColumn<String> get genre =>
+      $composableBuilder(column: $table.genre, builder: (column) => column);
 
   GeneratedColumn<int> get durationMs => $composableBuilder(
     column: $table.durationMs,
@@ -10105,6 +10167,7 @@ class $$TracksTableTableManager
                 Value<String?> albumArtist = const Value.absent(),
                 Value<int?> trackNumber = const Value.absent(),
                 Value<int?> year = const Value.absent(),
+                Value<String?> genre = const Value.absent(),
                 Value<int> durationMs = const Value.absent(),
                 Value<int> sizeBytes = const Value.absent(),
                 Value<DateTime> dateAdded = const Value.absent(),
@@ -10121,6 +10184,7 @@ class $$TracksTableTableManager
                 albumArtist: albumArtist,
                 trackNumber: trackNumber,
                 year: year,
+                genre: genre,
                 durationMs: durationMs,
                 sizeBytes: sizeBytes,
                 dateAdded: dateAdded,
@@ -10139,6 +10203,7 @@ class $$TracksTableTableManager
                 Value<String?> albumArtist = const Value.absent(),
                 Value<int?> trackNumber = const Value.absent(),
                 Value<int?> year = const Value.absent(),
+                Value<String?> genre = const Value.absent(),
                 required int durationMs,
                 required int sizeBytes,
                 required DateTime dateAdded,
@@ -10155,6 +10220,7 @@ class $$TracksTableTableManager
                 albumArtist: albumArtist,
                 trackNumber: trackNumber,
                 year: year,
+                genre: genre,
                 durationMs: durationMs,
                 sizeBytes: sizeBytes,
                 dateAdded: dateAdded,

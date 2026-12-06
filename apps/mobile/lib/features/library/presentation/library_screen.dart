@@ -9,6 +9,7 @@ import 'albums_view.dart';
 import 'artists_view.dart';
 import 'favorites_view.dart';
 import 'folders_view.dart';
+import 'genres_view.dart';
 import 'library_access_gate.dart';
 import 'playlists_view.dart';
 import 'tracks_view.dart';
@@ -79,6 +80,7 @@ class _LibraryTabsState extends ConsumerState<_LibraryTabs>
             Tab(text: l10n.libraryTabArtists),
             Tab(text: l10n.libraryTabFavorites),
             Tab(text: l10n.libraryTabPlaylists),
+            Tab(text: l10n.libraryTabGenres),
           ],
         ),
         Expanded(
@@ -91,6 +93,7 @@ class _LibraryTabsState extends ConsumerState<_LibraryTabs>
               ArtistsView(),
               FavoritesView(),
               PlaylistsView(),
+              GenresView(),
             ],
           ),
         ),

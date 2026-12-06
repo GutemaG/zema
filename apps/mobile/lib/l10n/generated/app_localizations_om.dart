@@ -829,9 +829,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get clipSave => 'Olkaa\'i';
 
   @override
-  String get clipSaved => 'Movies/Zema keessatti olkaa\'ameera';
-
-  @override
   String get clipSaveFailed => 'Viidiyoo olkaa\'uun hin danda\'amne';
 
   @override
@@ -1156,10 +1153,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get songFloatLyrics => 'Walaloo bololi\'aa';
 
   @override
-  String get songFloatLyricsOn =>
-      'Yeroo Zema keessaa baatu walaloon ni bololi\'a';
-
-  @override
   String get songFloatLyricsAllow =>
       'Zema appiiwwan biroo irratti akka mul\'atu hayyami, sana booda irra deebi\'ii yaali';
 
@@ -1416,11 +1409,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get signInFailed => 'Seenuun hin danda\'amne. Irra deebi\'ii yaali.';
 
   @override
-  String signInDone(String name) {
-    return 'Akka ${name}tti seenteerta';
-  }
-
-  @override
   String get homeProfileTooltip => 'Piroofaayilii';
 
   @override
@@ -1472,9 +1460,6 @@ class AppLocalizationsOm extends AppLocalizations {
       'Faarfannaawwan, tarreen taphaa fi jaallatamoon kee bilbila kana irratti hafu.';
 
   @override
-  String get profileSignedOut => 'Baateerta';
-
-  @override
   String get profileDeleteAccount => 'Akkaawuntii haqi';
 
   @override
@@ -1496,9 +1481,6 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get profileDeleting => 'Akkaawuntii kee haqaa jira…';
-
-  @override
-  String get profileDeleted => 'Akkaawuntiin haqameera';
 
   @override
   String get profileDeleteOffline =>
@@ -2480,9 +2462,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get reviewChangesRequested => 'Jijjiiramaaf deebi\'ee ergameera.';
 
   @override
-  String get reviewRejected => 'Fudhatama dhabeera.';
-
-  @override
   String get reviewAlreadyReviewed => 'Namni biraa duraan kana sakatta\'eera.';
 
   @override
@@ -2911,9 +2890,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get detectionClear => 'Qulqulleessi';
 
   @override
-  String get detectionCleared => 'Qulqullaa\'eera';
-
-  @override
   String get detectionPrivacy =>
       'Zema mata-duree fi iddoo wanta appiiwwan kana keessatti taphatuu qofa dubbisa. Sagaleedhaan yeroo adda baasu, mallattoo qubaa qofatu bilbila kee keessaa baha, waraabbiin gonkumaa hin bahu.';
 
@@ -2988,11 +2964,6 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get homeOpenLyrics => 'Walaloo bani';
-
-  @override
-  String homeFloatingLater(String app) {
-    return 'Yeroo gara $app deebitu walaloon isaa irratti bololi\'a';
-  }
 
   @override
   String homeDetectedAsk(String title) {
@@ -3072,11 +3043,6 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get listenSavedMessage =>
       'Zema waan dhaga\'e olkaa\'eera, yeroo intarneetii argattu ni barbaada. Faarfannichi Seenaa keessatti mul\'ata.';
-
-  @override
-  String listenFoundLater(String title) {
-    return 'Yeroo intarneetii hin qabne argameera: $title';
-  }
 
   @override
   String get shareFingerprintsTitle =>
@@ -3165,9 +3131,6 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get editorSyncStart =>
       'Faarfannaa taphachiisii yeroo sararri tokkoon tokkoon jalqabu xiyya gadii tuqi.';
-
-  @override
-  String get editorSyncNext => 'Sarara itti aanu';
 
   @override
   String get editorSyncDone =>
@@ -3345,4 +3308,60 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get translateSendBody =>
       'Afaan tokkoon tokkoon kophaatti sakatta\'ama.';
+
+  @override
+  String get songDelete => 'Haqi';
+
+  @override
+  String get songDeleteTitle => 'Bilbila kee irraa haqamuu?';
+
+  @override
+  String songDeleteMessage(String title) {
+    return '“$title” bilbila kana irraa ni haqama. Kun deebi\'uu hin danda\'u.';
+  }
+
+  @override
+  String songDeleteManyMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Faarfannaaleen $count',
+      one: 'Faarfannaan 1',
+    );
+    return '$_temp0 bilbila kana irraa ni haqamu. Kun deebi\'uu hin danda\'u.';
+  }
+
+  @override
+  String get songDeleteFailed => 'Faayilicha haquun hin danda\'amne.';
+
+  @override
+  String get libraryTabGenres => 'Gosoota';
+
+  @override
+  String get unknownGenre => 'Gosa hin beekamne';
+
+  @override
+  String genreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gosoota $count',
+      one: 'Gosa 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get genresEmptyTitle => 'Ammaaf gosni hin jiru';
+
+  @override
+  String get genresEmptyMessage =>
+      'Faarfannaawwan gosa faayila isaanii keessatti kuufameen asitti mul\'atu.';
+
+  @override
+  String get genreGoneTitle => 'Gosni hin argamne';
+
+  @override
+  String get genreGoneMessage =>
+      'Faarfannaawwan kee keessaa gosa kana kan qabu hin jiru.';
 }

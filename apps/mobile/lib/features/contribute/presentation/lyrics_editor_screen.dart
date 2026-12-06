@@ -488,7 +488,6 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
   Future<void> _send() async {
     if (_sending) return;
     final l10n = AppLocalizations.of(context);
-    final router = GoRouter.of(context);
     final draft = widget.draft;
     if (draft.kind == ContributionKind.translation) {
       if (draft.translatedLanguages.isEmpty) {
@@ -529,13 +528,6 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
     }
     unawaited(ref.read(myContributionsProvider.notifier).check());
     if (!mounted) return;
-    _tell(
-      l10n.contributeSubmitSent,
-      action: SnackBarAction(
-        label: l10n.actionView,
-        onPressed: () => router.push(AppRoutes.myContributions),
-      ),
-    );
     _close();
   }
 
@@ -544,7 +536,6 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
   /// goes when none is left.
   Future<void> _sendTranslations() async {
     final l10n = AppLocalizations.of(context);
-    final router = GoRouter.of(context);
     final ready = widget.draft.translatedLanguages;
     final chosen = ready.length == 1 ? ready : await _pickTranslations(ready);
     if (chosen == null || chosen.isEmpty || !mounted) return;
@@ -585,13 +576,6 @@ class _LyricsEditorState extends ConsumerState<LyricsEditorScreen> {
       setState(() => _sending = false);
       return _tell(submitProblem(l10n, problem));
     }
-    _tell(
-      l10n.contributeSubmitSent,
-      action: SnackBarAction(
-        label: l10n.actionView,
-        onPressed: () => router.push(AppRoutes.myContributions),
-      ),
-    );
     _close();
   }
 
@@ -1094,12 +1078,11 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
   }
 
   Future<void> _up() async {
-    final starts = undoLastTap(_starts);
+    final before = _starts;
     widget.onWork();
     _remember();
-    _changeStarts((_) => starts);
-    final index = nextUntimed(starts);
-    if (index != null) await _player.seek(redoPosition(starts, index));
+    _changeStarts(undoLastTap);
+    if (backPosition(before) case final at?) await _player.seek(at);
     _reveal();
   }
 
@@ -1173,6 +1156,7 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
     }
     final starts = _starts;
     final current = nextUntimed(starts);
+    final tapped = starts.lastIndexWhere((s) => s != null);
     final playingLine = _playing ? lineAt(starts, _position) : null;
     final ready = _audio == _Audio.ready;
     final anyTimed = starts.any((s) => s != null);
@@ -1185,14 +1169,14 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
             itemCount: _lines.length,
             itemBuilder: (context, i) {
               final start = starts[i];
-              final highlighted = i == current;
+              final highlighted = i == tapped;
               final playing = i == playingLine;
               return Container(
-                key: highlighted ? _focusKey : ValueKey(i),
+                key: i == current ? _focusKey : ValueKey(i),
                 margin: const EdgeInsets.symmetric(vertical: 4),
                 padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
                 decoration: BoxDecoration(
-                  color: playing ? colors.soft : null,
+                  color: highlighted ? colors.soft : null,
                   borderRadius: BorderRadius.circular(ZemaRadius.medium),
                   border: Border.all(
                     color: highlighted ? colors.primary : Colors.transparent,
@@ -1202,46 +1186,35 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (highlighted)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 4),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.keyboard_arrow_down,
-                              size: 18,
-                              color: colors.primary,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _lines[i].line.text,
+                            style: textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: playing && !highlighted
+                                  ? colors.primary
+                                  : start != null
+                                  ? colors.text
+                                  : colors.muted,
                             ),
-                            const SizedBox(width: 4),
-                            Text(
-                              l10n.editorSyncNext,
-                              style: textTheme.labelMedium?.copyWith(
-                                color: colors.primary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
-                    Text(
-                      _lines[i].line.text,
-                      style: textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: playing
-                            ? colors.primary
-                            : start != null || highlighted
-                            ? colors.text
-                            : colors.muted,
-                      ),
+                        if (start != null) ...[
+                          const SizedBox(width: 8),
+                          _TimePill(
+                            time: start,
+                            onTap: ready ? () => unawaited(_playFrom(i)) : null,
+                          ),
+                        ],
+                      ],
                     ),
                     if (start != null) ...[
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          _TimePill(
-                            time: start,
-                            onTap: ready ? () => unawaited(_playFrom(i)) : null,
-                          ),
                           const Spacer(),
                           _Nudge(
                             icon: Icons.remove,

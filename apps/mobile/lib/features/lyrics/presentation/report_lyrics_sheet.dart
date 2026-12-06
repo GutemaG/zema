@@ -68,18 +68,15 @@ class _ReportLyricsSheetState extends ConsumerState<ReportLyricsSheet> {
         );
     if (!mounted) return;
     navigator.pop();
+    final problem = switch (outcome) {
+      ReportOutcome.sent || ReportOutcome.queued => null,
+      ReportOutcome.limited => l10n.reportLimited,
+      ReportOutcome.failed => l10n.reportFailed,
+    };
+    if (problem == null) return;
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(switch (outcome) {
-            ReportOutcome.sent => l10n.reportSent,
-            ReportOutcome.queued => l10n.reportQueued,
-            ReportOutcome.limited => l10n.reportLimited,
-            ReportOutcome.failed => l10n.reportFailed,
-          }),
-        ),
-      );
+      ..showSnackBar(SnackBar(content: Text(problem)));
   }
 
   @override

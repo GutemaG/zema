@@ -814,9 +814,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get clipSave => 'ዓቅብ';
 
   @override
-  String get clipSaved => 'ኣብ Movies/Zema ተዓቂቡ';
-
-  @override
   String get clipSaveFailed => 'ቪድዮ ምዕቃብ ኣይተኻእለን';
 
   @override
@@ -1139,9 +1136,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get songFloatLyrics => 'ዝንሳፈፍ ግጥሚ';
 
   @override
-  String get songFloatLyricsOn => 'ካብ ዜማ ምስ ወጻእካ ግጥምታት ይንሳፈፉ';
-
-  @override
   String get songFloatLyricsAllow =>
       'ዜማ ኣብ ልዕሊ ካልኦት መተግበሪታት ክርአ ፍቐድ፡ ድሕሪኡ ደጊምካ ፈትን';
 
@@ -1386,11 +1380,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get signInFailed => 'ምእታው ኣይተኻእለን። ደጊምካ ፈትን።';
 
   @override
-  String signInDone(String name) {
-    return 'ከም $name ኣቲኻ ኣለኻ';
-  }
-
-  @override
   String get homeProfileTooltip => 'መግለጺ';
 
   @override
@@ -1440,9 +1429,6 @@ class AppLocalizationsTi extends AppLocalizations {
       'መዝሙራትካ፡ ዝርዝራት መጻወትኻን ተፈተውትኻን ኣብዚ ስልኪ ይጸንሑ።';
 
   @override
-  String get profileSignedOut => 'ወጺእካ ኣለኻ';
-
-  @override
   String get profileDeleteAccount => 'ሕሳብ ሰርዝ';
 
   @override
@@ -1464,9 +1450,6 @@ class AppLocalizationsTi extends AppLocalizations {
 
   @override
   String get profileDeleting => 'ሕሳብካ ኣብ ምስራዝ…';
-
-  @override
-  String get profileDeleted => 'ሕሳብ ተሰሪዙ';
 
   @override
   String get profileDeleteOffline => 'ምትእስሳር የለን። ሕሳብካ ኣይተሰረዘን።';
@@ -2420,9 +2403,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get reviewChangesRequested => 'ንለውጥታት ተመሊሱ ተሰዲዱ።';
 
   @override
-  String get reviewRejected => 'ተነጺጉ።';
-
-  @override
   String get reviewAlreadyReviewed => 'ካልእ ሰብ ነዚ ድሮ ገምጊምዎ እዩ።';
 
   @override
@@ -2841,9 +2821,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get detectionClear => 'ኣጽሪ';
 
   @override
-  String get detectionCleared => 'ጸርዩ';
-
-  @override
   String get detectionPrivacy =>
       'ዜማ ኣብዞም መተግበሪታት ዝጻወት ዘሎ ኣርእስትን ቦታን ጥራይ እዩ ዘንብብ። ብድምጺ ክልለ ከሎ፡ ካብ ስልክኻ ዝወጽእ ኣሰር ድምጺ ጥራይ እዩ፡ እቲ ቅዳሕ ፈጺሙ ኣይወጽእን።';
 
@@ -2916,11 +2893,6 @@ class AppLocalizationsTi extends AppLocalizations {
 
   @override
   String get homeOpenLyrics => 'ግጥሚ ክፈት';
-
-  @override
-  String homeFloatingLater(String app) {
-    return 'ናብ $app ምስ ተመለስካ ግጥምታቱ ኣብ ልዕሊኡ ክንሳፈፉ እዮም';
-  }
 
   @override
   String homeDetectedAsk(String title) {
@@ -3000,11 +2972,6 @@ class AppLocalizationsTi extends AppLocalizations {
   @override
   String get listenSavedMessage =>
       'ዜማ ነቲ ዝሰምዖ ዓቂብዎ ኣሎ፡ ኣብ መስመር ምስ ተመለስካ ክደልዮ እዩ። እቲ መዝሙር ኣብ ታሪኽ ክርአ እዩ።';
-
-  @override
-  String listenFoundLater(String title) {
-    return 'ካብ መስመር ወጻኢ ከለኻ ተረኺቡ፦ $title';
-  }
 
   @override
   String get shareFingerprintsTitle => 'ካልኦት መዝሙራት ከለልዩ ትሕግዝ?';
@@ -3089,9 +3056,6 @@ class AppLocalizationsTi extends AppLocalizations {
   @override
   String get editorSyncStart =>
       'መዝሙር ኣጻውት፤ ነፍሲ ወከፍ መስመር ክጅምር ከሎ ናብ ታሕቲ ዘመልከተ ምልክት ጠውቕ።';
-
-  @override
-  String get editorSyncNext => 'ዝቕጽል መስመር';
 
   @override
   String get editorSyncDone =>
@@ -3263,4 +3227,58 @@ class AppLocalizationsTi extends AppLocalizations {
 
   @override
   String get translateSendBody => 'ነፍሲ ወከፍ ቋንቋ በበይኑ ይግምገም።';
+
+  @override
+  String get songDelete => 'ደምስስ';
+
+  @override
+  String get songDeleteTitle => 'ካብ ስልክኻ ይደምሰስ?';
+
+  @override
+  String songDeleteMessage(String title) {
+    return '“$title” ካብዚ ስልኪ ክድምሰስ እዩ። እዚ ክምለስ ኣይክእልን እዩ።';
+  }
+
+  @override
+  String songDeleteManyMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ደርፍታት',
+      one: '1 ደርፊ',
+    );
+    return '$_temp0 ካብዚ ስልኪ ክድምሰሱ እዮም። እዚ ክምለስ ኣይክእልን እዩ።';
+  }
+
+  @override
+  String get songDeleteFailed => 'ነቲ ፋይል ምድምሳስ ኣይተኻእለን።';
+
+  @override
+  String get libraryTabGenres => 'ዓይነታት';
+
+  @override
+  String get unknownGenre => 'ዘይፍለጥ ዓይነት';
+
+  @override
+  String genreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ዓይነታት',
+      one: '1 ዓይነት',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get genresEmptyTitle => 'ገና ዓይነት የለን';
+
+  @override
+  String get genresEmptyMessage => 'ደርፍታት ብዓይነት ኣብ ፋይሎም ዝተዓቀበ ኣብዚ ይርኣዩ።';
+
+  @override
+  String get genreGoneTitle => 'እቲ ዓይነት ኣይተረኽበን';
+
+  @override
+  String get genreGoneMessage => 'ካብ ደርፍታትካ እዚ ዓይነት ዘለዎ የለን።';
 }

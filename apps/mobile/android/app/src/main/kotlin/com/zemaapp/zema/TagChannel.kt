@@ -31,6 +31,8 @@ import java.util.logging.Logger
  * - `write` {uri, path, tags: {same keys}}: a key with an empty string removes
  *   that tag, a key left out keeps it. Android asks the user to allow changing
  *   the file first (Android 10 and later) → `saved`, `denied` or `failed`
+ * - `delete` {uris}: deletes the files, after Android asks the user (Android
+ *   10 and later) → `deleted`, `denied` or `failed`
  *
  * The file is copied to the cache, tagged there, and written back in place.
  */
@@ -60,6 +62,12 @@ class TagChannel(private val activity: Activity, messenger: BinaryMessenger) :
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        if (call.method == "delete") {
+            val uris = call.argument<List<String>>("uris").orEmpty().map(Uri::parse)
+            if (uris.isEmpty()) result.error("bad_args", "uris are required", null)
+            else askThenDelete(uris, result)
+            return
+        }
         val uri = (call.argument<String>("uri"))?.let(Uri::parse)
         if (uri == null) {
             result.error("bad_args", "uri is required", null)
@@ -130,6 +138,34 @@ class TagChannel(private val activity: Activity, messenger: BinaryMessenger) :
                     sender != null -> ask(sender, result) { write() }
                     problem != null -> result.success("failed")
                     else -> write()
+                }
+            }
+        }
+    }
+
+    private fun askThenDelete(uris: List<Uri>, result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // Android deletes the files itself once the user allows it.
+            val request = MediaStore.createDeleteRequest(activity.contentResolver, uris)
+            ask(request.intentSender, result) { result.success("deleted") }
+            return
+        }
+        executor.execute {
+            val problem = runCatching {
+                uris.forEach { activity.contentResolver.delete(it, null, null) }
+            }.exceptionOrNull()
+            val sender = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                (problem as? RecoverableSecurityException)
+                    ?.userAction?.actionIntent?.intentSender
+            } else null
+            main.post {
+                when {
+                    sender != null -> ask(sender, result) { askThenDelete(uris, result) }
+                    problem != null -> {
+                        Log.w(TAG, "delete failed", problem)
+                        result.success("failed")
+                    }
+                    else -> result.success("deleted")
                 }
             }
         }

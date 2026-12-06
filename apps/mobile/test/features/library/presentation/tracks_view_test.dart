@@ -63,7 +63,7 @@ List<String> _visibleTitles(WidgetTester tester) => [
 
 void main() {
   group('Tracks', () {
-    testWidgets('shows the six top tabs with Tracks first', (tester) async {
+    testWidgets('shows the seven top tabs with Tracks first', (tester) async {
       await _pumpTracks(tester);
 
       final tabs = tester.widget<TabBar>(find.byType(TabBar)).tabs;
@@ -76,6 +76,7 @@ void main() {
           _l10n.libraryTabArtists,
           _l10n.libraryTabFavorites,
           _l10n.libraryTabPlaylists,
+          _l10n.libraryTabGenres,
         ],
       );
       expect(find.text(_l10n.librarySongCount(4)), findsOneWidget);

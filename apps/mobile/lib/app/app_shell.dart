@@ -177,13 +177,11 @@ class AppShell extends ConsumerWidget {
       if (next case AsyncData(:final value)) {
         final messenger = ScaffoldMessenger.of(context);
         for (final c in value) {
+          if (c.status == ContributionStatus.approved) continue;
           final title = contributionTitle(ref, c);
           messenger.showSnackBar(
             SnackBar(
               content: Text(switch (c.status) {
-                ContributionStatus.approved => l10n.contributionApprovedMessage(
-                  title,
-                ),
                 ContributionStatus.rejected => l10n.contributionRejectedMessage(
                   title,
                 ),
@@ -196,19 +194,6 @@ class AppShell extends ConsumerWidget {
             ),
           );
         }
-      }
-    });
-    ref.listen(lateMatchFoundProvider, (_, next) {
-      if (next case AsyncData(value: final song)) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(l10n.listenFoundLater(song.title)),
-            action: SnackBarAction(
-              label: l10n.actionView,
-              onPressed: () => context.push(AppRoutes.listenHistory),
-            ),
-          ),
-        );
       }
     });
     ref.listen(unplayableTrackProvider, (_, next) {
@@ -240,7 +225,6 @@ class AppShell extends ConsumerWidget {
               onSelected: _select,
               items: [
                 ZemaNavItem(icon: Icons.home_outlined, label: l10n.navHome),
-                ZemaNavItem(icon: Icons.search, label: l10n.navSearch),
                 ZemaNavItem(
                   icon: Icons.library_music_outlined,
                   label: l10n.navLibrary,
@@ -249,6 +233,7 @@ class AppShell extends ConsumerWidget {
                   icon: Icons.edit_outlined,
                   label: l10n.navContribute,
                 ),
+                ZemaNavItem(icon: Icons.search, label: l10n.navSearch),
               ],
             ),
           ],

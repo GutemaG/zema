@@ -81,6 +81,7 @@ abstract final class AppRoutes {
   static const String songPath = 'song';
   static const String playlistPath = 'playlist';
   static const String autoPlaylistPath = 'auto-playlist';
+  static const String genrePath = 'genre';
 
   /// Sub-paths of [settings].
   static const String hiddenFoldersPath = 'hidden-folders';
@@ -106,6 +107,12 @@ abstract final class AppRoutes {
   static String artist(String? name, {String base = library}) => Uri(
     path: '$base/$artistPath',
     queryParameters: name == null ? {'unknown': '1'} : {'name': name},
+  ).toString();
+
+  /// The songs of the genre [name]; null is "Unknown genre".
+  static String genre(String? name) => Uri(
+    path: '$library/$genrePath',
+    queryParameters: name == null ? null : {'name': name},
   ).toString();
 
   /// S07 for the lyrics song [id], inside the tab at [base], like [album].

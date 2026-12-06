@@ -40,6 +40,20 @@ List<Duration?> tapNext(List<Duration?> starts, Duration position) {
   return [...starts]..[i] = position;
 }
 
+/// How far before the line taken back Back starts playing.
+const backLeadIn = Duration(seconds: 2);
+
+/// Where Back plays from once [before]'s last timed line is taken back:
+/// [backLeadIn] before that line's start, but not before the line above
+/// starts (so it goes back one line only); null when no line is timed.
+Duration? backPosition(List<Duration?> before) {
+  final i = before.lastIndexWhere((s) => s != null);
+  if (i < 0) return null;
+  final floor = _previous(before, i) ?? Duration.zero;
+  final at = before[i]! - backLeadIn;
+  return at < floor ? floor : at;
+}
+
 /// Clears the last line timed; unchanged when none is.
 List<Duration?> undoLastTap(List<Duration?> starts) {
   final i = starts.lastIndexWhere((s) => s != null);

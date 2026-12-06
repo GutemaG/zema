@@ -67,6 +67,7 @@ ScannedAudio audioFromRow(Map<Object?, Object?> row) => ScannedAudio(
   albumArtist: _tag(row['albumArtist']),
   trackNumber: _int(row['track']),
   year: _int(row['year']),
+  genre: _tag(row['genre']),
   duration: Duration(milliseconds: _int(row['durationMs']) ?? 0),
   sizeBytes: _int(row['sizeBytes']) ?? 0,
   dateAdded: DateTime.fromMillisecondsSinceEpoch(

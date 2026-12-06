@@ -366,7 +366,6 @@ class _LyricsStepState extends ConsumerState<LyricsStep> {
   }
 
   Future<void> _paste() async {
-    final l10n = AppLocalizations.of(context);
     final replaces = _song.sections.isNotEmpty;
     final text = await showDialog<String>(
       context: context,
@@ -378,9 +377,6 @@ class _LyricsStepState extends ConsumerState<LyricsStep> {
     _edit(
       (song) =>
           _with(song, sections: pasted.sections, playOrder: pasted.playOrder),
-    );
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.contributePasted(pasted.sections.length))),
     );
   }
 

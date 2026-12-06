@@ -22,6 +22,8 @@ import '../../lyrics/presentation/match_lyrics_sheet.dart';
 import '../../player/application/player_providers.dart';
 import '../../player/presentation/queue_sheet.dart';
 import '../../player/presentation/sleep_timer_sheet.dart';
+import '../application/delete_tracks.dart';
+import '../data/music_file_tags.dart';
 import '../application/album_grouping.dart';
 import '../application/favorites.dart';
 import '../application/library_providers.dart';
@@ -237,7 +239,6 @@ class SongMenu extends ConsumerWidget {
               l10n.songPlayNext,
               close(() async {
                 await player.playNext(track);
-                notify(l10n.songPlayingNext(track.title));
               }),
             ),
             item(
@@ -245,7 +246,6 @@ class SongMenu extends ConsumerWidget {
               l10n.songAddToQueue,
               close(() async {
                 await player.addToQueue(track);
-                notify(l10n.songAddedToQueue(track.title));
               }),
             ),
             item(
@@ -260,11 +260,6 @@ class SongMenu extends ConsumerWidget {
               favorite ? l10n.songUnfavorite : l10n.songFavorite,
               close(() async {
                 await favorites.set(track.id, favorite: !favorite);
-                notify(
-                  favorite
-                      ? l10n.songUnfavorited(track.title)
-                      : l10n.songFavorited(track.title),
-                );
               }),
             ),
             item(
@@ -309,7 +304,6 @@ class SongMenu extends ConsumerWidget {
                       await player.next();
                     }
                   }
-                  notify(l10n.songFloatLyricsOn);
                 }),
               ),
             if (hasLyrics && ref.watch(clipEncoderProvider).isSupported)
@@ -325,8 +319,7 @@ class SongMenu extends ConsumerWidget {
               linked ? l10n.songChangeLyrics : l10n.songMatchLyrics,
               close(() async {
                 if (!host.mounted) return;
-                final song = await showMatchLyricsSheet(host, track);
-                if (song != null) notify(l10n.songLyricsLinked(song.title));
+                await showMatchLyricsSheet(host, track);
               }),
             ),
             if (linked)
@@ -335,7 +328,6 @@ class SongMenu extends ConsumerWidget {
                 l10n.songUnlinkLyrics,
                 close(() async {
                   await lyrics.unlink(track);
-                  notify(l10n.songLyricsUnlinked(track.title));
                 }),
               ),
             item(
@@ -362,6 +354,14 @@ class SongMenu extends ConsumerWidget {
                 );
               }),
             ),
+            if (ref.watch(musicFileTagsProvider).supported)
+              item(
+                Icons.delete_outline,
+                l10n.songDelete,
+                close(() async {
+                  if (host.mounted) await deleteTracks(host, [track]);
+                }),
+              ),
             if (sharing.isSupported)
               item(
                 Icons.share_outlined,

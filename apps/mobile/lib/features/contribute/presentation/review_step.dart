@@ -114,7 +114,6 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
   Future<void> _saveLocally() async {
     if (_sending) return;
     final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     final editor = ref.read(draftEditorProvider(widget.id).notifier);
     var draft = widget.draft;
@@ -141,9 +140,6 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
       }
       return;
     }
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l10n.contributeSavedLocal)));
     if (router.canPop()) {
       router.pop();
     } else {
@@ -154,7 +150,6 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
   Future<void> _submit() async {
     if (_sending) return;
     final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     if (ref.read(authRepositoryProvider)?.currentUser == null) {
       final signedIn = await showSignInPrompt(
@@ -180,17 +175,6 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
       return;
     }
     unawaited(ref.read(myContributionsProvider.notifier).check());
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.contributeSubmitSent),
-          action: SnackBarAction(
-            label: l10n.actionView,
-            onPressed: () => router.push(AppRoutes.myContributions),
-          ),
-        ),
-      );
     router.go(AppRoutes.contribute);
   }
 

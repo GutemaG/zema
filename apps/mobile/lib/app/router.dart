@@ -31,6 +31,7 @@ import '../features/library/presentation/album_screen.dart';
 import '../features/library/presentation/artist_screen.dart';
 import '../features/library/presentation/auto_playlist_screen.dart';
 import '../features/library/presentation/folder_screen.dart';
+import '../features/library/presentation/genre_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/library/presentation/playlist_screen.dart';
 import '../features/player/presentation/now_playing_screen.dart';
@@ -80,15 +81,6 @@ GoRouter buildRouter(Ref ref, {String initialLocation = AppRoutes.home}) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.search,
-                builder: (_, _) => const SearchScreen(),
-                routes: _albumAndArtistRoutes(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
                 path: AppRoutes.library,
                 builder: (_, _) => const LibraryScreen(),
                 routes: [
@@ -106,6 +98,11 @@ GoRouter buildRouter(Ref ref, {String initialLocation = AppRoutes.home}) {
                     ),
                   ),
                   GoRoute(
+                    path: AppRoutes.genrePath,
+                    builder: (_, state) =>
+                        GenreScreen(name: state.uri.queryParameters['name']),
+                  ),
+                  GoRoute(
                     path: AppRoutes.autoPlaylistPath,
                     builder: (_, state) => AutoPlaylistScreen(
                       kind: AutoPlaylistKind.values
@@ -121,6 +118,15 @@ GoRouter buildRouter(Ref ref, {String initialLocation = AppRoutes.home}) {
               GoRoute(
                 path: AppRoutes.contribute,
                 builder: (_, _) => const ContributeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.search,
+                builder: (_, _) => const SearchScreen(),
+                routes: _albumAndArtistRoutes(),
               ),
             ],
           ),

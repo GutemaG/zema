@@ -49,17 +49,13 @@ class _ReviewItemScreenState extends ConsumerState<ReviewItemScreen> {
       if (note == null || !mounted) return;
     }
     setState(() => _sending = true);
-    String message;
+    String? message;
     var close = true;
     try {
       await ref
           .read(reviewQueueProvider.notifier)
           .decide(item.id, decision, note: note);
-      message = switch (decision) {
-        ReviewDecision.approve => l10n.reviewApproved,
-        ReviewDecision.requestChanges => l10n.reviewChangesRequested,
-        ReviewDecision.reject => l10n.reviewRejected,
-      };
+      message = null;
     } on ContributionFailure catch (e) {
       final already = e.code == ContributionError.alreadyReviewed.code;
       message = already ? l10n.reviewAlreadyReviewed : l10n.reviewFailed;
@@ -72,9 +68,11 @@ class _ReviewItemScreenState extends ConsumerState<ReviewItemScreen> {
       close = false;
     }
     if (mounted) setState(() => _sending = false);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    if (message != null) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    }
     if (close && mounted) router.pop();
   }
 

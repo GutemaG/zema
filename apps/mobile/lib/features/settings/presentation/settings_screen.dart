@@ -45,26 +45,20 @@ class SettingsScreen extends ConsumerWidget {
     }
     final messenger = ScaffoldMessenger.of(context);
     final sync = ref.read(librarySyncProvider.notifier);
-    final library = ref.read(libraryRepositoryProvider);
-    final minDuration = ref.read(minTrackDurationProvider);
     await sync.sync();
     if (!context.mounted) return;
-    final SnackBar snack;
-    if (ref.read(librarySyncProvider).hasFailed) {
-      snack = SnackBar(
-        content: Text(l10n.libraryScanFailedSnack),
-        action: SnackBarAction(
-          label: l10n.actionTryAgain,
-          onPressed: () => unawaited(_rescan(context, ref)),
-        ),
-      );
-    } else {
-      final count = await library.countTracks(minDuration: minDuration);
-      snack = SnackBar(content: Text(l10n.settingsRescanDone(count)));
-    }
+    if (!ref.read(librarySyncProvider).hasFailed) return;
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(snack);
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.libraryScanFailedSnack),
+          action: SnackBarAction(
+            label: l10n.actionTryAgain,
+            onPressed: () => unawaited(_rescan(context, ref)),
+          ),
+        ),
+      );
   }
 
   /// S25b when signed in; for a guest, the sign-in sheet (C09), which

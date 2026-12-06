@@ -1,7 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The Library tab's top tabs, in order.
-enum LibraryTab { tracks, folders, albums, artists, favorites, playlists }
+enum LibraryTab {
+  tracks,
+  folders,
+  albums,
+  artists,
+  favorites,
+  playlists,
+  genres,
+}
 
 /// A request from outside the Library (Home's quick actions) to show one of
 /// its tabs. Each request is a new object, so asking for the same tab twice

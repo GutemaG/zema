@@ -528,7 +528,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(contributions.all.single.contribution.song!.title, 'Selam');
       expect(await saved(tester), isNull);
-      expect(find.text(_l10n.contributeSubmitSent), findsOneWidget);
+      expect(find.text(_l10n.contributeSubmitSent), findsNothing);
     });
   });
 }

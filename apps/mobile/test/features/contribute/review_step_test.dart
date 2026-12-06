@@ -257,7 +257,7 @@ void main() {
         syncedDraft.starts,
       );
       expect(find.byType(ContributeScreen), findsOneWidget);
-      expect(find.text(_l10n.contributeSavedLocal), findsOneWidget);
+      expect(find.text(_l10n.contributeSavedLocal), findsNothing);
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
       expect(
@@ -281,7 +281,7 @@ void main() {
       final copy = (await copies()).single;
       expect(copy.trackId, 7);
       expect(Song.fromJson(jsonDecode(copy.song)).title, 'Selam');
-      expect(find.text(_l10n.contributeSavedLocal), findsOneWidget);
+      expect(find.text(_l10n.contributeSavedLocal), findsNothing);
       expect(contributions.calls, 0);
     });
 
@@ -386,7 +386,7 @@ void main() {
       );
       expect(Recording.fromJson(jsonDecode(copy.recording!)).id, 'rec-1');
       expect(find.byType(ContributeScreen), findsOneWidget);
-      expect(find.text(_l10n.contributeSubmitSent), findsOneWidget);
+      expect(find.text(_l10n.contributeSubmitSent), findsNothing);
     });
 
     testWidgets("keeps Zema's copy of a shared file until the review", (

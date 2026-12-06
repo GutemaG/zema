@@ -78,7 +78,11 @@ class FileTags {
 /// How writing a file's tags went.
 enum FileTagsWrite { saved, denied, failed }
 
-/// Reads and writes the tags inside the music files of the library.
+/// How deleting music files went.
+enum FileDelete { deleted, denied, failed }
+
+/// Reads and writes the tags inside the music files of the library, and
+/// deletes the files.
 abstract interface class MusicFileTags {
   /// Whether this phone can change music files.
   bool get supported;
@@ -88,6 +92,9 @@ abstract interface class MusicFileTags {
 
   /// Writes [tags] into [track]'s file, after the user allows it.
   Future<FileTagsWrite> write(Track track, FileTags tags);
+
+  /// Deletes [tracks]' files from the phone, after the user allows it.
+  Future<FileDelete> delete(List<Track> tracks);
 }
 
 /// [MusicFileTags] on Android (`TagChannel`).
@@ -130,6 +137,22 @@ class AndroidMusicFileTags implements MusicFileTags {
       return FileTagsWrite.failed;
     }
   }
+
+  @override
+  Future<FileDelete> delete(List<Track> tracks) async {
+    try {
+      final outcome = await _channel.invokeMethod<String>('delete', {
+        'uris': [for (final t in tracks) t.uri],
+      });
+      return switch (outcome) {
+        'deleted' => FileDelete.deleted,
+        'denied' => FileDelete.denied,
+        _ => FileDelete.failed,
+      };
+    } on PlatformException {
+      return FileDelete.failed;
+    }
+  }
 }
 
 /// Where music files can't be changed.
@@ -145,6 +168,9 @@ class UnsupportedMusicFileTags implements MusicFileTags {
   @override
   Future<FileTagsWrite> write(Track track, FileTags tags) async =>
       FileTagsWrite.failed;
+
+  @override
+  Future<FileDelete> delete(List<Track> tracks) async => FileDelete.failed;
 }
 
 /// The phone's [MusicFileTags]: Android only.

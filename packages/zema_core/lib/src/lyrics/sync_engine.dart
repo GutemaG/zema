@@ -97,12 +97,24 @@ class SyncEngine {
     return nextStart - from >= instrumentalGap && time - from >= lineAllowance;
   }
 
+  /// The lines with music only before them (see [musicBreaks]).
+  Set<int> get musicBefore => musicBreaks(_starts);
+
   /// Where to seek so line [index] is being sung, with the same [offset].
   Duration startOf(int index, {Duration offset = Duration.zero}) {
     final start = _starts[index] + offset;
     return start < Duration.zero ? Duration.zero : start;
   }
 }
+
+/// The lines that only music comes before, from their [starts] (in sung
+/// order): the first when it starts [SyncEngine.introGap] or later, and
+/// each starting [SyncEngine.instrumentalGap] or more after the line before.
+Set<int> musicBreaks(List<Duration> starts) => {
+  if (starts.isNotEmpty && starts.first >= SyncEngine.introGap) 0,
+  for (var i = 1; i < starts.length; i++)
+    if (starts[i] - starts[i - 1] >= SyncEngine.instrumentalGap) i,
+};
 
 /// A song, its sung lines and one recording's timing for them, checked to
 /// fit together.

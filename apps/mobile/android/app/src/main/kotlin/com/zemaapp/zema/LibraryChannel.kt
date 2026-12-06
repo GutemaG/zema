@@ -134,6 +134,9 @@ class LibraryChannel(private val context: Context, messenger: BinaryMessenger) :
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             columns += MediaStore.Audio.Media.RELATIVE_PATH
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            columns += MediaStore.Audio.Media.GENRE
+        }
         // System sounds are not music; everything else is filtered in Dart.
         val selection = "${MediaStore.Audio.Media.IS_ALARM} = 0 AND " +
             "${MediaStore.Audio.Media.IS_RINGTONE} = 0 AND " +
@@ -186,6 +189,7 @@ class LibraryChannel(private val context: Context, messenger: BinaryMessenger) :
             "albumArtist" to string("album_artist"),
             "track" to track,
             "year" to long(MediaStore.Audio.Media.YEAR)?.toInt()?.takeIf { it > 0 },
+            "genre" to string("genre"),
             "durationMs" to (long(MediaStore.Audio.Media.DURATION) ?: 0L),
             "sizeBytes" to (long(MediaStore.Audio.Media.SIZE) ?: 0L),
             "dateAddedSeconds" to (long(MediaStore.Audio.Media.DATE_ADDED) ?: 0L),

@@ -19,6 +19,7 @@ class Track {
     this.albumArtist,
     this.trackNumber,
     this.year,
+    this.genre,
     this.missing = false,
   });
 
@@ -34,6 +35,7 @@ class Track {
     albumArtist: audio.albumArtist,
     trackNumber: audio.trackNumber,
     year: audio.year,
+    genre: audio.genre,
     duration: audio.duration,
     sizeBytes: audio.sizeBytes,
     dateAdded: audio.dateAdded,
@@ -51,6 +53,9 @@ class Track {
   final String? albumArtist;
   final int? trackNumber;
   final int? year;
+
+  /// Genre tag, or null when the file has none.
+  final String? genre;
   final Duration duration;
   final int sizeBytes;
   final DateTime dateAdded;
@@ -72,6 +77,7 @@ class Track {
     String? albumArtist,
     int? trackNumber,
     int? year,
+    String? genre,
     Duration? duration,
     int? sizeBytes,
     DateTime? dateAdded,
@@ -87,6 +93,7 @@ class Track {
     albumArtist: albumArtist ?? this.albumArtist,
     trackNumber: trackNumber ?? this.trackNumber,
     year: year ?? this.year,
+    genre: genre ?? this.genre,
     duration: duration ?? this.duration,
     sizeBytes: sizeBytes ?? this.sizeBytes,
     dateAdded: dateAdded ?? this.dateAdded,
@@ -106,6 +113,7 @@ class Track {
       other.albumArtist == albumArtist &&
       other.trackNumber == trackNumber &&
       other.year == year &&
+      other.genre == genre &&
       other.duration == duration &&
       other.sizeBytes == sizeBytes &&
       other.dateAdded == dateAdded &&
@@ -123,6 +131,7 @@ class Track {
     albumArtist,
     trackNumber,
     year,
+    genre,
     duration,
     sizeBytes,
     dateAdded,

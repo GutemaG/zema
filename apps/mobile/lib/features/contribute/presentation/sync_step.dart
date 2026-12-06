@@ -296,6 +296,9 @@ class _SyncStepState extends ConsumerState<SyncStep> {
                 lines: _lines,
                 synced: true,
                 current: lineAt(starts, _position),
+                musicBefore: musicBreaks([
+                  for (final s in starts.takeWhile((s) => s != null)) s!,
+                ]),
                 display: ref.watch(lyricsDisplayProvider),
                 onTapLine: (i) {
                   if (starts[i] case final start?) {

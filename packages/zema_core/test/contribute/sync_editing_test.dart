@@ -61,6 +61,17 @@ void main() {
     );
   });
 
+  test('Back plays from just before the line taken back, one line only', () {
+    expect(backPosition([s(1), s(10), null]), s(8));
+    expect(
+      backPosition([s(1), s(2), null]),
+      s(1),
+      reason: 'not before the line above',
+    );
+    expect(backPosition([s(1), null]), Duration.zero);
+    expect(backPosition([null, null]), isNull);
+  });
+
   test('starts fit the lines: kept, or all untimed when the count changed', () {
     final starts = [s(1), null];
     expect(startsFor(starts, 2), same(starts));

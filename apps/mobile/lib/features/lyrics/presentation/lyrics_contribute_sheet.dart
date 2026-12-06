@@ -27,7 +27,7 @@ typedef LyricsContributeAction = ({
 });
 
 /// What the user can do with [lyrics] of [track] from Now Playing's
-/// Contribute button: edit lyrics saved on this phone, or for catalog
+/// Contribute button: send or edit lyrics saved on this phone, or for catalog
 /// lyrics suggest a correction, sync the recording, or report them. Each
 /// runs on [context]. Call from a build method: it watches what it needs.
 List<LyricsContributeAction> lyricsContributeActions(
@@ -40,6 +40,11 @@ List<LyricsContributeAction> lyricsContributeActions(
   final song = lyrics.song;
   if (lyrics.localDraftId case final draftId?) {
     return [
+      (
+        icon: Icons.send_outlined,
+        label: l10n.lyricsSendAction,
+        run: () => unawaited(context.push<void>(AppRoutes.draft(draftId))),
+      ),
       (
         icon: Icons.edit_note,
         label: l10n.lyricsEditLocal,

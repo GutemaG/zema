@@ -278,7 +278,7 @@ void main() {
     );
     expect(draft.song.sections, pasted.sections);
     expect(draft.song.playOrder, ['v1', 'c1', 'v2', 'c1']);
-    expect(find.text(_l10n.contributePasted(3)), findsOneWidget);
+    expect(find.text(_l10n.contributePasted(3)), findsNothing);
     expect(
       tester.widget<TextField>(blockFields().at(0)).controller!.text,
       'Verse one\nline two',

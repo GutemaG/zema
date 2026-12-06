@@ -287,15 +287,13 @@ void main() {
       expect(auth.currentUser, isNull);
       expect(picker.signOutCalls, 1);
       expect(avatars.clearCalls, 1);
-      expect(find.text('Signed out'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
       expect(find.text('Guest'), findsOneWidget);
       expect(find.text('Sign in to do more'), findsOneWidget);
       expect(find.text('Delete account'), findsNothing);
     });
 
-    testWidgets('the message shows though Google signs out slowly', (
-      tester,
-    ) async {
+    testWidgets('done though Google signs out slowly', (tester) async {
       await start(tester, location: AppRoutes.profile);
       picker.signOutGate = Completer<void>();
       await tapText(tester, 'Sign out');
@@ -307,7 +305,7 @@ void main() {
 
       picker.signOutGate!.complete();
       await tester.pumpAndSettle();
-      expect(find.text('Signed out'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('Cancel keeps the user signed in', (tester) async {
@@ -411,13 +409,11 @@ void main() {
       expect(auth.currentUser, isNull);
       expect(picker.disconnectCalls, 1);
       expect(avatars.clearCalls, 1);
-      expect(find.text('Account deleted'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
       expect(find.text('Guest'), findsOneWidget);
     });
 
-    testWidgets('the message shows though Google disconnects slowly', (
-      tester,
-    ) async {
+    testWidgets('done though Google disconnects slowly', (tester) async {
       await start(tester, location: AppRoutes.profile);
       picker.signOutGate = Completer<void>();
       await tapText(tester, 'Delete account');
@@ -430,7 +426,7 @@ void main() {
 
       picker.signOutGate!.complete();
       await tester.pumpAndSettle();
-      expect(find.text('Account deleted'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('while deleting, the screen is covered', (tester) async {
@@ -448,7 +444,7 @@ void main() {
       auth.deleteGate!.complete();
       await tester.pumpAndSettle();
       expect(find.text('Deleting your account…'), findsNothing);
-      expect(find.text('Account deleted'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('offline: a message, still signed in', (tester) async {

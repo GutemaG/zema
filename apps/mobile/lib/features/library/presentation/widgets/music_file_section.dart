@@ -109,17 +109,15 @@ class _MusicFileSectionState extends ConsumerState<MusicFileSection> {
     if (outcome == FileTagsWrite.saved) {
       _file = (_file ?? const FileTags()).merge(tags);
     }
+    final problem = switch (outcome) {
+      FileTagsWrite.saved => null,
+      FileTagsWrite.denied => l10n.fileTagsDenied,
+      FileTagsWrite.failed => l10n.fileTagsFailed,
+    };
+    if (problem == null) return;
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(switch (outcome) {
-            FileTagsWrite.saved => l10n.fileTagsSaved,
-            FileTagsWrite.denied => l10n.fileTagsDenied,
-            FileTagsWrite.failed => l10n.fileTagsFailed,
-          }),
-        ),
-      );
+      ..showSnackBar(SnackBar(content: Text(problem)));
   }
 
   @override

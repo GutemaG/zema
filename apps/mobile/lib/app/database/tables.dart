@@ -23,6 +23,7 @@ class Tracks extends Table {
   TextColumn get albumArtist => text().nullable()();
   IntColumn get trackNumber => integer().nullable()();
   IntColumn get year => integer().nullable()();
+  TextColumn get genre => text().nullable()();
   IntColumn get durationMs => integer()();
   IntColumn get sizeBytes => integer()();
   DateTimeColumn get dateAdded => dateTime()();

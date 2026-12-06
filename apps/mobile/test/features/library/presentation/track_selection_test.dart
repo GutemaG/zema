@@ -193,7 +193,7 @@ void main() {
       // With nothing playing, the songs are loaded paused.
       expect(app.handler.snapshot.playing, isFalse);
       expect(find.byType(TrackSelectionBar), findsNothing);
-      expect(find.text(_l10n.selectionAddedToQueue(2)), findsOneWidget);
+      expect(find.text(_l10n.selectionAddedToQueue(2)), findsNothing);
     });
 
     testWidgets('Favorite favorites all; then the button unfavorites them', (
@@ -204,7 +204,7 @@ void main() {
       await _tap(tester, 'Tselot');
 
       await _action(tester, _l10n.songFavorite);
-      expect(find.text(_l10n.selectionFavorited(2)), findsOneWidget);
+      expect(find.text(_l10n.selectionFavorited(2)), findsNothing);
       var favorites = await tester.runAsync(
         () => app.db.collectionsDao.watchFavorites().first,
       );
@@ -214,7 +214,7 @@ void main() {
       await _tap(tester, 'Tselot');
       // Every selected song is a favorite: the action removes them.
       await _action(tester, _l10n.songUnfavorite);
-      expect(find.text(_l10n.selectionUnfavorited(2)), findsOneWidget);
+      expect(find.text(_l10n.selectionUnfavorited(2)), findsNothing);
       favorites = await tester.runAsync(
         () => app.db.collectionsDao.watchFavorites().first,
       );
@@ -273,7 +273,7 @@ void main() {
       // Amlak was already there, so only Tselot is new.
       expect(
         find.text(_l10n.selectionAddedToPlaylist(1, 'Timket')),
-        findsOneWidget,
+        findsNothing,
       );
       expect(find.byType(TrackSelectionBar), findsNothing);
       final playlists = await tester.runAsync(
@@ -305,7 +305,7 @@ void main() {
 
       expect(
         find.text(_l10n.selectionAddedToPlaylist(2, 'Kidase')),
-        findsOneWidget,
+        findsNothing,
       );
       final playlists = await tester.runAsync(
         () => app.db.collectionsDao.watchPlaylists().first,

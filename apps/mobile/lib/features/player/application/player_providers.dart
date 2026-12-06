@@ -124,6 +124,28 @@ class PlayerController {
 
   Future<void> clearUpcoming() => _handler.clearUpcoming();
 
+  /// Takes tracks [ids] out of the queue. When the current track is one of
+  /// them, the next track left plays, or playback stops when none is left.
+  Future<void> dropTracks(Set<int> ids) async {
+    final snapshot = _handler.snapshot;
+    final current = snapshot.current;
+    if (current != null && ids.contains(current.id)) {
+      final left = [
+        for (final t in snapshot.queue)
+          if (!ids.contains(t.id)) t,
+      ];
+      if (left.isEmpty) return _handler.stop();
+      final after = snapshot.queue
+          .skip(snapshot.index + 1)
+          .where((t) => !ids.contains(t.id))
+          .firstOrNull;
+      return playList(left, start: after == null ? 0 : left.indexOf(after));
+    }
+    for (var i = snapshot.queue.length - 1; i >= 0; i--) {
+      if (ids.contains(snapshot.queue[i].id)) await removeFromQueue(i);
+    }
+  }
+
   /// Queues [track] right after the current one.
   Future<void> playNext(Track track) => _handler.playNext([track]);
 

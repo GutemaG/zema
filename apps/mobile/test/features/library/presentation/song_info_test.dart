@@ -90,7 +90,7 @@ void main() {
     await tester.enterText(field(_l10n.songInfoFieldArtist), 'New choir');
     await tester.enterText(field(_l10n.songInfoFieldTrackNumber), '4x2');
     await tap(tester, find.text(_l10n.actionSave));
-    expect(find.text(_l10n.songInfoSaved), findsOneWidget);
+    expect(find.text(_l10n.songInfoSaved), findsNothing);
     expect(titles(tester), ['Abba Kidus', 'Amlak']);
     final edit = (await db.select(db.trackOverrides).get()).single;
     expect(edit.title, 'Abba Kidus');
@@ -116,7 +116,7 @@ void main() {
     await tester.enterText(field(_l10n.fileTagsAlbumArtist), 'Choir');
     await tester.enterText(field(_l10n.fileTagsDisc), '');
     await tap(tester, find.text(_l10n.fileTagsSave));
-    expect(find.text(_l10n.fileTagsSaved), findsOneWidget);
+    expect(find.text(_l10n.fileTagsSaved), findsNothing);
     final (path, tags) = fileTags.writes.single;
     expect(path, '/m/2.mp3');
     expect(tags.title, 'Abba Kidus');
@@ -167,7 +167,7 @@ void main() {
 
     await openEditor(tester, 'Amlak');
     await tap(tester, find.text(_l10n.songInfoReset));
-    expect(find.text(_l10n.songInfoResetDone), findsOneWidget);
+    expect(find.text(_l10n.songInfoResetDone), findsNothing);
     expect(await db.select(db.trackOverrides).get(), isEmpty);
     expect(covers.deleted, contains('cover-1-2.jpg'));
   });

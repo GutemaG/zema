@@ -59,14 +59,6 @@ class SignInScreen extends ConsumerWidget {
         }
         return;
       }
-      // Nothing else shows the user yet, so say who signed in.
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(l10n.signInDone(user.name ?? user.email ?? '')),
-          ),
-        );
       _leave(context);
     }
 
