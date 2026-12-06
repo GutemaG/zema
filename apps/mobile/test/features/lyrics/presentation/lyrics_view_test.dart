@@ -68,6 +68,7 @@ Future<_App> _pump(
   ZemaFailure? failAfterStart,
   ZemaDatabase? database,
   Size size = const Size(400, 860),
+  bool transliteration = false,
 }) async {
   useScreen(tester, size: size, textScale: textScale);
   final backend = FakeAudioBackend();
@@ -85,7 +86,10 @@ Future<_App> _pump(
     phoneBrightness: phoneBrightness,
     lyricsRepository: lyricsRepository,
     catalog: catalog,
-    savedPrefs: {LibraryAccessController.explainedKey: true},
+    savedPrefs: {
+      LibraryAccessController.explainedKey: true,
+      LyricsDisplayController.transliterationKey: transliteration,
+    },
   );
   await _settle(tester);
   // The index is saved; downloading lyrics fails from here on.
@@ -326,18 +330,18 @@ void main() {
       expect(_place(tester, _last), inInclusiveRange(0.15, 0.38));
     });
 
+    testWidgets('the options have no transliteration switch', (tester) async {
+      await _pump(tester);
+      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+      await _settle(tester);
+      expect(find.text(_l10n.lyricsTranslation), findsOneWidget);
+      expect(find.text(_l10n.lyricsShowTransliteration), findsNothing);
+    });
+
     testWidgets('transliteration shows under each line when on', (
       tester,
     ) async {
-      await _pump(tester, titles: const ['ብርሃን ሆንልን']);
-      expect(find.text('Geta hoy birhan honlin'), findsNothing);
-
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
-      await _settle(tester);
-      await tester.tap(find.text(_l10n.lyricsShowTransliteration));
-      await tester.pumpAndSettle();
-      await tester.tapAt(const Offset(200, 20));
-      await tester.pumpAndSettle();
+      await _pump(tester, titles: const ['ብርሃን ሆንልን'], transliteration: true);
 
       expect(find.text('ጌታ ሆይ ብርሃን ሆንልን'), findsOneWidget);
       expect(find.text('Geta hoy birhan honlin'), findsOneWidget);
@@ -462,12 +466,11 @@ void main() {
           titles: const ['ብርሃን ሆንልን'],
           textScale: 1.3,
           phoneBrightness: brightness,
+          transliteration: true,
         );
         await app.at(tester, 20000);
         await tester.tap(find.byTooltip(_l10n.lyricsOptions));
         await _settle(tester);
-        await tester.tap(find.text(_l10n.lyricsShowTransliteration));
-        await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       });
     }
@@ -485,7 +488,7 @@ void main() {
       await _settle(tester);
 
       // The options closed; only the report sheet is open.
-      expect(find.text(_l10n.lyricsShowTransliteration), findsNothing);
+      expect(find.text(_l10n.lyricsOptions), findsNothing);
       expect(find.byType(ReportLyricsSheet), findsOneWidget);
       await tester.tap(find.text(_l10n.reportReasonWrongTiming));
       await tester.pump();

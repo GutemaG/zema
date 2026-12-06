@@ -389,7 +389,7 @@ class _Line extends StatelessWidget {
   static const resize = Duration(milliseconds: 200);
 
   /// Space above and below each line.
-  static const gap = 16.0;
+  static const gap = 22.0;
 
   final LineOccurrence line;
   final _LineState state;

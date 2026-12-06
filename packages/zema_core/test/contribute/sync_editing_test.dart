@@ -61,13 +61,9 @@ void main() {
     );
   });
 
-  test('Back plays from just before the line taken back, one line only', () {
-    expect(backPosition([s(1), s(10), null]), s(8));
-    expect(
-      backPosition([s(1), s(2), null]),
-      s(1),
-      reason: 'not before the line above',
-    );
+  test('Back plays from the start of the line above the one taken back', () {
+    expect(backPosition([s(1), s(10), null]), s(1));
+    expect(backPosition([s(1), null, s(20)]), s(1));
     expect(backPosition([s(1), null]), Duration.zero);
     expect(backPosition([null, null]), isNull);
   });

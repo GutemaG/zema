@@ -142,7 +142,6 @@ class SongMenu extends ConsumerWidget {
 
     // Read up front: the actions run after the menu is gone.
     final player = ref.read(playerControllerProvider);
-    final library = ref.read(libraryRepositoryProvider);
     final favorites = ref.read(favoritesControllerProvider);
     final lyrics = ref.read(lyricsLinksControllerProvider);
     final linkedSong = ref.watch(trackSongProvider(track.id)).value;
@@ -339,20 +338,6 @@ class SongMenu extends ConsumerWidget {
               Icons.person_outline,
               l10n.songGoToArtist,
               close(() async => router.go(AppRoutes.artist(track.artist))),
-            ),
-            item(
-              Icons.visibility_off_outlined,
-              l10n.songHide,
-              close(() async {
-                await library.hideTrack(track.id);
-                notify(
-                  l10n.songHidden(track.title),
-                  action: SnackBarAction(
-                    label: l10n.actionUndo,
-                    onPressed: () => unawaited(library.unhideTrack(track.id)),
-                  ),
-                );
-              }),
             ),
             if (ref.watch(musicFileTagsProvider).supported)
               item(

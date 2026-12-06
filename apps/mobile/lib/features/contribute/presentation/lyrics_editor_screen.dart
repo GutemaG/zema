@@ -1082,7 +1082,10 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
     widget.onWork();
     _remember();
     _changeStarts(undoLastTap);
-    if (backPosition(before) case final at?) await _player.seek(at);
+    if (backPosition(before) case final at?) {
+      setState(() => _position = at);
+      await _player.seek(at);
+    }
     _reveal();
   }
 
@@ -1111,8 +1114,10 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
   Future<void> _playFrom(int index) async {
     final start = _starts[index];
     if (start == null) return;
-    final at = start - _playFromLeadIn;
-    await _player.seek(at < Duration.zero ? Duration.zero : at);
+    final lead = start - _playFromLeadIn;
+    final at = lead < Duration.zero ? Duration.zero : lead;
+    setState(() => _position = at);
+    await _player.seek(at);
     await _player.play();
   }
 
@@ -1190,15 +1195,21 @@ class _SyncPaneState extends ConsumerState<_SyncPane> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
-                          child: Text(
-                            _lines[i].line.text,
-                            style: textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: playing && !highlighted
-                                  ? colors.primary
-                                  : start != null
-                                  ? colors.text
-                                  : colors.muted,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: ready && start != null
+                                ? () => unawaited(_playFrom(i))
+                                : null,
+                            child: Text(
+                              _lines[i].line.text,
+                              style: textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: playing && !highlighted
+                                    ? colors.primary
+                                    : start != null
+                                    ? colors.text
+                                    : colors.muted,
+                              ),
                             ),
                           ),
                         ),

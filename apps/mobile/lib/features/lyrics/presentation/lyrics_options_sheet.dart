@@ -87,12 +87,6 @@ class LyricsOptionsSheet extends ConsumerWidget {
                 style: textTheme.titleMedium?.copyWith(color: colors.text),
               ),
             ),
-            SwitchListTile(
-              title: Text(l10n.lyricsShowTransliteration),
-              value: display.showTransliteration,
-              onChanged: (show) =>
-                  unawaited(displayController.setTransliteration(show: show)),
-            ),
             Consumer(
               builder: (context, ref, _) {
                 final available = lyrics.song.id.isEmpty

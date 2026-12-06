@@ -174,17 +174,13 @@ void main() {
       expect(_rowTitles(tester), ['Tselot', 'Kidus', 'Amlak']);
     });
 
-    _testWidgets('a song hidden from its menu leaves the auto playlist', (
+    _testWidgets('a hidden song leaves the auto playlist', (
       tester,
     ) async {
-      await _pump(tester, plays: ['Amlak', 'Kidus']);
+      final app = await _pump(tester, plays: ['Amlak', 'Kidus']);
       await _open(tester, AutoPlaylistKind.recentlyPlayed);
 
-      await tester.tap(find.byTooltip(_l10n.songMenu('Kidus')));
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text(_l10n.songHide));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(_l10n.songHide));
+      await app.db.libraryDao.hideTrack(app.ids['Kidus']!);
       await tester.pumpAndSettle();
 
       expect(_rowTitles(tester), ['Amlak']);

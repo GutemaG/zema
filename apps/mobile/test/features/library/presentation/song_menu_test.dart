@@ -124,11 +124,11 @@ void main() {
         _l10n.songMatchLyrics,
         _l10n.songGoToAlbum,
         _l10n.songGoToArtist,
-        _l10n.songHide,
         _l10n.songShare,
       ]) {
         expect(find.text(item), findsOneWidget, reason: item);
       }
+      expect(find.text(_l10n.songHide), findsNothing);
       // Not linked, so nothing to unlink or change.
       expect(find.text(_l10n.songUnlinkLyrics), findsNothing);
       expect(find.text(_l10n.songChangeLyrics), findsNothing);
@@ -228,33 +228,6 @@ void main() {
       // Unfavoriting from the tab updates it.
       await _choose(tester, 'Kidus', _l10n.songUnfavorite);
       expect(find.text(_l10n.favoritesEmptyTitle), findsOneWidget);
-    });
-
-    testWidgets('Hide removes the song everywhere; Undo brings it back', (
-      tester,
-    ) async {
-      await _pump(tester);
-
-      await _choose(tester, 'Kidus', _l10n.songHide);
-      expect(_rowTitles(tester), ['Amlak', 'Tselot']);
-      expect(find.text(_l10n.songHidden('Kidus')), findsOneWidget);
-
-      await tester.tap(find.text(_l10n.actionUndo));
-      await tester.pumpAndSettle();
-      expect(_rowTitles(tester), ['Amlak', 'Kidus', 'Tselot']);
-    });
-
-    testWidgets('hiding the playing song keeps it playing', (tester) async {
-      final app = await _pump(tester);
-      await tester.tap(find.text('Kidus'));
-      await tester.pumpAndSettle();
-
-      await _choose(tester, 'Kidus', _l10n.songHide);
-
-      expect(_rowTitles(tester), ['Amlak', 'Tselot']);
-      expect(app.handler.snapshot.current?.title, 'Kidus');
-      expect(app.handler.snapshot.playing, isTrue);
-      expect(app.queue(), ['Amlak', 'Kidus', 'Tselot']);
     });
 
     testWidgets('Delete, once confirmed, deletes the file; the song leaves '
