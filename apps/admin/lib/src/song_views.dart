@@ -77,6 +77,41 @@ class SongLines extends StatelessWidget {
   }
 }
 
+/// Each line of a translation under its original, in [song]'s order when
+/// known.
+class TranslationLines extends StatelessWidget {
+  const TranslationLines(this.translation, {super.key, this.song});
+
+  final SongTranslation translation;
+  final Song? song;
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = switch (song) {
+      final song? => translation.forSong(song).lines,
+      null => translation.lines,
+    };
+    return SelectionArea(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final MapEntry(:key, :value) in lines.entries)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(key, style: _muted(context)),
+                  Text(value),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 /// What a correction adds, removes or changes.
 class LineChanges extends StatelessWidget {
   const LineChanges({super.key, required this.base, required this.edited});

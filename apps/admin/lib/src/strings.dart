@@ -22,6 +22,7 @@ abstract final class Strings {
   static const editLyrics = 'Correction';
   static const recording = 'Recording';
   static const syncTiming = 'Timing';
+  static const translation = 'Translation';
   static const queueEmpty = 'Nothing to review.';
   static const pickOne = 'Pick one from the list.';
   static const reload = 'Reload';

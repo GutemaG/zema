@@ -30,6 +30,7 @@ String kindLabel(ContributionKind kind) => switch (kind) {
   ContributionKind.editLyrics => Strings.editLyrics,
   ContributionKind.recording => Strings.recording,
   ContributionKind.syncTiming => Strings.syncTiming,
+  ContributionKind.translation => Strings.translation,
 };
 
 String titleOf(QueuedContribution item) =>
@@ -335,6 +336,10 @@ class _ContributionReviewState extends ConsumerState<ContributionReview> {
               ] else if (c.song case final song?) ...[
                 const SectionTitle(Strings.submitted),
                 SongLines(song),
+              ],
+              if (c.translation case final t?) ...[
+                SectionTitle('${Strings.translation} (${t.language})'),
+                TranslationLines(t, song: current?.song),
               ],
               if (c.recording case final r?) ...[
                 const SectionTitle(Strings.recording),

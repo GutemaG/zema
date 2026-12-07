@@ -64,6 +64,22 @@ final _timing = QueuedContribution(
   ),
 );
 
+final _translation = QueuedContribution(
+  id: 'c-translation',
+  contribution: const Contribution.translation(
+    songId: 'selam',
+    translation: SongTranslation(
+      language: 'en',
+      lines: {'wrong second': 'Second, in English'},
+    ),
+  ),
+  submittedAt: _now.subtract(const Duration(hours: 2)),
+  authorName: 'Hana',
+  currentSong: SongDocument(
+    song: _song('Selam', ['first line', 'wrong second']),
+  ),
+);
+
 class _Repository implements ContributionRepository {
   _Repository(this.items);
 
@@ -187,6 +203,20 @@ void main() {
         find.textContaining('youtube.com/watch?v=abcdefghijk'),
         findsOneWidget,
       );
+    });
+
+    testWidgets('a translation: each line under its original', (tester) async {
+      repository.items = [_translation];
+      await pump(tester, const ContributionsPage());
+      expect(find.textContaining('${Strings.translation} · '), findsOneWidget);
+      await tester.tap(find.textContaining('by Hana'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('${Strings.translation} (en)'.toUpperCase()),
+        findsOneWidget,
+      );
+      expect(find.text('wrong second'), findsOneWidget);
+      expect(find.text('Second, in English'), findsOneWidget);
     });
 
     testWidgets('approve publishes and leaves the queue', (tester) async {
