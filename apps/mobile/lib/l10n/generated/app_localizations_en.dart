@@ -2129,7 +2129,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contributeReviewYoutube => 'YouTube — not synced';
 
   @override
-  String get contributeSubmit => 'Submit for review';
+  String get contributeSubmit => 'Send';
 
   @override
   String get contributeSubmitSending => 'Sending';
@@ -2247,7 +2247,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myContributionsPending => 'Pending';
 
   @override
-  String get myContributionsApproved => 'Approved';
+  String get myContributionsApproved => 'Live';
 
   @override
   String get myContributionsNeedsChanges => 'Needs changes';
@@ -3317,4 +3317,163 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get genreGoneMessage => 'None of your songs has this genre any more.';
+
+  @override
+  String get contributeSendLive => 'Goes live as soon as you send it.';
+
+  @override
+  String contributeSendWaiting(int days) {
+    return 'Goes live in $days days, unless someone finds a problem.';
+  }
+
+  @override
+  String get contributeSendReviewer =>
+      'This part is locked, so a reviewer checks your change first.';
+
+  @override
+  String get myContributionsUndone => 'Undone';
+
+  @override
+  String myContributionsGoesLive(String date) {
+    return 'Goes live $date';
+  }
+
+  @override
+  String get myContributionsReviewerLocked =>
+      'A reviewer checks it first: the song is locked.';
+
+  @override
+  String get myContributionsReviewerStale =>
+      'A reviewer checks it first: the song changed after you started.';
+
+  @override
+  String get myContributionsReviewerDuplicate =>
+      'A reviewer checks it first: the song may already be in Zema.';
+
+  @override
+  String get myContributionsReviewerObjection =>
+      'A reviewer checks it first: someone found a problem.';
+
+  @override
+  String get myContributionsUndo => 'Undo';
+
+  @override
+  String get myContributionsUndoTitle => 'Undo this change?';
+
+  @override
+  String get myContributionsUndoBody =>
+      'The song goes back to how it was before.';
+
+  @override
+  String get myContributionsUndoFailed =>
+      'Couldn\'t undo: the song has changed since.';
+
+  @override
+  String contributionUndoneMessage(String title) {
+    return '“$title” was undone.';
+  }
+
+  @override
+  String get profileLevelNew => 'New contributor';
+
+  @override
+  String get profileLevelTrusted => 'Trusted contributor';
+
+  @override
+  String get profileLevelReviewer => 'Reviewer';
+
+  @override
+  String get profileLevelAdmin => 'Admin';
+
+  @override
+  String profilePoints(int count) {
+    return '$count points';
+  }
+
+  @override
+  String get profileToTrusted =>
+      'To become trusted, so your changes go live at once:';
+
+  @override
+  String profileToTrustedPoints(int count) {
+    return '$count more points';
+  }
+
+  @override
+  String profileToTrustedAccepted(int count) {
+    return '$count more published contributions';
+  }
+
+  @override
+  String get profileToTrustedUndone => 'fewer rejected or undone contributions';
+
+  @override
+  String get pointsTitle => 'Points';
+
+  @override
+  String get pointsEmpty =>
+      'No points yet. Points come when your contributions go live.';
+
+  @override
+  String get pointsNewLyrics => 'New lyrics';
+
+  @override
+  String get pointsSync => 'Sync';
+
+  @override
+  String get pointsTranslation => 'Translation';
+
+  @override
+  String get pointsCorrection => 'Correction';
+
+  @override
+  String get pointsRecording => 'Recording';
+
+  @override
+  String get pointsUndone => 'Undone';
+
+  @override
+  String get pointsRejected => 'Rejected';
+
+  @override
+  String get pointsReport => 'Confirmed report';
+
+  @override
+  String get wantedTitle => 'Wanted';
+
+  @override
+  String get wantedHint => 'Songs listeners need help with.';
+
+  @override
+  String get wantedNeedsLyrics => 'On your phone, no lyrics yet';
+
+  @override
+  String get wantedSync => 'Needs a sync';
+
+  @override
+  String get wantedResync => 'Lyrics changed: needs a new sync';
+
+  @override
+  String get wantedReported => 'Reported: needs a fix';
+
+  @override
+  String get wantedTranslation => 'Needs a translation';
+
+  @override
+  String get reportReasonWrongTranslation => 'Wrong translation';
+
+  @override
+  String get reviewWaitingTitle => 'Waiting to go live';
+
+  @override
+  String get reviewWaitingEmpty => 'Nothing is waiting.';
+
+  @override
+  String get reviewObject => 'Object';
+
+  @override
+  String get reviewObjectTitle => 'What\'s wrong with it?';
+
+  @override
+  String get reviewObjected => 'Sent to a reviewer.';
 }

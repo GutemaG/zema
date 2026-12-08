@@ -54,6 +54,13 @@ abstract final class AppRoutes {
   /// S23, above the shell; opened from S05 and Profile.
   static const String myContributions = '/my-contributions';
 
+  /// The user's points, above the shell; opened from Profile.
+  static const String points = '/points';
+
+  /// Others' contributions waiting to go live, for Trusted users and up to
+  /// object to; opened from Profile.
+  static const String waiting = '/waiting';
+
   /// S23m, above the shell; moderators open it from S05 and Profile.
   static const String reviewQueue = '/review-queue';
   static const String reviewItemPath = 'item';

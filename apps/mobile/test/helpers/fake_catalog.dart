@@ -121,6 +121,7 @@ class FakeCatalogRepository implements CatalogRepository {
     String? recordingId,
     String? note,
     String? reportId,
+    String? language,
   }) async {
     reportCalls++;
     reportIds.add(reportId);
@@ -134,7 +135,37 @@ class FakeCatalogRepository implements CatalogRepository {
       recordingId: recordingId,
       note: note,
       reportId: reportId,
+      language: language,
     ));
+  }
+
+  /// What [contributionSettings] answers.
+  ContributionSettings settings = ContributionSettings.defaults;
+
+  @override
+  Future<ContributionSettings> contributionSettings() async {
+    if (failure case final failure?) throw failure;
+    return settings;
+  }
+
+  /// What [wanted] answers, and the languages it was asked with.
+  List<WantedSong> wantedList = const [];
+  final wantedLanguages = <String?>[];
+
+  @override
+  Future<List<WantedSong>> wanted({String? language}) async {
+    wantedLanguages.add(language);
+    if (failure case final failure?) throw failure;
+    return wantedList;
+  }
+
+  /// Part states by song id; songs not listed have all parts open.
+  final partStateMap = <String, Map<String, PartState>>{};
+
+  @override
+  Future<Map<String, PartState>> partStates(String songId) async {
+    if (failure case final failure?) throw failure;
+    return partStateMap[songId] ?? const {};
   }
 }
 
@@ -146,6 +177,7 @@ typedef FakeReport = ({
   String? recordingId,
   String? note,
   String? reportId,
+  String? language,
 });
 
 /// [song] as an index entry.

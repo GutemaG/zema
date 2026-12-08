@@ -2,6 +2,7 @@ import '../catalog/catalog.dart';
 import '../failures.dart';
 import '../lyrics/lyrics_models.dart';
 import '../lyrics/translation.dart';
+import 'trust.dart';
 
 /// What a contribution adds to the catalog. [wire] is the backend's name.
 enum ContributionKind {
@@ -28,7 +29,10 @@ enum ContributionStatus {
   pending('pending'),
   approved('approved'),
   changesRequested('changes_requested'),
-  rejected('rejected');
+  rejected('rejected'),
+
+  /// Live, then taken back.
+  undone('undone');
 
   const ContributionStatus(this.wire);
 
@@ -229,11 +233,21 @@ class SubmittedContribution {
     this.revision = 1,
     this.reviewNote,
     this.reviewedAt,
+    this.goLiveAt,
+    this.reviewReason,
   });
 
   final String id;
   final Contribution contribution;
   final ContributionStatus status;
+
+  /// When a pending contribution goes live on its own; null when a Reviewer
+  /// decides ([reviewReason] says why) or it isn't pending.
+  final DateTime? goLiveAt;
+  final ReviewReason? reviewReason;
+
+  /// Whether it is pending and waits to go live on its own.
+  bool get waiting => status == ContributionStatus.pending && goLiveAt != null;
 
   /// The catalog song: the one it changes, or for an approved new song the
   /// one it became.
@@ -267,11 +281,23 @@ class QueuedContribution {
     this.previousNote,
     this.currentVersion,
     this.currentSong,
+    this.reviewReason,
+    this.objectionNote,
+    this.goLiveAt,
   });
 
   final String id;
   final Contribution contribution;
   final DateTime submittedAt;
+
+  /// Why it needs a Reviewer; null for one waiting to go live.
+  final ReviewReason? reviewReason;
+
+  /// What the Trusted user or Reviewer who objected said.
+  final String? objectionNote;
+
+  /// When a waiting contribution goes live on its own.
+  final DateTime? goLiveAt;
   final int revision;
   final String? authorName;
 

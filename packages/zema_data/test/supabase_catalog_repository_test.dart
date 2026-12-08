@@ -253,7 +253,13 @@ void main() {
       }
       expect(
         [for (final r in requests) jsonDecode(r.body)['reason']],
-        ['wrong_words', 'wrong_timing', 'wrong_song', 'other'],
+        [
+          'wrong_words',
+          'wrong_timing',
+          'wrong_song',
+          'wrong_translation',
+          'other',
+        ],
       );
     });
   });

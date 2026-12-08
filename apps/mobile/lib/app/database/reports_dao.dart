@@ -14,12 +14,16 @@ class LyricsReport {
     required this.reason,
     this.recordingId,
     this.note,
+    this.language,
   });
 
   final String songId;
   final String? recordingId;
   final ReportReason reason;
   final String? note;
+
+  /// The translation's language, for [ReportReason.wrongTranslation].
+  final String? language;
 
   @override
   String toString() => 'LyricsReport($songId ${reason.name})';
@@ -43,6 +47,7 @@ class ReportsDao extends DatabaseAccessor<ZemaDatabase> with _$ReportsDaoMixin {
           recordingId: Value(report.recordingId),
           reason: report.reason.name,
           note: Value(report.note),
+          language: Value(report.language),
           createdAt: clock.now().toUtc(),
         ),
       );
@@ -65,6 +70,7 @@ class ReportsDao extends DatabaseAccessor<ZemaDatabase> with _$ReportsDaoMixin {
                 ReportReason.values.asNameMap()[row.reason] ??
                 ReportReason.other,
             note: row.note,
+            language: row.language,
           ),
         ),
     ];

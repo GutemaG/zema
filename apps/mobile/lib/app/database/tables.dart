@@ -166,6 +166,9 @@ class QueuedReports extends Table {
   TextColumn get reason => text()();
   TextColumn get note => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
+
+  /// The translation's language, for [ReportReason.wrongTranslation].
+  TextColumn get language => text().nullable()();
 }
 
 /// Backed-up entries whose song wasn't on this phone at restore. Kept so

@@ -24,11 +24,10 @@ void main() {
       _track('Blank', genre: '  '),
     ]);
     expect([for (final g in genres) g.name], ['Gospel', 'Traditional', null]);
-    expect([for (final t in genres.first.tracks) t.title], [
-      'Abebe',
-      'Ambassel',
-      'Selam',
-    ]);
+    expect(
+      [for (final t in genres.first.tracks) t.title],
+      ['Abebe', 'Ambassel', 'Selam'],
+    );
     expect(genres.last.tracks, hasLength(2));
   });
 }

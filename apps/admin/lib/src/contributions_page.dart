@@ -33,6 +33,15 @@ String kindLabel(ContributionKind kind) => switch (kind) {
   ContributionKind.translation => Strings.translation,
 };
 
+/// Why [item] needs a Reviewer, short, for the list.
+String? reasonTag(QueuedContribution item) => switch (item.reviewReason) {
+  ReviewReason.locked => Strings.changeRequest,
+  ReviewReason.stale => Strings.stale,
+  ReviewReason.duplicate => Strings.duplicate,
+  ReviewReason.objection => Strings.reasonObjection,
+  null => null,
+};
+
 String titleOf(QueuedContribution item) =>
     item.contribution.song?.title ??
     item.currentSong?.song.title ??
@@ -133,13 +142,16 @@ class _Queue extends ConsumerWidget {
                     subtitle: Text(
                       [
                         kindLabel(item.kind),
+                        ?reasonTag(item),
                         '${Strings.byAuthor} ${item.authorName ?? Strings.anonymous}',
                         formatAge(item.submittedAt),
                         if (item.revision > 1) Strings.resubmitted,
                       ].join(' · '),
                       style: TextStyle(color: muted),
                     ),
-                    trailing: item.basedOnOlderVersion
+                    trailing:
+                        item.basedOnOlderVersion ||
+                            item.reviewReason == ReviewReason.stale
                         ? const Icon(Icons.warning_amber, size: 18)
                         : null,
                     onTap: () {
@@ -279,7 +291,18 @@ class _ContributionReviewState extends ConsumerState<ContributionReview> {
                 ].join(' · '),
                 style: muted,
               ),
-              if (item.basedOnOlderVersion)
+              if (item.reviewReason case final reason?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(switch (reason) {
+                    ReviewReason.locked => Strings.reasonLocked,
+                    ReviewReason.stale => Strings.reasonStale,
+                    ReviewReason.duplicate => Strings.reasonDuplicate,
+                    ReviewReason.objection =>
+                      '${Strings.reasonObjection}: ${item.objectionNote ?? ''}',
+                  }),
+                )
+              else if (item.basedOnOlderVersion)
                 const Padding(
                   padding: EdgeInsets.only(top: 12),
                   child: Text(Strings.olderVersion),

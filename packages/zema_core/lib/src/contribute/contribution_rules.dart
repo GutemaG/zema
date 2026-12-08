@@ -45,7 +45,13 @@ enum ContributionError {
   unknownContribution('unknown_contribution'),
   badDecision('bad_decision'),
   noteRequired('note_required'),
-  noteTooLong('note_too_long');
+  noteTooLong('note_too_long'),
+  notTrusted('not_trusted'),
+  notAllowed('not_allowed'),
+  notLive('not_live'),
+  notWaiting('not_waiting'),
+  unknownPart('unknown_part'),
+  changedSince('changed_since');
 
   const ContributionError(this.code);
 

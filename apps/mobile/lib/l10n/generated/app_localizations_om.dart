@@ -2158,7 +2158,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get contributeReviewYoutube => 'YouTube — hin walsimne';
 
   @override
-  String get contributeSubmit => 'Sakatta\'iinsaaf ergi';
+  String get contributeSubmit => 'Ergi';
 
   @override
   String get contributeSubmitSending => 'Ergaa jira';
@@ -2276,7 +2276,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get myContributionsPending => 'Eegaa jira';
 
   @override
-  String get myContributionsApproved => 'Mirkanaa\'e';
+  String get myContributionsApproved => 'Maxxanfame';
 
   @override
   String get myContributionsNeedsChanges => 'Jijjiirama barbaada';
@@ -3364,4 +3364,165 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get genreGoneMessage =>
       'Faarfannaawwan kee keessaa gosa kana kan qabu hin jiru.';
+
+  @override
+  String get contributeSendLive => 'Akkuma ergitaniin ni maxxanfama.';
+
+  @override
+  String contributeSendWaiting(int days) {
+    return 'Namni rakkoo yoo hin argatin, guyyoota $days keessatti ni maxxanfama.';
+  }
+
+  @override
+  String get contributeSendReviewer =>
+      'Kutaan kun cufameera, kanaaf gamaggamaan jijjiirama kee dursee ilaala.';
+
+  @override
+  String get myContributionsUndone => 'Deebi\'e';
+
+  @override
+  String myContributionsGoesLive(String date) {
+    return '$date ni maxxanfama';
+  }
+
+  @override
+  String get myContributionsReviewerLocked =>
+      'Gamaggamaan dursee ilaala: faarfannaan cufameera.';
+
+  @override
+  String get myContributionsReviewerStale =>
+      'Gamaggamaan dursee ilaala: erga jalqabdee booda faarfannaan jijjiirameera.';
+
+  @override
+  String get myContributionsReviewerDuplicate =>
+      'Gamaggamaan dursee ilaala: faarfannaan duraan Zema keessa jiraachuu danda\'a.';
+
+  @override
+  String get myContributionsReviewerObjection =>
+      'Gamaggamaan dursee ilaala: namni tokko rakkoo itti argateera.';
+
+  @override
+  String get myContributionsUndo => 'Deebisi';
+
+  @override
+  String get myContributionsUndoTitle => 'Jijjiirama kana deebiftaa?';
+
+  @override
+  String get myContributionsUndoBody =>
+      'Faarfannaan akka duraanii ta\'ee deebi\'a.';
+
+  @override
+  String get myContributionsUndoFailed =>
+      'Deebisuun hin danda\'amne: faarfannaan sana booda jijjiirameera.';
+
+  @override
+  String contributionUndoneMessage(String title) {
+    return '“$title” deebi\'eera.';
+  }
+
+  @override
+  String get profileLevelNew => 'Gumaachaa haaraa';
+
+  @override
+  String get profileLevelTrusted => 'Gumaachaa amanamaa';
+
+  @override
+  String get profileLevelReviewer => 'Gamaggamaa';
+
+  @override
+  String get profileLevelAdmin => 'Bulchaa';
+
+  @override
+  String profilePoints(int count) {
+    return 'Qabxii $count';
+  }
+
+  @override
+  String get profileToTrusted =>
+      'Amanamaa ta\'uuf, akka jijjiiramni kee battalumatti maxxanfamuuf:';
+
+  @override
+  String profileToTrustedPoints(int count) {
+    return 'Qabxii $count dabalataa';
+  }
+
+  @override
+  String profileToTrustedAccepted(int count) {
+    return 'Gumaacha maxxanfame $count dabalataa';
+  }
+
+  @override
+  String get profileToTrustedUndone => 'gumaacha kufaa ykn deebi\'e xiqqaa';
+
+  @override
+  String get pointsTitle => 'Qabxii';
+
+  @override
+  String get pointsEmpty =>
+      'Ammaaf qabxiin hin jiru. Yeroo gumaachi kee maxxanfamu qabxii argatta.';
+
+  @override
+  String get pointsNewLyrics => 'Walaloo haaraa';
+
+  @override
+  String get pointsSync => 'Walsimsiisuu';
+
+  @override
+  String get pointsTranslation => 'Hiika';
+
+  @override
+  String get pointsCorrection => 'Sirreeffama';
+
+  @override
+  String get pointsRecording => 'Waraabbii';
+
+  @override
+  String get pointsUndone => 'Deebi\'e';
+
+  @override
+  String get pointsRejected => 'Fudhatama dhabe';
+
+  @override
+  String get pointsReport => 'Gabaasa mirkanaa\'e';
+
+  @override
+  String get wantedTitle => 'Barbaachisoo';
+
+  @override
+  String get wantedHint =>
+      'Faarfannaawwan dhaggeeffattoonni gargaarsa barbaadan.';
+
+  @override
+  String get wantedNeedsLyrics => 'Bilbila kee irra, walaloo hin qabu';
+
+  @override
+  String get wantedSync => 'Walsimsiisuu barbaada';
+
+  @override
+  String get wantedResync =>
+      'Walaloon jijjiirameera: walsimsiisuu haaraa barbaada';
+
+  @override
+  String get wantedReported => 'Gabaafameera: sirreeffama barbaada';
+
+  @override
+  String get wantedTranslation => 'Hiika barbaada';
+
+  @override
+  String get reportReasonWrongTranslation => 'Hiika dogoggoraa';
+
+  @override
+  String get reviewWaitingTitle => 'Maxxanfamuuf eegaa jira';
+
+  @override
+  String get reviewWaitingEmpty => 'Wanti eegaa jiru hin jiru.';
+
+  @override
+  String get reviewObject => 'Mormi';
+
+  @override
+  String get reviewObjectTitle => 'Maaltu dogoggora?';
+
+  @override
+  String get reviewObjected => 'Gamaggamaatti ergameera.';
 }

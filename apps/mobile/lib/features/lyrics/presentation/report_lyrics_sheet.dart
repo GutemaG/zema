@@ -10,6 +10,7 @@ import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../catalog/application/report_sender.dart';
+import '../application/translations.dart';
 
 /// Opens Report wrong lyrics for song [songId] and, when known, the
 /// [recordingId] whose lyrics are shown. The answer shows in a snackbar.
@@ -50,6 +51,14 @@ class _ReportLyricsSheetState extends ConsumerState<ReportLyricsSheet> {
     super.dispose();
   }
 
+  /// The catalog translation a report can be about: the first, as the
+  /// lyrics show one language at a time; null without one.
+  String? get _translationLanguage => ref
+      .watch(catalogTranslationsProvider(widget.songId))
+      .value
+      ?.firstOrNull
+      ?.language;
+
   Future<void> _send(ReportReason reason) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -64,6 +73,9 @@ class _ReportLyricsSheetState extends ConsumerState<ReportLyricsSheet> {
             recordingId: widget.recordingId,
             reason: reason,
             note: note.isEmpty ? null : note,
+            language: reason == ReportReason.wrongTranslation
+                ? _translationLanguage
+                : null,
           ),
         );
     if (!mounted) return;
@@ -130,6 +142,11 @@ class _ReportLyricsSheetState extends ConsumerState<ReportLyricsSheet> {
                       (ReportReason.wrongWords, l10n.reportReasonWrongWords),
                       (ReportReason.wrongTiming, l10n.reportReasonWrongTiming),
                       (ReportReason.wrongSong, l10n.reportReasonWrongSong),
+                      if (_translationLanguage != null)
+                        (
+                          ReportReason.wrongTranslation,
+                          l10n.reportReasonWrongTranslation,
+                        ),
                       (ReportReason.other, l10n.reportReasonOther),
                     ])
                       RadioListTile<ReportReason>(

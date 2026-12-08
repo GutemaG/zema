@@ -134,6 +134,7 @@ class ReportSender {
     recordingId: report.recordingId,
     note: report.note,
     reportId: reportId,
+    language: report.language,
   );
 }
 

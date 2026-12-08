@@ -3633,7 +3633,7 @@ abstract class AppLocalizations {
   /// S22 button that sends the contribution.
   ///
   /// In en, this message translates to:
-  /// **'Submit for review'**
+  /// **'Send'**
   String get contributeSubmit;
 
   /// Screen reader label of the progress while sending.
@@ -3837,7 +3837,7 @@ abstract class AppLocalizations {
   /// S23 tab
   ///
   /// In en, this message translates to:
-  /// **'Approved'**
+  /// **'Live'**
   String get myContributionsApproved;
 
   /// S23 tab: a moderator sent it back
@@ -5619,6 +5619,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None of your songs has this genre any more.'**
   String get genreGoneMessage;
+
+  /// Review step: a Trusted user's edit goes live at once
+  ///
+  /// In en, this message translates to:
+  /// **'Goes live as soon as you send it.'**
+  String get contributeSendLive;
+
+  /// Review step: a New user's edit waits
+  ///
+  /// In en, this message translates to:
+  /// **'Goes live in {days} days, unless someone finds a problem.'**
+  String contributeSendWaiting(int days);
+
+  /// Review step: the part is locked, a reviewer decides
+  ///
+  /// In en, this message translates to:
+  /// **'This part is locked, so a reviewer checks your change first.'**
+  String get contributeSendReviewer;
+
+  /// S23 tab: contributions that went live and were taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get myContributionsUndone;
+
+  /// S23 card: when a waiting contribution goes live
+  ///
+  /// In en, this message translates to:
+  /// **'Goes live {date}'**
+  String myContributionsGoesLive(String date);
+
+  /// S23 card: why a reviewer decides
+  ///
+  /// In en, this message translates to:
+  /// **'A reviewer checks it first: the song is locked.'**
+  String get myContributionsReviewerLocked;
+
+  /// S23 card: why a reviewer decides
+  ///
+  /// In en, this message translates to:
+  /// **'A reviewer checks it first: the song changed after you started.'**
+  String get myContributionsReviewerStale;
+
+  /// S23 card: why a reviewer decides
+  ///
+  /// In en, this message translates to:
+  /// **'A reviewer checks it first: the song may already be in Zema.'**
+  String get myContributionsReviewerDuplicate;
+
+  /// S23 card: why a reviewer decides
+  ///
+  /// In en, this message translates to:
+  /// **'A reviewer checks it first: someone found a problem.'**
+  String get myContributionsReviewerObjection;
+
+  /// S23 card: take back your own live contribution
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get myContributionsUndo;
+
+  /// S23: confirm undo
+  ///
+  /// In en, this message translates to:
+  /// **'Undo this change?'**
+  String get myContributionsUndoTitle;
+
+  /// S23: what undo does
+  ///
+  /// In en, this message translates to:
+  /// **'The song goes back to how it was before.'**
+  String get myContributionsUndoBody;
+
+  /// S23: undo was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t undo: the song has changed since.'**
+  String get myContributionsUndoFailed;
+
+  /// Message when a reviewer took a live contribution back
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” was undone.'**
+  String contributionUndoneMessage(String title);
+
+  /// Profile: level of a new contributor
+  ///
+  /// In en, this message translates to:
+  /// **'New contributor'**
+  String get profileLevelNew;
+
+  /// Profile: level whose edits go live at once
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted contributor'**
+  String get profileLevelTrusted;
+
+  /// Profile: level
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer'**
+  String get profileLevelReviewer;
+
+  /// Profile: level
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get profileLevelAdmin;
+
+  /// Profile: the user's points
+  ///
+  /// In en, this message translates to:
+  /// **'{count} points'**
+  String profilePoints(int count);
+
+  /// Profile: what a New user still needs
+  ///
+  /// In en, this message translates to:
+  /// **'To become trusted, so your changes go live at once:'**
+  String get profileToTrusted;
+
+  /// Profile: points still needed
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more points'**
+  String profileToTrustedPoints(int count);
+
+  /// Profile: published contributions still needed
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more published contributions'**
+  String profileToTrustedAccepted(int count);
+
+  /// Profile: too many were rejected or undone
+  ///
+  /// In en, this message translates to:
+  /// **'fewer rejected or undone contributions'**
+  String get profileToTrustedUndone;
+
+  /// Points screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get pointsTitle;
+
+  /// Points screen: none yet
+  ///
+  /// In en, this message translates to:
+  /// **'No points yet. Points come when your contributions go live.'**
+  String get pointsEmpty;
+
+  /// Points: why
+  ///
+  /// In en, this message translates to:
+  /// **'New lyrics'**
+  String get pointsNewLyrics;
+
+  /// Points: why
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get pointsSync;
+
+  /// Points: why
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get pointsTranslation;
+
+  /// Points: why
+  ///
+  /// In en, this message translates to:
+  /// **'Correction'**
+  String get pointsCorrection;
+
+  /// Points: why
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get pointsRecording;
+
+  /// Points: why
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get pointsUndone;
+
+  /// Points: why
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get pointsRejected;
+
+  /// Points: a listener's report on your work was confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed report'**
+  String get pointsReport;
+
+  /// Contribute: songs to work on
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted'**
+  String get wantedTitle;
+
+  /// Contribute: what the wanted list is
+  ///
+  /// In en, this message translates to:
+  /// **'Songs listeners need help with.'**
+  String get wantedHint;
+
+  /// Wanted: a song on the phone without lyrics
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone, no lyrics yet'**
+  String get wantedNeedsLyrics;
+
+  /// Wanted: no recording is synced
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a sync'**
+  String get wantedSync;
+
+  /// Wanted: lyrics changed, sync must be redone
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics changed: needs a new sync'**
+  String get wantedResync;
+
+  /// Wanted: listeners reported a problem
+  ///
+  /// In en, this message translates to:
+  /// **'Reported: needs a fix'**
+  String get wantedReported;
+
+  /// Wanted: no translation into the app's language
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a translation'**
+  String get wantedTranslation;
+
+  /// Report reason
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong translation'**
+  String get reportReasonWrongTranslation;
+
+  /// Others' contributions waiting to go live
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to go live'**
+  String get reviewWaitingTitle;
+
+  /// Nothing waits to go live
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting.'**
+  String get reviewWaitingEmpty;
+
+  /// Stop a waiting contribution and send it to a reviewer
+  ///
+  /// In en, this message translates to:
+  /// **'Object'**
+  String get reviewObject;
+
+  /// Objection: ask what is wrong
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s wrong with it?'**
+  String get reviewObjectTitle;
+
+  /// Objection sent
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to a reviewer.'**
+  String get reviewObjected;
 }
 
 class _AppLocalizationsDelegate

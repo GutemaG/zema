@@ -219,6 +219,30 @@ void main() {
       expect(find.text('Second, in English'), findsOneWidget);
     });
 
+    testWidgets('an objection shows its note', (tester) async {
+      repository.items = [
+        QueuedContribution(
+          id: 'c-objected',
+          contribution: _translation.contribution,
+          submittedAt: _translation.submittedAt,
+          authorName: 'Hana',
+          reviewReason: ReviewReason.objection,
+          objectionNote: 'Line 2 is not English',
+        ),
+      ];
+      await pump(tester, const ContributionsPage());
+      expect(
+        find.textContaining('${Strings.reasonObjection} · '),
+        findsOneWidget,
+      );
+      await tester.tap(find.textContaining('by Hana'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('${Strings.reasonObjection}: Line 2 is not English'),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('approve publishes and leaves the queue', (tester) async {
       await pump(tester, const ContributionsPage());
       await tester.tap(find.textContaining('by Abebe'));

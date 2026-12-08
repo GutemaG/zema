@@ -1,4 +1,6 @@
 import '../catalog/catalog.dart';
+import '../contribute/contribution.dart';
+import '../contribute/trust.dart';
 
 /// Where a listener's report is. [wire] is the backend's name.
 enum ReportStatus {
@@ -19,6 +21,7 @@ const reportReasonWire = {
   ReportReason.wrongWords: 'wrong_words',
   ReportReason.wrongTiming: 'wrong_timing',
   ReportReason.wrongSong: 'wrong_song',
+  ReportReason.wrongTranslation: 'wrong_translation',
   ReportReason.other: 'other',
 };
 
@@ -68,6 +71,67 @@ class ModeratedSong {
   final DateTime updatedAt;
 }
 
+/// A live edit of one part of a song, as Recent changes lists it.
+class RecentChange {
+  const RecentChange({
+    required this.songId,
+    required this.songTitle,
+    required this.partKey,
+    required this.number,
+    required this.createdAt,
+    this.authorName,
+    this.contributionId,
+    this.contributionStatus,
+    this.undoneAt,
+    this.content,
+    this.previous,
+  });
+
+  final String songId;
+  final String songTitle;
+
+  /// See [PartKey].
+  final String partKey;
+
+  /// The revision's number in its part.
+  final int number;
+  final DateTime createdAt;
+  final String? authorName;
+
+  /// The contribution that made it, to undo; null for one made before.
+  final String? contributionId;
+  final ContributionStatus? contributionStatus;
+  final DateTime? undoneAt;
+
+  /// The part after and before: a song's `song` JSON for lyrics,
+  /// `{recordingId, startsMs}` for a sync, `{language, lines}` for a
+  /// translation; null when there was none.
+  final Object? content;
+  final Object? previous;
+}
+
+/// One part of a song, as a moderator sees it.
+class SongPart {
+  const SongPart({
+    required this.key,
+    required this.state,
+    required this.revision,
+    required this.changedAt,
+    this.lockedAt,
+    this.openReports = 0,
+  });
+
+  /// See [PartKey].
+  final String key;
+  final PartState state;
+
+  /// Its current revision's number.
+  final int revision;
+  final DateTime changedAt;
+  final DateTime? lockedAt;
+  final int openReports;
+}
+
 /// The moderator's work beyond contributions. Moderators only; the backend
 /// refuses anyone else. Throws [ZemaFailure]s only.
 abstract interface class ModerationRepository {
@@ -94,4 +158,17 @@ abstract interface class ModerationRepository {
 
   /// Hides song [id] from listeners, or shows it again.
   Future<void> setHidden(String id, {required bool hidden});
+
+  /// The latest live edits across songs, newest first.
+  Future<List<RecentChange>> recentChanges({int limit = 50, int offset = 0});
+
+  /// Song [songId]'s parts: lyrics first, then syncs and translations.
+  Future<List<SongPart>> songParts(String songId);
+
+  /// Locks or unlocks song [songId]'s part [key].
+  Future<void> setPartLocked(
+    String songId,
+    String key, {
+    required bool locked,
+  });
 }

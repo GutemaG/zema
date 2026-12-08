@@ -343,6 +343,30 @@ void main() {
     });
   });
 
+  group('what Send does', () {
+    testWidgets('a New user\'s waits', (tester) async {
+      await open(tester);
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.contributeSendWaiting(3)), findsOneWidget);
+    });
+
+    testWidgets('a Trusted user\'s goes live at once', (tester) async {
+      contributions.standingValue = const Standing(
+        level: ContributorLevel.trusted,
+      );
+      await open(tester);
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.contributeSendLive), findsOneWidget);
+    });
+
+    testWidgets('a guest sees nothing about it', (tester) async {
+      await open(tester, auth: FakeAuthRepository());
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.contributeSendWaiting(3)), findsNothing);
+      expect(find.text(_l10n.contributeSendLive), findsNothing);
+    });
+  });
+
   group('a guest sending', () {
     testWidgets('is asked to sign in; Not now sends nothing', (tester) async {
       await open(tester, auth: FakeAuthRepository());

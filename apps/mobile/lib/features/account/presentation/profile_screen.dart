@@ -10,6 +10,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../settings/presentation/widgets/settings_group.dart';
 import '../../settings/presentation/widgets/settings_row.dart';
 import '../../contribute/application/my_contributions.dart';
+import '../../contribute/application/trust.dart';
 import '../../contribute/presentation/my_contributions_screen.dart';
 import '../application/profile.dart';
 import 'widgets/account_avatar.dart';
@@ -69,6 +70,12 @@ class ProfileScreen extends ConsumerWidget {
                         label: l10n.reviewQueueTitle,
                         onTap: () => context.push(AppRoutes.reviewQueue),
                       ),
+                    if (profile != null &&
+                        ref.watch(contributorLevelProvider).publishesAtOnce)
+                      SettingsRow(
+                        label: l10n.reviewWaitingTitle,
+                        onTap: () => context.push(AppRoutes.waiting),
+                      ),
                     if (profile != null)
                       SettingsRow(
                         label: l10n.backupTitle,
@@ -96,7 +103,8 @@ class ProfileScreen extends ConsumerWidget {
   }
 }
 
-/// Lyrics added, synced and approved, once the contributions are fetched.
+/// Lyrics added, synced and approved, once the contributions are fetched,
+/// and the points, which open the points list.
 class _Stats extends ConsumerWidget {
   const _Stats();
 
@@ -108,6 +116,7 @@ class _Stats extends ConsumerWidget {
     final colors = context.zemaColors;
     final textTheme = Theme.of(context).textTheme;
     final stats = contributionStats(mine);
+    final points = ref.watch(standingProvider).value?.points;
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Row(
@@ -116,18 +125,26 @@ class _Stats extends ConsumerWidget {
             (stats.lyrics, l10n.profileStatLyrics),
             (stats.synced, l10n.profileStatSynced),
             (stats.approved, l10n.profileStatApproved),
+            if (points != null) (points, l10n.pointsTitle),
           ])
             Expanded(
               child: MergeSemantics(
-                child: Column(
-                  children: [
-                    Text(count.toString(), style: textTheme.headlineSmall),
-                    Text(
-                      label,
-                      style: textTheme.bodySmall?.copyWith(color: colors.muted),
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+                child: InkWell(
+                  onTap: label == l10n.pointsTitle
+                      ? () => context.push(AppRoutes.points)
+                      : null,
+                  child: Column(
+                    children: [
+                      Text(count.toString(), style: textTheme.headlineSmall),
+                      Text(
+                        label,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.muted,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

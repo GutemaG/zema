@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zema_admin/src/app.dart';
 import 'package:zema_admin/src/catalog_page.dart';
+import 'package:zema_admin/src/recent_changes_page.dart';
 import 'package:zema_admin/src/reports_page.dart';
 import 'package:zema_admin/src/session.dart';
 import 'package:zema_admin/src/strings.dart';
@@ -105,20 +106,111 @@ class _Repository implements ModerationRepository {
       for (final s in songList) s.id == id ? _song(id, hidden: hidden) : s,
     ];
   }
+
+  List<RecentChange> changes = [
+    RecentChange(
+      songId: 'selam',
+      songTitle: 'Selam',
+      partKey: PartKey.lyrics,
+      number: 2,
+      createdAt: _now,
+      authorName: 'Hana',
+      contributionId: 'c1',
+      contributionStatus: ContributionStatus.approved,
+      content: {
+        'id': 'selam',
+        'title': 'Selam',
+        'sections': [
+          {
+            'id': 'v',
+            'kind': 'verse',
+            'lines': [
+              {'text': 'the new line'},
+            ],
+          },
+        ],
+      },
+      previous: {
+        'id': 'selam',
+        'title': 'Selam',
+        'sections': [
+          {
+            'id': 'v',
+            'kind': 'verse',
+            'lines': [
+              {'text': 'the old line'},
+            ],
+          },
+        ],
+      },
+    ),
+  ];
+  final locks = <(String, String, bool)>[];
+  var lyricsState = PartState.locked;
+
+  @override
+  Future<List<RecentChange>> recentChanges({
+    int limit = 50,
+    int offset = 0,
+  }) async => changes;
+
+  @override
+  Future<List<SongPart>> songParts(String songId) async => [
+    SongPart(
+      key: PartKey.lyrics,
+      state: lyricsState,
+      revision: 3,
+      changedAt: _now,
+      openReports: 2,
+    ),
+    SongPart(
+      key: PartKey.sync('rec-$songId'),
+      state: PartState.needsResync,
+      revision: 1,
+      changedAt: _now,
+    ),
+  ];
+
+  @override
+  Future<void> setPartLocked(
+    String songId,
+    String key, {
+    required bool locked,
+  }) async {
+    locks.add((songId, key, locked));
+    lyricsState = locked ? PartState.locked : PartState.open;
+  }
+}
+
+class _Contributions implements ContributionRepository {
+  final undone = <String>[];
+
+  @override
+  Future<void> undo(String id, {String? note}) async => undone.add(id);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
   late _Repository repository;
+  late _Contributions contributions;
   late ProviderContainer container;
 
-  setUp(() => repository = _Repository());
+  setUp(() {
+    repository = _Repository();
+    contributions = _Contributions();
+  });
 
   Future<void> pump(WidgetTester tester, Widget page) async {
     tester.view.physicalSize = const Size(1400, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     container = ProviderContainer(
-      overrides: [moderationRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        moderationRepositoryProvider.overrideWithValue(repository),
+        contributionRepositoryProvider.overrideWithValue(contributions),
+      ],
     );
     addTearDown(container.dispose);
     await tester.pumpWidget(
@@ -169,7 +261,72 @@ void main() {
     });
   });
 
+  group('recent changes', () {
+    testWidgets('a change shows what changed, and Undo asks first', (
+      tester,
+    ) async {
+      await pump(tester, const RecentChangesPage());
+      expect(find.text('Selam'), findsOneWidget);
+      expect(find.textContaining('${Strings.lyrics} · '), findsOneWidget);
+      expect(find.textContaining('Hana'), findsOneWidget);
+
+      await tester.tap(find.text('Selam'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('the new line'), findsOneWidget);
+      expect(find.textContaining('the old line'), findsOneWidget);
+
+      await tester.tap(find.text(Strings.undo));
+      await tester.pumpAndSettle();
+      expect(find.text(Strings.undoTitle), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, Strings.undo));
+      await tester.pumpAndSettle();
+      expect(contributions.undone, ['c1']);
+      expect(find.text(Strings.changeUndone), findsOneWidget);
+    });
+
+    testWidgets('an undone change has no Undo', (tester) async {
+      repository.changes = [
+        RecentChange(
+          songId: 'selam',
+          songTitle: 'Selam',
+          partKey: PartKey.sync('rec-1'),
+          number: 1,
+          createdAt: _now,
+          contributionId: 'c2',
+          contributionStatus: ContributionStatus.undone,
+          content: {
+            'recordingId': 'rec-1',
+            'startsMs': [1, 2, 3],
+          },
+        ),
+      ];
+      await pump(tester, const RecentChangesPage());
+      expect(find.textContaining(Strings.undone), findsOneWidget);
+      expect(find.text(Strings.undo), findsNothing);
+      await tester.tap(find.text('Selam'));
+      await tester.pumpAndSettle();
+      expect(find.text('3 ${Strings.starts}'), findsOneWidget);
+    });
+  });
+
   group('catalog', () {
+    testWidgets('a song\'s parts: Unlock and Lock; no lock for a re-sync', (
+      tester,
+    ) async {
+      await pump(tester, const CatalogPage());
+      await tester.tap(find.text('Song selam'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('${Strings.locked} · '), findsOneWidget);
+      expect(find.textContaining('2 ${Strings.openReports}'), findsOneWidget);
+      expect(find.textContaining(Strings.needsResync), findsOneWidget);
+      expect(find.text(Strings.lock), findsNothing);
+
+      await tester.tap(find.text(Strings.unlock));
+      await tester.pumpAndSettle();
+      expect(repository.locks, [('selam', PartKey.lyrics, false)]);
+      expect(find.text(Strings.lock), findsOneWidget);
+    });
+
     testWidgets('search, then a song with its lyrics', (tester) async {
       await pump(tester, const CatalogPage());
       expect(find.text('Song selam'), findsOneWidget);

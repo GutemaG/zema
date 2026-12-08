@@ -242,7 +242,12 @@ void main() {
       await tap(tester, find.byTooltip(_l10n.contributeDraftDelete));
       await tap(tester, dialogButton(_l10n.contributeDraftDelete));
       expect(await savedTitles(), isEmpty);
-      expect(find.text('Selam'), findsNothing);
+      expect(find.byTooltip(_l10n.contributeDraftDelete), findsNothing);
+      expect(
+        find.text(_l10n.wantedNeedsLyrics),
+        findsOneWidget,
+        reason: 'the track has no lyrics again: it is wanted',
+      );
     });
 
     testWidgets('a saved draft is there in a new app instance', (tester) async {

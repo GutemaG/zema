@@ -5,6 +5,7 @@ import 'package:zema_core/zema_core.dart';
 import 'catalog_page.dart';
 import 'contributions_page.dart';
 import 'fingerprints_page.dart';
+import 'recent_changes_page.dart';
 import 'reports_page.dart';
 import 'session.dart';
 import 'strings.dart';
@@ -123,6 +124,7 @@ class _Message extends StatelessWidget {
 /// The moderator's pages: a rail on wide screens, a bottom bar on narrow.
 enum AdminPage {
   contributions(Strings.contributions, Icons.inbox_outlined),
+  recentChanges(Strings.recentChanges, Icons.history),
   fingerprints(Strings.fingerprints, Icons.graphic_eq),
   reports(Strings.reports, Icons.flag_outlined),
   catalog(Strings.catalog, Icons.library_music_outlined);
@@ -148,6 +150,7 @@ class AdminPageNotifier extends Notifier<AdminPage> {
 final pageBodiesProvider = Provider<Map<AdminPage, WidgetBuilder>>(
   (_) => {
     AdminPage.contributions: (_) => const ContributionsPage(),
+    AdminPage.recentChanges: (_) => const RecentChangesPage(),
     AdminPage.fingerprints: (_) => const FingerprintsPage(),
     AdminPage.reports: (_) => const ReportsPage(),
     AdminPage.catalog: (_) => const CatalogPage(),

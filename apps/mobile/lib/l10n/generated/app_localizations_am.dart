@@ -2107,7 +2107,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get contributeReviewYoutube => 'YouTube — አልተመሳሰለም';
 
   @override
-  String get contributeSubmit => 'ለግምገማ አስገባ';
+  String get contributeSubmit => 'ላክ';
 
   @override
   String get contributeSubmitSending => 'በመላክ ላይ';
@@ -2225,7 +2225,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get myContributionsPending => 'በመጠባበቅ ላይ';
 
   @override
-  String get myContributionsApproved => 'የጸደቀ';
+  String get myContributionsApproved => 'የታተመ';
 
   @override
   String get myContributionsNeedsChanges => 'ለውጦች ያስፈልጉታል';
@@ -3285,4 +3285,158 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get genreGoneMessage => 'ከዘፈኖችዎ ይህ ዘውግ ያለው የለም።';
+
+  @override
+  String get contributeSendLive => 'እንደላኩት ወዲያውኑ ይታተማል።';
+
+  @override
+  String contributeSendWaiting(int days) {
+    return 'ማንም ችግር ካላገኘበት በ$days ቀናት ውስጥ ይታተማል።';
+  }
+
+  @override
+  String get contributeSendReviewer =>
+      'ይህ ክፍል ተቆልፏል፤ ስለዚህ ገምጋሚ መጀመሪያ ለውጥዎን ያያል።';
+
+  @override
+  String get myContributionsUndone => 'የተቀለበሰ';
+
+  @override
+  String myContributionsGoesLive(String date) {
+    return '$date ይታተማል';
+  }
+
+  @override
+  String get myContributionsReviewerLocked => 'ገምጋሚ መጀመሪያ ያየዋል፤ መዝሙሩ ተቆልፏል።';
+
+  @override
+  String get myContributionsReviewerStale =>
+      'ገምጋሚ መጀመሪያ ያየዋል፤ ከጀመሩ በኋላ መዝሙሩ ተቀይሯል።';
+
+  @override
+  String get myContributionsReviewerDuplicate =>
+      'ገምጋሚ መጀመሪያ ያየዋል፤ መዝሙሩ ቀድሞ በዜማ ውስጥ ሊኖር ይችላል።';
+
+  @override
+  String get myContributionsReviewerObjection =>
+      'ገምጋሚ መጀመሪያ ያየዋል፤ አንድ ሰው ችግር አግኝቶበታል።';
+
+  @override
+  String get myContributionsUndo => 'ቀልብስ';
+
+  @override
+  String get myContributionsUndoTitle => 'ይህን ለውጥ ይቀልብሱ?';
+
+  @override
+  String get myContributionsUndoBody => 'መዝሙሩ ወደ ቀድሞው ሁኔታ ይመለሳል።';
+
+  @override
+  String get myContributionsUndoFailed => 'መቀልበስ አልተቻለም፤ መዝሙሩ ከዚያ በኋላ ተቀይሯል።';
+
+  @override
+  String contributionUndoneMessage(String title) {
+    return '“$title” ተቀልብሷል።';
+  }
+
+  @override
+  String get profileLevelNew => 'አዲስ አበርካች';
+
+  @override
+  String get profileLevelTrusted => 'የታመነ አበርካች';
+
+  @override
+  String get profileLevelReviewer => 'ገምጋሚ';
+
+  @override
+  String get profileLevelAdmin => 'አስተዳዳሪ';
+
+  @override
+  String profilePoints(int count) {
+    return '$count ነጥቦች';
+  }
+
+  @override
+  String get profileToTrusted => 'ታማኝ ለመሆን፣ ለውጦችዎ ወዲያውኑ እንዲታተሙ፦';
+
+  @override
+  String profileToTrustedPoints(int count) {
+    return 'ተጨማሪ $count ነጥቦች';
+  }
+
+  @override
+  String profileToTrustedAccepted(int count) {
+    return 'ተጨማሪ $count የታተሙ አስተዋጽኦዎች';
+  }
+
+  @override
+  String get profileToTrustedUndone => 'ያነሱ ውድቅ የተደረጉ ወይም የተቀለበሱ አስተዋጽኦዎች';
+
+  @override
+  String get pointsTitle => 'ነጥቦች';
+
+  @override
+  String get pointsEmpty => 'እስካሁን ነጥብ የለም። አስተዋጽኦዎችዎ ሲታተሙ ነጥብ ያገኛሉ።';
+
+  @override
+  String get pointsNewLyrics => 'አዲስ ግጥም';
+
+  @override
+  String get pointsSync => 'ማመሳሰል';
+
+  @override
+  String get pointsTranslation => 'ትርጉም';
+
+  @override
+  String get pointsCorrection => 'እርማት';
+
+  @override
+  String get pointsRecording => 'ቅጂ';
+
+  @override
+  String get pointsUndone => 'የተቀለበሰ';
+
+  @override
+  String get pointsRejected => 'ውድቅ የተደረገ';
+
+  @override
+  String get pointsReport => 'የተረጋገጠ ሪፖርት';
+
+  @override
+  String get wantedTitle => 'የሚፈለጉ';
+
+  @override
+  String get wantedHint => 'አድማጮች እገዛ የሚፈልጉባቸው መዝሙሮች።';
+
+  @override
+  String get wantedNeedsLyrics => 'በስልክዎ ላይ፣ ገና ግጥም የለውም';
+
+  @override
+  String get wantedSync => 'ማመሳሰል ያስፈልገዋል';
+
+  @override
+  String get wantedResync => 'ግጥሙ ተቀይሯል፤ አዲስ ማመሳሰል ያስፈልገዋል';
+
+  @override
+  String get wantedReported => 'ሪፖርት ተደርጓል፤ ማስተካከያ ያስፈልገዋል';
+
+  @override
+  String get wantedTranslation => 'ትርጉም ያስፈልገዋል';
+
+  @override
+  String get reportReasonWrongTranslation => 'የተሳሳተ ትርጉም';
+
+  @override
+  String get reviewWaitingTitle => 'ለመታተም በመጠባበቅ ላይ';
+
+  @override
+  String get reviewWaitingEmpty => 'የሚጠብቅ ምንም የለም።';
+
+  @override
+  String get reviewObject => 'ተቃውም';
+
+  @override
+  String get reviewObjectTitle => 'ምን ችግር አለበት?';
+
+  @override
+  String get reviewObjected => 'ወደ ገምጋሚ ተልኳል።';
 }

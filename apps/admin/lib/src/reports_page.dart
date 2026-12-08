@@ -25,6 +25,7 @@ String reasonLabel(ReportReason reason) => switch (reason) {
   ReportReason.wrongWords => Strings.wrongWords,
   ReportReason.wrongTiming => Strings.wrongTiming,
   ReportReason.wrongSong => Strings.wrongSong,
+  ReportReason.wrongTranslation => Strings.wrongTranslation,
   ReportReason.other => Strings.otherReason,
 };
 
@@ -111,7 +112,12 @@ class ReportsPage extends ConsumerWidget {
                               reasonLabel(report.reason),
                               formatAge(report.createdAt),
                               if (report.status != ReportStatus.open)
-                                _statusLabel(report.status),
+                                _statusLabel(report.status)
+                              else if (DateTime.now()
+                                      .difference(report.createdAt)
+                                      .inDays >=
+                                  7)
+                                Strings.notFixed,
                             ].join(' · '),
                             style: muted,
                           ),

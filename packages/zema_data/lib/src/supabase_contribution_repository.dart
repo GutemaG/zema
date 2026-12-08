@@ -5,6 +5,7 @@ import 'supabase_auth_repository.dart';
 
 /// Contributions through the backend's functions: `submit_contribution`,
 /// `resubmit_contribution`, `moderator_queue`, `review_contribution`,
+/// `object_contribution`, `undo_contribution`, `my_standing`,
 /// `attach_fingerprint`, `moderator_fingerprints` and `review_fingerprint`.
 /// Users read their own rows of `contributions` directly.
 class SupabaseContributionRepository implements ContributionRepository {
@@ -47,7 +48,8 @@ class SupabaseContributionRepository implements ContributionRepository {
             .from('contributions')
             .select(
               'id, kind, status, song_id, base_version, payload, revision, '
-              'review_note, created_at, submitted_at, reviewed_at',
+              'review_note, created_at, submitted_at, reviewed_at, '
+              'go_live_at, review_reason',
             )
             .eq('author_id', userId)
             .order('submitted_at', ascending: false);
@@ -79,6 +81,61 @@ class SupabaseContributionRepository implements ContributionRepository {
           final other => throw FormatException('Expected a song id: $other'),
         },
       );
+
+  @override
+  Future<List<QueuedContribution>> waiting() => _run('moderator_queue', (
+    client,
+    _,
+  ) async {
+    final rows = await client.rpc<List<dynamic>>(
+      'moderator_queue',
+      params: {'waiting': true},
+    );
+    return [for (final row in rows.cast<Map<String, dynamic>>()) _queued(row)];
+  });
+
+  @override
+  Future<void> object(String id, String note) => _run(
+    'object_contribution',
+    (client, _) => client.rpc<void>(
+      'object_contribution',
+      params: {'id': id, 'note': note},
+    ),
+  );
+
+  @override
+  Future<void> undo(String id, {String? note}) => _run(
+    'undo_contribution',
+    (client, _) =>
+        client.rpc<void>('undo_contribution', params: {'id': id, 'note': note}),
+  );
+
+  @override
+  Future<Standing> standing() => _run(
+    'my_standing',
+    (client, _) async =>
+        Standing.fromJson(await client.rpc<Object?>('my_standing')),
+  );
+
+  @override
+  Future<List<PointsEntry>> points() => _run('points', (client, userId) async {
+    final rows = await client
+        .from('points_ledger')
+        .select('points, reason, song_id, created_at')
+        .eq('user_id', userId)
+        .order('created_at', ascending: false)
+        .limit(200);
+    return [
+      for (final row in rows)
+        if (PointsReason.fromWire(row['reason'] as String?) case final reason?)
+          PointsEntry(
+            points: row['points']! as int,
+            reason: reason,
+            songId: row['song_id'] as String?,
+            createdAt: _time(row['created_at']),
+          ),
+    ];
+  });
 
   @override
   Future<void> attachFingerprint(String id, AudioFingerprint fingerprint) =>
@@ -199,6 +256,8 @@ SubmittedContribution _submitted(Map<String, dynamic> row) {
     createdAt: _time(row['created_at']),
     submittedAt: _time(row['submitted_at']),
     reviewedAt: row['reviewed_at'] == null ? null : _time(row['reviewed_at']),
+    goLiveAt: row['go_live_at'] == null ? null : _time(row['go_live_at']),
+    reviewReason: ReviewReason.fromWire(row['review_reason'] as String?),
   );
 }
 
@@ -219,6 +278,9 @@ QueuedContribution _queued(Map<String, dynamic> row) {
     previousNote: row['review_note'] as String?,
     currentVersion: row['current_version'] as int?,
     currentSong: document == null ? null : SongDocument.fromJson(document),
+    reviewReason: ReviewReason.fromWire(row['review_reason'] as String?),
+    objectionNote: row['objection_note'] as String?,
+    goLiveAt: row['go_live_at'] == null ? null : _time(row['go_live_at']),
   );
 }
 

@@ -138,16 +138,18 @@ void main() {
         reason: 'the payload comes back exactly',
       );
       expect(sent.revision, 1);
+      expect(sent.waiting, isTrue, reason: 'a New user\'s edit waits');
+      expect(
+        (await moderator.queue()).where((q) => q.id == id),
+        isEmpty,
+        reason: 'nothing for a Reviewer to decide',
+      );
 
-      final queued = (await moderator.queue()).singleWhere((q) => q.id == id);
+      final queued = (await moderator.waiting()).singleWhere((q) => q.id == id);
+      expect(queued.goLiveAt, isNotNull);
       expect(queued.authorName, 'Almaz');
       expect(queued.contribution, first);
       expect(queued.currentSong, isNull, reason: 'a new song');
-      expect(
-        (await moderator.queue(kind: ContributionKind.syncTiming))
-            .where((q) => q.id == id),
-        isEmpty,
-      );
 
       expect(
         await moderator.review(
@@ -180,6 +182,63 @@ void main() {
       final [rejected] = await author.mine();
       expect(rejected.status, ContributionStatus.rejected);
       expect(rejected.reviewNote, 'Duplicate');
+    });
+
+    test('a Reviewer\'s edit is live at once, earns points, and can be '
+        'undone', () async {
+      final moderator = await user(moderator: true);
+      final s = song();
+      final id = await submit(moderator, Contribution.newSong(s));
+      songIds.add(s.id);
+      final [live] = await moderator.mine();
+      expect(live.status, ContributionStatus.approved);
+      expect(live.songId, s.id);
+
+      expect(
+        await moderator.standing(),
+        const Standing(
+          level: ContributorLevel.reviewer,
+          points: 10,
+          accepted: 1,
+          decided: 1,
+        ),
+      );
+      final [earned] = await moderator.points();
+      expect(earned.reason, PointsReason.newLyrics);
+      expect(earned.points, 10);
+      expect(earned.songId, s.id);
+
+      await moderator.undo(id);
+      final [undone] = await moderator.mine();
+      expect(undone.status, ContributionStatus.undone);
+      expect((await moderator.standing()).points, 0);
+      await expectLater(
+        moderator.undo(id),
+        throwsA(refused(ContributionError.notLive)),
+      );
+    });
+
+    test('an objection sends a waiting edit to a Reviewer', () async {
+      final author = await user();
+      final moderator = await user(moderator: true);
+      final id = await submit(author, Contribution.newSong(song()));
+
+      await expectLater(
+        author.object(id, 'Mine'),
+        throwsA(refused(ContributionError.notTrusted)),
+      );
+      await moderator.object(id, 'The chorus is missing');
+      final queued = (await moderator.queue()).singleWhere((q) => q.id == id);
+      expect(queued.reviewReason, ReviewReason.objection);
+      expect(queued.objectionNote, 'The chorus is missing');
+      expect(queued.goLiveAt, isNull);
+      final [mine] = await author.mine();
+      expect(mine.waiting, isFalse);
+      expect(mine.reviewReason, ReviewReason.objection);
+      expect(
+        await author.standing(),
+        const Standing(level: ContributorLevel.newcomer),
+      );
     });
 
     test('an approved new song is published with its recording', () async {

@@ -2,6 +2,7 @@ import '../audio/audio_fingerprint.dart';
 import '../audio/pending_fingerprint.dart';
 import '../failures.dart';
 import 'contribution.dart';
+import 'trust.dart';
 
 /// Contributions on the backend. Every call needs a signed-in user
 /// ([AuthFailure] otherwise) and throws [NetworkFailure] when the server
@@ -18,9 +19,27 @@ abstract interface class ContributionRepository {
   /// The signed-in user's contributions, last sent first.
   Future<List<SubmittedContribution>> mine();
 
-  /// Moderators only: other users' pending contributions, oldest first,
-  /// only of [kind] when given.
+  /// Moderators only: other users' pending contributions that need a
+  /// Reviewer, oldest first, only of [kind] when given.
   Future<List<QueuedContribution>> queue({ContributionKind? kind});
+
+  /// Trusted users and up: other users' contributions waiting to go live,
+  /// oldest first.
+  Future<List<QueuedContribution>> waiting();
+
+  /// Trusted users and up: objects to waiting contribution [id] with
+  /// [note]; a Reviewer decides on it then.
+  Future<void> object(String id, String note);
+
+  /// Takes live contribution [id] back: a Reviewer any, a Trusted author
+  /// their own for a while after it went live.
+  Future<void> undo(String id, {String? note});
+
+  /// The signed-in user's level and points.
+  Future<Standing> standing();
+
+  /// The signed-in user's points, newest first.
+  Future<List<PointsEntry>> points();
 
   /// Moderators only: decides on pending contribution [id]; [note] is
   /// required unless approving. Returns the catalog song's id (for an

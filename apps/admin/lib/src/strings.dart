@@ -35,7 +35,36 @@ abstract final class Strings {
   static const changes = 'Changes';
   static const noChanges = 'No line changes (details only).';
   static const losesTimings =
-      'Approving drops the timing of these recordings (line count changed):';
+      'Approving takes these syncs out until someone re-syncs them '
+      '(the number of lines changed):';
+  static const reasonLocked = 'Change request: this part is locked.';
+  static const reasonStale =
+      'The song changed after this was started; check it still fits.';
+  static const reasonDuplicate = 'May already be in the catalog.';
+  static const reasonObjection = 'Objected to';
+  static const changeRequest = 'Change request';
+  static const stale = 'Changed since';
+  static const duplicate = 'Possible duplicate';
+  static const recentChanges = 'Recent changes';
+  static const noChangesYet = 'No changes yet.';
+  static const undo = 'Undo';
+  static const undone = 'Undone';
+  static const undoTitle = 'Undo this change?';
+  static const undoBody =
+      'The part goes back to how it was before. A new song is hidden.';
+  static const changedSince = 'Changed since: undo the later change first.';
+  static const changeUndone = 'Change undone.';
+  static const parts = 'Parts';
+  static const lyrics = 'Lyrics';
+  static const sync = 'Sync';
+  static const locked = 'Locked';
+  static const needsResync = 'Needs a re-sync';
+  static const lock = 'Lock';
+  static const unlock = 'Unlock';
+  static const openReports = 'open reports';
+  static const revision = 'Revision';
+  static const starts = 'starts';
+  static const notFixed = 'Not fixed in 7 days';
   static const timing = 'Timing';
   static const noTiming = 'No timing.';
   static const note = 'Note to the contributor';
@@ -69,6 +98,7 @@ abstract final class Strings {
   static const wrongWords = 'Wrong words';
   static const wrongTiming = 'Wrong timing';
   static const wrongSong = 'Wrong song';
+  static const wrongTranslation = 'Wrong translation';
   static const otherReason = 'Other';
   static const search = 'Search by title, artist or id';
   static const noSongs = 'No songs found.';

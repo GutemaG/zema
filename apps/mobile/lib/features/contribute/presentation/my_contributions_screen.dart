@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,14 +11,16 @@ import '../../../app/routes.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../account/application/account_providers.dart';
 import '../../account/presentation/backup_screen.dart';
 import '../application/contribution_starts.dart';
 import '../application/drafts.dart';
 import '../application/my_contributions.dart';
 import '../application/own_copies.dart';
+import '../application/trust.dart';
 
-/// S23: the user's contributions in tabs Pending / Approved / Needs changes
-/// / Rejected. Opening it fetches them again and clears the badge; a
+/// S23: the user's contributions in tabs Pending / Live / Needs changes /
+/// Rejected / Undone. Opening it fetches them again and clears the badge; a
 /// Needs changes card reopens the flow to send it again.
 class MyContributionsScreen extends ConsumerStatefulWidget {
   const MyContributionsScreen({super.key});
@@ -32,6 +35,7 @@ const _tabs = [
   ContributionStatus.approved,
   ContributionStatus.changesRequested,
   ContributionStatus.rejected,
+  ContributionStatus.undone,
 ];
 
 class _MyContributionsScreenState extends ConsumerState<MyContributionsScreen> {
@@ -97,7 +101,24 @@ String contributionStatusName(
   ContributionStatus.approved => l10n.myContributionsApproved,
   ContributionStatus.changesRequested => l10n.myContributionsNeedsChanges,
   ContributionStatus.rejected => l10n.myContributionsRejected,
+  ContributionStatus.undone => l10n.myContributionsUndone,
 };
+
+/// Where pending contribution [c] is: when it goes live, or why a reviewer
+/// decides on it.
+String? pendingLine(BuildContext context, SubmittedContribution c) {
+  final l10n = AppLocalizations.of(context);
+  if (c.goLiveAt case final at?) {
+    return l10n.myContributionsGoesLive(formatBackupTime(context, at));
+  }
+  return switch (c.reviewReason) {
+    ReviewReason.locked => l10n.myContributionsReviewerLocked,
+    ReviewReason.stale => l10n.myContributionsReviewerStale,
+    ReviewReason.duplicate => l10n.myContributionsReviewerDuplicate,
+    ReviewReason.objection => l10n.myContributionsReviewerObjection,
+    null => null,
+  };
+}
 
 String contributionKindName(AppLocalizations l10n, ContributionKind kind) =>
     switch (kind) {
@@ -222,6 +243,57 @@ class _Card extends ConsumerWidget {
     unawaited(router.push<void>(AppRoutes.draft(id)));
   }
 
+  /// Asks, then takes the user's own live contribution back.
+  Future<void> _undo(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.myContributionsUndoTitle),
+        content: Text(l10n.myContributionsUndoBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.actionCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.myContributionsUndo),
+          ),
+        ],
+      ),
+    );
+    final repository = ref.read(contributionRepositoryProvider);
+    if (sure != true || repository == null) return;
+    try {
+      await repository.undo(contribution.id);
+    } on ZemaFailure catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(switch (e) {
+            NetworkFailure() => l10n.myContributionsOffline,
+            _ => l10n.myContributionsUndoFailed,
+          }),
+        ),
+      );
+    }
+    ref.invalidate(standingProvider);
+    await ref.read(myContributionsProvider.notifier).check();
+  }
+
+  /// Whether the user may still undo [c]: their own, live, they are
+  /// Trusted, and it went live a short while ago.
+  bool _canUndo(WidgetRef ref, SubmittedContribution c) {
+    final at = c.reviewedAt;
+    if (c.status != ContributionStatus.approved || at == null) return false;
+    if (!ref.watch(contributorLevelProvider).publishesAtOnce) return false;
+    final hours =
+        ref.watch(contributionSettingsProvider).value?.selfUndoHours ??
+        ContributionSettings.defaults.selfUndoHours;
+    return clock.now().difference(at) < Duration(hours: hours);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -231,6 +303,7 @@ class _Card extends ConsumerWidget {
     final reviewedAt = c.reviewedAt;
     final note = c.reviewNote;
     final pending = c.status == ContributionStatus.pending;
+    final where = pending ? pendingLine(context, c) : null;
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
@@ -259,6 +332,10 @@ class _Card extends ConsumerWidget {
               ].join(' · '),
               style: textTheme.bodySmall?.copyWith(color: colors.muted),
             ),
+            if (where != null) ...[
+              const SizedBox(height: 8),
+              Text(where, style: textTheme.bodyMedium),
+            ],
             if (!pending && note != null && note.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
@@ -266,6 +343,17 @@ class _Card extends ConsumerWidget {
                     ? l10n.myContributionsReason(note)
                     : l10n.myContributionsComment(note),
                 style: textTheme.bodyMedium,
+              ),
+            ],
+            if (_canUndo(ref, c)) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  onPressed: () => unawaited(_undo(context, ref)),
+                  icon: const Icon(Icons.undo),
+                  label: Text(l10n.myContributionsUndo),
+                ),
               ),
             ],
             if (c.status == ContributionStatus.changesRequested) ...[

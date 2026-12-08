@@ -17,6 +17,7 @@ import '../application/contribution_starts.dart';
 import 'my_contributions_screen.dart';
 import 'recording_step.dart';
 import 'start_contribution.dart';
+import 'wanted_section.dart';
 
 /// S05: how contributing works, Add lyrics, the drafts (guests' too, since
 /// drafts and lyrics saved on this phone need no account), and for signed-in
@@ -107,6 +108,7 @@ class ContributeScreen extends ConsumerWidget {
                 textAlign: TextAlign.center,
               ),
             ],
+            if (available) const WantedSection(),
             if (drafts.isNotEmpty) ...[
               const SizedBox(height: 24),
               Text(

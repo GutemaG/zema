@@ -16,6 +16,7 @@ import '../../catalog/data/catalog_lyrics_repository.dart';
 import '../../lyrics/application/lyrics_links.dart';
 import '../application/my_contributions.dart';
 import '../application/own_copies.dart';
+import '../application/trust.dart';
 import 'correction_changes.dart';
 import 'recording_step.dart';
 import 'song_lines.dart';
@@ -177,6 +178,18 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
     unawaited(ref.read(myContributionsProvider.notifier).check());
     router.go(AppRoutes.contribute);
   }
+
+  /// What Send will do, for a signed-in user; null while unknown.
+  String? _outcomeLine(AppLocalizations l10n) =>
+      switch (ref.watch(sendOutcomeProvider(widget.draft))) {
+        SendOutcome.live => l10n.contributeSendLive,
+        SendOutcome.waiting => l10n.contributeSendWaiting(
+          ref.watch(contributionSettingsProvider).value?.waitDays ??
+              ContributionSettings.defaults.waitDays,
+        ),
+        SendOutcome.reviewer => l10n.contributeSendReviewer,
+        null => null,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -378,6 +391,14 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
                 ),
               ),
               if (ref.watch(accountsAvailableProvider)) ...[
+                if (_outcomeLine(l10n) case final line?) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    line,
+                    textAlign: TextAlign.center,
+                    style: textTheme.bodySmall?.copyWith(color: colors.muted),
+                  ),
+                ],
                 const SizedBox(height: 8),
                 SizedBox(
                   height: 56,

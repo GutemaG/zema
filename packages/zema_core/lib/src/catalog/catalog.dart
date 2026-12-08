@@ -1,3 +1,4 @@
+import '../contribute/trust.dart';
 import '../failures.dart';
 import '../lyrics/lyrics_models.dart';
 import '../lyrics/translation.dart';
@@ -143,7 +144,13 @@ class CatalogSearchHit {
 }
 
 /// Why a listener reports a song's lyrics.
-enum ReportReason { wrongWords, wrongTiming, wrongSong, other }
+enum ReportReason {
+  wrongWords,
+  wrongTiming,
+  wrongSong,
+  wrongTranslation,
+  other,
+}
 
 /// The shared lyrics catalog. Implementations throw [ZemaFailure]s only.
 abstract interface class CatalogRepository {
@@ -159,7 +166,9 @@ abstract interface class CatalogRepository {
   /// The languages songs can be translated into, in the picker's order.
   Future<List<TranslationLanguage>> languages();
 
-  /// Reports song [songId]'s lyrics for moderators. [installId] identifies
+  /// Reports a problem with song [songId]: its words, the timing of
+  /// [recordingId], the translation into [language], or the wrong song.
+  /// [installId] identifies
   /// this install for the daily limit ([RateLimitFailure] past it).
   /// [reportId], a UUID made once per report, makes sending it again safe:
   /// a copy this install already sent is accepted and not stored twice.
@@ -170,5 +179,17 @@ abstract interface class CatalogRepository {
     String? recordingId,
     String? note,
     String? reportId,
+    String? language,
   });
+
+  /// The contribution thresholds the backend uses.
+  Future<ContributionSettings> contributionSettings();
+
+  /// Songs someone should work on, most fetched first; with [language],
+  /// also songs without a translation into it.
+  Future<List<WantedSong>> wanted({String? language});
+
+  /// The state of each part of approved song [songId], by part key (see
+  /// [PartKey]); parts not listed are open.
+  Future<Map<String, PartState>> partStates(String songId);
 }

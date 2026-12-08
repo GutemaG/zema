@@ -87,7 +87,7 @@ select lives_ok($$select public.submit_report('open-song', 'other', 'install-aaa
 
 reset role;
 select ok(
-  not has_function_privilege('public', 'public.submit_report(public.slug, public.report_reason, text, public.slug, text, uuid)', 'execute'),
+  not has_function_privilege('public', 'public.submit_report(public.slug, public.report_reason, text, public.slug, text, uuid, text)', 'execute'),
   'only anon and authenticated may call it, not PUBLIC'
 );
 

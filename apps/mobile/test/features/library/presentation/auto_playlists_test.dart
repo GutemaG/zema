@@ -174,9 +174,7 @@ void main() {
       expect(_rowTitles(tester), ['Tselot', 'Kidus', 'Amlak']);
     });
 
-    _testWidgets('a hidden song leaves the auto playlist', (
-      tester,
-    ) async {
+    _testWidgets('a hidden song leaves the auto playlist', (tester) async {
       final app = await _pump(tester, plays: ['Amlak', 'Kidus']);
       await _open(tester, AutoPlaylistKind.recentlyPlayed);
 

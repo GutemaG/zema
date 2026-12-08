@@ -3670,6 +3670,17 @@ class $QueuedReportsTable extends QueuedReports
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _languageMeta = const VerificationMeta(
+    'language',
+  );
+  @override
+  late final GeneratedColumn<String> language = GeneratedColumn<String>(
+    'language',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3679,6 +3690,7 @@ class $QueuedReportsTable extends QueuedReports
     reason,
     note,
     createdAt,
+    language,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3742,6 +3754,12 @@ class $QueuedReportsTable extends QueuedReports
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('language')) {
+      context.handle(
+        _languageMeta,
+        language.isAcceptableOrUnknown(data['language']!, _languageMeta),
+      );
+    }
     return context;
   }
 
@@ -3779,6 +3797,10 @@ class $QueuedReportsTable extends QueuedReports
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      language: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}language'],
+      ),
     );
   }
 
@@ -3801,6 +3823,9 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
   final String reason;
   final String? note;
   final DateTime createdAt;
+
+  /// The translation's language, for [ReportReason.wrongTranslation].
+  final String? language;
   const QueuedReportRow({
     required this.id,
     required this.reportId,
@@ -3809,6 +3834,7 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
     required this.reason,
     this.note,
     required this.createdAt,
+    this.language,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3824,6 +3850,9 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
       map['note'] = Variable<String>(note);
     }
     map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || language != null) {
+      map['language'] = Variable<String>(language);
+    }
     return map;
   }
 
@@ -3838,6 +3867,9 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
       reason: Value(reason),
       note: note == null && nullToAbsent ? const Value.absent() : Value(note),
       createdAt: Value(createdAt),
+      language: language == null && nullToAbsent
+          ? const Value.absent()
+          : Value(language),
     );
   }
 
@@ -3854,6 +3886,7 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
       reason: serializer.fromJson<String>(json['reason']),
       note: serializer.fromJson<String?>(json['note']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      language: serializer.fromJson<String?>(json['language']),
     );
   }
   @override
@@ -3867,6 +3900,7 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
       'reason': serializer.toJson<String>(reason),
       'note': serializer.toJson<String?>(note),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'language': serializer.toJson<String?>(language),
     };
   }
 
@@ -3878,6 +3912,7 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
     String? reason,
     Value<String?> note = const Value.absent(),
     DateTime? createdAt,
+    Value<String?> language = const Value.absent(),
   }) => QueuedReportRow(
     id: id ?? this.id,
     reportId: reportId ?? this.reportId,
@@ -3886,6 +3921,7 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
     reason: reason ?? this.reason,
     note: note.present ? note.value : this.note,
     createdAt: createdAt ?? this.createdAt,
+    language: language.present ? language.value : this.language,
   );
   QueuedReportRow copyWithCompanion(QueuedReportsCompanion data) {
     return QueuedReportRow(
@@ -3898,6 +3934,7 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
       reason: data.reason.present ? data.reason.value : this.reason,
       note: data.note.present ? data.note.value : this.note,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      language: data.language.present ? data.language.value : this.language,
     );
   }
 
@@ -3910,14 +3947,23 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
           ..write('recordingId: $recordingId, ')
           ..write('reason: $reason, ')
           ..write('note: $note, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('language: $language')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, reportId, songId, recordingId, reason, note, createdAt);
+  int get hashCode => Object.hash(
+    id,
+    reportId,
+    songId,
+    recordingId,
+    reason,
+    note,
+    createdAt,
+    language,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3928,7 +3974,8 @@ class QueuedReportRow extends DataClass implements Insertable<QueuedReportRow> {
           other.recordingId == this.recordingId &&
           other.reason == this.reason &&
           other.note == this.note &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.language == this.language);
 }
 
 class QueuedReportsCompanion extends UpdateCompanion<QueuedReportRow> {
@@ -3939,6 +3986,7 @@ class QueuedReportsCompanion extends UpdateCompanion<QueuedReportRow> {
   final Value<String> reason;
   final Value<String?> note;
   final Value<DateTime> createdAt;
+  final Value<String?> language;
   const QueuedReportsCompanion({
     this.id = const Value.absent(),
     this.reportId = const Value.absent(),
@@ -3947,6 +3995,7 @@ class QueuedReportsCompanion extends UpdateCompanion<QueuedReportRow> {
     this.reason = const Value.absent(),
     this.note = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.language = const Value.absent(),
   });
   QueuedReportsCompanion.insert({
     this.id = const Value.absent(),
@@ -3956,6 +4005,7 @@ class QueuedReportsCompanion extends UpdateCompanion<QueuedReportRow> {
     required String reason,
     this.note = const Value.absent(),
     required DateTime createdAt,
+    this.language = const Value.absent(),
   }) : reportId = Value(reportId),
        songId = Value(songId),
        reason = Value(reason),
@@ -3968,6 +4018,7 @@ class QueuedReportsCompanion extends UpdateCompanion<QueuedReportRow> {
     Expression<String>? reason,
     Expression<String>? note,
     Expression<DateTime>? createdAt,
+    Expression<String>? language,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3977,6 +4028,7 @@ class QueuedReportsCompanion extends UpdateCompanion<QueuedReportRow> {
       if (reason != null) 'reason': reason,
       if (note != null) 'note': note,
       if (createdAt != null) 'created_at': createdAt,
+      if (language != null) 'language': language,
     });
   }
 
@@ -3988,6 +4040,7 @@ class QueuedReportsCompanion extends UpdateCompanion<QueuedReportRow> {
     Value<String>? reason,
     Value<String?>? note,
     Value<DateTime>? createdAt,
+    Value<String?>? language,
   }) {
     return QueuedReportsCompanion(
       id: id ?? this.id,
@@ -3997,6 +4050,7 @@ class QueuedReportsCompanion extends UpdateCompanion<QueuedReportRow> {
       reason: reason ?? this.reason,
       note: note ?? this.note,
       createdAt: createdAt ?? this.createdAt,
+      language: language ?? this.language,
     );
   }
 
@@ -4024,6 +4078,9 @@ class QueuedReportsCompanion extends UpdateCompanion<QueuedReportRow> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (language.present) {
+      map['language'] = Variable<String>(language.value);
+    }
     return map;
   }
 
@@ -4036,7 +4093,8 @@ class QueuedReportsCompanion extends UpdateCompanion<QueuedReportRow> {
           ..write('recordingId: $recordingId, ')
           ..write('reason: $reason, ')
           ..write('note: $note, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('language: $language')
           ..write(')'))
         .toString();
   }
@@ -12862,6 +12920,7 @@ typedef $$QueuedReportsTableCreateCompanionBuilder =
       required String reason,
       Value<String?> note,
       required DateTime createdAt,
+      Value<String?> language,
     });
 typedef $$QueuedReportsTableUpdateCompanionBuilder =
     QueuedReportsCompanion Function({
@@ -12872,6 +12931,7 @@ typedef $$QueuedReportsTableUpdateCompanionBuilder =
       Value<String> reason,
       Value<String?> note,
       Value<DateTime> createdAt,
+      Value<String?> language,
     });
 
 class $$QueuedReportsTableFilterComposer
@@ -12915,6 +12975,11 @@ class $$QueuedReportsTableFilterComposer
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get language => $composableBuilder(
+    column: $table.language,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -12962,6 +13027,11 @@ class $$QueuedReportsTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$QueuedReportsTableAnnotationComposer
@@ -12995,6 +13065,9 @@ class $$QueuedReportsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get language =>
+      $composableBuilder(column: $table.language, builder: (column) => column);
 }
 
 class $$QueuedReportsTableTableManager
@@ -13039,6 +13112,7 @@ class $$QueuedReportsTableTableManager
                 Value<String> reason = const Value.absent(),
                 Value<String?> note = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<String?> language = const Value.absent(),
               }) => QueuedReportsCompanion(
                 id: id,
                 reportId: reportId,
@@ -13047,6 +13121,7 @@ class $$QueuedReportsTableTableManager
                 reason: reason,
                 note: note,
                 createdAt: createdAt,
+                language: language,
               ),
           createCompanionCallback:
               ({
@@ -13057,6 +13132,7 @@ class $$QueuedReportsTableTableManager
                 required String reason,
                 Value<String?> note = const Value.absent(),
                 required DateTime createdAt,
+                Value<String?> language = const Value.absent(),
               }) => QueuedReportsCompanion.insert(
                 id: id,
                 reportId: reportId,
@@ -13065,6 +13141,7 @@ class $$QueuedReportsTableTableManager
                 reason: reason,
                 note: note,
                 createdAt: createdAt,
+                language: language,
               ),
           withReferenceMapper: (p0) => p0
               .map(

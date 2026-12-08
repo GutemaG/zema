@@ -376,6 +376,7 @@ void main() {
           '20261102000100_submit_contributions.sql',
           '20261102010000_review_contributions.sql',
           '20261205000100_translations.sql',
+          '20261208000100_contribution_rebuild.sql',
         ])
           File('${migrations.path}/$name')
               .readAsLinesSync()

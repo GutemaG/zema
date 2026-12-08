@@ -185,6 +185,9 @@ class AppShell extends ConsumerWidget {
                 ContributionStatus.rejected => l10n.contributionRejectedMessage(
                   title,
                 ),
+                ContributionStatus.undone => l10n.contributionUndoneMessage(
+                  title,
+                ),
                 _ => l10n.contributionNeedsChangesMessage(title),
               }),
               action: SnackBarAction(

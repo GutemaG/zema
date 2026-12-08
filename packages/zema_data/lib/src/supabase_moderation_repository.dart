@@ -5,7 +5,8 @@ import 'supabase_auth_repository.dart';
 
 /// Reports and hidden songs through the backend's moderator functions:
 /// `moderator_reports`, `resolve_report`, `moderator_songs`,
-/// `moderator_song` and `set_song_hidden`. A refusal the backend names (`not_moderator`,
+/// `moderator_song`, `set_song_hidden`, `recent_changes`, `song_parts` and
+/// `set_part_locked`. A refusal the backend names (`not_moderator`,
 /// `unknown_report`, `unknown_song`, ...) becomes a [ContributionFailure]
 /// with that code.
 class SupabaseModerationRepository implements ModerationRepository {
@@ -85,6 +86,56 @@ class SupabaseModerationRepository implements ModerationRepository {
     (client) => client.rpc<Object?>(
       'set_song_hidden',
       params: {'id': id, 'hidden': hidden},
+    ),
+  );
+
+  @override
+  Future<List<RecentChange>> recentChanges({int limit = 50, int offset = 0}) =>
+      _rows(
+        'recent_changes',
+        {'max_rows': limit, 'skip': offset},
+        (row) => RecentChange(
+          songId: _string(row['song_id']),
+          songTitle: _string(row['song_title']),
+          partKey: _string(row['key']),
+          number: row['number']! as int,
+          createdAt: _time(row['created_at']),
+          authorName: row['author_name'] as String?,
+          contributionId: row['contribution_id'] as String?,
+          contributionStatus: switch (row['contribution_status']) {
+            final String wire => ContributionStatus.fromWire(wire),
+            _ => null,
+          },
+          undoneAt: row['undone_at'] == null ? null : _time(row['undone_at']),
+          content: row['content'],
+          previous: row['previous'],
+        ),
+      );
+
+  @override
+  Future<List<SongPart>> songParts(String songId) => _rows(
+    'song_parts',
+    {'song_id': songId},
+    (row) => SongPart(
+      key: _string(row['key']),
+      state: PartState.fromWire(row['state'] as String?),
+      revision: row['current']! as int,
+      changedAt: _time(row['changed_at']),
+      lockedAt: row['locked_at'] == null ? null : _time(row['locked_at']),
+      openReports: row['open_reports'] as int? ?? 0,
+    ),
+  );
+
+  @override
+  Future<void> setPartLocked(
+    String songId,
+    String key, {
+    required bool locked,
+  }) => _run(
+    'set_part_locked',
+    (client) => client.rpc<void>(
+      'set_part_locked',
+      params: {'song_id': songId, 'key': key, 'locked': locked},
     ),
   );
 

@@ -2103,7 +2103,7 @@ class AppLocalizationsTi extends AppLocalizations {
   String get contributeReviewYoutube => 'YouTube — ኣይተኣሳሰረን';
 
   @override
-  String get contributeSubmit => 'ንገምጋም ስደድ';
+  String get contributeSubmit => 'ስደድ';
 
   @override
   String get contributeSubmitSending => 'ኣብ ምስዳድ';
@@ -2221,7 +2221,7 @@ class AppLocalizationsTi extends AppLocalizations {
   String get myContributionsPending => 'ኣብ ምጽባይ';
 
   @override
-  String get myContributionsApproved => 'ዝጸደቐ';
+  String get myContributionsApproved => 'ዝተሓትመ';
 
   @override
   String get myContributionsNeedsChanges => 'ለውጢ የድልዮ';
@@ -3281,4 +3281,157 @@ class AppLocalizationsTi extends AppLocalizations {
 
   @override
   String get genreGoneMessage => 'ካብ ደርፍታትካ እዚ ዓይነት ዘለዎ የለን።';
+
+  @override
+  String get contributeSendLive => 'ከም ዝለኣኽካዮ ብቕጽበት ይሕተም።';
+
+  @override
+  String contributeSendWaiting(int days) {
+    return 'ሓደ ሰብ ጸገም እንተዘይረኺቡሉ ኣብ $days መዓልታት ይሕተም።';
+  }
+
+  @override
+  String get contributeSendReviewer => 'እዚ ክፋል ተዓጽዩ ስለዘሎ ገምጋሚ ቅድም ለውጥኻ ይርኢ።';
+
+  @override
+  String get myContributionsUndone => 'ዝተመልሰ';
+
+  @override
+  String myContributionsGoesLive(String date) {
+    return '$date ይሕተም';
+  }
+
+  @override
+  String get myContributionsReviewerLocked => 'ገምጋሚ ቅድም ይርእዮ፦ መዝሙር ተዓጽዩ ኣሎ።';
+
+  @override
+  String get myContributionsReviewerStale =>
+      'ገምጋሚ ቅድም ይርእዮ፦ ካብ ዝጀመርካ መዝሙር ተቐይሩ።';
+
+  @override
+  String get myContributionsReviewerDuplicate =>
+      'ገምጋሚ ቅድም ይርእዮ፦ መዝሙር ቅድሚ ሕጂ ኣብ ዜማ ክህሉ ይኽእል።';
+
+  @override
+  String get myContributionsReviewerObjection =>
+      'ገምጋሚ ቅድም ይርእዮ፦ ሓደ ሰብ ጸገም ረኺቡሉ።';
+
+  @override
+  String get myContributionsUndo => 'ምለስ';
+
+  @override
+  String get myContributionsUndoTitle => 'እዚ ለውጢ ክምለስ?';
+
+  @override
+  String get myContributionsUndoBody => 'መዝሙር ናብ ዝነበሮ ክምለስ እዩ።';
+
+  @override
+  String get myContributionsUndoFailed => 'ክምለስ ኣይከኣለን፦ መዝሙር ድሕሪኡ ተቐይሩ።';
+
+  @override
+  String contributionUndoneMessage(String title) {
+    return '“$title” ተመሊሱ።';
+  }
+
+  @override
+  String get profileLevelNew => 'ሓድሽ ኣበርካቲ';
+
+  @override
+  String get profileLevelTrusted => 'እሙን ኣበርካቲ';
+
+  @override
+  String get profileLevelReviewer => 'ገምጋሚ';
+
+  @override
+  String get profileLevelAdmin => 'ኣመሓዳሪ';
+
+  @override
+  String profilePoints(int count) {
+    return '$count ነጥብታት';
+  }
+
+  @override
+  String get profileToTrusted => 'እሙን ንምዃን፡ ለውጥታትካ ብቕጽበት ምእንቲ ክሕተሙ፦';
+
+  @override
+  String profileToTrustedPoints(int count) {
+    return 'ተወሳኺ $count ነጥብታት';
+  }
+
+  @override
+  String profileToTrustedAccepted(int count) {
+    return 'ተወሳኺ $count ዝተሓትሙ ኣበርክቶታት';
+  }
+
+  @override
+  String get profileToTrustedUndone => 'ውሑዳት ዝተነጽጉ ወይ ዝተመልሱ ኣበርክቶታት';
+
+  @override
+  String get pointsTitle => 'ነጥብታት';
+
+  @override
+  String get pointsEmpty => 'ክሳብ ሕጂ ነጥቢ የለን። ኣበርክቶታትካ ምስ ተሓትሙ ነጥቢ ትረክብ።';
+
+  @override
+  String get pointsNewLyrics => 'ሓድሽ ግጥሚ';
+
+  @override
+  String get pointsSync => 'ምትእስሳር';
+
+  @override
+  String get pointsTranslation => 'ትርጉም';
+
+  @override
+  String get pointsCorrection => 'መአረምታ';
+
+  @override
+  String get pointsRecording => 'ቅዳሕ';
+
+  @override
+  String get pointsUndone => 'ዝተመልሰ';
+
+  @override
+  String get pointsRejected => 'ዝተነጽገ';
+
+  @override
+  String get pointsReport => 'ዝተረጋገጸ ጸብጻብ';
+
+  @override
+  String get wantedTitle => 'ዝድለዩ';
+
+  @override
+  String get wantedHint => 'ሰማዕቲ ሓገዝ ዝደልዩሎም መዛሙር።';
+
+  @override
+  String get wantedNeedsLyrics => 'ኣብ ስልክኻ፡ ግጥሚ ገና የብሉን';
+
+  @override
+  String get wantedSync => 'ምትእስሳር የድልዮ';
+
+  @override
+  String get wantedResync => 'ግጥሚ ተቐይሩ፦ ሓድሽ ምትእስሳር የድልዮ';
+
+  @override
+  String get wantedReported => 'ተመልኪቱ፦ መአረምታ የድልዮ';
+
+  @override
+  String get wantedTranslation => 'ትርጉም የድልዮ';
+
+  @override
+  String get reportReasonWrongTranslation => 'ጌጋ ትርጉም';
+
+  @override
+  String get reviewWaitingTitle => 'ንምሕታም ኣብ ምጽባይ';
+
+  @override
+  String get reviewWaitingEmpty => 'ዝጽበ የለን።';
+
+  @override
+  String get reviewObject => 'ተቓወም';
+
+  @override
+  String get reviewObjectTitle => 'እንታይ ጌጋ ኣለዎ?';
+
+  @override
+  String get reviewObjected => 'ናብ ገምጋሚ ተላኢኹ።';
 }

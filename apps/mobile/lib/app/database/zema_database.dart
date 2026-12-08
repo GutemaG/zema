@@ -78,7 +78,7 @@ class ZemaDatabase extends _$ZemaDatabase {
   );
 
   @override
-  int get schemaVersion => 19;
+  int get schemaVersion => 20;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -138,6 +138,9 @@ class ZemaDatabase extends _$ZemaDatabase {
           m.addColumn(schema.ownCopies, schema.ownCopies.translation),
       from18To19: (m, schema) =>
           m.addColumn(schema.tracks, schema.tracks.genre),
+      // v20: the language of a queued translation report.
+      from19To20: (m, schema) =>
+          m.addColumn(schema.queuedReports, schema.queuedReports.language),
     ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

@@ -6,6 +6,7 @@ import 'package:zema_core/zema_core.dart';
 
 import 'choice.dart';
 import 'format.dart';
+import 'recent_changes_page.dart';
 import 'session.dart';
 import 'song_views.dart';
 import 'strings.dart';
@@ -312,6 +313,7 @@ class _SongDetailState extends ConsumerState<SongDetail> {
                     ],
                   ),
               ],
+              SongParts(songId: song.id),
               const SectionTitle(Strings.lines),
               SongLines(document.song),
             ],
@@ -329,6 +331,92 @@ class _SongDetailState extends ConsumerState<SongDetail> {
             child: Center(child: CircularProgressIndicator()),
           ),
         },
+      ],
+    );
+  }
+}
+
+/// Song [songId]'s parts, with their state and Lock or Unlock.
+final songPartsProvider = FutureProvider.autoDispose
+    .family<List<SongPart>, String>(
+      (ref, songId) =>
+          ref.watch(moderationRepositoryProvider).songParts(songId),
+    );
+
+class SongParts extends ConsumerStatefulWidget {
+  const SongParts({super.key, required this.songId});
+
+  final String songId;
+
+  @override
+  ConsumerState<SongParts> createState() => _SongPartsState();
+}
+
+class _SongPartsState extends ConsumerState<SongParts> {
+  var _busy = false;
+
+  Future<void> _setLocked(SongPart part, bool locked) async {
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(moderationRepositoryProvider)
+          .setPartLocked(widget.songId, part.key, locked: locked);
+    } on ZemaFailure catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(e is NetworkFailure ? Strings.offline : e.message),
+        ),
+      );
+    }
+    if (mounted) setState(() => _busy = false);
+    ref.invalidate(songPartsProvider(widget.songId));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = TextStyle(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+    final parts = ref.watch(songPartsProvider(widget.songId)).value;
+    if (parts == null || parts.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SectionTitle(Strings.parts),
+        for (final part in parts)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  [
+                    partLabel(part.key),
+                    switch (part.state) {
+                      PartState.open => Strings.open,
+                      PartState.locked => Strings.locked,
+                      PartState.needsResync => Strings.needsResync,
+                    },
+                    '${Strings.revision} ${part.revision}',
+                    formatAge(part.changedAt),
+                    if (part.openReports > 0)
+                      '${part.openReports} ${Strings.openReports}',
+                  ].join(' · '),
+                  style: part.state == PartState.open ? null : muted,
+                ),
+              ),
+              if (part.state != PartState.needsResync)
+                TextButton(
+                  onPressed: _busy
+                      ? null
+                      : () => _setLocked(part, part.state != PartState.locked),
+                  child: Text(
+                    part.state == PartState.locked
+                        ? Strings.unlock
+                        : Strings.lock,
+                  ),
+                ),
+            ],
+          ),
       ],
     );
   }

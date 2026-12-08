@@ -9,6 +9,7 @@ import 'backend_errors.dart';
 
 /// The catalog served by a Supabase backend (see `backend/`), through its
 /// RPC functions `song_index`, `get_song`, `search_songs`, `submit_report`,
+/// `contribution_rules`, `wanted_songs`, `part_states`,
 /// `identify_audio`, `missing_fingerprints`, `share_fingerprint`,
 /// `offline_fingerprints` and `get_fingerprints`.
 ///
@@ -70,6 +71,7 @@ class SupabaseCatalogRepository
     String? recordingId,
     String? note,
     String? reportId,
+    String? language,
   }) async {
     await _call('submit_report', {
       'song_id': songId,
@@ -78,7 +80,43 @@ class SupabaseCatalogRepository
       'recording_id': ?recordingId,
       'note': ?note,
       'report_id': ?reportId,
+      'language': ?language,
     });
+  }
+
+  @override
+  Future<ContributionSettings> contributionSettings() async =>
+      ContributionSettings.fromJson(await _call('contribution_rules'));
+
+  @override
+  Future<List<WantedSong>> wanted({String? language}) async {
+    final rows = await _call('wanted_songs', {'language': language});
+    return _parse(
+      () => [
+        for (final row in _rows(rows))
+          if (WantedNeed.fromWire(row['need'] as String?) case final need?)
+            WantedSong(
+              songId: row['song_id']! as String,
+              title: row['title']! as String,
+              artist: row['artist'] as String?,
+              need: need,
+              partKey: row['part_key'] as String?,
+              fetches: (row['fetches'] as num?)?.toInt() ?? 0,
+            ),
+      ],
+    );
+  }
+
+  @override
+  Future<Map<String, PartState>> partStates(String songId) async {
+    final json = await _call('part_states', {'song_id': songId});
+    return _parse(
+      () => {
+        for (final MapEntry(:key, :value)
+            in (json! as Map<String, Object?>).entries)
+          key: PartState.fromWire(value as String?),
+      },
+    );
   }
 
   @override

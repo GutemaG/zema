@@ -2770,7 +2770,7 @@
   "@contributeReviewYoutube": {
     "description": "S22 sync status for a YouTube recording, which can't be synced."
   },
-  "contributeSubmit": "Submit for review",
+  "contributeSubmit": "Send",
   "@contributeSubmit": {
     "description": "S22 button that sends the contribution."
   },
@@ -2916,7 +2916,7 @@
   "@myContributionsPending": {
     "description": "S23 tab: waiting for review"
   },
-  "myContributionsApproved": "Approved",
+  "myContributionsApproved": "Live",
   "@myContributionsApproved": {
     "description": "S23 tab"
   },
@@ -4273,5 +4273,219 @@
   "genreGoneMessage": "None of your songs has this genre any more.",
   "@genreGoneMessage": {
     "description": "Body of the genre-gone state."
+  },
+  "contributeSendLive": "Goes live as soon as you send it.",
+  "@contributeSendLive": {
+    "description": "Review step: a Trusted user's edit goes live at once"
+  },
+  "contributeSendWaiting": "Goes live in {days} days, unless someone finds a problem.",
+  "@contributeSendWaiting": {
+    "description": "Review step: a New user's edit waits",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "contributeSendReviewer": "This part is locked, so a reviewer checks your change first.",
+  "@contributeSendReviewer": {
+    "description": "Review step: the part is locked, a reviewer decides"
+  },
+  "myContributionsUndone": "Undone",
+  "@myContributionsUndone": {
+    "description": "S23 tab: contributions that went live and were taken back"
+  },
+  "myContributionsGoesLive": "Goes live {date}",
+  "@myContributionsGoesLive": {
+    "description": "S23 card: when a waiting contribution goes live",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "myContributionsReviewerLocked": "A reviewer checks it first: the song is locked.",
+  "@myContributionsReviewerLocked": {
+    "description": "S23 card: why a reviewer decides"
+  },
+  "myContributionsReviewerStale": "A reviewer checks it first: the song changed after you started.",
+  "@myContributionsReviewerStale": {
+    "description": "S23 card: why a reviewer decides"
+  },
+  "myContributionsReviewerDuplicate": "A reviewer checks it first: the song may already be in Zema.",
+  "@myContributionsReviewerDuplicate": {
+    "description": "S23 card: why a reviewer decides"
+  },
+  "myContributionsReviewerObjection": "A reviewer checks it first: someone found a problem.",
+  "@myContributionsReviewerObjection": {
+    "description": "S23 card: why a reviewer decides"
+  },
+  "myContributionsUndo": "Undo",
+  "@myContributionsUndo": {
+    "description": "S23 card: take back your own live contribution"
+  },
+  "myContributionsUndoTitle": "Undo this change?",
+  "@myContributionsUndoTitle": {
+    "description": "S23: confirm undo"
+  },
+  "myContributionsUndoBody": "The song goes back to how it was before.",
+  "@myContributionsUndoBody": {
+    "description": "S23: what undo does"
+  },
+  "myContributionsUndoFailed": "Couldn't undo: the song has changed since.",
+  "@myContributionsUndoFailed": {
+    "description": "S23: undo was refused"
+  },
+  "contributionUndoneMessage": "“{title}” was undone.",
+  "@contributionUndoneMessage": {
+    "description": "Message when a reviewer took a live contribution back",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLevelNew": "New contributor",
+  "@profileLevelNew": {
+    "description": "Profile: level of a new contributor"
+  },
+  "profileLevelTrusted": "Trusted contributor",
+  "@profileLevelTrusted": {
+    "description": "Profile: level whose edits go live at once"
+  },
+  "profileLevelReviewer": "Reviewer",
+  "@profileLevelReviewer": {
+    "description": "Profile: level"
+  },
+  "profileLevelAdmin": "Admin",
+  "@profileLevelAdmin": {
+    "description": "Profile: level"
+  },
+  "profilePoints": "{count} points",
+  "@profilePoints": {
+    "description": "Profile: the user's points",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileToTrusted": "To become trusted, so your changes go live at once:",
+  "@profileToTrusted": {
+    "description": "Profile: what a New user still needs"
+  },
+  "profileToTrustedPoints": "{count} more points",
+  "@profileToTrustedPoints": {
+    "description": "Profile: points still needed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileToTrustedAccepted": "{count} more published contributions",
+  "@profileToTrustedAccepted": {
+    "description": "Profile: published contributions still needed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileToTrustedUndone": "fewer rejected or undone contributions",
+  "@profileToTrustedUndone": {
+    "description": "Profile: too many were rejected or undone"
+  },
+  "pointsTitle": "Points",
+  "@pointsTitle": {
+    "description": "Points screen title"
+  },
+  "pointsEmpty": "No points yet. Points come when your contributions go live.",
+  "@pointsEmpty": {
+    "description": "Points screen: none yet"
+  },
+  "pointsNewLyrics": "New lyrics",
+  "@pointsNewLyrics": {
+    "description": "Points: why"
+  },
+  "pointsSync": "Sync",
+  "@pointsSync": {
+    "description": "Points: why"
+  },
+  "pointsTranslation": "Translation",
+  "@pointsTranslation": {
+    "description": "Points: why"
+  },
+  "pointsCorrection": "Correction",
+  "@pointsCorrection": {
+    "description": "Points: why"
+  },
+  "pointsRecording": "Recording",
+  "@pointsRecording": {
+    "description": "Points: why"
+  },
+  "pointsUndone": "Undone",
+  "@pointsUndone": {
+    "description": "Points: why"
+  },
+  "pointsRejected": "Rejected",
+  "@pointsRejected": {
+    "description": "Points: why"
+  },
+  "pointsReport": "Confirmed report",
+  "@pointsReport": {
+    "description": "Points: a listener's report on your work was confirmed"
+  },
+  "wantedTitle": "Wanted",
+  "@wantedTitle": {
+    "description": "Contribute: songs to work on"
+  },
+  "wantedHint": "Songs listeners need help with.",
+  "@wantedHint": {
+    "description": "Contribute: what the wanted list is"
+  },
+  "wantedNeedsLyrics": "On your phone, no lyrics yet",
+  "@wantedNeedsLyrics": {
+    "description": "Wanted: a song on the phone without lyrics"
+  },
+  "wantedSync": "Needs a sync",
+  "@wantedSync": {
+    "description": "Wanted: no recording is synced"
+  },
+  "wantedResync": "Lyrics changed: needs a new sync",
+  "@wantedResync": {
+    "description": "Wanted: lyrics changed, sync must be redone"
+  },
+  "wantedReported": "Reported: needs a fix",
+  "@wantedReported": {
+    "description": "Wanted: listeners reported a problem"
+  },
+  "wantedTranslation": "Needs a translation",
+  "@wantedTranslation": {
+    "description": "Wanted: no translation into the app's language"
+  },
+  "reportReasonWrongTranslation": "Wrong translation",
+  "@reportReasonWrongTranslation": {
+    "description": "Report reason"
+  },
+  "reviewWaitingTitle": "Waiting to go live",
+  "@reviewWaitingTitle": {
+    "description": "Others' contributions waiting to go live"
+  },
+  "reviewWaitingEmpty": "Nothing is waiting.",
+  "@reviewWaitingEmpty": {
+    "description": "Nothing waits to go live"
+  },
+  "reviewObject": "Object",
+  "@reviewObject": {
+    "description": "Stop a waiting contribution and send it to a reviewer"
+  },
+  "reviewObjectTitle": "What's wrong with it?",
+  "@reviewObjectTitle": {
+    "description": "Objection: ask what is wrong"
+  },
+  "reviewObjected": "Sent to a reviewer.",
+  "@reviewObjected": {
+    "description": "Objection sent"
   }
 }

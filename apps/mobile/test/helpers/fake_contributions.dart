@@ -28,6 +28,20 @@ class FakeContributionRepository implements ContributionRepository {
   /// Thrown by the next call when set (then cleared).
   ZemaFailure? failure;
 
+  /// The caller's level and points: a New user's contributions stay
+  /// pending, a Trusted user's go live at once.
+  Standing standingValue = const Standing(level: ContributorLevel.newcomer);
+
+  /// How long a New user's contribution waits; null: it waits for a
+  /// Reviewer (as before waits existed).
+  Duration? wait;
+
+  /// What [points] answers.
+  List<PointsEntry> pointsList = const [];
+
+  /// Objections made: id and note.
+  final objections = <(String, String)>[];
+
   /// The server's clock: each change is a second after the last.
   DateTime clock = DateTime.utc(2026, 11, 2, 9);
 
@@ -98,16 +112,23 @@ class FakeContributionRepository implements ContributionRepository {
     }
     sent.add(contribution);
     final id = 'contribution-${++_next}';
+    final live = standingValue.level.publishesAtOnce;
     _rows.add(
       _Row(
         author,
         SubmittedContribution(
           id: id,
           contribution: contribution,
-          status: ContributionStatus.pending,
-          songId: contribution.songId,
+          status: live
+              ? ContributionStatus.approved
+              : ContributionStatus.pending,
+          songId: live
+              ? contribution.songId ?? contribution.song?.id
+              : contribution.songId,
           createdAt: now,
           submittedAt: now,
+          reviewedAt: live ? now : null,
+          goLiveAt: live || wait == null ? null : now.add(wait!),
         ),
       ),
     );
@@ -169,6 +190,92 @@ class FakeContributionRepository implements ContributionRepository {
             currentSong: songs[r.value.songId],
           ),
     ]..sort((a, b) => a.submittedAt.compareTo(b.submittedAt));
+  }
+
+  @override
+  Future<List<QueuedContribution>> waiting() async {
+    final caller = _caller();
+    if (!standingValue.level.publishesAtOnce) {
+      _refuse(ContributionError.notTrusted);
+    }
+    return [
+      for (final r in _rows)
+        if (r.value.waiting && r.author != caller)
+          QueuedContribution(
+            id: r.value.id,
+            contribution: r.value.contribution,
+            submittedAt: r.value.submittedAt,
+            authorName: names[r.author],
+            currentSong: songs[r.value.songId],
+            goLiveAt: r.value.goLiveAt,
+          ),
+    ];
+  }
+
+  @override
+  Future<void> object(String id, String note) async {
+    final caller = _caller();
+    if (!standingValue.level.publishesAtOnce) {
+      _refuse(ContributionError.notTrusted);
+    }
+    if (note.trim().isEmpty) _refuse(ContributionError.noteRequired);
+    final row = _rows.where((r) => r.value.id == id).firstOrNull;
+    if (row == null) _refuse(ContributionError.unknownContribution);
+    if (row.author == caller) _refuse(ContributionError.ownContribution);
+    if (!row.value.waiting) _refuse(ContributionError.notWaiting);
+    objections.add((id, note.trim()));
+    final old = row.value;
+    row.value = SubmittedContribution(
+      id: id,
+      contribution: old.contribution,
+      status: old.status,
+      songId: old.songId,
+      revision: old.revision,
+      createdAt: old.createdAt,
+      submittedAt: old.submittedAt,
+      reviewReason: ReviewReason.objection,
+    );
+  }
+
+  /// Undos made.
+  final undone = <String>[];
+
+  @override
+  Future<void> undo(String id, {String? note}) async {
+    final caller = _caller();
+    final row = _rows.where((r) => r.value.id == id).firstOrNull;
+    if (row == null) _refuse(ContributionError.unknownContribution);
+    if (!moderator &&
+        (row.author != caller || !standingValue.level.publishesAtOnce)) {
+      _refuse(ContributionError.notAllowed);
+    }
+    final old = row.value;
+    if (old.status != ContributionStatus.approved) {
+      _refuse(ContributionError.notLive);
+    }
+    undone.add(id);
+    row.value = SubmittedContribution(
+      id: id,
+      contribution: old.contribution,
+      status: ContributionStatus.undone,
+      songId: old.songId,
+      revision: old.revision,
+      createdAt: old.createdAt,
+      submittedAt: old.submittedAt,
+      reviewedAt: _tick(),
+    );
+  }
+
+  @override
+  Future<Standing> standing() async {
+    _caller();
+    return standingValue;
+  }
+
+  @override
+  Future<List<PointsEntry>> points() async {
+    _caller();
+    return pointsList;
   }
 
   @override
