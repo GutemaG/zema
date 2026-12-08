@@ -5895,6 +5895,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sent to a reviewer.'**
   String get reviewObjected;
+
+  /// Lyrics credits: sheet title
+  ///
+  /// In en, this message translates to:
+  /// **'Contributors'**
+  String get creditsTitle;
+
+  /// Lyrics credits: button tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Who made these lyrics'**
+  String get creditsTooltip;
+
+  /// Lyrics credits: the lyrics are locked
+  ///
+  /// In en, this message translates to:
+  /// **'Verified lyrics'**
+  String get creditsVerified;
+
+  /// Lyrics credits: what verified means
+  ///
+  /// In en, this message translates to:
+  /// **'Finished and checked. Changes go to a reviewer first.'**
+  String get creditsVerifiedNote;
+
+  /// Lyrics credits: who wrote the lyrics down
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics'**
+  String get creditsLyrics;
+
+  /// Lyrics credits: who timed the lines
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get creditsSync;
+
+  /// Lyrics credits: who translated, and into which language
+  ///
+  /// In en, this message translates to:
+  /// **'Translation · {language}'**
+  String creditsTranslation(String language);
 }
 
 class _AppLocalizationsDelegate

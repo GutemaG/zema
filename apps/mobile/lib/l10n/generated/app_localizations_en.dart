@@ -3476,4 +3476,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewObjected => 'Sent to a reviewer.';
+
+  @override
+  String get creditsTitle => 'Contributors';
+
+  @override
+  String get creditsTooltip => 'Who made these lyrics';
+
+  @override
+  String get creditsVerified => 'Verified lyrics';
+
+  @override
+  String get creditsVerifiedNote =>
+      'Finished and checked. Changes go to a reviewer first.';
+
+  @override
+  String get creditsLyrics => 'Lyrics';
+
+  @override
+  String get creditsSync => 'Sync';
+
+  @override
+  String creditsTranslation(String language) {
+    return 'Translation · $language';
+  }
 }

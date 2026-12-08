@@ -192,4 +192,8 @@ abstract interface class CatalogRepository {
   /// The state of each part of approved song [songId], by part key (see
   /// [PartKey]); parts not listed are open.
   Future<Map<String, PartState>> partStates(String songId);
+
+  /// Who made each part of approved song [songId]; empty for an unknown
+  /// song or one nobody is credited for.
+  Future<SongCredits> credits(String songId);
 }

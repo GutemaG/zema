@@ -964,5 +964,12 @@
   "reviewWaitingEmpty": "ዝጽበ የለን።",
   "reviewObject": "ተቓወም",
   "reviewObjectTitle": "እንታይ ጌጋ ኣለዎ?",
-  "reviewObjected": "ናብ ገምጋሚ ተላኢኹ።"
+  "reviewObjected": "ናብ ገምጋሚ ተላኢኹ።",
+  "creditsTitle": "ተሳተፍቲ",
+  "creditsTooltip": "ነዚ ግጥምታት ዘዳለዉ",
+  "creditsVerified": "ዝተረጋገጹ ግጥምታት",
+  "creditsVerifiedNote": "ተወዲኡ ተረጋጊጹ። ለውጥታት ቅድም ናብ ገምጋሚ ይኸዱ።",
+  "creditsLyrics": "ግጥሚ",
+  "creditsSync": "ምስማዕ",
+  "creditsTranslation": "ትርጉም · {language}"
 }

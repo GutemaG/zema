@@ -3525,4 +3525,28 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get reviewObjected => 'Gamaggamaatti ergameera.';
+
+  @override
+  String get creditsTitle => 'Hirmaattota';
+
+  @override
+  String get creditsTooltip => 'Jechoota kana kan qopheessan';
+
+  @override
+  String get creditsVerified => 'Jechoota mirkanaaʼan';
+
+  @override
+  String get creditsVerifiedNote =>
+      'Xumuramee mirkanaaʼeera. Jijjiiramni dura gara gamaaggamaatti deema.';
+
+  @override
+  String get creditsLyrics => 'Jechoota';
+
+  @override
+  String get creditsSync => 'Walsimsiisuu';
+
+  @override
+  String creditsTranslation(String language) {
+    return 'Hiikkaa · $language';
+  }
 }

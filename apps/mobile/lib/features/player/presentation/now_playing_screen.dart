@@ -26,6 +26,7 @@ import '../../lyrics/application/track_lyrics.dart';
 import '../../lyrics/presentation/lyrics_contribute_sheet.dart';
 import '../../lyrics/presentation/lyrics_options_sheet.dart';
 import '../../lyrics/presentation/lyrics_view.dart';
+import '../../lyrics/presentation/song_credits.dart';
 import '../application/player_providers.dart';
 import '../data/player_snapshot.dart';
 import '../data/sleep_timer.dart';
@@ -215,8 +216,8 @@ class _Backdrop extends ConsumerWidget {
   }
 }
 
-/// Back, then [track]'s small cover, title and artist, and the time left
-/// while a sleep timer runs.
+/// Back, then [track]'s small cover, title and artist, who made the
+/// lyrics, and the time left while a sleep timer runs.
 class _Header extends StatelessWidget {
   const _Header({required this.track, required this.onClose});
 
@@ -266,6 +267,11 @@ class _Header extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+            const SizedBox(width: 8),
+            CreditsPill(
+              trackId: track.id,
+              onOpen: (credits) => openCredits(_SheetHost.of(context), credits),
             ),
             const _SleepChip(),
           ],

@@ -964,5 +964,12 @@
   "reviewWaitingEmpty": "Wanti eegaa jiru hin jiru.",
   "reviewObject": "Mormi",
   "reviewObjectTitle": "Maaltu dogoggora?",
-  "reviewObjected": "Gamaggamaatti ergameera."
+  "reviewObjected": "Gamaggamaatti ergameera.",
+  "creditsTitle": "Hirmaattota",
+  "creditsTooltip": "Jechoota kana kan qopheessan",
+  "creditsVerified": "Jechoota mirkanaaʼan",
+  "creditsVerifiedNote": "Xumuramee mirkanaaʼeera. Jijjiiramni dura gara gamaaggamaatti deema.",
+  "creditsLyrics": "Jechoota",
+  "creditsSync": "Walsimsiisuu",
+  "creditsTranslation": "Hiikkaa · {language}"
 }

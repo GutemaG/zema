@@ -167,6 +167,15 @@ class FakeCatalogRepository implements CatalogRepository {
     if (failure case final failure?) throw failure;
     return partStateMap[songId] ?? const {};
   }
+
+  /// Credits by song id; songs not listed have none.
+  final creditMap = <String, SongCredits>{};
+
+  @override
+  Future<SongCredits> credits(String songId) async {
+    if (failure case final failure?) throw failure;
+    return creditMap[songId] ?? SongCredits.empty;
+  }
 }
 
 /// A report [FakeCatalogRepository] accepted.

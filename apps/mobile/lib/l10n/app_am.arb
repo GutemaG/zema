@@ -964,5 +964,12 @@
   "reviewWaitingEmpty": "የሚጠብቅ ምንም የለም።",
   "reviewObject": "ተቃውም",
   "reviewObjectTitle": "ምን ችግር አለበት?",
-  "reviewObjected": "ወደ ገምጋሚ ተልኳል።"
+  "reviewObjected": "ወደ ገምጋሚ ተልኳል።",
+  "creditsTitle": "ተሳታፊዎች",
+  "creditsTooltip": "እነዚህን ግጥሞች ያዘጋጁ",
+  "creditsVerified": "የተረጋገጡ ግጥሞች",
+  "creditsVerifiedNote": "ተጠናቀው ተረጋግጠዋል። ለውጦች መጀመሪያ ወደ ገምጋሚ ይሄዳሉ።",
+  "creditsLyrics": "ግጥም",
+  "creditsSync": "ማመሳሰል",
+  "creditsTranslation": "ትርጉም · {language}"
 }

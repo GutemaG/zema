@@ -166,9 +166,5 @@ abstract interface class ModerationRepository {
   Future<List<SongPart>> songParts(String songId);
 
   /// Locks or unlocks song [songId]'s part [key].
-  Future<void> setPartLocked(
-    String songId,
-    String key, {
-    required bool locked,
-  });
+  Future<void> setPartLocked(String songId, String key, {required bool locked});
 }

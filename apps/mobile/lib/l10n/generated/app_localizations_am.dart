@@ -3439,4 +3439,27 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get reviewObjected => 'ወደ ገምጋሚ ተልኳል።';
+
+  @override
+  String get creditsTitle => 'ተሳታፊዎች';
+
+  @override
+  String get creditsTooltip => 'እነዚህን ግጥሞች ያዘጋጁ';
+
+  @override
+  String get creditsVerified => 'የተረጋገጡ ግጥሞች';
+
+  @override
+  String get creditsVerifiedNote => 'ተጠናቀው ተረጋግጠዋል። ለውጦች መጀመሪያ ወደ ገምጋሚ ይሄዳሉ።';
+
+  @override
+  String get creditsLyrics => 'ግጥም';
+
+  @override
+  String get creditsSync => 'ማመሳሰል';
+
+  @override
+  String creditsTranslation(String language) {
+    return 'ትርጉም · $language';
+  }
 }

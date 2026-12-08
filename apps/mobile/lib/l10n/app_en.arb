@@ -4487,5 +4487,38 @@
   "reviewObjected": "Sent to a reviewer.",
   "@reviewObjected": {
     "description": "Objection sent"
+  },
+  "creditsTitle": "Contributors",
+  "@creditsTitle": {
+    "description": "Lyrics credits: sheet title"
+  },
+  "creditsTooltip": "Who made these lyrics",
+  "@creditsTooltip": {
+    "description": "Lyrics credits: button tooltip"
+  },
+  "creditsVerified": "Verified lyrics",
+  "@creditsVerified": {
+    "description": "Lyrics credits: the lyrics are locked"
+  },
+  "creditsVerifiedNote": "Finished and checked. Changes go to a reviewer first.",
+  "@creditsVerifiedNote": {
+    "description": "Lyrics credits: what verified means"
+  },
+  "creditsLyrics": "Lyrics",
+  "@creditsLyrics": {
+    "description": "Lyrics credits: who wrote the lyrics down"
+  },
+  "creditsSync": "Sync",
+  "@creditsSync": {
+    "description": "Lyrics credits: who timed the lines"
+  },
+  "creditsTranslation": "Translation · {language}",
+  "@creditsTranslation": {
+    "description": "Lyrics credits: who translated, and into which language",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
   }
 }

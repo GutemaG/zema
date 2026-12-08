@@ -120,6 +120,16 @@ class SupabaseCatalogRepository
   }
 
   @override
+  Future<SongCredits> credits(String songId) async {
+    final rows = await _call('song_credits', {'song_id': songId});
+    return _parse(
+      () => SongCredits([
+        for (final row in _rows(rows)) PartCredit.fromJson(row),
+      ]),
+    );
+  }
+
+  @override
   Future<List<CatalogAudioMatch>> identify(
     List<AudioFingerprint> queries, {
     required String installId,

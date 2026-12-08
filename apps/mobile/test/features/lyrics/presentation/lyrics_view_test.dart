@@ -154,6 +154,63 @@ void main() {
       expect(find.byTooltip(_l10n.songMenu('Galatoomi')), findsOneWidget);
     });
 
+    testWidgets('shows who made the lyrics, verified when locked; tapping '
+        'lists who made what', (tester) async {
+      final catalog = FakeCatalogRepository(
+        lyrics: BundledLyricsRepository(DiskAssetBundle()),
+      );
+      catalog.creditMap['galatoomi'] = const SongCredits([
+        PartCredit(
+          key: 'lyrics',
+          state: PartState.locked,
+          contributors: [Contributor(id: 'a', name: 'Abebe')],
+        ),
+        PartCredit(
+          key: 'sync:galatoomi-rec',
+          contributors: [
+            Contributor(id: 'b', name: 'Bethel'),
+            Contributor(id: 'a', name: 'Abebe'),
+          ],
+        ),
+        PartCredit(
+          key: 'translation:en',
+          contributors: [Contributor(id: 'c', name: 'Chala')],
+        ),
+      ]);
+      await _pump(tester, catalog: catalog);
+      final pill = find.byTooltip(_l10n.creditsTooltip);
+      expect(pill, findsOneWidget);
+      expect(
+        find.descendant(of: pill, matching: find.byIcon(Icons.check)),
+        findsOneWidget,
+      );
+      for (final letter in ['A', 'B', 'C']) {
+        expect(
+          find.descendant(of: pill, matching: find.text(letter)),
+          findsOneWidget,
+        );
+      }
+
+      await tester.tap(pill);
+      await _settle(tester);
+      expect(find.text(_l10n.creditsTitle), findsOneWidget);
+      expect(find.text(_l10n.creditsVerified), findsOneWidget);
+      expect(find.text(_l10n.creditsLyrics.toUpperCase()), findsOneWidget);
+      expect(find.text(_l10n.creditsSync.toUpperCase()), findsOneWidget);
+      expect(find.text('Abebe'), findsNWidgets(2));
+      expect(find.text('Bethel'), findsOneWidget);
+      expect(
+        find.text(_l10n.creditsTranslation('English').toUpperCase()),
+        findsOneWidget,
+      );
+      expect(find.text('Chala'), findsOneWidget);
+    });
+
+    testWidgets('no credits, no pill', (tester) async {
+      await _pump(tester);
+      expect(find.byTooltip(_l10n.creditsTooltip), findsNothing);
+    });
+
     testWidgets('dragging the handle down puts the controls away; back '
         'brings them back', (tester) async {
       await _pump(tester);

@@ -3434,4 +3434,27 @@ class AppLocalizationsTi extends AppLocalizations {
 
   @override
   String get reviewObjected => 'ናብ ገምጋሚ ተላኢኹ።';
+
+  @override
+  String get creditsTitle => 'ተሳተፍቲ';
+
+  @override
+  String get creditsTooltip => 'ነዚ ግጥምታት ዘዳለዉ';
+
+  @override
+  String get creditsVerified => 'ዝተረጋገጹ ግጥምታት';
+
+  @override
+  String get creditsVerifiedNote => 'ተወዲኡ ተረጋጊጹ። ለውጥታት ቅድም ናብ ገምጋሚ ይኸዱ።';
+
+  @override
+  String get creditsLyrics => 'ግጥሚ';
+
+  @override
+  String get creditsSync => 'ምስማዕ';
+
+  @override
+  String creditsTranslation(String language) {
+    return 'ትርጉም · $language';
+  }
 }

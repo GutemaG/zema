@@ -92,3 +92,15 @@ final wantedSongsProvider = FutureProvider.autoDispose
         return const [];
       }
     });
+
+/// Who made each part of catalog song [songId]; empty offline.
+final songCreditsProvider = FutureProvider.autoDispose
+    .family<SongCredits, String>((ref, songId) async {
+      final catalog = ref.watch(catalogRepositoryProvider);
+      if (catalog == null) return SongCredits.empty;
+      try {
+        return await catalog.credits(songId);
+      } on ZemaFailure {
+        return SongCredits.empty;
+      }
+    });

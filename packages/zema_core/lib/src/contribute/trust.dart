@@ -341,3 +341,74 @@ class WantedSong {
   /// The language a translation need or reported translation is for.
   String? get language => partKey == null ? null : PartKey.languageOf(partKey!);
 }
+
+/// Someone who worked on a song, as the credits show them.
+class Contributor {
+  const Contributor({required this.id, required this.name, this.avatarUrl});
+
+  factory Contributor.fromJson(Map<String, Object?> json) => Contributor(
+    id: json['id']! as String,
+    name: json['name']! as String,
+    avatarUrl: json['avatarUrl'] as String?,
+  );
+
+  /// Stable for the same person, but not their user id.
+  final String id;
+  final String name;
+  final String? avatarUrl;
+}
+
+/// One part of a song and who made it, first contributor first.
+class PartCredit {
+  const PartCredit({
+    required this.key,
+    required this.contributors,
+    this.state = PartState.open,
+  });
+
+  factory PartCredit.fromJson(Map<String, Object?> json) => PartCredit(
+    key: json['key']! as String,
+    state: PartState.fromWire(json['state'] as String?),
+    contributors: [
+      for (final c in json['contributors']! as List<Object?>)
+        Contributor.fromJson(c! as Map<String, Object?>),
+    ],
+  );
+
+  final String key;
+  final PartState state;
+  final List<Contributor> contributors;
+}
+
+/// The credits of a catalog song: who made its lyrics, syncs and
+/// translations.
+class SongCredits {
+  const SongCredits(this.parts);
+
+  static const empty = SongCredits([]);
+
+  final List<PartCredit> parts;
+
+  bool get isEmpty => parts.isEmpty;
+
+  /// Whether the lyrics are locked: done and checked.
+  bool get verified =>
+      parts.any((p) => p.key == PartKey.lyrics && p.state == PartState.locked);
+
+  /// Everyone, once each: lyrics first, then syncs, then translations.
+  List<Contributor> get everyone {
+    int rank(String key) => key == PartKey.lyrics
+        ? 0
+        : PartKey.recordingOf(key) != null
+        ? 1
+        : 2;
+    final seen = <String>{};
+    return [
+      for (final part in [
+        ...parts,
+      ]..sort((a, b) => rank(a.key).compareTo(rank(b.key))))
+        for (final c in part.contributors)
+          if (seen.add(c.id)) c,
+    ];
+  }
+}

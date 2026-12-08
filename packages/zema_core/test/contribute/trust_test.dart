@@ -126,4 +126,38 @@ void main() {
     expect(ReviewReason.fromWire('stale'), ReviewReason.stale);
     expect(ReviewReason.fromWire(null), isNull);
   });
+
+  test('credits: verified when the lyrics are locked; everyone once, '
+      'lyrics first', () {
+    final credits = SongCredits([
+      PartCredit.fromJson(const {
+        'key': 'translation:en',
+        'state': 'open',
+        'contributors': [
+          {'id': 'c', 'name': 'Chala'},
+          {'id': 'a', 'name': 'Abebe'},
+        ],
+      }),
+      PartCredit.fromJson(const {
+        'key': 'lyrics',
+        'state': 'locked',
+        'contributors': [
+          {'id': 'a', 'name': 'Abebe', 'avatarUrl': 'https://x/a.png'},
+        ],
+      }),
+      PartCredit.fromJson(const {
+        'key': 'sync:r1',
+        'contributors': [
+          {'id': 'b', 'name': 'Bethel'},
+        ],
+      }),
+    ]);
+    expect(credits.verified, isTrue);
+    expect(
+      [for (final c in credits.everyone) c.name],
+      ['Abebe', 'Bethel', 'Chala'],
+    );
+    expect(credits.everyone.first.avatarUrl, 'https://x/a.png');
+    expect(SongCredits.empty.verified, isFalse);
+  });
 }
