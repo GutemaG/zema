@@ -1,8 +1,12 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zema_admin/src/app.dart';
 import 'package:zema_admin/src/catalog_page.dart';
+import 'package:zema_admin/src/import_page.dart';
 import 'package:zema_admin/src/recent_changes_page.dart';
 import 'package:zema_admin/src/reports_page.dart';
 import 'package:zema_admin/src/session.dart';
@@ -45,6 +49,19 @@ class _Repository implements ModerationRepository {
   List<ModeratedSong> songList = [_song('selam'), _song('fikir', hidden: true)];
   final queries = <(String, int)>[];
   final hiddenChanges = <(String, bool)>[];
+  final imported = <List<SongImportRow>>[];
+
+  @override
+  Future<List<SongImportResult>> importSongs(List<SongImportRow> songs) async {
+    imported.add(songs);
+    return [
+      for (final (i, song) in songs.indexed)
+        SongImportResult(
+          id: song.song!.song.id,
+          outcome: i == 0 ? ImportOutcome.created : ImportOutcome.exists,
+        ),
+    ];
+  }
 
   @override
   Future<List<ModeratorReport>> reports(
@@ -394,6 +411,83 @@ void main() {
       await tester.tap(find.text(Strings.loadMore));
       await tester.pumpAndSettle();
       expect(repository.queries.last, ('', 100));
+    });
+  });
+
+  group('import', () {
+    late List<PickedFile> picked;
+    late List<(String, String)> downloads;
+
+    Future<void> pumpImport(WidgetTester tester) async {
+      downloads = [];
+      await pump(tester, const ImportPage());
+      container.dispose();
+      container = ProviderContainer(
+        overrides: [
+          moderationRepositoryProvider.overrideWithValue(repository),
+          contributionRepositoryProvider.overrideWithValue(contributions),
+          filePickerProvider.overrideWithValue(() async => picked),
+          downloadProvider.overrideWithValue(
+            (name, text) => downloads.add((name, text)),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(home: Scaffold(body: ImportPage())),
+        ),
+      );
+    }
+
+    PickedFile file(String name, String text) =>
+        (name: name, bytes: Uint8List.fromList(utf8.encode(text)));
+
+    testWidgets('shows each row, imports the ready ones, then the result', (
+      tester,
+    ) async {
+      picked = [
+        file(
+          'songs.csv',
+          'title,artist,lyrics\n'
+              'Selam,Zema,"one\ntwo\n\nthree"\n'
+              ',Zema,one\n'
+              'Fikir,,[00:01]a\n',
+        ),
+        file('bad.json', '{'),
+      ];
+      await pumpImport(tester);
+      await tester.tap(find.text(Strings.chooseFiles));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Selam'), findsOneWidget);
+      expect(find.textContaining('3 ${Strings.lyricsLines}'), findsOneWidget);
+      expect(find.textContaining(Strings.synced), findsWidgets);
+      expect(find.text(Strings.problemNoTitle), findsOneWidget);
+      expect(find.textContaining('bad.json'), findsOneWidget);
+      expect(find.text(Strings.readyCount(2, 1)), findsOneWidget);
+
+      await tester.tap(find.text(Strings.importButton(2)));
+      await tester.pumpAndSettle();
+      expect(
+        [for (final row in repository.imported.single) row.label],
+        ['Selam', 'Fikir'],
+      );
+      expect(find.text(Strings.added), findsOneWidget);
+      expect(find.text(Strings.alreadyThere), findsOneWidget);
+      expect(find.text(Strings.imported(1, 1, 0)), findsOneWidget);
+      expect(find.text(Strings.importButton(0)), findsOneWidget);
+    });
+
+    testWidgets('offers a template that reads back as a song', (tester) async {
+      picked = [];
+      await pumpImport(tester);
+      await tester.tap(find.text(Strings.downloadTemplate));
+      expect(downloads.single.$1, 'zema-songs.csv');
+      final row = readImportFile('t.csv', downloads.single.$2).single;
+      expect(row.ready, isTrue);
+      expect(row.song!.song.playOrder, ['v1', 'c1', 'v2', 'c1']);
     });
   });
 }

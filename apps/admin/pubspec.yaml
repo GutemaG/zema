@@ -9,6 +9,7 @@ environment:
 resolution: workspace
 
 dependencies:
+  excel: ^4.0.6
   flutter:
     sdk: flutter
   flutter_riverpod: ^3.4.3

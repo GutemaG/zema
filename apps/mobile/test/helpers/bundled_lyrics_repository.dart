@@ -79,8 +79,8 @@ class BundledLyricsRepository implements LyricsRepository {
       _log.fine('$file: skipped ${imported.skipped.join('; ')}');
     }
     bundle.songs[id] = imported.song;
-    bundle.recordings[id] = imported.recording;
-    bundle.timings[id] = imported.timing;
+    bundle.recordings[id] = imported.recording!;
+    bundle.timings[id] = imported.timing!;
   }
 
   @override

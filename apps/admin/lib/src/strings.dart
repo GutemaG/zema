@@ -118,4 +118,36 @@ abstract final class Strings {
   static const recordings = 'Recordings';
   static const synced = 'synced';
   static const notSynced = 'not synced';
+
+  static const import = 'Import';
+  static const importHint =
+      'Add songs from a CSV, Excel (.xlsx) or JSON file: one row per song, '
+      'with a "title" and a "lyrics" column; "artist", "album", "genre", '
+      '"year", "transliteration", "duration" (m:ss) and "id" are optional. '
+      'In lyrics, a new line (or \\n written out) starts a line and a blank '
+      'line a new section; a section written again is the chorus. Lyrics '
+      'with LRC time tags come in synced. Or pick .lrc and .txt files, one '
+      'song each. Songs already in the catalog are left as they are.';
+  static const chooseFiles = 'Choose files';
+  static const downloadTemplate = 'Download a template';
+  static const clear = 'Clear';
+  static const importing = 'Importing…';
+  static const lyricsLines = 'lines';
+  static const added = 'Added';
+  static const alreadyThere = 'Already there';
+  static const failed = 'Failed';
+  static const problemNoTitle = 'No title';
+  static const problemNoLyrics = 'No lyrics';
+  static const problemBadId = 'The id must be lower-case words joined by -';
+  static const problemBadYear = 'The year must be four digits';
+  static const problemBadDuration = 'The duration must be m:ss';
+  static const problemBadTiming = 'The LRC times don’t fit the song';
+  static const problemBadSong = 'Breaks the catalog’s rules';
+  static String readyCount(int ready, int problems) =>
+      '$ready ready to import'
+      '${problems == 0 ? '' : ', $problems with problems (skipped)'}';
+  static String importButton(int count) =>
+      'Import $count song${count == 1 ? '' : 's'}';
+  static String imported(int added, int existing, int failed) =>
+      'Added $added, already there $existing, failed $failed';
 }

@@ -54,6 +54,27 @@ void main() {
       ]);
     });
 
+    test('plain lyrics load unsynced, and a song already there is kept', () {
+      final seed = buildSeed(
+        jsonEncode({
+          'songs': [
+            {'id': 'plain', 'file': 'plain.txt', 'title': 'Plain'},
+            {'id': 'untitled', 'file': 'plain.txt'},
+          ],
+        }),
+        (_) => 'one\ntwo\n',
+      );
+      expect([for (final (s, _) in seed.songs) s.song.id], ['plain']);
+      expect(seed.problems, ['untitled: plain lyrics need a title']);
+      expect(seed.sql, contains('"recordings":[]'));
+      expect(
+        seed.sql,
+        contains(
+          "where not exists (select 1 from public.songs where id = 'plain')",
+        ),
+      );
+    });
+
     test('SQL quotes are escaped', () {
       final seed = buildSeed(
         jsonEncode({

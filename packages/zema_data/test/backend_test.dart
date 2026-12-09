@@ -53,8 +53,8 @@ void main() {
       for (final expected in seed) {
         final document = await repository.song(expected.song.id);
         expect(document!.song, expected.song);
-        expect(document.recordings, [expected.recording]);
-        expect(document.timings, [expected.timing]);
+        expect(document.recordings, [?expected.recording]);
+        expect(document.timings, [?expected.timing]);
       }
     });
 
@@ -83,7 +83,7 @@ void main() {
           songId: seed.first.song.id,
           reason: ReportReason.wrongTiming,
           installId: installId,
-          recordingId: seed.first.recording.id,
+          recordingId: seed.first.recording!.id,
           note: 'zema_data test $i',
         );
       }
@@ -136,7 +136,7 @@ List<CatalogSong> _seedSongs(Directory backendDir) {
   return [
     for (final entry in (index['songs']! as List).cast<Map<String, Object?>>())
       if ((entry['status'] ?? 'approved') == 'approved')
-        importIndexedLrc(
+        importIndexedLyrics(
           entry,
           File('${seedDir.path}/${entry['file']}').readAsStringSync(),
         ),

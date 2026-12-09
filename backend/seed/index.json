@@ -1,5 +1,5 @@
 {
-  "note": "Songs loaded into the catalog by packages/zema_core/tool/generate_seed_sql.dart. The three placeholder songs were written for Zema to test synced lyrics; they are not real mezmur and need review by a native speaker before any release. Add a song: put its LRC file here, add an entry (id, file, optional transliteration, durationMs, status), run the generator, then npx supabase db reset.",
+  "note": "Songs loaded into the catalog by packages/zema_core/tool/generate_seed_sql.dart (see backend/README.md, Seed). The three placeholder songs were written for Zema to test synced lyrics; they are not real mezmur and need review by a native speaker before any release. Add a song: put its lyrics file here (.lrc synced, or .txt plain with a \"title\" in its entry), add an entry, run the generator.",
   "songs": [
     {
       "id": "birhan-honlin",

@@ -17,6 +17,7 @@ export 'src/backup/backup_repository.dart';
 export 'src/backup/track_identity.dart';
 export 'src/backup/unmatched_entry.dart';
 export 'src/catalog/catalog.dart';
+export 'src/catalog/song_import.dart';
 export 'src/contribute/contribution.dart';
 export 'src/contribute/contribution_draft.dart';
 export 'src/contribute/contribution_repository.dart';

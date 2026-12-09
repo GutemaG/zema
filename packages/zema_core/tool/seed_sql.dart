@@ -1,5 +1,6 @@
-/// Turns the song files in `backend/seed/` (an `index.json` plus LRC files)
-/// into `backend/supabase/seed.sql`, which `supabase db reset` loads, and a
+/// Turns the song files in `backend/seed/` (an `index.json` plus one LRC or
+/// plain lyrics file per song) into `backend/supabase/seed.sql`, which
+/// `supabase db reset` loads, and a
 /// pgTAP test that the backend serves each song exactly as zema_core reads
 /// it. Run `dart run tool/generate_seed_sql.dart` after changing the seed.
 library;
@@ -28,12 +29,15 @@ class Seed {
   /// Entries that were skipped, and why.
   final List<String> problems;
 
+  /// Adds each song that isn't in the database yet; a song already there is
+  /// left as it is, so edits and syncs made in the app survive a re-run.
   String get sql {
     final b = StringBuffer(_header)..writeln();
     for (final (song, status) in songs) {
       b.writeln(
         'select public.seed_song(${_literal(jsonEncode(song.toDocument()))}::jsonb, '
-        "'$status');",
+        "'$status') where not exists "
+        '(select 1 from public.songs where id = ${_literal(song.song.id)});',
       );
     }
     return b.toString();
@@ -113,7 +117,7 @@ Seed buildSeed(String indexJson, String? Function(String file) readFile) {
       continue;
     }
     try {
-      final song = importIndexedLrc(entry, text ?? '');
+      final song = importIndexedLyrics(entry, text ?? '');
       if (!ids.add(song.song.id)) {
         problems.add('$label: listed twice');
         continue;

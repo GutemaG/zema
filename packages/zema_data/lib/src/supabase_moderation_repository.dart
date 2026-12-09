@@ -5,8 +5,8 @@ import 'supabase_auth_repository.dart';
 
 /// Reports and hidden songs through the backend's moderator functions:
 /// `moderator_reports`, `resolve_report`, `moderator_songs`,
-/// `moderator_song`, `set_song_hidden`, `recent_changes`, `song_parts` and
-/// `set_part_locked`. A refusal the backend names (`not_moderator`,
+/// `moderator_song`, `set_song_hidden`, `recent_changes`, `song_parts`,
+/// `set_part_locked` and `import_songs`. A refusal the backend names (`not_moderator`,
 /// `unknown_report`, `unknown_song`, ...) becomes a [ContributionFailure]
 /// with that code.
 class SupabaseModerationRepository implements ModerationRepository {
@@ -138,6 +138,30 @@ class SupabaseModerationRepository implements ModerationRepository {
       params: {'song_id': songId, 'key': key, 'locked': locked},
     ),
   );
+
+  @override
+  Future<List<SongImportResult>> importSongs(List<SongImportRow> songs) async {
+    final results = <SongImportResult>[];
+    for (var i = 0; i < songs.length; i += _importBatch) {
+      final batch = songs.skip(i).take(_importBatch);
+      final rows = await _run(
+        'import_songs',
+        (client) => client.rpc<List<dynamic>>(
+          'import_songs',
+          params: {
+            'songs': [for (final song in batch) song.toDocument()],
+          },
+        ),
+      );
+      results.addAll([
+        for (final row in rows.cast<Map<String, dynamic>>())
+          SongImportResult.fromJson(row),
+      ]);
+    }
+    return results;
+  }
+
+  static const _importBatch = 100;
 
   Future<List<T>> _rows<T>(
     String function,

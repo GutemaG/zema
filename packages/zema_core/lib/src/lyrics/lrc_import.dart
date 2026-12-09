@@ -1,3 +1,4 @@
+import '../contribute/paste_lyrics.dart';
 import '../failures.dart';
 import 'lyrics_models.dart';
 import 'sync_engine.dart';
@@ -221,18 +222,19 @@ bool _blockAt(List<LyricLine> lines, int at, List<LyricLine> block) {
   return true;
 }
 
-/// A song as the catalog stores it: the song, one recording and its timing.
+/// A song as the catalog stores it: the song and, once synced, one
+/// recording and its timing.
 class CatalogSong {
   const CatalogSong({
     required this.song,
-    required this.recording,
-    required this.timing,
+    this.recording,
+    this.timing,
     this.skipped = const [],
   });
 
   final Song song;
-  final Recording recording;
-  final SyncTiming timing;
+  final Recording? recording;
+  final SyncTiming? timing;
 
   /// LRC lines the importer couldn't use.
   final List<LrcSkippedLine> skipped;
@@ -240,10 +242,74 @@ class CatalogSong {
   /// The catalog's document for this song (the backend's `get_song`).
   Map<String, Object?> toDocument() => {
     'song': song.toJson(),
-    'recordings': [recording.toJson()],
-    'timings': [timing.toJson()],
+    'recordings': [?recording?.toJson()],
+    'timings': [?timing?.toJson()],
   };
 }
+
+/// One entry of a lyrics index with the text of its file: LRC when the file
+/// ends in `.lrc` (see [importIndexedLrc]), otherwise plain lyrics, not
+/// synced, split as pasted lyrics are (see [splitPastedLyrics]). The entry's
+/// `title`, `transliteration`, `artist`, `album`, `genre` and `year` win over
+/// the file's; plain lyrics need a `title`.
+///
+/// Throws [LyricsFormatFailure] when the entry or the file is unusable.
+CatalogSong importIndexedLyrics(Map<String, Object?> entry, String text) {
+  final (id, file) = switch (entry) {
+    {'id': final String id, 'file': final String file} => (id, file),
+    _ => throw const LyricsFormatFailure('An index entry needs id and file'),
+  };
+  final title = _entryText(entry, 'title');
+  final artist = _entryText(entry, 'artist');
+  final album = _entryText(entry, 'album');
+  final genre = _entryText(entry, 'genre');
+  final year = entry['year'];
+  if (year != null && (year is! int || year < 1000 || year > 2100)) {
+    throw const LyricsFormatFailure('year must be a number like 1995');
+  }
+  final CatalogSong base;
+  if (file.toLowerCase().endsWith('.lrc')) {
+    base = importIndexedLrc(entry, text);
+  } else {
+    if (title == null) {
+      throw const LyricsFormatFailure('plain lyrics need a title');
+    }
+    final pasted = splitPastedLyrics(text);
+    if (pasted.sections.isEmpty) throw const LyricsFormatFailure('no lyrics');
+    base = CatalogSong(
+      song: Song(
+        id: id,
+        title: title,
+        sections: pasted.sections,
+        playOrder: pasted.playOrder,
+      ),
+    );
+  }
+  final song = base.song;
+  return CatalogSong(
+    song: Song(
+      id: id,
+      title: title ?? song.title,
+      transliteration: _entryText(entry, 'transliteration'),
+      artist: artist ?? song.artist,
+      album: album ?? song.album,
+      genre: genre ?? song.genre,
+      year: year as int? ?? song.year,
+      sections: song.sections,
+      playOrder: song.playOrder,
+    ),
+    recording: base.recording,
+    timing: base.timing,
+    skipped: base.skipped,
+  );
+}
+
+String? _entryText(Map<String, Object?> entry, String key) =>
+    switch (entry[key]) {
+      null => null,
+      final String text when text.trim().isNotEmpty => text.trim(),
+      _ => throw LyricsFormatFailure('$key must be text'),
+    };
 
 /// One entry of a lyrics index (`{"id", "file", "transliteration"?,
 /// "durationMs"?}`) with the LRC text of its file: the song, recorded once,

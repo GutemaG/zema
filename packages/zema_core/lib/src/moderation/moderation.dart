@@ -1,4 +1,5 @@
 import '../catalog/catalog.dart';
+import '../catalog/song_import.dart';
 import '../contribute/contribution.dart';
 import '../contribute/trust.dart';
 
@@ -167,4 +168,8 @@ abstract interface class ModerationRepository {
 
   /// Locks or unlocks song [songId]'s part [key].
   Future<void> setPartLocked(String songId, String key, {required bool locked});
+
+  /// Adds [songs] (each [SongImportRow.ready]) to the catalog, approved,
+  /// leaving any already there as they are; one result each, in order.
+  Future<List<SongImportResult>> importSongs(List<SongImportRow> songs);
 }

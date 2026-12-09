@@ -4,6 +4,16 @@
 track prints and reports, and hide or restore songs. Only accounts with the moderator or admin role get
 in; grant it with `backend/scripts/moderator.sh grant <email>`.
 
+## Importing songs
+
+The **Import** page adds songs in bulk from CSV, Excel (.xlsx) or JSON (one row
+per song: `title` and `lyrics`, optionally `artist`, `album`, `genre`, `year`,
+`transliteration`, `duration`, `id`), or from .lrc and .txt files. It shows every
+row and its problems first; Import then adds the ready ones, approved, through
+`import_songs`. A song already in the catalog (same id, or same title and artist)
+is left as it is, so the same file can be imported again. "Download a template"
+gives a CSV to start from.
+
 ## One-time setup
 
 1. **Google Cloud console** → the **web** OAuth client → *Authorized redirect URIs*: add

@@ -106,21 +106,34 @@ roles, backup and sessions.
 
 ## Seed
 
-`npx supabase db reset` loads `supabase/seed.sql`: the songs in `seed/` (an
-`index.json` plus one LRC file per song), approved. To add a song:
+To add real songs, use the admin site's Import page (see `docs/admin-website.md`).
+The seed is for development: `npx supabase db reset` loads `supabase/seed.sql`, the
+songs in `seed/` (an
+`index.json` plus one lyrics file per song). To add songs:
 
-1. Put its LRC file in `seed/` and add an entry to `seed/index.json`:
-   `{"id": "slug-id", "file": "slug-id.lrc", "transliteration": "…", "durationMs": 43000}`
-   (optional `"status"`: `approved`, the default, `draft` or `rejected`).
+1. Put each song's file in `seed/` and add an entry to `seed/index.json`:
+   - Plain lyrics, not synced (any file not ending in `.lrc`, e.g. `slug-id.txt`):
+     `{"id": "slug-id", "file": "slug-id.txt", "title": "…"}`. A blank line starts
+     a new section; a section written again is a repeat, and becomes the chorus.
+     People sync it in the app later.
+   - Synced lyrics (`slug-id.lrc`): `{"id": "slug-id", "file": "slug-id.lrc",
+     "durationMs": 43000}`; title, artist and album come from `[ti:]`, `[ar:]`, `[al:]`.
+
+   Optional on both: `"transliteration"`, `"artist"`, `"album"`, `"genre"`,
+   `"year"` (a number), and `"status"`: `approved` (the default), `draft` or
+   `rejected`. The entry's values win over the file's.
 2. Regenerate: `cd packages/zema_core && dart run tool/generate_seed_sql.dart`
    (bad entries are skipped and listed).
-3. `npx supabase db reset`.
+3. Load it locally: `npx supabase db reset`, or keep the data you have with
+   `docker exec -i supabase_db_zema psql -U postgres < supabase/seed.sql`.
+4. Load it into production: `npx supabase db push --remote --include-seed --dry-run`, then
+   without `--dry-run`.
 
-`seed.sql` calls `seed_song(document)`, which leaves an identical song untouched, so the
-same file can be run again on a hosted project (`psql` or
-`npx supabase db push --include-seed`). Only the service role may call it. The app reads
-a song with `get_song(id)`, in the JSON shape `zema_core` uses, and the list of
-approved songs (without lyrics) with `song_index()`.
+`seed.sql` only adds songs whose id isn't in the database yet: a song already there,
+however it got there, is left as it is, so edits and syncs made in the app survive a
+re-run (to change a seeded song, edit it in the app or admin site). Only the service
+role may call `seed_song`. The app reads a song with `get_song(id)`, in the JSON shape
+`zema_core` uses, and the list of approved songs (without lyrics) with `song_index()`.
 
 The three songs there now are placeholders written for Zema to test synced lyrics; they
 need review by a native speaker before any release.

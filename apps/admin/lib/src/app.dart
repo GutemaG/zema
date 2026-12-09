@@ -5,6 +5,7 @@ import 'package:zema_core/zema_core.dart';
 import 'catalog_page.dart';
 import 'contributions_page.dart';
 import 'fingerprints_page.dart';
+import 'import_page.dart';
 import 'recent_changes_page.dart';
 import 'reports_page.dart';
 import 'session.dart';
@@ -127,7 +128,8 @@ enum AdminPage {
   recentChanges(Strings.recentChanges, Icons.history),
   fingerprints(Strings.fingerprints, Icons.graphic_eq),
   reports(Strings.reports, Icons.flag_outlined),
-  catalog(Strings.catalog, Icons.library_music_outlined);
+  catalog(Strings.catalog, Icons.library_music_outlined),
+  import(Strings.import, Icons.upload_file);
 
   const AdminPage(this.label, this.icon);
 
@@ -154,6 +156,7 @@ final pageBodiesProvider = Provider<Map<AdminPage, WidgetBuilder>>(
     AdminPage.fingerprints: (_) => const FingerprintsPage(),
     AdminPage.reports: (_) => const ReportsPage(),
     AdminPage.catalog: (_) => const CatalogPage(),
+    AdminPage.import: (_) => const ImportPage(),
   },
 );
 
