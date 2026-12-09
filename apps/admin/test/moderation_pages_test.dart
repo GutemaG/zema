@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zema_admin/src/app.dart';
 import 'package:zema_admin/src/catalog_page.dart';
+import 'package:zema_admin/src/format.dart';
 import 'package:zema_admin/src/import_page.dart';
 import 'package:zema_admin/src/recent_changes_page.dart';
 import 'package:zema_admin/src/reports_page.dart';
@@ -478,6 +479,25 @@ void main() {
       expect(find.text(Strings.alreadyThere), findsOneWidget);
       expect(find.text(Strings.imported(1, 1, 0)), findsOneWidget);
       expect(find.text(Strings.importButton(0)), findsOneWidget);
+    });
+
+    testWidgets('a row opens to its lyrics, and its timing when synced', (
+      tester,
+    ) async {
+      picked = [
+        file('a.lrc', '[ti:Selam]\n[00:01.00]first\n[00:03.00]second\n'),
+      ];
+      await pumpImport(tester);
+      await tester.tap(find.text(Strings.chooseFiles));
+      await tester.pumpAndSettle();
+      expect(find.text('first'), findsNothing);
+
+      await tester.tap(find.text('Selam'));
+      await tester.pumpAndSettle();
+      expect(find.text(Strings.lyrics.toUpperCase()), findsOneWidget);
+      expect(find.text('first'), findsNWidgets(2));
+      expect(find.text(Strings.timing.toUpperCase()), findsOneWidget);
+      expect(find.text(formatTime(const Duration(seconds: 3))), findsOneWidget);
     });
 
     testWidgets('offers a template that reads back as a song', (tester) async {

@@ -1,12 +1,13 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:excel/excel.dart';
+import 'package:excel/excel.dart' hide Border;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zema_core/zema_core.dart';
 
 import 'session.dart';
+import 'song_views.dart';
 import 'strings.dart';
 
 /// A file the moderator picked.
@@ -207,34 +208,85 @@ class _ImportPageState extends ConsumerState<ImportPage> {
           ),
           const SizedBox(height: 8),
           for (final row in _rows)
-            ListTile(
-              leading: Text('${row.number}', style: muted),
-              title: Text(row.label),
-              subtitle: switch (row.song) {
-                final song? => Text(
-                  [
-                    song.song.id,
-                    ?song.song.artist,
-                    '${song.song.sections.fold(0, (n, s) => n + s.lines.length)} '
-                        '${Strings.lyricsLines}',
-                    song.timing == null ? Strings.notSynced : Strings.synced,
-                  ].join(' · '),
-                  style: muted,
-                ),
-                null => Text(_problem(row), style: error),
-              },
-              trailing: switch (_results[row]) {
-                null => null,
-                final result => Chip(
-                  label: Text(switch (result.outcome) {
-                    ImportOutcome.created => Strings.added,
-                    ImportOutcome.exists => Strings.alreadyThere,
-                    ImportOutcome.failed =>
-                      '${Strings.failed}: ${result.error ?? ''}',
-                  }),
-                ),
-              },
-            ),
+            _ImportRowTile(row: row, result: _results[row]),
+        ],
+      ],
+    );
+  }
+}
+
+/// One row of the file: its summary, and when ready, its lyrics (and
+/// timing) on expanding.
+class _ImportRowTile extends StatelessWidget {
+  const _ImportRowTile({required this.row, this.result});
+
+  final SongImportRow row;
+  final SongImportResult? result;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = TextStyle(color: theme.colorScheme.onSurfaceVariant);
+    final leading = Text('${row.number}', style: muted);
+    final title = Text(row.label);
+    final trailing = switch (result) {
+      null => null,
+      final result => Chip(
+        label: Text(switch (result.outcome) {
+          ImportOutcome.created => Strings.added,
+          ImportOutcome.exists => Strings.alreadyThere,
+          ImportOutcome.failed => '${Strings.failed}: ${result.error ?? ''}',
+        }),
+      ),
+    };
+    final imported = row.song;
+    if (imported == null) {
+      return ListTile(
+        leading: leading,
+        title: title,
+        subtitle: Text(
+          _problem(row),
+          style: TextStyle(color: theme.colorScheme.error),
+        ),
+        trailing: trailing,
+      );
+    }
+    final song = imported.song;
+    return ExpansionTile(
+      leading: leading,
+      title: title,
+      subtitle: Text(
+        [
+          song.id,
+          ?song.artist,
+          '${song.sections.fold(0, (n, s) => n + s.lines.length)} '
+              '${Strings.lyricsLines}',
+          imported.timing == null ? Strings.notSynced : Strings.synced,
+        ].join(' · '),
+        style: muted,
+      ),
+      trailing: trailing,
+      shape: const Border(),
+      collapsedShape: const Border(),
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      childrenPadding: const EdgeInsets.fromLTRB(72, 0, 16, 16),
+      children: [
+        Text(
+          [
+            ?song.transliteration,
+            ?song.album,
+            ?song.genre,
+            if (song.year case final year?) '$year',
+            if (imported.recording?.duration case final d?)
+              formatDurationText(d),
+          ].join(' · '),
+          style: muted,
+        ),
+        const SectionTitle(Strings.lyrics),
+        SongLines(song),
+        if (imported.timing case final timing?) ...[
+          const SectionTitle(Strings.timing),
+          TimingTable(song: song, timing: timing),
         ],
       ],
     );
