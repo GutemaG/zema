@@ -1,8 +1,8 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
 
 import '../../../app/theme/clip_colors.dart';
 import '../../../app/theme/zema_colors.dart';
@@ -291,7 +291,7 @@ Future<ui.Image> _paintBackground(ClipScene scene, ui.Size size) async {
   }
   base.dispose();
   _drawHeader(canvas, size, scene);
-  if (scene.look.mark) _drawMark(canvas, size);
+  if (scene.look.mark) _drawMark(canvas, size, await _logo());
   return _toImage(recorder);
 }
 
@@ -536,15 +536,38 @@ void _drawPicture(Canvas canvas, ui.Image picture, RRect box) {
     ..restore();
 }
 
-void _drawMark(Canvas canvas, ui.Size size) {
-  final painter = _text(
-    'ዜ Zema',
-    _style(34, FontWeight.w600, _colors.text.withValues(alpha: 0.8)),
-    width: 400,
-  );
-  painter
-    ..paint(canvas, Offset(size.width - _side - painter.width, 90))
-    ..dispose();
+Future<ui.Image?>? _logoImage;
+
+/// The white app logo, or null when it can't be loaded.
+Future<ui.Image?> _logo() => _logoImage ??= () async {
+  try {
+    final data = await rootBundle.load('assets/icon/mark.png');
+    return await decodeClipCover(data.buffer.asUint8List(), width: 123);
+  } catch (_) {
+    return null;
+  }
+}();
+
+void _drawMark(Canvas canvas, ui.Size size, ui.Image? logo) {
+  final color = _colors.text.withValues(alpha: 0.8);
+  final painter = _text('Zema', _style(34, FontWeight.w600, color), width: 400);
+  final right = size.width - _side;
+  const top = 90.0;
+  painter.paint(canvas, Offset(right - painter.width, top));
+  if (logo != null) {
+    final height = painter.height * 1.5;
+    final width = height * logo.width / logo.height;
+    final left = right - painter.width - 14 - width;
+    canvas.drawImageRect(
+      logo,
+      Offset.zero & ui.Size(logo.width.toDouble(), logo.height.toDouble()),
+      Rect.fromLTWH(left, top + (painter.height - height) / 2, width, height),
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..colorFilter = ColorFilter.mode(color, BlendMode.srcIn),
+    );
+  }
+  painter.dispose();
 }
 
 /// The largest size from 84 down to 60 (times the text size) at which row

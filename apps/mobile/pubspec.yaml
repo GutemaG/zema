@@ -74,6 +74,8 @@ flutter:
     # Font license texts, shown on the licenses page.
     - assets/fonts/OFL-Inter.txt
     - assets/fonts/OFL-NotoSansEthiopic.txt
+    # White logo drawn on shared clips.
+    - assets/icon/mark.png
 
   # Bundled so Ethiopic renders offline and on phones without Ethiopic system
   # fonts. Never fetched at runtime. Static TTFs from Google Fonts (SIL OFL).
