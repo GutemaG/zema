@@ -79,3 +79,6 @@ firebase-debug.log
 apps/mobile/config/*.local.json
 # The reversed iOS Google client ID (apps/mobile/tool/google_env.sh)
 apps/mobile/ios/Flutter/*.local.xcconfig
+
+# Lyrics extraction work (scripts, sources and output), kept local for now
+/lyrics-extraction/

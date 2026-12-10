@@ -85,6 +85,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
   var _errors = <String>[];
   final _results = <SongImportRow, SongImportResult>{};
   var _importing = false;
+  var _replace = false;
 
   Future<void> _choose() async {
     final files = await ref.read(filePickerProvider)();
@@ -113,7 +114,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
     try {
       final results = await ref
           .read(moderationRepositoryProvider)
-          .importSongs(ready);
+          .importSongs(ready, replace: _replace);
       if (!mounted) return;
       setState(() {
         for (final (i, result) in results.indexed) {
@@ -126,6 +127,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
           content: Text(
             Strings.imported(
               count(ImportOutcome.created),
+              count(ImportOutcome.replaced),
               count(ImportOutcome.exists),
               count(ImportOutcome.failed),
             ),
@@ -207,6 +209,27 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             ],
           ),
           const SizedBox(height: 8),
+          Wrap(
+            spacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              const Text(Strings.whenThere),
+              SegmentedButton<bool>(
+                segments: const [
+                  ButtonSegment(value: false, label: Text(Strings.skipThem)),
+                  ButtonSegment(
+                    value: true,
+                    label: Text(Strings.replaceLyrics),
+                  ),
+                ],
+                selected: {_replace},
+                onSelectionChanged: _importing
+                    ? null
+                    : (value) => setState(() => _replace = value.single),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
           for (final row in _rows)
             _ImportRowTile(row: row, result: _results[row]),
         ],
@@ -234,6 +257,9 @@ class _ImportRowTile extends StatelessWidget {
       final result => Chip(
         label: Text(switch (result.outcome) {
           ImportOutcome.created => Strings.added,
+          ImportOutcome.replaced => Strings.replaced,
+          ImportOutcome.exists when result.error == 'locked' =>
+            Strings.lockedThere,
           ImportOutcome.exists => Strings.alreadyThere,
           ImportOutcome.failed => '${Strings.failed}: ${result.error ?? ''}',
         }),

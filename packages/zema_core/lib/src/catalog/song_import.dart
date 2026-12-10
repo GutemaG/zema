@@ -74,7 +74,7 @@ class SongImportRow {
 }
 
 /// What the backend did with one imported song.
-enum ImportOutcome { created, exists, failed }
+enum ImportOutcome { created, replaced, exists, failed }
 
 class SongImportResult {
   const SongImportResult({required this.id, required this.outcome, this.error});
@@ -84,6 +84,7 @@ class SongImportResult {
         id: json['id'] as String? ?? '',
         outcome: switch (json['result']) {
           'created' => ImportOutcome.created,
+          'replaced' => ImportOutcome.replaced,
           'exists' => ImportOutcome.exists,
           _ => ImportOutcome.failed,
         },
@@ -95,7 +96,8 @@ class SongImportResult {
   final String id;
   final ImportOutcome outcome;
 
-  /// The backend's error code when [outcome] is [ImportOutcome.failed].
+  /// The backend's error code when [outcome] is [ImportOutcome.failed], or
+  /// `locked` for a song left as it is because its lyrics are locked.
   final String? error;
 }
 

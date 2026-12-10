@@ -140,7 +140,10 @@ class SupabaseModerationRepository implements ModerationRepository {
   );
 
   @override
-  Future<List<SongImportResult>> importSongs(List<SongImportRow> songs) async {
+  Future<List<SongImportResult>> importSongs(
+    List<SongImportRow> songs, {
+    bool replace = false,
+  }) async {
     final results = <SongImportResult>[];
     for (var i = 0; i < songs.length; i += _importBatch) {
       final batch = songs.skip(i).take(_importBatch);
@@ -150,6 +153,7 @@ class SupabaseModerationRepository implements ModerationRepository {
           'import_songs',
           params: {
             'songs': [for (final song in batch) song.toDocument()],
+            'mode': replace ? 'replace' : 'skip',
           },
         ),
       );

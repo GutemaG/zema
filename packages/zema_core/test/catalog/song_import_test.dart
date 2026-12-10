@@ -138,5 +138,9 @@ void main() {
       SongImportResult.fromJson({'id': 'x', 'result': 'exists'}).outcome,
       ImportOutcome.exists,
     );
+    expect(
+      SongImportResult.fromJson({'id': 'x', 'result': 'replaced'}).outcome,
+      ImportOutcome.replaced,
+    );
   });
 }

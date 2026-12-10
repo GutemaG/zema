@@ -127,7 +127,8 @@ abstract final class Strings {
       'In lyrics, a new line (or \\n written out) starts a line and a blank '
       'line a new section; a section written again is the chorus. Lyrics '
       'with LRC time tags come in synced. Or pick .lrc and .txt files, one '
-      'song each. Songs already in the catalog are left as they are.';
+      'song each. A song already in the catalog (same id, or same title and '
+      'artist) is skipped, or gets the file’s lyrics with “Replace lyrics”.';
   static const chooseFiles = 'Choose files';
   static const downloadTemplate = 'Download a template';
   static const clear = 'Clear';
@@ -135,6 +136,11 @@ abstract final class Strings {
   static const lyricsLines = 'lines';
   static const added = 'Added';
   static const alreadyThere = 'Already there';
+  static const replaced = 'Lyrics replaced';
+  static const lockedThere = 'Already there, lyrics locked';
+  static const whenThere = 'Songs already there:';
+  static const skipThem = 'Skip';
+  static const replaceLyrics = 'Replace lyrics';
   static const failed = 'Failed';
   static const problemNoTitle = 'No title';
   static const problemNoLyrics = 'No lyrics';
@@ -148,6 +154,7 @@ abstract final class Strings {
       '${problems == 0 ? '' : ', $problems with problems (skipped)'}';
   static String importButton(int count) =>
       'Import $count song${count == 1 ? '' : 's'}';
-  static String imported(int added, int existing, int failed) =>
-      'Added $added, already there $existing, failed $failed';
+  static String imported(int added, int replaced, int existing, int failed) =>
+      'Added $added, replaced $replaced, already there $existing, '
+      'failed $failed';
 }

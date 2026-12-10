@@ -169,7 +169,12 @@ abstract interface class ModerationRepository {
   /// Locks or unlocks song [songId]'s part [key].
   Future<void> setPartLocked(String songId, String key, {required bool locked});
 
-  /// Adds [songs] (each [SongImportRow.ready]) to the catalog, approved,
-  /// leaving any already there as they are; one result each, in order.
-  Future<List<SongImportResult>> importSongs(List<SongImportRow> songs);
+  /// Adds [songs] (each [SongImportRow.ready]) to the catalog, approved;
+  /// one result each, in order. A song already there is left as it is, or
+  /// with [replace] gets the imported lyrics as a new revision (unless they
+  /// are the same or locked).
+  Future<List<SongImportResult>> importSongs(
+    List<SongImportRow> songs, {
+    bool replace = false,
+  });
 }

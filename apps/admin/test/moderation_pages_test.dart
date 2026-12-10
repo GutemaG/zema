@@ -51,15 +51,24 @@ class _Repository implements ModerationRepository {
   final queries = <(String, int)>[];
   final hiddenChanges = <(String, bool)>[];
   final imported = <List<SongImportRow>>[];
+  final replaceModes = <bool>[];
 
   @override
-  Future<List<SongImportResult>> importSongs(List<SongImportRow> songs) async {
+  Future<List<SongImportResult>> importSongs(
+    List<SongImportRow> songs, {
+    bool replace = false,
+  }) async {
     imported.add(songs);
+    replaceModes.add(replace);
     return [
       for (final (i, song) in songs.indexed)
         SongImportResult(
           id: song.song!.song.id,
-          outcome: i == 0 ? ImportOutcome.created : ImportOutcome.exists,
+          outcome: i == 0
+              ? ImportOutcome.created
+              : replace
+              ? ImportOutcome.replaced
+              : ImportOutcome.exists,
         ),
     ];
   }
@@ -477,8 +486,26 @@ void main() {
       );
       expect(find.text(Strings.added), findsOneWidget);
       expect(find.text(Strings.alreadyThere), findsOneWidget);
-      expect(find.text(Strings.imported(1, 1, 0)), findsOneWidget);
+      expect(find.text(Strings.imported(1, 0, 1, 0)), findsOneWidget);
       expect(find.text(Strings.importButton(0)), findsOneWidget);
+      expect(repository.replaceModes, [false]);
+    });
+
+    testWidgets('can replace the lyrics of songs already there', (
+      tester,
+    ) async {
+      picked = [file('songs.csv', 'title,lyrics\nSelam,one\nFikir,two\n')];
+      await pumpImport(tester);
+      await tester.tap(find.text(Strings.chooseFiles));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text(Strings.replaceLyrics));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(Strings.importButton(2)));
+      await tester.pumpAndSettle();
+      expect(repository.replaceModes, [true]);
+      expect(find.text(Strings.replaced), findsOneWidget);
+      expect(find.text(Strings.imported(1, 1, 0, 0)), findsOneWidget);
     });
 
     testWidgets('a row opens to its lyrics, and its timing when synced', (

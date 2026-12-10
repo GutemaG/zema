@@ -11,7 +11,11 @@ per song: `title` and `lyrics`, optionally `artist`, `album`, `genre`, `year`,
 `transliteration`, `duration`, `id`), or from .lrc and .txt files. It shows every
 row and its problems first; Import then adds the ready ones, approved, through
 `import_songs`. A song already in the catalog (same id, or same title and artist)
-is left as it is, so the same file can be imported again. "Download a template"
+is left as it is, so the same file can be imported again; with **Replace lyrics**
+it gets the file's title, artist and lyrics as a new lyrics revision (undoable,
+like an edit; syncs that no longer fit wait for a re-sync, translations and
+recordings stay), unless they are the same or its lyrics are locked. Give rows a
+fixed `id` so a later import finds the same songs even after a title changes. "Download a template"
 gives a CSV to start from.
 
 ## One-time setup
