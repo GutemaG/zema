@@ -99,13 +99,12 @@ flutter:
         - asset: assets/fonts/NotoSansEthiopic-Bold.ttf
           weight: 700
 
-# Placeholder icon: ዜ in `primary` on `bg`. Regenerate with
-# `dart run flutter_launcher_icons` from apps/mobile.
+# App logo. Regenerate with `dart run flutter_launcher_icons` from apps/mobile.
 flutter_launcher_icons:
   image_path: assets/icon/icon.png
   android: true
   ios: true
   remove_alpha_ios: true
-  adaptive_icon_background: "#110D0B"
+  adaptive_icon_background: "#09101A"
   adaptive_icon_foreground: assets/icon/icon_foreground.png
-  adaptive_icon_monochrome: assets/icon/icon_foreground.png
+  adaptive_icon_monochrome: assets/icon/icon_monochrome.png
