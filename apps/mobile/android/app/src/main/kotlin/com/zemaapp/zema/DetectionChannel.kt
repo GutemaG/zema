@@ -101,11 +101,7 @@ class DetectionChannel(private val context: Context, messenger: BinaryMessenger)
     }
 
     private fun allowBattery() {
-        start(
-            Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}")),
-            Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
-            appDetails(),
-        )
+        start(appDetails(), Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
     }
 
     private fun openPhoneSettings() {

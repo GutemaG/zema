@@ -98,6 +98,8 @@
   "paletteWine": "ወይኒ",
   "settingsVersion": "ስሪት",
   "settingsLicenses": "ፍቓዳት ክፉት ምንጪ",
+  "settingsPrivacy": "ፖሊሲ ብሕትውና",
+  "settingsTerms": "ውዕል ኣጠቓቕማ",
   "errorNotFoundTitle": "ገጽ ኣይተረኽበን",
   "errorNotFoundMessage": "እዚ ገጽ የለን። ንምቕጻል ናብ መበገሲ ተመለስ።",
   "actionGoHome": "ናብ መበገሲ ኪድ",

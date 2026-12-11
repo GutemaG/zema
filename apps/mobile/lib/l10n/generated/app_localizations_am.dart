@@ -327,6 +327,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsLicenses => 'የክፍት ምንጭ ፈቃዶች';
 
   @override
+  String get settingsPrivacy => 'የግላዊነት ፖሊሲ';
+
+  @override
+  String get settingsTerms => 'የአጠቃቀም ደንቦች';
+
+  @override
   String get errorNotFoundTitle => 'ገጹ አልተገኘም';
 
   @override

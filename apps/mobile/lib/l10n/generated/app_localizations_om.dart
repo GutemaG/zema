@@ -332,6 +332,12 @@ class AppLocalizationsOm extends AppLocalizations {
   String get settingsLicenses => 'Hayyamoota madda banaa';
 
   @override
+  String get settingsPrivacy => 'Imaammata dhuunfaa';
+
+  @override
+  String get settingsTerms => 'Haala itti fayyadamaa';
+
+  @override
   String get errorNotFoundTitle => 'Fuulli hin argamne';
 
   @override

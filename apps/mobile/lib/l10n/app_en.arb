@@ -430,6 +430,14 @@
   "@settingsLicenses": {
     "description": "Settings row that opens the list of open-source licenses."
   },
+  "settingsPrivacy": "Privacy policy",
+  "@settingsPrivacy": {
+    "description": "Settings row that opens the privacy policy web page."
+  },
+  "settingsTerms": "Terms of use",
+  "@settingsTerms": {
+    "description": "Settings row that opens the terms of use web page."
+  },
   "errorNotFoundTitle": "Page not found",
   "@errorNotFoundTitle": {
     "description": "Title when the app is asked to open a screen that does not exist."

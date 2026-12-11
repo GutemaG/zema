@@ -330,6 +330,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLicenses => 'Open-source licenses';
 
   @override
+  String get settingsPrivacy => 'Privacy policy';
+
+  @override
+  String get settingsTerms => 'Terms of use';
+
+  @override
   String get errorNotFoundTitle => 'Page not found';
 
   @override

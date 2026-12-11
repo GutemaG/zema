@@ -6,11 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/language_providers.dart';
+import '../../../app/links.dart';
 import '../../../app/routes.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../account/application/account_providers.dart';
 import '../../account/presentation/widgets/sign_in_prompt.dart';
+import '../../contribute/application/moderation.dart';
 import '../../library/application/library_access_controller.dart';
 import '../../library/application/library_providers.dart';
 import '../../library/application/library_sync_controller.dart';
@@ -287,6 +289,16 @@ class SettingsScreen extends ConsumerWidget {
                   applicationName: l10n.appTitle,
                   applicationVersion: version.value,
                 ),
+              ),
+              SettingsRow(
+                label: l10n.settingsPrivacy,
+                onTap: () =>
+                    unawaited(ref.read(openUrlProvider)(ZemaLinks.privacy)),
+              ),
+              SettingsRow(
+                label: l10n.settingsTerms,
+                onTap: () =>
+                    unawaited(ref.read(openUrlProvider)(ZemaLinks.terms)),
               ),
             ],
           ),

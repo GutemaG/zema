@@ -98,6 +98,8 @@
   "paletteWine": "ወይን",
   "settingsVersion": "ስሪት",
   "settingsLicenses": "የክፍት ምንጭ ፈቃዶች",
+  "settingsPrivacy": "የግላዊነት ፖሊሲ",
+  "settingsTerms": "የአጠቃቀም ደንቦች",
   "errorNotFoundTitle": "ገጹ አልተገኘም",
   "errorNotFoundMessage": "ይህ ገጽ የለም። ለመቀጠል ወደ ዋናው ገጽ ይመለሱ።",
   "actionGoHome": "ወደ ዋና ገጽ ሂድ",

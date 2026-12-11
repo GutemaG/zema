@@ -327,6 +327,12 @@ class AppLocalizationsTi extends AppLocalizations {
   String get settingsLicenses => 'ፍቓዳት ክፉት ምንጪ';
 
   @override
+  String get settingsPrivacy => 'ፖሊሲ ብሕትውና';
+
+  @override
+  String get settingsTerms => 'ውዕል ኣጠቓቕማ';
+
+  @override
   String get errorNotFoundTitle => 'ገጽ ኣይተረኽበን';
 
   @override

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 import 'package:zema/features/lyrics/application/lyrics_prefs.dart';
+import 'package:zema/app/links.dart';
 import 'package:zema/app/licenses.dart';
 import 'package:zema/app/theme/zema_colors.dart';
 import 'package:zema/app/zema_nav_bar.dart';
@@ -50,7 +51,7 @@ void main() {
       ];
       expect(tops, orderedEquals([...tops]..sort()));
       expect(find.byType(SettingsGroup), findsNWidgets(5));
-      expect(find.byType(SettingsRow), findsNWidgets(16));
+      expect(find.byType(SettingsRow), findsNWidgets(18));
       for (final label in [
         'Language',
         'Appearance',
@@ -67,6 +68,8 @@ void main() {
         'Clear downloaded lyrics',
         'Version',
         'Open-source licenses',
+        'Privacy policy',
+        'Terms of use',
       ]) {
         expect(_row(label), findsOneWidget, reason: label);
       }
@@ -135,6 +138,25 @@ void main() {
       expect(find.byType(LicensePage), findsOneWidget);
       expect(find.text('Inter'), findsOneWidget);
       expect(find.text('Noto Sans Ethiopic'), findsOneWidget);
+    });
+
+    testWidgets('privacy and terms rows open their web pages', (tester) async {
+      final opened = <Uri>[];
+      _tallScreen(tester);
+      await pumpZemaApp(
+        tester,
+        openUrl: (url) async {
+          opened.add(url);
+          return true;
+        },
+      );
+      await _openSettings(tester);
+
+      await tester.tap(_row('Privacy policy'));
+      await tester.tap(_row('Terms of use'));
+      await tester.pump();
+
+      expect(opened, [ZemaLinks.privacy, ZemaLinks.terms]);
     });
 
     testWidgets('rows are labeled for screen readers and ≥ 44 px tall', (

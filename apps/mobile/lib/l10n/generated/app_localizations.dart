@@ -690,6 +690,18 @@ abstract class AppLocalizations {
   /// **'Open-source licenses'**
   String get settingsLicenses;
 
+  /// Settings row that opens the privacy policy web page.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacy;
+
+  /// Settings row that opens the terms of use web page.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get settingsTerms;
+
   /// Title when the app is asked to open a screen that does not exist.
   ///
   /// In en, this message translates to:
