@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zema/app/database/database_provider.dart';
+import 'package:zema/app/features.dart';
 import 'package:zema/app/preferences_provider.dart';
 import 'package:zema/features/detection/application/detection_providers.dart';
 import 'package:zema/features/detection/application/detection_settings.dart';
@@ -101,6 +102,7 @@ void main() {
           playbackDetectorProvider.overrideWithValue(detector),
           lyricsOverlayProvider.overrideWithValue(overlay),
           microphoneAccessProvider.overrideWithValue(_NoMicrophone()),
+          listenEnabledProvider.overrideWithValue(true),
           otherAppsSupportedProvider.overrideWithValue(true),
           backgroundAccessProvider.overrideWithValue(battery),
           sharedPreferencesProvider.overrideWithValue(preferences),

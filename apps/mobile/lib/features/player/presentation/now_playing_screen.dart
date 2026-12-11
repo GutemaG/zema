@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zema_core/zema_core.dart';
 
+import '../../../app/features.dart';
 import '../../../app/routes.dart';
 import '../../../app/theme/palette_provider.dart';
 import '../../../app/theme/player_backgrounds.dart';
@@ -100,6 +101,7 @@ class _Player extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final listen = ref.watch(listenEnabledProvider);
     final colors = context.zemaColors;
     final snapshot = ref.watch(playerStateProvider).value;
     final track = snapshot?.current;
@@ -136,8 +138,10 @@ class _Player extends ConsumerWidget {
                               icon: Icons.music_off_rounded,
                               title: l10n.playerNothingTitle,
                               message: l10n.playerNothingMessage,
-                              actionLabel: l10n.listenTitle,
-                              onAction: () => context.push(AppRoutes.listen),
+                              actionLabel: listen ? l10n.listenTitle : null,
+                              onAction: listen
+                                  ? () => context.push(AppRoutes.listen)
+                                  : null,
                             )
                           : _Body(snapshot: snapshot, track: track),
                     ),

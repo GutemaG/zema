@@ -1,3 +1,4 @@
+import 'package:zema/app/features.dart';
 import 'package:zema/features/library/data/music_file_tags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -97,6 +98,7 @@ Future<void> pumpZemaApp(
   CoverStore? covers,
   MusicFileTags? fileTags,
   List<Override> overrides = const [],
+  bool listenEnabled = true,
 }) async {
   tester.platformDispatcher.platformBrightnessTestValue = phoneBrightness;
   addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
@@ -110,6 +112,7 @@ Future<void> pumpZemaApp(
     ProviderScope(
       overrides: [
         ...settingsOverrides,
+        listenEnabledProvider.overrideWithValue(listenEnabled),
         ...libraryOverrides(
           scanner: libraryScanner,
           permissions: permissions,

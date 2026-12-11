@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/features.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../library/application/library_access_controller.dart';
 import '../../settings/presentation/widgets/settings_group.dart';
@@ -76,14 +77,15 @@ class _PermissionsGroupState extends ConsumerState<PermissionsGroup> {
                 ? libraryAccess.openSettings
                 : libraryAccess.allow,
           ),
-        row(
-          l10n.detectionPermissionMicrophone,
-          ref.watch(microphoneGrantedProvider).value,
-          () async {
-            await ref.read(microphoneAccessProvider).fix();
-            ref.invalidate(microphoneGrantedProvider);
-          },
-        ),
+        if (ref.watch(listenEnabledProvider))
+          row(
+            l10n.detectionPermissionMicrophone,
+            ref.watch(microphoneGrantedProvider).value,
+            () async {
+              await ref.read(microphoneAccessProvider).fix();
+              ref.invalidate(microphoneGrantedProvider);
+            },
+          ),
         if (otherApps) ...[
           row(
             l10n.detectionPermissionNotifications,

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/features.dart';
 import '../../../app/backend/backend_providers.dart';
 import '../../../app/database/database_provider.dart';
 import '../../../app/theme/zema_colors.dart';
@@ -61,6 +62,7 @@ class _DetectionSettingsScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final listen = ref.watch(listenEnabledProvider);
     final colors = context.zemaColors;
     final settings = ref.watch(detectionSettingsProvider).value;
     final controller = ref.read(detectionSettingsProvider.notifier);
@@ -205,64 +207,71 @@ class _DetectionSettingsScreenState
               ),
             ],
           ),
-          SettingsGroup(
-            title: l10n.detectionSectionIdentification,
-            children: [
-              SettingsRow(
-                label: l10n.detectionOfflineIndex,
-                value: [
-                  budgetName(offlineBudget),
-                  if (ref.watch(offlineCoverageProvider).value
-                      case final coverage?)
-                    l10n.detectionOfflineCoverage(
-                      coverage.songs,
-                      formatBytes(coverage.bytes),
+          if (listen ||
+              ref.watch(backendConfigProvider).fingerprintUploads ||
+              ref.watch(trackPrintCatalogProvider) != null)
+            SettingsGroup(
+              title: l10n.detectionSectionIdentification,
+              children: [
+                if (listen)
+                  SettingsRow(
+                    label: l10n.detectionOfflineIndex,
+                    value: [
+                      budgetName(offlineBudget),
+                      if (ref.watch(offlineCoverageProvider).value
+                          case final coverage?)
+                        l10n.detectionOfflineCoverage(
+                          coverage.songs,
+                          formatBytes(coverage.bytes),
+                        ),
+                    ].join(' · '),
+                    onTap: () async {
+                      final picked = await showChoicePicker<OfflineBudget>(
+                        context,
+                        title: l10n.detectionOfflineIndex,
+                        note: l10n.detectionOfflineIndexNote,
+                        options: [
+                          for (final budget in OfflineBudget.values)
+                            (budget, budgetName(budget)),
+                        ],
+                        current: offlineBudget,
+                      );
+                      if (picked != null) {
+                        await ref
+                            .read(offlineBudgetProvider.notifier)
+                            .set(picked);
+                      }
+                    },
+                  ),
+                if (ref.watch(backendConfigProvider).fingerprintUploads ||
+                    ref.watch(trackPrintCatalogProvider) != null)
+                  SettingsRow(
+                    label: l10n.detectionShareFingerprints,
+                    trailing: Switch(
+                      value: shareFingerprints,
+                      onChanged: (on) => unawaited(
+                        ref.read(shareFingerprintsProvider.notifier).set(on),
+                      ),
                     ),
-                ].join(' · '),
-                onTap: () async {
-                  final picked = await showChoicePicker<OfflineBudget>(
-                    context,
-                    title: l10n.detectionOfflineIndex,
-                    note: l10n.detectionOfflineIndexNote,
-                    options: [
-                      for (final budget in OfflineBudget.values)
-                        (budget, budgetName(budget)),
-                    ],
-                    current: offlineBudget,
-                  );
-                  if (picked != null) {
-                    await ref.read(offlineBudgetProvider.notifier).set(picked);
-                  }
-                },
-              ),
-              if (ref.watch(backendConfigProvider).fingerprintUploads ||
-                  ref.watch(trackPrintCatalogProvider) != null)
-                SettingsRow(
-                  label: l10n.detectionShareFingerprints,
-                  trailing: Switch(
-                    value: shareFingerprints,
-                    onChanged: (on) => unawaited(
-                      ref.read(shareFingerprintsProvider.notifier).set(on),
+                    onTap: () => unawaited(
+                      ref
+                          .read(shareFingerprintsProvider.notifier)
+                          .set(!shareFingerprints),
                     ),
                   ),
-                  onTap: () => unawaited(
-                    ref
-                        .read(shareFingerprintsProvider.notifier)
-                        .set(!shareFingerprints),
+                if (listen)
+                  SettingsRow(
+                    label: l10n.detectionClearListenHistory,
+                    onTap: () => unawaited(
+                      _clear(
+                        l10n.detectionClearListenHistoryTitle,
+                        l10n.detectionClearListenHistoryMessage,
+                        ref.read(databaseProvider).identifiedDao.clear,
+                      ),
+                    ),
                   ),
-                ),
-              SettingsRow(
-                label: l10n.detectionClearListenHistory,
-                onTap: () => unawaited(
-                  _clear(
-                    l10n.detectionClearListenHistoryTitle,
-                    l10n.detectionClearListenHistoryMessage,
-                    ref.read(databaseProvider).identifiedDao.clear,
-                  ),
-                ),
-              ),
-            ],
-          ),
+              ],
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               ZemaSpacing.screenSide,

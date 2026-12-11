@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zema_core/zema_core.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/features.dart';
 import '../../catalog/application/catalog_index.dart';
 import '../../contribute/presentation/start_contribution.dart';
 import '../../lyrics/application/lyrics_links.dart';
@@ -36,14 +37,14 @@ enum SearchScope { all, songs, lyrics, artists, albums }
 /// any keyboard (see `normalizeSearchText` and `matchScore`), and catalog
 /// songs by title (from the index) or by a lyric line (from the server,
 /// or downloaded songs offline).
-class SearchScreen extends StatelessWidget {
+class SearchScreen extends ConsumerWidget {
   const SearchScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return TabPage(
       title: AppLocalizations.of(context).navSearch,
-      actions: const [ListenButton()],
+      actions: [if (ref.watch(listenEnabledProvider)) const ListenButton()],
       child: const LibraryAccessGate(child: _SearchBody()),
     );
   }

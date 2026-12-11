@@ -82,3 +82,4 @@ apps/mobile/ios/Flutter/*.local.xcconfig
 
 # Lyrics extraction work (scripts, sources and output), kept local for now
 /lyrics-extraction/
+/play-assets/

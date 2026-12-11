@@ -539,9 +539,11 @@ object LyricsOverlay {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
         val header = row(
-            ask,
-            icon(R.drawable.ic_listen_mic, R.string.overlay_listen) { askInApp("listen") },
-            icon(R.drawable.ic_overlay_close, R.string.overlay_close) { close() },
+            *listOfNotNull(
+                ask,
+                if (Features.LISTEN) icon(R.drawable.ic_listen_mic, R.string.overlay_listen) { askInApp("listen") } else null,
+                icon(R.drawable.ic_overlay_close, R.string.overlay_close) { close() },
+            ).toTypedArray(),
         )
         draggable(header, "bar")
         val title = text(textSp(), TEXT, bold = true).apply {

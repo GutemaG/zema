@@ -11,11 +11,16 @@ import '../../helpers/pump_app.dart';
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
-  Future<void> openAt(WidgetTester tester, String location) async {
+  Future<void> openAt(
+    WidgetTester tester,
+    String location, {
+    bool listenEnabled = true,
+  }) async {
     useScreen(tester, size: const Size(400, 860));
     await pumpZemaApp(
       tester,
       location: location,
+      listenEnabled: listenEnabled,
       libraryScanner: FakeLibraryScanner([
         scannedAudio(1, '/m/0.mp3', title: 'Galatoomi'),
       ]),
@@ -41,4 +46,23 @@ void main() {
     expect(find.text(_l10n.playerNothingTitle), findsOneWidget);
     await expectListenOpens(tester, find.text(_l10n.listenTitle));
   });
+
+  testWidgets(
+    'with listening off, Home, Search and Now Playing offer no Listen',
+    (tester) async {
+      for (final location in [
+        AppRoutes.home,
+        AppRoutes.search,
+        AppRoutes.nowPlaying,
+      ]) {
+        await openAt(tester, location, listenEnabled: false);
+        expect(
+          find.byTooltip(_l10n.listenTooltip),
+          findsNothing,
+          reason: location,
+        );
+        expect(find.text(_l10n.listenTitle), findsNothing, reason: location);
+      }
+    },
+  );
 }

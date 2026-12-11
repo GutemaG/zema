@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zema_core/zema_core.dart';
 
+import '../../../app/features.dart';
 import '../../../app/routes.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
@@ -21,11 +22,11 @@ import 'widgets/quick_actions.dart';
 
 /// S05: quick actions, the song playing in another app, the song to continue, recent plays and playlists.
 /// Each section hides when it has nothing to show.
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     const tap = BoxConstraints(
       minWidth: ZemaSpacing.minTap,
@@ -34,7 +35,7 @@ class HomeScreen extends StatelessWidget {
     return TabPage(
       title: l10n.appTitle,
       actions: [
-        const ListenButton(),
+        if (ref.watch(listenEnabledProvider)) const ListenButton(),
         IconButton(
           icon: const Icon(Icons.search),
           tooltip: l10n.homeSearchTooltip,

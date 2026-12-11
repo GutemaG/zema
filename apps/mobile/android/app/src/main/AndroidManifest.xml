@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Local library: read audio files only. -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission
@@ -8,9 +9,8 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <!-- Keep listening: the microphone with the screen off, shown in a notification. -->
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Listen is off (docs/listen-feature.md); the record plugin would add the microphone. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Lyrics floating over YouTube and Telegram. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -47,33 +47,6 @@
                 <data android:mimeType="audio/*"/>
             </intent-filter>
         </activity>
-        <activity
-            android:name=".QuickListenActivity"
-            android:exported="false"
-            android:launchMode="singleTask"
-            android:taskAffinity="com.zemaapp.zema.quicklisten"
-            android:excludeFromRecents="true"
-            android:showWhenLocked="true"
-            android:turnScreenOn="true"
-            android:theme="@style/LaunchTheme"
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
-            android:hardwareAccelerated="true"
-            android:windowSoftInputMode="adjustResize">
-            <meta-data
-              android:name="io.flutter.embedding.android.NormalTheme"
-              android:resource="@style/NormalTheme"
-              />
-        </activity>
-        <service
-            android:name=".ListenTileService"
-            android:exported="true"
-            android:icon="@drawable/ic_listen_mic"
-            android:label="@string/listen_tile_label"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
         <service
             android:name=".MediaWatchService"
             android:exported="true"
@@ -83,21 +56,6 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
-        <service
-            android:name=".KeepListeningService"
-            android:exported="false"
-            android:foregroundServiceType="microphone" />
-        <receiver
-            android:name=".ListenWidgetProvider"
-            android:exported="false"
-            android:label="@string/listen_widget_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/listen_widget_info" />
-        </receiver>
         <!-- Playback service, notification and media buttons (audio_service). -->
         <service
             android:name="com.ryanheise.audioservice.AudioService"
