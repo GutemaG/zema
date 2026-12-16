@@ -93,6 +93,20 @@ void main() {
     expect(song.how, DetectedHow.title);
   });
 
+  test('Home still says what stopped when it was not recognized', () async {
+    container.listen(homeDetectedSongProvider, (_, _) {});
+    DetectedPlayback stopped(String title) => DetectedPlayback(
+      source: 'com.google.android.youtube',
+      state: DetectedState.stopped,
+      title: title,
+    );
+    expect(await detect(stopped('Lofi beats')), isNull);
+    expect(container.read(homeDetectedSongProvider), isA<DetectedUnknown>());
+
+    await detect(stopped('ሰላም ለዚህ ቤት'));
+    expect(container.read(homeDetectedSongProvider), isNull);
+  });
+
   test('an unclear title asks, and the answer is remembered', () async {
     final playback = _playing('ቅዱስ ቅዱስ mezmur');
     final song = await detect(playback);

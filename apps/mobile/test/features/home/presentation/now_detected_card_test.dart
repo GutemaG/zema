@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +12,7 @@ import 'package:zema/features/detection/application/lyrics_overlay_sync.dart';
 import 'package:zema/features/detection/data/lyrics_overlay.dart';
 import 'package:zema/features/detection/data/playback_detector.dart';
 import 'package:zema/features/detection/presentation/detected_lyrics_screen.dart';
+import 'package:zema/features/home/presentation/widgets/floating_lyrics_off_card.dart';
 import 'package:zema/features/home/presentation/widgets/now_detected_card.dart';
 import 'package:zema/features/library/application/library_access_controller.dart';
 import 'package:zema_core/zema_core.dart';
@@ -20,6 +23,11 @@ import '../../../helpers/pump_app.dart';
 class _Overlay extends NoLyricsOverlay {
   @override
   Future<bool> canShow() async => true;
+}
+
+class _NoAccess extends NoPlaybackDetector {
+  @override
+  Future<bool> enabled() async => true;
 }
 
 CatalogEntry _entry(String id, String title) => CatalogEntry(
@@ -108,6 +116,47 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(DetectedLyricsScreen), findsOneWidget);
     expect(find.text('Following YouTube'), findsOneWidget);
+  });
+
+  testWidgets('a song without lyrics says so, and starts a contribution', (
+    tester,
+  ) async {
+    useScreen(tester, size: const Size(400, 1000));
+    final db = memoryDatabase();
+    await _pumpHome(tester, [
+      detectedSongProvider.overrideWithValue(DetectedUnknown(_playback)),
+    ], database: db);
+
+    expect(find.text("Zema doesn't have lyrics for this yet."), findsOneWidget);
+    expect(find.text('Find the song'), findsOneWidget);
+    await tester.tap(find.text('Add lyrics'));
+    await tester.pumpAndSettle();
+    final draft = ContributionDraft.fromJson(
+      jsonDecode((await db.select(db.drafts).get()).single.draft),
+    );
+    expect(draft.title, _playback.title);
+    expect(draft.recording?.source, RecordingSource.youtube);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('a missing permission is said once, until Not now', (
+    tester,
+  ) async {
+    useScreen(tester, size: const Size(400, 1000));
+    await _pumpHome(tester, [
+      otherAppsSupportedProvider.overrideWithValue(true),
+      playbackDetectorProvider.overrideWithValue(_NoAccess()),
+      lyricsOverlayProvider.overrideWithValue(_Overlay()),
+    ]);
+    expect(find.text('Floating lyrics are off'), findsOneWidget);
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    expect(find.text('Floating lyrics are off'), findsNothing);
+    expect(
+      (await savedPreferences()).getBool(FloatingLyricsOffDismissed.key),
+      isTrue,
+    );
   });
 
   testWidgets('an unsure song asks, and Yes remembers it', (tester) async {

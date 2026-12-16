@@ -41,7 +41,7 @@ The intent has three parts:
 |----------|----------|
 | Sync editor design (roadmap open decision #1) | **7a list with a toggle to 7b focus.** No step or line counters in either view. |
 | How moderators are chosen (roadmap open decision #4) | **The owner grants the role by a server-side script** with the person's email. Nothing in the app grants roles. The admin website (008) adds a screen later. |
-| Syncing a YouTube recording | **Link only, no sync.** Syncing needs audio the phone can play: a local file or a Telegram audio. |
+| Syncing a YouTube recording | ~~Link only, no sync.~~ **Changed 2026-12-16: synced** in YouTube's embedded player, or on Android while the YouTube app plays. See docs/play-store.md, section 9. |
 | Status change notifications | **In-app badge**, checked when the app opens or resumes. No push. |
 | Optional scope | All included: Telegram share, S09 Edit song info, corrections to existing songs, status notifications. |
 

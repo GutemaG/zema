@@ -2352,12 +2352,6 @@ abstract class AppLocalizations {
   /// **'Couldn\'t send the report'**
   String get reportFailed;
 
-  /// Home row of the songs most recently added to the shared lyrics catalog.
-  ///
-  /// In en, this message translates to:
-  /// **'New lyrics from the community'**
-  String get homeNewLyrics;
-
   /// Title of the one-time account choice (S04) shown before Home.
   ///
   /// In en, this message translates to:
@@ -3366,12 +3360,6 @@ abstract class AppLocalizations {
   /// **'Type the length as minutes:seconds, like 4:05'**
   String get contributeYoutubeBadDuration;
 
-  /// Explains that a YouTube recording skips the sync step.
-  ///
-  /// In en, this message translates to:
-  /// **'YouTube videos can\'t be played in Zema, so they can\'t be synced. The lyrics and the link are sent without timings.'**
-  String get contributeYoutubeNoSync;
-
   /// How to share an audio file from Telegram to Zema.
   ///
   /// In en, this message translates to:
@@ -3635,12 +3623,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text only'**
   String get contributeReviewTextOnly;
-
-  /// S22 sync status for a YouTube recording, which can't be synced.
-  ///
-  /// In en, this message translates to:
-  /// **'YouTube — not synced'**
-  String get contributeReviewYoutube;
 
   /// S22 button that sends the contribution.
   ///
@@ -5949,6 +5931,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Translation · {language}'**
   String creditsTranslation(String language);
+
+  /// Shown under a chosen YouTube recording; the two links follow it.
+  ///
+  /// In en, this message translates to:
+  /// **'Next, the video plays in YouTube\'s own player so you can time the lines. By using it you agree to YouTube\'s Terms of Service.'**
+  String get contributeYoutubeSyncNote;
+
+  /// Link to YouTube's Terms of Service.
+  ///
+  /// In en, this message translates to:
+  /// **'YouTube Terms'**
+  String get youtubeTerms;
+
+  /// Link to Google's privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Privacy Policy'**
+  String get googlePrivacy;
+
+  /// The YouTube player didn't load.
+  ///
+  /// In en, this message translates to:
+  /// **'The video couldn\'t be loaded. Check your connection.'**
+  String get contributeVideoOffline;
+
+  /// YouTube has no such video.
+  ///
+  /// In en, this message translates to:
+  /// **'YouTube can\'t find this video. It may be private or deleted.'**
+  String get contributeVideoNotFound;
+
+  /// The video's owner doesn't allow it outside YouTube.
+  ///
+  /// In en, this message translates to:
+  /// **'This video\'s owner only lets it play in YouTube.'**
+  String get contributeVideoNotEmbeddable;
+
+  /// The YouTube player failed for another reason.
+  ///
+  /// In en, this message translates to:
+  /// **'This video can\'t be played here.'**
+  String get contributeVideoProblem;
+
+  /// Button: time the lines while the YouTube app plays.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the YouTube app'**
+  String get tapSyncUseApp;
+
+  /// Explains timing lines over the YouTube app, before it starts.
+  ///
+  /// In en, this message translates to:
+  /// **'The video opens in the YouTube app, with a small Zema window at the bottom. Press its button when each line starts. Zema reads only the video\'s title and position, on this phone. Come back to Zema when you finish.'**
+  String get tapSyncMessage;
+
+  /// Shown when a permission the timing window needs is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs Notification access, to see where the video is, and Display over other apps, to show the window. Allow both, then try again.'**
+  String get tapSyncNeedsAccess;
+
+  /// Button that opens the YouTube app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open YouTube'**
+  String get tapSyncStart;
+
+  /// The timing window's button while the video isn't playing.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the video in YouTube'**
+  String get tapSyncWaiting;
+
+  /// The timing window's button when another video seems to play.
+  ///
+  /// In en, this message translates to:
+  /// **'Another video? Tap if it\'s the right one'**
+  String get tapSyncUseVideo;
+
+  /// The timing window's button once every line has a time.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. Back to Zema'**
+  String get tapSyncDone;
+
+  /// Closes the timing window.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop timing'**
+  String get tapSyncClose;
+
+  /// Home, for a song playing in another app that the catalog doesn't have.
+  ///
+  /// In en, this message translates to:
+  /// **'Zema doesn\'t have lyrics for this yet.'**
+  String get homeDetectedUnknown;
+
+  /// Button: pick the song from the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the song'**
+  String get homeDetectedFind;
+
+  /// Home card when a permission for floating lyrics is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Floating lyrics are off'**
+  String get homeFloatingOffTitle;
+
+  /// Body of the card for missing permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'To show lyrics over YouTube and Telegram, Zema needs two permissions from you.'**
+  String get homeFloatingOffBody;
+
+  /// Opens the permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up'**
+  String get homeFloatingOffSetUp;
+
+  /// Declines for now.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get actionNotNow;
+
+  /// Goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get actionContinue;
+
+  /// Disclosure before Android's notification access settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Zema uses Notification access to see which song YouTube, YouTube Music or Telegram is playing and its position, also while Zema is closed, so it can show the lyrics. This stays on your phone. Zema never reads your notifications\' text. You can turn it off at any time.'**
+  String get notificationAccessMessage;
 }
 
 class _AppLocalizationsDelegate

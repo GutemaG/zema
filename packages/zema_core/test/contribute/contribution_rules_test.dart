@@ -261,7 +261,7 @@ void main() {
       );
     });
 
-    test('YouTube recordings are not synced', () {
+    test('YouTube recordings can be synced', () {
       expect(
         newSong(
           song,
@@ -272,7 +272,7 @@ void main() {
           ),
           timing: timing,
         ),
-        [E.youtubeNotSynced],
+        isEmpty,
       );
     });
 

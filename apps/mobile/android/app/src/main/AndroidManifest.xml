@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- The lyrics catalog, and YouTube's embedded player in the sync step. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Local library: read audio files only. -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission

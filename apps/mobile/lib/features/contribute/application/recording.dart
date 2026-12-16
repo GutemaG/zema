@@ -10,6 +10,8 @@ import '../../../app/database/database_provider.dart';
 import '../data/shared_audio.dart';
 import '../data/sync_player.dart';
 import '../data/youtube_info.dart';
+import '../data/youtube_sync_player.dart';
+import 'moderation.dart';
 
 /// Looks up YouTube videos. Tests override it.
 final youtubeInfoServiceProvider = Provider<YoutubeInfoService>(
@@ -65,3 +67,10 @@ Future<int> startSharedDraft(WidgetRef ref, SharedAudio audio) => ref
 final syncPlayerProvider = Provider<SyncPlayer Function()>(
   (ref) => JustAudioSyncPlayer.new,
 );
+
+/// Makes the player the sync step shows for a YouTube video. Tests
+/// override it.
+final videoSyncPlayerProvider = Provider<VideoSyncPlayer Function()>((ref) {
+  final openUrl = ref.watch(openUrlProvider);
+  return () => YoutubeSyncPlayer(openUrl: openUrl);
+});

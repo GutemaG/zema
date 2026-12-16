@@ -30,6 +30,17 @@ ContributionDraft newSongDraftFor(Track track) => ContributionDraft(
   trackId: track.id,
 );
 
+/// A new-song draft for a YouTube video; its link is asked for at the
+/// recording step. [title] is the song's title so far.
+ContributionDraft youtubeDraftFor([String title = '']) => ContributionDraft(
+  song: Song(id: '', title: title, sections: const []),
+  recording: Recording(
+    id: newRecordingId(),
+    songId: '',
+    source: RecordingSource.youtube,
+  ),
+);
+
 /// A new recording of song [songId] (empty for a new song): library
 /// [track], which the phone plays.
 Recording localRecordingOf(Track track, {String songId = ''}) => Recording(

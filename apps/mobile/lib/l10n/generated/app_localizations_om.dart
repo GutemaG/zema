@@ -1368,9 +1368,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get reportFailed => 'Gabaasa erguun hin danda\'amne';
 
   @override
-  String get homeNewLyrics => 'Walaloo haaraa hawaasa irraa';
-
-  @override
   String get accountChoiceTitle => 'Baga gara Zema nagaan dhuftan';
 
   @override
@@ -2016,10 +2013,6 @@ class AppLocalizationsOm extends AppLocalizations {
       'Dheerina akka daqiiqaa:sekondiitti barreessi, akka 4:05';
 
   @override
-  String get contributeYoutubeNoSync =>
-      'Viidiyoowwan YouTube Zema keessatti taphachuu waan hin dandeenyeef walsimuu hin danda\'an. Walaloo fi geessituun yeroo malee ergamu.';
-
-  @override
   String get contributeSharedHow =>
       'Telegram keessatti baafata sagalee bani, Share tuqiitii Zema filadhu. Asitti banama.';
 
@@ -2159,9 +2152,6 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get contributeReviewTextOnly => 'Barreeffama qofa';
-
-  @override
-  String get contributeReviewYoutube => 'YouTube — hin walsimne';
 
   @override
   String get contributeSubmit => 'Ergi';
@@ -3555,4 +3545,82 @@ class AppLocalizationsOm extends AppLocalizations {
   String creditsTranslation(String language) {
     return 'Hiikkaa · $language';
   }
+
+  @override
+  String get contributeYoutubeSyncNote =>
+      'Itti aansee viidiyoon taphachiisaa YouTube keessatti taphata, sararoota yeroodhaan walsimsiisuu dandeessa. Isa fayyadamuun Haala Tajaajila YouTube irratti walii galta.';
+
+  @override
+  String get youtubeTerms => 'Haala YouTube';
+
+  @override
+  String get googlePrivacy => 'Imaammata dhuunfaa Google';
+
+  @override
+  String get contributeVideoOffline =>
+      'Viidiyoon fe\'amuu hin dandeenye. Walqunnamtii kee mirkaneessi.';
+
+  @override
+  String get contributeVideoNotFound =>
+      'YouTube viidiyoo kana argachuu hin dandeenye. Dhuunfaa yookaan haqame ta\'uu danda\'a.';
+
+  @override
+  String get contributeVideoNotEmbeddable =>
+      'Abbaan viidiyoo kanaa YouTube keessatti qofa akka taphatu hayyama.';
+
+  @override
+  String get contributeVideoProblem =>
+      'Viidiyoon kun asitti taphachuu hin danda\'u.';
+
+  @override
+  String get tapSyncUseApp => 'Appii YouTube fayyadami';
+
+  @override
+  String get tapSyncMessage =>
+      'Viidiyoon appii YouTube keessatti banama, foddaan Zema xiqqaan jalaan mul\'ata. Sararri tokkoon tokkoon yeroo jalqabu furtuu tuqi. Zema mata duree fi iddoo viidiyoon ga\'e qofa dubbisa, bilbila kana irratti. Yeroo xumurtu gara Zema deebi\'i.';
+
+  @override
+  String get tapSyncNeedsAccess =>
+      'Kun bakka viidiyoon ga\'e arguuf Hayyama beeksisaa, foddaa agarsiisuuf immoo Appiiwwan biroo irratti agarsiisuu barbaada. Lamaanuu hayyami, sana booda irra deebi\'ii yaali.';
+
+  @override
+  String get tapSyncStart => 'YouTube bani';
+
+  @override
+  String get tapSyncWaiting => 'Viidiyicha YouTube irratti taphachiisi';
+
+  @override
+  String get tapSyncUseVideo => 'Viidiyoo biraa? Sirrii yoo ta\'e tuqi';
+
+  @override
+  String get tapSyncDone => 'Xumurame. Gara Zema deebi\'i';
+
+  @override
+  String get tapSyncClose => 'Walsimsiisuu dhaabi';
+
+  @override
+  String get homeDetectedUnknown => 'Zema ammaaf walaloo kanaa hin qabu.';
+
+  @override
+  String get homeDetectedFind => 'Faarfannaa barbaadi';
+
+  @override
+  String get homeFloatingOffTitle => 'Walaloon bololi\'aan cufaadha';
+
+  @override
+  String get homeFloatingOffBody =>
+      'YouTube fi Telegram irratti walaloo agarsiisuuf Zema hayyama lama si irraa barbaada.';
+
+  @override
+  String get homeFloatingOffSetUp => 'Qopheessi';
+
+  @override
+  String get actionNotNow => 'Amma miti';
+
+  @override
+  String get actionContinue => 'Itti fufi';
+
+  @override
+  String get notificationAccessMessage =>
+      'Zema Hayyama beeksisaa kan fayyadamu YouTube, YouTube Music yookaan Telegram faarfannaa kam akka taphachiisaa jiru fi iddoo inni ga\'e arguuf, yeroo Zema cufaa ta\'ettis, walaloo agarsiisuuf. Kun bilbila kee irratti hafa. Zema barreeffama beeksisa keetii gonkumaa hin dubbisu. Yeroo barbaaddetti cufuu dandeessa.';
 }

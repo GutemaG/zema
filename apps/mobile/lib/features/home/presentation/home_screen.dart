@@ -16,6 +16,7 @@ import '../../library/application/library_providers.dart';
 import '../../library/application/library_sync_controller.dart';
 import '../../library/presentation/library_access_gate.dart';
 import 'widgets/continue_listening_card.dart';
+import 'widgets/floating_lyrics_off_card.dart';
 import 'widgets/home_rows.dart';
 import 'widgets/now_detected_card.dart';
 import 'widgets/quick_actions.dart';
@@ -85,6 +86,7 @@ class _HomeBody extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: 24),
       children: [
         QuickActions(tracks: stored),
+        const FloatingLyricsOffCard(),
         const NowDetectedCard(),
         if (stored.isEmpty)
           _Scanning(label: l10n.libraryScanning)
@@ -92,7 +94,6 @@ class _HomeBody extends ConsumerWidget {
           ContinueListeningCard(),
           RecentlyPlayedRow(),
           PlaylistsRow(),
-          CommunityLyricsRow(),
         ],
       ],
     );

@@ -12,7 +12,10 @@ import '../../../../l10n/generated/app_localizations.dart';
 import '../../../detection/application/detected_song.dart';
 import '../../../detection/application/detection_providers.dart';
 import '../../../detection/application/detection_settings.dart';
+import '../../../contribute/application/contribution_starts.dart';
+import '../../../contribute/presentation/start_contribution.dart';
 import '../../../detection/application/lyrics_overlay_sync.dart';
+import '../../../detection/application/tap_sync_session.dart';
 import '../../../detection/data/playback_detector.dart';
 import '../../../detection/presentation/choose_detected_song_sheet.dart';
 import 'home_section_header.dart';
@@ -22,14 +25,14 @@ class NowDetectedCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final detected = ref.watch(detectedSongProvider);
-    if (detected is! DetectedMatch && detected is! DetectedUnsure) {
+    final detected = ref.watch(homeDetectedSongProvider);
+    if (detected == null || detected is DetectedNotMezmur) {
       return const SizedBox.shrink();
     }
     final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
     final text = Theme.of(context).textTheme;
-    final app = DetectionApp.labelOf(detected!.playback.source);
+    final app = DetectionApp.labelOf(detected.playback.source);
     final shape = BorderRadius.circular(ZemaRadius.small);
 
     Future<void> float() async {
@@ -45,6 +48,7 @@ class NowDetectedCard extends ConsumerWidget {
 
     final (title, artist) = switch (detected) {
       DetectedMatch(:final song) => (song.title, song.artist),
+      DetectedOwn(:final song) => (song.title, song.artist),
       _ => (detected.playback.title ?? '', detected.playback.artist),
     };
 
@@ -109,6 +113,7 @@ class NowDetectedCard extends ConsumerWidget {
                           showChooseDetectedSongSheet(context, detected),
                         ),
                       ),
+                      DetectedUnknown() => _NoLyrics(detected: detected),
                       _ => Wrap(
                         spacing: 8,
                         runSpacing: 4,
@@ -121,11 +126,12 @@ class NowDetectedCard extends ConsumerWidget {
                               ),
                               label: Text(l10n.homeShowFloating),
                             ),
-                          FilledButton.tonalIcon(
-                            onPressed: open,
-                            icon: const Icon(Icons.lyrics_outlined),
-                            label: Text(l10n.homeOpenLyrics),
-                          ),
+                          if (detected is DetectedMatch)
+                            FilledButton.tonalIcon(
+                              onPressed: open,
+                              icon: const Icon(Icons.lyrics_outlined),
+                              label: Text(l10n.homeOpenLyrics),
+                            ),
                         ],
                       ),
                     },
@@ -159,6 +165,52 @@ class _Badge extends StatelessWidget {
         style: Theme.of(context).textTheme.labelSmall
             ?.copyWith(color: colors.accentText),
       ),
+    );
+  }
+}
+
+/// Says why nothing floats, and offers ways to get the lyrics.
+class _NoLyrics extends ConsumerWidget {
+  const _NoLyrics({required this.detected});
+
+  final DetectedSong detected;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final playback = detected.playback;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.homeDetectedUnknown,
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: colors.text),
+        ),
+        const SizedBox(height: 4),
+        Wrap(
+          spacing: 8,
+          children: [
+            FilledButton.tonal(
+              onPressed: () =>
+                  unawaited(showChooseDetectedSongSheet(context, detected)),
+              child: Text(l10n.homeDetectedFind),
+            ),
+            if (playback.source == youtubePackage)
+              TextButton(
+                onPressed: () => unawaited(
+                  startContribution(
+                    context,
+                    ref,
+                    draft: youtubeDraftFor(playback.title ?? ''),
+                  ),
+                ),
+                child: Text(l10n.contributeAddLyrics),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

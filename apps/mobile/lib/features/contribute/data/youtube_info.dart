@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:clock/clock.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
@@ -28,13 +29,16 @@ abstract interface class YoutubeInfoService {
 
 /// [YoutubeInfoService] from YouTube's oEmbed endpoint (no key needed),
 /// kept in files under [directory] like avatars: `<id>.json` and
-/// `<id>.jpg`.
+/// `<id>.jpg`. YouTube lets apps keep its data for 30 days at most, so older
+/// files are deleted and looked up again.
 class OEmbedYoutubeInfoService implements YoutubeInfoService {
   OEmbedYoutubeInfoService(
     this._directory, {
     http.Client? client,
     this.timeout = const Duration(seconds: 10),
   }) : _client = client ?? http.Client();
+
+  static const maxAge = Duration(days: 30);
 
   final Future<Directory> Function() _directory;
   final http.Client _client;
@@ -46,6 +50,7 @@ class OEmbedYoutubeInfoService implements YoutubeInfoService {
     final json = File(p.join(directory.path, '$videoId.json'));
     final jpg = File(p.join(directory.path, '$videoId.jpg'));
     try {
+      await _deleteOld(directory);
       if (await json.exists()) {
         return _parse(
           await json.readAsString(),
@@ -78,6 +83,14 @@ class OEmbedYoutubeInfoService implements YoutubeInfoService {
       // Offline or unexpected: the user types the title instead.
       _log.info('oEmbed lookup failed', e);
       return null;
+    }
+  }
+
+  static Future<void> _deleteOld(Directory directory) async {
+    if (!await directory.exists()) return;
+    final oldest = clock.now().subtract(maxAge);
+    await for (final file in directory.list()) {
+      if ((await file.stat()).modified.isBefore(oldest)) await file.delete();
     }
   }
 

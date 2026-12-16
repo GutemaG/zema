@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,24 +11,35 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../app/database/database_provider.dart';
 import '../../lyrics/application/lyrics_prefs.dart';
 import '../../lyrics/presentation/lyrics_view.dart';
+import '../../detection/application/detection_providers.dart';
+import '../../detection/application/lyrics_overlay_sync.dart';
+import '../../detection/application/tap_sync_session.dart';
+import '../../detection/presentation/notification_access_dialog.dart';
 import '../../player/application/player_providers.dart';
 import 'lyrics_step.dart';
 import '../application/drafts.dart';
+import '../application/moderation.dart';
 import '../application/recording.dart';
 import '../data/sync_player.dart';
+import '../data/youtube_sync_player.dart';
 
 /// How far a nudge moves a start, and how often holding repeats it.
 const nudgeStep = Duration(milliseconds: 100);
 const _nudgeRepeat = Duration(milliseconds: 150);
 
 /// The recording's audio on this phone: Zema's copy of a shared file, or
-/// the library track the draft points at. Null when it's gone.
+/// the library track the draft points at; for a YouTube video `youtube:<id>`,
+/// which only a [VideoSyncPlayer] plays. Null when it's gone.
 Future<Uri?> recordingAudio(WidgetRef ref, ContributionDraft draft) async {
   final recording = draft.recording;
   if (recording == null) return null;
   if (recording.source == RecordingSource.telegram) {
     final path = draft.audioPath;
     return path == null ? null : Uri.file(path);
+  }
+  if (recording.source == RecordingSource.youtube) {
+    final id = recording.youtubeId;
+    return id == null ? null : Uri(scheme: 'youtube', path: id);
   }
   if (recording.source != RecordingSource.localFile) return null;
   final trackId = draft.trackId;
@@ -40,7 +52,9 @@ Future<Uri?> recordingAudio(WidgetRef ref, ContributionDraft draft) async {
 }
 
 /// S21, step 3, the List view: the recording plays, and a tap times each
-/// sung line in turn. A timed line can be nudged or redone from.
+/// sung line in turn. A timed line can be nudged or redone from. A YouTube
+/// video plays in YouTube's own player, always in view above the rest, or
+/// on Android in the YouTube app with a small window for the taps.
 class SyncStep extends ConsumerStatefulWidget {
   const SyncStep({super.key, required this.id, required this.draft});
 
@@ -58,7 +72,22 @@ enum _Audio { loading, ready, missing }
 enum _View { list, focus, preview }
 
 class _SyncStepState extends ConsumerState<SyncStep> {
-  late final SyncPlayer _player = ref.read(syncPlayerProvider)();
+  late final SyncPlayer _player =
+      widget.draft.recording?.source == RecordingSource.youtube
+      ? ref.read(videoSyncPlayerProvider)()
+      : ref.read(syncPlayerProvider)();
+
+  VideoSyncPlayer? get _video => switch (_player) {
+    final VideoSyncPlayer video => video,
+    _ => null,
+  };
+  static const _minStepsHeight = 400.0;
+  VideoProblem? _problem;
+  TapSyncSession? _tapSync;
+
+  /// While a dialog is open the video is taken away: nothing may be drawn
+  /// over YouTube's player.
+  var _asking = false;
   late final AppLifecycleListener _lifecycle;
   final _subscriptions = <StreamSubscription<Object?>>[];
   final _currentKey = GlobalKey();
@@ -87,10 +116,18 @@ class _SyncStepState extends ConsumerState<SyncStep> {
     super.initState();
     _lifecycle = AppLifecycleListener(
       onPause: () => unawaited(_player.pause()),
+      onResume: () {
+        if (_tapSync != null) unawaited(_endTapSync());
+      },
     );
     _subscriptions
       ..add(_player.positions.listen((p) => setState(() => _position = p)))
       ..add(_player.playing.listen((p) => setState(() => _playing = p)));
+    if (_video case final video?) {
+      _subscriptions
+        ..add(video.durations.listen((d) => setState(() => _duration = d)))
+        ..add(video.problems.listen((p) => setState(() => _problem = p)));
+    }
     // After the first frame: loading changes providers (the draft's starts,
     // the main player), which isn't allowed while building.
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_load()));
@@ -118,14 +155,90 @@ class _SyncStepState extends ConsumerState<SyncStep> {
       }
       if (mounted) {
         setState(() {
-          _duration = duration;
+          _duration = duration ?? _duration;
           _audio = _Audio.ready;
         });
         _revealCurrent();
       }
-    } on Object {
-      if (mounted) setState(() => _audio = _Audio.missing);
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _audio = _Audio.missing;
+        if (e is VideoFailure) _problem = e.problem;
+      });
     }
+  }
+
+  /// Times the lines while the YouTube app plays the video: explains it,
+  /// then opens the app with the window over it. Coming back ends it.
+  Future<void> _startTapSync() async {
+    final l10n = AppLocalizations.of(context);
+    final videoId = widget.draft.recording?.youtubeId;
+    if (videoId == null) return;
+    await _player.pause();
+    final access = await ref.read(playbackDetectorProvider).hasAccess();
+    final overlay = await ref.read(lyricsOverlayProvider).canShow();
+    if (!mounted) return;
+    final allowed = access && overlay;
+    setState(() => _asking = true);
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.tapSyncUseApp),
+        content: SingleChildScrollView(
+          child: Text(allowed ? l10n.tapSyncMessage : l10n.tapSyncNeedsAccess),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.actionNotNow),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(allowed ? l10n.tapSyncStart : l10n.actionContinue),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    setState(() => _asking = false);
+    if (go != true) return;
+    if (!access) return openNotificationAccess(context, ref);
+    if (!overlay) return ref.read(lyricsOverlayProvider).openSettings();
+    final session = TapSyncSession(
+      container: ProviderScope.containerOf(context, listen: false),
+      video: TapSyncVideo(title: widget.draft.videoTitle, duration: _duration),
+      lines: _lines,
+      l10n: l10n,
+      // Not from the widget: it isn't rebuilt while YouTube is in front.
+      starts: () => startsFor(
+        (ref.read(draftEditorProvider(widget.id)).value ?? widget.draft).starts,
+        _lines.length,
+      ),
+      change: _changeStarts,
+    );
+    if (!await session.start()) return;
+    if (!mounted) return session.stop();
+    setState(() {
+      _tapSync = session;
+      _selected = null;
+    });
+    final starts = _starts;
+    final next = nextUntimed(starts);
+    final from = next == null ? Duration.zero : redoPosition(starts, next);
+    await ref.read(openUrlProvider)(
+      Uri.https('www.youtube.com', '/watch', {
+        'v': videoId,
+        if (from > Duration.zero) 't': '${from.inSeconds}s',
+      }),
+    );
+  }
+
+  Future<void> _endTapSync() async {
+    final session = _tapSync;
+    setState(() => _tapSync = null);
+    await session?.stop();
+    _revealCurrent();
   }
 
   @override
@@ -134,6 +247,7 @@ class _SyncStepState extends ConsumerState<SyncStep> {
     for (final s in _subscriptions) {
       unawaited(s.cancel());
     }
+    unawaited(_tapSync?.stop());
     unawaited(_player.dispose());
     super.dispose();
   }
@@ -144,11 +258,28 @@ class _SyncStepState extends ConsumerState<SyncStep> {
   /// Changes the starts of the latest draft (holding a nudge repeats faster
   /// than the screen rebuilds).
   void _changeStarts(List<Duration?> Function(List<Duration?> starts) change) =>
-      _edit(
-        (draft) => draft.copyWith(
-          starts: change(startsFor(draft.starts, _lines.length)),
-        ),
-      );
+      _edit((draft) {
+        final starts = change(startsFor(draft.starts, _lines.length));
+        final recording = draft.recording;
+        // A length typed for a video that turns out longer is dropped.
+        final tooShort = switch (recording) {
+          Recording(source: RecordingSource.youtube, :final duration?) =>
+            starts.any((s) => s != null && s >= duration),
+          _ => false,
+        };
+        return draft.copyWith(
+          starts: starts,
+          recording: tooShort ? () => _withoutLength(recording!) : null,
+        );
+      });
+
+  static Recording _withoutLength(Recording r) => Recording(
+    id: r.id,
+    songId: r.songId,
+    source: r.source,
+    artist: r.artist,
+    youtubeId: r.youtubeId,
+  );
 
   void _tap() {
     final position = _player.position;
@@ -229,11 +360,69 @@ class _SyncStepState extends ConsumerState<SyncStep> {
     await _player.setSpeed(speed);
   }
 
+  /// The button for [_startTapSync], where it works.
+  Widget? _tapSyncButton(AppLocalizations l10n) =>
+      _video != null && ref.read(tapSyncProvider).supported
+      ? TextButton.icon(
+          onPressed: () => unawaited(_startTapSync()),
+          icon: const Icon(Icons.open_in_new),
+          label: Text(l10n.tapSyncUseApp),
+        )
+      : null;
+
   @override
   Widget build(BuildContext context) {
+    final video = _video;
+    if (video == null) return _steps(context);
+    final l10n = AppLocalizations.of(context);
+    final size = MediaQuery.sizeOf(context);
+    final height = (size.width * 9 / 16).clamp(
+      youtubeMinSide,
+      math.max(youtubeMinSide, size.height * 0.4),
+    );
+    final problem = _audio == _Audio.missing ? null : _problem;
+    return Column(
+      children: [
+        // Nothing may cover the player, and it stays in view in every mode.
+        SizedBox(
+          width: double.infinity,
+          height: height.toDouble(),
+          child: _asking ? const ColoredBox(color: Colors.black) : video.view(),
+        ),
+        if (problem != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              ZemaSpacing.screenSide,
+              8,
+              ZemaSpacing.screenSide,
+              0,
+            ),
+            child: Text(_videoProblem(l10n, problem)),
+          ),
+        const SizedBox(height: 8),
+        // On a very short screen the rest scrolls under the player.
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) =>
+                constraints.maxHeight >= _minStepsHeight
+                ? _steps(context)
+                : SingleChildScrollView(
+                    child: SizedBox(
+                      height: _minStepsHeight,
+                      child: _steps(context),
+                    ),
+                  ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _steps(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
     final textTheme = Theme.of(context).textTheme;
+    final tapSync = _tapSyncButton(l10n);
     final starts = _starts;
     final current = nextUntimed(starts);
     final synced = current == null && starts.isNotEmpty;
@@ -245,8 +434,14 @@ class _SyncStepState extends ConsumerState<SyncStep> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(l10n.contributeSyncNoAudio, textAlign: TextAlign.center),
+              Text(
+                _problem == null
+                    ? l10n.contributeSyncNoAudio
+                    : _videoProblem(l10n, _problem!),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 16),
+              ?tapSync,
               OutlinedButton(
                 onPressed: () =>
                     _edit((d) => d.copyWith(step: DraftStep.recording)),
@@ -277,6 +472,7 @@ class _SyncStepState extends ConsumerState<SyncStep> {
         duration: _duration,
         playing: _playing,
         speed: _speed,
+        slider: _video == null,
         ready: _audio == _Audio.ready,
         onPlayPause: () => unawaited(_playPause()),
         onSkip: (seconds) => unawaited(_skip(seconds)),
@@ -322,6 +518,7 @@ class _SyncStepState extends ConsumerState<SyncStep> {
                 duration: _duration,
                 playing: _playing,
                 ready: _audio == _Audio.ready,
+                tapHeight: _video == null ? 200 : 120,
                 onTap: synced
                     ? () => _edit((d) => d.copyWith(step: DraftStep.review))
                     : _playing
@@ -350,6 +547,7 @@ class _SyncStepState extends ConsumerState<SyncStep> {
             duration: _duration,
             playing: _playing,
             speed: _speed,
+            slider: _video == null,
             ready: _audio == _Audio.ready,
             onPlayPause: () =>
                 unawaited(_playing ? _player.pause() : _player.play()),
@@ -480,18 +678,24 @@ class _SyncStepState extends ConsumerState<SyncStep> {
           ),
           child: Column(
             children: [
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  onPressed: starts.any((s) => s != null) ? _undo : null,
-                  icon: const Icon(Icons.undo),
-                  label: Text(l10n.contributeSyncUndo),
+              SizedBox(
+                width: double.infinity,
+                child: OverflowBar(
+                  alignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextButton.icon(
+                      onPressed: starts.any((s) => s != null) ? _undo : null,
+                      icon: const Icon(Icons.undo),
+                      label: Text(l10n.contributeSyncUndo),
+                    ),
+                    ?tapSync,
+                  ],
                 ),
               ),
               const SizedBox(height: 4),
               SizedBox(
                 width: double.infinity,
-                height: 72,
+                height: _video == null ? 72 : 60,
                 child: FilledButton(
                   onPressed: synced
                       ? () => _edit((d) => d.copyWith(step: DraftStep.review))
@@ -620,6 +824,7 @@ class _FocusView extends StatelessWidget {
     required this.duration,
     required this.playing,
     required this.ready,
+    required this.tapHeight,
     required this.onTap,
     required this.onUndo,
     required this.onPlayPause,
@@ -633,6 +838,7 @@ class _FocusView extends StatelessWidget {
   final Duration? duration;
   final bool playing;
   final bool ready;
+  final double tapHeight;
   final VoidCallback onTap;
   final VoidCallback? onUndo;
   final VoidCallback onPlayPause;
@@ -734,7 +940,7 @@ class _FocusView extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: 200,
+            height: tapHeight,
             width: double.infinity,
             child: Material(
               color: ready ? colors.primary : colors.tile,
@@ -809,6 +1015,14 @@ class _FocusView extends StatelessWidget {
   }
 }
 
+String _videoProblem(AppLocalizations l10n, VideoProblem problem) =>
+    switch (problem) {
+      VideoProblem.offline => l10n.contributeVideoOffline,
+      VideoProblem.notFound => l10n.contributeVideoNotFound,
+      VideoProblem.notEmbeddable => l10n.contributeVideoNotEmbeddable,
+      VideoProblem.other => l10n.contributeVideoProblem,
+    };
+
 /// A start as m:ss.t, the way S21 shows it.
 String formatSyncTime(Duration d) {
   final m = d.inMinutes;
@@ -824,6 +1038,7 @@ class _PlaybackBar extends StatelessWidget {
     required this.duration,
     required this.playing,
     required this.speed,
+    required this.slider,
     required this.ready,
     required this.onPlayPause,
     required this.onSkip,
@@ -835,6 +1050,9 @@ class _PlaybackBar extends StatelessWidget {
   final Duration? duration;
   final bool playing;
   final double speed;
+
+  /// Off for a video: YouTube's player has its own.
+  final bool slider;
   final bool ready;
   final VoidCallback onPlayPause;
   final ValueChanged<int> onSkip;
@@ -859,13 +1077,14 @@ class _PlaybackBar extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Slider(
-            value: position.inMilliseconds.toDouble().clamp(0, max),
-            max: max,
-            onChanged: ready && total != null
-                ? (v) => onSeek(Duration(milliseconds: v.round()))
-                : null,
-          ),
+          if (slider)
+            Slider(
+              value: position.inMilliseconds.toDouble().clamp(0, max),
+              max: max,
+              onChanged: ready && total != null
+                  ? (v) => onSeek(Duration(milliseconds: v.round()))
+                  : null,
+            ),
           Row(
             children: [
               const SizedBox(width: 8),

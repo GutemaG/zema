@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:zema/features/contribute/data/shared_audio.dart';
 import 'package:zema_core/zema_core.dart';
 import 'package:zema/features/contribute/data/sync_player.dart';
@@ -105,6 +106,31 @@ class FakeSyncPlayer implements SyncPlayer {
 
   @override
   Future<void> dispose() async => disposed = true;
+}
+
+/// A [FakeSyncPlayer] for a YouTube video.
+class FakeVideoPlayer extends FakeSyncPlayer implements VideoSyncPlayer {
+  /// Why [load] fails, as for a video that isn't there.
+  VideoProblem? failure;
+  final durationEvents = StreamController<Duration>.broadcast();
+  final problemEvents = StreamController<VideoProblem>.broadcast();
+
+  @override
+  Widget view() => const ColoredBox(key: viewKey, color: Colors.black);
+
+  static const viewKey = Key('fake video');
+
+  @override
+  Stream<Duration> get durations => durationEvents.stream;
+
+  @override
+  Stream<VideoProblem> get problems => problemEvents.stream;
+
+  @override
+  Future<Duration?> load(Uri uri) {
+    if (failure case final problem?) throw VideoFailure(problem);
+    return super.load(uri);
+  }
 }
 
 /// [draft] as YouTube contributions make it, so it opens in the step-by-step

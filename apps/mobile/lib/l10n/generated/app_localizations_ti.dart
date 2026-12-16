@@ -1342,9 +1342,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get reportFailed => 'ምልክታ ምስዳድ ኣይተኻእለን';
 
   @override
-  String get homeNewLyrics => 'ካብ ማሕበረሰብ ዝመጹ ሓደስቲ ግጥምታት';
-
-  @override
   String get accountChoiceTitle => 'ናብ ዜማ ብደሓን መጻእኩም';
 
   @override
@@ -1964,10 +1961,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get contributeYoutubeBadDuration => 'ንውሓት ከም ደቒቕ:ካልኢት ጸሓፍ፡ ከም 4:05';
 
   @override
-  String get contributeYoutubeNoSync =>
-      'ቪድዮታት YouTube ኣብ ውሽጢ ዜማ ክጻወቱ ስለዘይክእሉ ክተኣሳሰሩ ኣይክእሉን። ግጥምታትን እቲ ሊንክን ብዘይ ሰዓት ይስደዱ።';
-
-  @override
   String get contributeSharedHow =>
       'ኣብ Telegram ዝርዝር ናይቲ ድምጺ ክፈት፡ Share ጠውቕ እሞ ዜማ ምረጽ። ኣብዚ ይኽፈት።';
 
@@ -2104,9 +2097,6 @@ class AppLocalizationsTi extends AppLocalizations {
 
   @override
   String get contributeReviewTextOnly => 'ጽሑፍ ጥራይ';
-
-  @override
-  String get contributeReviewYoutube => 'YouTube — ኣይተኣሳሰረን';
 
   @override
   String get contributeSubmit => 'ስደድ';
@@ -3463,4 +3453,80 @@ class AppLocalizationsTi extends AppLocalizations {
   String creditsTranslation(String language) {
     return 'ትርጉም · $language';
   }
+
+  @override
+  String get contributeYoutubeSyncNote =>
+      'ቀጺሉ እቲ ቪድዮ ኣብ ናይ YouTube መጻወቲ ይጻወት፡ ነቲ መስመራት ምስ ሰዓት ከተተኣሳስሮ ትኽእል። ብምጥቃምካ ብውዕል ኣገልግሎት YouTube ትሰማማዕ።';
+
+  @override
+  String get youtubeTerms => 'ውዕል YouTube';
+
+  @override
+  String get googlePrivacy => 'ፖሊሲ ብሕትውና Google';
+
+  @override
+  String get contributeVideoOffline => 'እቲ ቪድዮ ክጽዓን ኣይከኣለን። ርክብካ ኣረጋግጽ።';
+
+  @override
+  String get contributeVideoNotFound =>
+      'YouTube ነዚ ቪድዮ ክረኽቦ ኣይከኣለን። ብሕታዊ ወይ ዝተደምሰሰ ክኸውን ይኽእል።';
+
+  @override
+  String get contributeVideoNotEmbeddable =>
+      'ዋና እዚ ቪድዮ ኣብ YouTube ጥራይ ክጻወት ይፈቅድ።';
+
+  @override
+  String get contributeVideoProblem => 'እዚ ቪድዮ ኣብዚ ክጻወት ኣይክእልን።';
+
+  @override
+  String get tapSyncUseApp => 'መተግበሪ YouTube ተጠቐም';
+
+  @override
+  String get tapSyncMessage =>
+      'እቲ ቪድዮ ኣብ መተግበሪ YouTube ይኽፈት፡ ኣብ ታሕቲ ንእሽቶ መስኮት ዜማ ይርአ። ነፍሲ ወከፍ መስመር ክጅምር ከሎ ነቲ መልጎም ጠውቕ። ዜማ ኣርእስትን ዝበጽሖ ሰዓትን ናይቲ ቪድዮ ጥራይ የንብብ፡ ኣብዚ ስልኪ። ምስ ወዳእካ ናብ ዜማ ተመለስ።';
+
+  @override
+  String get tapSyncNeedsAccess =>
+      'እዚ ነቲ ቪድዮ ኣበይ ከም ዝበጽሐ ንምርኣይ ፍቓድ ምልክታ፡ ነቲ መስኮት ንምርኣይ ድማ ኣብ ልዕሊ ካልኦት መተግበሪታት ምርኣይ የድልዮ። ክልቲኡ ፍቐድ፡ ድሕሪኡ ደጊምካ ፈትን።';
+
+  @override
+  String get tapSyncStart => 'YouTube ክፈት';
+
+  @override
+  String get tapSyncWaiting => 'ነቲ ቪድዮ ኣብ YouTube ኣጻውቶ';
+
+  @override
+  String get tapSyncUseVideo => 'ካልእ ቪድዮ? እቲ ቅኑዕ እንተኾይኑ ጠውቕ';
+
+  @override
+  String get tapSyncDone => 'ተወዲኡ። ናብ ዜማ ተመለስ';
+
+  @override
+  String get tapSyncClose => 'ምትእስሳር ኣቋርጽ';
+
+  @override
+  String get homeDetectedUnknown => 'ዜማ ንዚ ክሳብ ሕጂ ግጥሚ የብሉን።';
+
+  @override
+  String get homeDetectedFind => 'ነቲ መዝሙር ድለ';
+
+  @override
+  String get homeFloatingOffTitle => 'ዝንሳፈፍ ግጥሚ ጠፊኡ ኣሎ';
+
+  @override
+  String get homeFloatingOffBody =>
+      'ግጥምታት ኣብ YouTube ን Telegram ን ንምርኣይ ዜማ ክልተ ፍቓዳት የድልዮ።';
+
+  @override
+  String get homeFloatingOffSetUp => 'ኣዳሉ';
+
+  @override
+  String get actionNotNow => 'ሕጂ ኣይኮነን';
+
+  @override
+  String get actionContinue => 'ቀጽል';
+
+  @override
+  String get notificationAccessMessage =>
+      'ዜማ ፍቓድ ምልክታ ዝጥቀመሉ YouTube፡ YouTube Music ወይ Telegram ኣየናይ መዝሙር ይጻወት ከም ዘሎን ዝበጽሖ ሰዓትን ንምርኣይ እዩ፡ ዜማ ዕጹው ኣብ ዝኾነሉ እዋን እውን፡ ነቲ ግጥሚ ንምርኣይ። እዚ ኣብ ስልክኻ ይተርፍ። ዜማ ጽሑፍ ምልክታታትካ ፈጺሙ ኣየንብብን። ኣብ ዝኾነ እዋን ከተጥፍኦ ትኽእል።';
 }

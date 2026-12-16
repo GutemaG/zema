@@ -6,6 +6,7 @@ import 'package:zema/app/database/zema_database.dart';
 import 'package:zema/app/routes.dart';
 import 'package:zema/features/account/application/sign_in.dart';
 import 'package:zema/features/contribute/application/drafts.dart';
+import 'package:zema/features/contribute/data/sync_player.dart';
 import 'package:zema/features/contribute/presentation/recording_step.dart';
 import 'package:zema/features/contribute/presentation/sync_step.dart';
 import 'package:zema/features/lyrics/presentation/lyrics_view.dart';
@@ -484,4 +485,64 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  group('a YouTube video', () {
+    late FakeVideoPlayer video;
+    setUp(() => player = video = FakeVideoPlayer());
+
+    const draft = ContributionDraft(
+      song: lyrics,
+      recording: Recording(
+        id: 'rec-yt',
+        songId: '',
+        source: RecordingSource.youtube,
+        youtubeId: 'dQw4w9WgXcQ',
+        duration: Duration(seconds: 5),
+      ),
+      step: DraftStep.sync,
+    );
+
+    testWidgets('plays in view, in every mode, and its lines are timed', (
+      tester,
+    ) async {
+      await open(tester, draft: draft, size: const Size(360, 740));
+      expect(player.loaded, [Uri(scheme: 'youtube', path: 'dQw4w9WgXcQ')]);
+      final view = find.byKey(FakeVideoPlayer.viewKey);
+      expect(tester.getSize(view).height, greaterThanOrEqualTo(200));
+      expect(find.byType(Slider), findsNothing);
+      expect(player.isPlaying, isFalse, reason: 'no autoplay');
+
+      await play(tester);
+      await tapAt(tester, 3);
+      expect((await saved(tester)).recording?.duration, s(5));
+      await tapAt(tester, 9);
+      final after = await saved(tester);
+      expect(after.starts, [s(3), s(9), null, null]);
+      expect(
+        after.recording?.duration,
+        isNull,
+        reason: 'the typed length was too short',
+      );
+      expect(after.recording?.youtubeId, 'dQw4w9WgXcQ');
+
+      await tap(tester, find.byTooltip(_l10n.contributeSyncFocus));
+      expect(view.hitTestable(), findsOneWidget);
+      await tap(tester, find.text(_l10n.contributeSyncPreview));
+      expect(view.hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets("says when the owner doesn't let it play here", (tester) async {
+      video.failure = VideoProblem.notEmbeddable;
+      await open(tester, draft: draft);
+      expect(find.text(_l10n.contributeVideoNotEmbeddable), findsOneWidget);
+    });
+
+    testWidgets('a small screen has room', (tester) async {
+      await open(tester, draft: draft, size: const Size(320, 640));
+      expect(tester.takeException(), isNull);
+      await tap(tester, find.byTooltip(_l10n.contributeSyncFocus));
+      expect(tester.takeException(), isNull);
+    });
+  });
 }

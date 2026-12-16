@@ -1344,9 +1344,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reportFailed => 'ሪፖርቱን መላክ አልተቻለም';
 
   @override
-  String get homeNewLyrics => 'ከማህበረሰቡ የመጡ አዳዲስ ግጥሞች';
-
-  @override
   String get accountChoiceTitle => 'ወደ ዜማ እንኳን በደህና መጡ';
 
   @override
@@ -1968,10 +1965,6 @@ class AppLocalizationsAm extends AppLocalizations {
       'ርዝመቱን እንደ ደቂቃ:ሰከንድ ይጻፉ፣ ለምሳሌ 4:05';
 
   @override
-  String get contributeYoutubeNoSync =>
-      'የ YouTube ቪዲዮዎች በዜማ ውስጥ ሊጫወቱ ስለማይችሉ ሊመሳሰሉ አይችሉም። ግጥሞቹ እና አገናኙ ያለ ሰዓት ይላካሉ።';
-
-  @override
   String get contributeSharedHow =>
       'በ Telegram ውስጥ የድምጹን ምናሌ ይክፈቱ፣ Shareን ይንኩ እና ዜማን ይምረጡ። እዚህ ይከፈታል።';
 
@@ -2108,9 +2101,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get contributeReviewTextOnly => 'ጽሑፍ ብቻ';
-
-  @override
-  String get contributeReviewYoutube => 'YouTube — አልተመሳሰለም';
 
   @override
   String get contributeSubmit => 'ላክ';
@@ -3468,4 +3458,80 @@ class AppLocalizationsAm extends AppLocalizations {
   String creditsTranslation(String language) {
     return 'ትርጉም · $language';
   }
+
+  @override
+  String get contributeYoutubeSyncNote =>
+      'ቀጥሎ ቪዲዮው በ YouTube ማጫወቻ ውስጥ ይጫወታል፤ መስመሮቹን በሰዓት ማመሳሰል ይችላሉ። እሱን በመጠቀም በ YouTube የአገልግሎት ውል ይስማማሉ።';
+
+  @override
+  String get youtubeTerms => 'የ YouTube ውል';
+
+  @override
+  String get googlePrivacy => 'የ Google ግላዊነት ፖሊሲ';
+
+  @override
+  String get contributeVideoOffline => 'ቪዲዮው ሊጫን አልቻለም። ግንኙነትዎን ያረጋግጡ።';
+
+  @override
+  String get contributeVideoNotFound =>
+      'YouTube ይህን ቪዲዮ ሊያገኘው አልቻለም። የግል ወይም የተሰረዘ ሊሆን ይችላል።';
+
+  @override
+  String get contributeVideoNotEmbeddable =>
+      'የዚህ ቪዲዮ ባለቤት በ YouTube ውስጥ ብቻ እንዲጫወት ፈቅዷል።';
+
+  @override
+  String get contributeVideoProblem => 'ይህ ቪዲዮ እዚህ ሊጫወት አይችልም።';
+
+  @override
+  String get tapSyncUseApp => 'የ YouTube መተግበሪያን ተጠቀም';
+
+  @override
+  String get tapSyncMessage =>
+      'ቪዲዮው በ YouTube መተግበሪያ ውስጥ ይከፈታል፤ ከታች ትንሽ የዜማ መስኮት ይታያል። እያንዳንዱ መስመር ሲጀምር ቁልፉን ይጫኑ። ዜማ የሚያነበው የቪዲዮውን ርዕስ እና የደረሰበትን ሰዓት ብቻ ነው፣ በዚህ ስልክ ላይ። ሲጨርሱ ወደ ዜማ ይመለሱ።';
+
+  @override
+  String get tapSyncNeedsAccess =>
+      'ይህ ቪዲዮው የት እንደደረሰ ለማየት የማሳወቂያ መዳረሻ፣ መስኮቱን ለማሳየት ደግሞ በሌሎች መተግበሪያዎች ላይ ማሳየት ያስፈልገዋል። ሁለቱንም ይፍቀዱ፣ ከዚያ እንደገና ይሞክሩ።';
+
+  @override
+  String get tapSyncStart => 'YouTube ክፈት';
+
+  @override
+  String get tapSyncWaiting => 'ቪዲዮውን በ YouTube ያጫውቱ';
+
+  @override
+  String get tapSyncUseVideo => 'ሌላ ቪዲዮ ነው? ትክክለኛው ከሆነ ይንኩ';
+
+  @override
+  String get tapSyncDone => 'ተጠናቋል። ወደ ዜማ ተመለስ';
+
+  @override
+  String get tapSyncClose => 'ማመሳሰል አቁም';
+
+  @override
+  String get homeDetectedUnknown => 'ዜማ ለዚህ ገና ግጥም የለውም።';
+
+  @override
+  String get homeDetectedFind => 'መዝሙሩን ፈልግ';
+
+  @override
+  String get homeFloatingOffTitle => 'ተንሳፋፊ ግጥም ጠፍቷል';
+
+  @override
+  String get homeFloatingOffBody =>
+      'ግጥሞችን በ YouTube እና Telegram ላይ ለማሳየት ዜማ ሁለት ፈቃዶች ያስፈልጉታል።';
+
+  @override
+  String get homeFloatingOffSetUp => 'አዘጋጅ';
+
+  @override
+  String get actionNotNow => 'አሁን አይደለም';
+
+  @override
+  String get actionContinue => 'ቀጥል';
+
+  @override
+  String get notificationAccessMessage =>
+      'ዜማ የማሳወቂያ መዳረሻን የሚጠቀመው YouTube፣ YouTube Music ወይም Telegram የትኛውን መዝሙር እያጫወተ እንደሆነ እና የደረሰበትን ሰዓት ለማየት ነው፣ ዜማ ተዘግቶ ባለበት ጊዜም ጭምር፣ ግጥሙን ለማሳየት። ይህ በስልክዎ ላይ ይቀራል። ዜማ የማሳወቂያዎችዎን ጽሑፍ ፈጽሞ አያነብም። በማንኛውም ጊዜ ማጥፋት ይችላሉ።';
 }

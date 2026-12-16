@@ -143,6 +143,9 @@ Future<void> pumpZemaApp(
         syncPlayerProvider.overrideWithValue(
           () => syncPlayer ?? FakeSyncPlayer(),
         ),
+        videoSyncPlayerProvider.overrideWithValue(
+          () => syncPlayer is VideoSyncPlayer ? syncPlayer : FakeVideoPlayer(),
+        ),
         deviceLocalesProvider.overrideWithValue(deviceLocales),
         appVersionProvider.overrideWith(
           (ref) => appVersion?.call() ?? Future.value('1.0.0 (1)'),

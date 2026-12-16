@@ -22,12 +22,11 @@ import 'recording_step.dart';
 import 'song_lines.dart';
 
 /// How a draft's timings will be sent, as S22 shows them.
-enum SyncStatus { synced, textOnly, youtube }
+enum SyncStatus { synced, textOnly }
 
-/// [draft]'s [SyncStatus]: a YouTube recording can't be synced, and a draft
-/// with a line still untimed is sent as text only.
+/// [draft]'s [SyncStatus]: one with a line still untimed is sent as text
+/// only.
 SyncStatus syncStatusOf(ContributionDraft draft) => switch (draft.recording) {
-  Recording(source: RecordingSource.youtube) => SyncStatus.youtube,
   final Recording _ when draft.synced => SyncStatus.synced,
   _ => SyncStatus.textOnly,
 };
@@ -317,8 +316,7 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
                 onEdit: _sending
                     ? null
                     : () => _goTo(
-                        recording == null ||
-                                recording.source == RecordingSource.youtube
+                        recording == null
                             ? DraftStep.recording
                             : DraftStep.sync,
                       ),
@@ -338,7 +336,6 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
                         switch (status) {
                           SyncStatus.synced => l10n.contributeReviewSynced,
                           SyncStatus.textOnly => l10n.contributeReviewTextOnly,
-                          SyncStatus.youtube => l10n.contributeReviewYoutube,
                         },
                         style: textTheme.labelMedium?.copyWith(
                           color: colors.accentText,

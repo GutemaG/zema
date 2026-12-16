@@ -43,10 +43,21 @@ final detectedLyricsProvider = FutureProvider.family<DetectedLyrics?, String>((
   final song = await ref.watch(songProvider(songId).future);
   if (song == null) return null;
   final repository = ref.watch(lyricsRepositoryProvider);
-  final recording = usedRecording(await repository.recordings(songId));
-  final timing = recording == null
-      ? null
-      : await repository.timing(recording.id);
+  // The player is another app's, so a video's own timing fits best; any
+  // timed recording is better than one without times.
+  final recordings = await repository.recordings(songId);
+  var recording = usedRecording(recordings);
+  SyncTiming? timing;
+  for (final r in [
+    ...recordings.where((r) => r.source == RecordingSource.youtube),
+    ...recordings.where((r) => r.source != RecordingSource.youtube),
+  ]) {
+    timing = await repository.timing(r.id);
+    if (timing != null) {
+      recording = r;
+      break;
+    }
+  }
   if (recording != null && timing != null) {
     try {
       final synced = SyncedLyrics.of(song, timing);
@@ -82,6 +93,18 @@ final overlayContentProvider = Provider<OverlayContent?>((ref) {
         songId: best.id,
         title: best.title,
         artist: best.artist,
+      );
+    case DetectedOwn(:final song, :final starts):
+      return OverlaySheet(
+        key: detected.key,
+        source: detected.playback.source,
+        songId: '',
+        title: song.title,
+        artist: song.artist,
+        lines: [
+          for (final (i, sung) in expandPlayOrder(song).occurrences.indexed)
+            OverlayLine(sung.line.text, at: starts[i]),
+        ],
       );
     case DetectedMatch():
       return switch (ref.watch(detectedLyricsProvider(detected.song.id))) {
@@ -153,9 +176,15 @@ final lyricsOverlaySyncProvider = Provider<void>((ref) {
   void apply() {
     final sheet = ref.read(overlayContentProvider);
     final own = ref.read(playerOverlayProvider);
+    // Zema's own paused song must not show over another app's song that has
+    // no lyrics, playing or paused. Once that app is done, it only stays if
+    // it was showing already.
+    final otherOpen =
+        ref.read(currentDetectionProvider) != null ||
+        (!ownShown && ref.read(stoppedDetectionProvider) != null);
     if (own != null &&
         playerOverlayWanted(ref, own.sheet.key) &&
-        (own.playing || sheet == null)) {
+        (own.playing || (sheet == null && !otherOpen))) {
       hiding?.cancel();
       hiding = null;
       ownShown = true;
@@ -192,6 +221,9 @@ final lyricsOverlaySyncProvider = Provider<void>((ref) {
   }
 
   ref.listen(overlayContentProvider, (_, _) => apply(), fireImmediately: true);
+  ref.listen(currentDetectionProvider.select((d) => d != null), (_, _) {
+    if (ref.read(playerOverlayProvider) != null) apply();
+  });
   ref.listen(overlayChoicesProvider, (_, _) => apply());
   ref.listen(overlayStartProvider, (_, _) => apply());
   ref.listen(playerOverlayProvider, (_, _) => apply());

@@ -8,7 +8,11 @@ import 'package:zema_core/zema_core.dart';
 import '../../../app/database/database_provider.dart';
 import '../../../app/database/detected_matches_dao.dart';
 import '../../../app/database/zema_database.dart';
+import '../../../app/database/drafts_dao.dart';
+import '../../../app/database/own_copies_dao.dart';
 import '../../catalog/application/catalog_index.dart';
+import '../../contribute/application/drafts.dart';
+import '../../contribute/application/own_copies.dart';
 import '../../identify/application/listen_controller.dart';
 import '../../lyrics/application/lyrics_links.dart';
 import '../../lyrics/data/lyrics_links_repository.dart';
@@ -49,6 +53,17 @@ class DetectedMatch extends DetectedSong {
   final Duration offset;
 
   Duration positionAt(DateTime now) => playback.positionAt(now) + offset;
+}
+
+/// Lyrics the user made for this video themselves: a draft, or sent and
+/// waiting for review. They float without waiting for the catalog.
+class DetectedOwn extends DetectedSong {
+  const DetectedOwn(super.playback, {required this.song, required this.starts});
+
+  final Song song;
+
+  /// One per sung line, null where it isn't timed.
+  final List<Duration?> starts;
 }
 
 class DetectedUnsure extends DetectedSong {
@@ -94,8 +109,64 @@ final _titleChoiceProvider =
       return chooseDetectedSong(matcher.rank(title, artist: artist));
     });
 
-final detectedSongProvider = Provider<DetectedSong?>((ref) {
-  final playback = ref.watch(currentDetectionProvider);
+typedef _OwnVideo = ({String? videoTitle, Song song, List<Duration?> starts});
+
+/// The user's own lyrics for YouTube videos, last changed first.
+final _ownVideosProvider = Provider<List<_OwnVideo>>((ref) {
+  bool video(Recording? r) => r?.source == RecordingSource.youtube;
+  return [
+    for (final SavedDraft(:draft)
+        in ref.watch(draftsProvider).value ?? const [])
+      if (video(draft.recording) && draft.lyricsErrors.isEmpty)
+        (videoTitle: draft.videoTitle, song: draft.song, starts: draft.starts),
+    for (final copy in ref.watch(ownCopiesProvider).value ?? const <OwnCopy>[])
+      if (video(copy.recording) && copy.kind != ContributionKind.translation)
+        (videoTitle: null, song: copy.song, starts: [...?copy.timing?.starts]),
+  ];
+});
+
+/// The user's own lyrics for [playback]: made for a video with its title, or
+/// for a song its title clearly names.
+DetectedOwn? _ownOf(Ref ref, DetectedPlayback playback, String title) {
+  final own = ref.watch(_ownVideosProvider);
+  if (own.isEmpty) return null;
+  final wanted = normalizeSearchText(title);
+  final named = chooseDetectedSong(
+    SongMatcher([for (final o in own) o.song])
+        .rank(title, artist: playback.artist),
+  ).sure;
+  final found =
+      own
+          .where((o) => normalizeSearchText(o.videoTitle ?? '') == wanted)
+          .firstOrNull ??
+      own.where((o) => identical(o.song, named)).firstOrNull;
+  return found == null
+      ? null
+      : DetectedOwn(
+          playback,
+          song: found.song,
+          starts: startsFor(found.starts, sungLineCount(found.song)),
+        );
+}
+
+final detectedSongProvider = Provider<DetectedSong?>(
+  (ref) => _songOf(ref, ref.watch(currentDetectionProvider)),
+);
+
+/// What Home shows: the song now detected, or else the one that just
+/// stopped if Zema couldn't tell what it is. YouTube stops when the user
+/// leaves it, so this is where they learn why no lyrics floated.
+final homeDetectedSongProvider = Provider<DetectedSong?>((ref) {
+  final now = ref.watch(detectedSongProvider);
+  if (now != null || ref.watch(currentDetectionProvider) != null) return now;
+  return switch (_songOf(ref, ref.watch(stoppedDetectionProvider))) {
+    final DetectedUnknown song => song,
+    final DetectedUnsure song => song,
+    _ => null,
+  };
+});
+
+DetectedSong? _songOf(Ref ref, DetectedPlayback? playback) {
   final title = playback?.title;
   if (playback == null || title == null) return null;
   final remembered = ref.watch(_rememberedProvider).value;
@@ -113,6 +184,7 @@ final detectedSongProvider = Provider<DetectedSong?>((ref) {
       );
     }
   }
+  if (_ownOf(ref, playback, title) case final own?) return own;
   final choice = ref.watch(_titleChoiceProvider((title, playback.artist)));
   if (choice == null) return null;
   if (choice.sure case final song?) {
@@ -122,7 +194,7 @@ final detectedSongProvider = Provider<DetectedSong?>((ref) {
     return DetectedUnsure(playback, candidates: choice.candidates);
   }
   return DetectedUnknown(playback);
-});
+}
 
 final detectedMatchControllerProvider = Provider<DetectedMatchController>(
   (ref) => DetectedMatchController(

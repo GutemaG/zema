@@ -195,4 +195,88 @@ void main() {
       expect((overlay.shown.last as OverlaySheet).songId, 'kidus');
     },
   );
+
+  test("Zema's paused song stays away while another app plays a song without "
+      'lyrics', () async {
+    final container = start();
+    container.read(_own.notifier).play(7, playing: false);
+    await settle();
+    expect((overlay.shown.last as OverlaySheet).key, 'player:7');
+    final hidden = overlay.hidden;
+    final shown = overlay.shown.length;
+
+    detector.controller.add(
+      const DetectedPlayback(
+        source: 'com.google.android.youtube',
+        state: DetectedState.playing,
+        title: 'Lofi beats to study to',
+      ),
+    );
+    await settle();
+    expect(overlay.hidden, greaterThan(hidden));
+    expect(overlay.shown, hasLength(shown));
+
+    for (final state in [DetectedState.paused, DetectedState.stopped]) {
+      detector.controller.add(
+        DetectedPlayback(
+          source: 'com.google.android.youtube',
+          state: state,
+          title: 'Lofi beats to study to',
+        ),
+      );
+      await settle();
+      container.read(_own.notifier).play(7, playing: false);
+      await settle();
+      expect(overlay.shown, hasLength(shown), reason: state.name);
+    }
+  });
+
+  test(
+    "the user's own lyrics for a video float before they are sent",
+    () async {
+      const title = 'Amazing Grace (My Chains) [Live]';
+      await db.draftsDao.create(
+        const ContributionDraft(
+          song: Song(
+            id: '',
+            title: 'My song',
+            sections: [
+              LyricSection(
+                id: 'v1',
+                kind: SectionKind.verse,
+                lines: [LyricLine('One'), LyricLine('Two')],
+              ),
+            ],
+            playOrder: ['v1'],
+          ),
+          recording: Recording(
+            id: 'r1',
+            songId: '',
+            source: RecordingSource.youtube,
+            youtubeId: 'dQw4w9WgXcQ',
+          ),
+          videoTitle: title,
+          starts: [Duration(seconds: 3), Duration(seconds: 6)],
+        ),
+        now: DateTime(2026),
+      );
+      start();
+      await settle();
+      detector.controller.add(
+        const DetectedPlayback(
+          source: 'com.google.android.youtube',
+          state: DetectedState.playing,
+          title: title,
+        ),
+      );
+      await settle();
+      final sheet = overlay.shown.last as OverlaySheet;
+      expect(sheet.title, 'My song');
+      expect(sheet.lines, const [
+        OverlayLine('One', at: Duration(seconds: 3)),
+        OverlayLine('Two', at: Duration(seconds: 6)),
+      ]);
+      expect(sheet.toMap().containsKey('songId'), isFalse);
+    },
+  );
 }

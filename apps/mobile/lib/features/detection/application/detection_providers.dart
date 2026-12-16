@@ -57,6 +57,16 @@ final currentDetectionProvider = Provider<DetectedPlayback?>((ref) {
   return best;
 });
 
+/// The song that stopped last in an app that is still open.
+final stoppedDetectionProvider = Provider<DetectedPlayback?>((ref) {
+  DetectedPlayback? last;
+  for (final event in ref.watch(detectedPlaybacksProvider).values) {
+    if (event.title == null || event.state != DetectedState.stopped) continue;
+    if (last == null || _before(event, last)) last = event;
+  }
+  return last;
+});
+
 bool _before(DetectedPlayback a, DetectedPlayback b) {
   final byState = _stateRank(a) - _stateRank(b);
   if (byState != 0) return byState > 0;

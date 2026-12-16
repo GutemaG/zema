@@ -184,7 +184,7 @@ select is(
     timing => jsonb_build_object('recordingId', 'r1', 'startsMs', '[1000, 2000.5, 3000, 4000]'::jsonb))),
   'bad_payload', 'a start that is not a whole number');
 select is(pg_temp.err('new_song', pg_temp.new_song(rec => pg_temp.rec('r1', 'selam', 'youtube'), timing => pg_temp.timing('r1'))),
-  'youtube_not_synced', 'a timing for a YouTube recording');
+  null, 'a timing for a YouTube recording');
 select is(pg_temp.err('new_song', pg_temp.new_song(rec => pg_temp.rec('r1', 'selam'), timing => pg_temp.timing('r9'))),
   'unknown_recording', 'a timing for another recording');
 
@@ -220,7 +220,7 @@ select is(pg_temp.err('sync_timing', '{}', 'test-song'),
 select is(pg_temp.err('sync_timing', jsonb_build_object('timings', jsonb_build_array(pg_temp.timing('nope'))), 'test-song'),
   'unknown_recording', 'a sync for an unknown recording');
 select is(pg_temp.err('sync_timing', jsonb_build_object('timings', jsonb_build_array(pg_temp.timing('test-yt'))), 'test-song'),
-  'youtube_not_synced', 'a sync for a YouTube recording');
+  null, 'a sync for a YouTube recording');
 select is(pg_temp.err('sync_timing', jsonb_build_object('timings', jsonb_build_array(pg_temp.timing('test-rec', '{1,2}'))), 'test-song'),
   'timing_count', 'a sync counted against the current song');
 

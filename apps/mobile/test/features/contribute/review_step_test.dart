@@ -195,7 +195,7 @@ void main() {
         videoTitle: () => 'Selam (live)',
       ),
     );
-    expect(find.text(_l10n.contributeReviewYoutube), findsOneWidget);
+    expect(find.text(_l10n.contributeReviewTextOnly), findsOneWidget);
     expect(find.text('Selam (live)'), findsOneWidget);
   });
 
@@ -214,7 +214,7 @@ void main() {
       });
     }
 
-    testWidgets('timings of a YouTube video go to the recording', (
+    testWidgets('timings of a YouTube video go to the sync step', (
       tester,
     ) async {
       await open(
@@ -230,7 +230,7 @@ void main() {
         ),
       );
       await tap(tester, find.bySemanticsLabel(_l10n.contributeReviewEditSync));
-      expect(find.byType(RecordingStep), findsOneWidget);
+      expect(find.byType(SyncStep), findsOneWidget);
     });
   });
 

@@ -241,10 +241,10 @@ void main() {
   });
 
   testWidgets('a YouTube link: looked up, the channel fills the artist, and '
-      'syncing is skipped', (tester) async {
+      'syncing is next', (tester) async {
     await openDraft(tester);
     await tap(tester, find.text(_l10n.contributeRecordingYoutube));
-    expect(find.text(_l10n.contributeYoutubeNoSync), findsOneWidget);
+    expect(find.text(_l10n.contributeYoutubeSyncNote), findsOneWidget);
 
     await tester.enterText(
       field(_l10n.contributeYoutubeLink),
@@ -268,8 +268,8 @@ void main() {
     expect(draft.recording?.artist, 'Sunday School Choir');
     expect(draft.videoTitle, 'Selam (live)');
 
-    await tap(tester, next(_l10n.contributeNextReview));
-    expect((await saved(tester)).step, DraftStep.review);
+    await tap(tester, next(_l10n.contributeNextSync));
+    expect((await saved(tester)).step, DraftStep.sync);
   });
 
   testWidgets('offline, the video keeps its id and the title is typed; the '
@@ -285,11 +285,11 @@ void main() {
     await tester.enterText(field(_l10n.contributeYoutubeDuration), '4:5');
     await tester.pumpAndSettle();
     expect(find.text(_l10n.contributeYoutubeBadDuration), findsOneWidget);
-    expect(enabled(tester, _l10n.contributeNextReview), isFalse);
+    expect(enabled(tester, _l10n.contributeNextSync), isFalse);
 
     await tester.enterText(field(_l10n.contributeYoutubeDuration), '4:05');
     await tester.pumpAndSettle();
-    expect(enabled(tester, _l10n.contributeNextReview), isTrue);
+    expect(enabled(tester, _l10n.contributeNextSync), isTrue);
     final draft = await saved(tester);
     expect(draft.recording?.youtubeId, videoId);
     expect(draft.recording?.duration, const Duration(minutes: 4, seconds: 5));

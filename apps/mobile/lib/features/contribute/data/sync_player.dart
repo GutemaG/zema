@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:just_audio/just_audio.dart';
 
 /// The sync editor's own player, separate from the main one, so syncing
@@ -20,6 +21,26 @@ abstract interface class SyncPlayer {
   Stream<bool> get playing;
 
   Future<void> dispose();
+}
+
+/// Why a video can't be played in Zema.
+enum VideoProblem { offline, notFound, notEmbeddable, other }
+
+/// [SyncPlayer.load] failed for a video.
+class VideoFailure implements Exception {
+  const VideoFailure(this.problem);
+
+  final VideoProblem problem;
+}
+
+/// A [SyncPlayer] that shows what it plays. Its [view] must stay on screen,
+/// uncovered, while it plays.
+abstract interface class VideoSyncPlayer implements SyncPlayer {
+  Widget view();
+
+  /// The video's length, once known.
+  Stream<Duration> get durations;
+  Stream<VideoProblem> get problems;
 }
 
 /// [SyncPlayer] on just_audio.

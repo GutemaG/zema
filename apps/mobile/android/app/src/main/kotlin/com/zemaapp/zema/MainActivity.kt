@@ -78,6 +78,7 @@ class MainActivity : AudioServiceActivity() {
                 OverlayChannel(applicationContext, messenger),
                 KeepListeningChannel(applicationContext, messenger),
                 ClipChannel(applicationContext, messenger),
+                TapSyncChannel(applicationContext, messenger),
             )
             engine.addEngineLifecycleListener(object : FlutterEngine.EngineLifecycleListener {
                 override fun onPreEngineRestart() {}
@@ -92,6 +93,7 @@ class MainActivity : AudioServiceActivity() {
                     made.overlay.dispose()
                     made.keepListening.dispose()
                     made.clip.dispose()
+                    made.tapSync.dispose()
                     channels.remove(engine)
                     Handler(Looper.getMainLooper()).post { OverlayEngine.check() }
                 }
@@ -109,6 +111,7 @@ class MainActivity : AudioServiceActivity() {
         val overlay: OverlayChannel,
         val keepListening: KeepListeningChannel,
         val clip: ClipChannel,
+        val tapSync: TapSyncChannel,
     )
 
     companion object {

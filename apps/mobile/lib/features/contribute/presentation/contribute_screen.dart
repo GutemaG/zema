@@ -82,17 +82,8 @@ class ContributeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
-              onPressed: () => startContribution(
-                context,
-                ref,
-                draft: ContributionDraft(
-                  recording: Recording(
-                    id: newRecordingId(),
-                    songId: '',
-                    source: RecordingSource.youtube,
-                  ),
-                ),
-              ),
+              onPressed: () =>
+                  startContribution(context, ref, draft: youtubeDraftFor()),
               icon: const Icon(Icons.smart_display_outlined),
               label: Text(l10n.contributeRecordingYoutube),
               style: OutlinedButton.styleFrom(

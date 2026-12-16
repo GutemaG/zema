@@ -1357,9 +1357,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportFailed => 'Couldn\'t send the report';
 
   @override
-  String get homeNewLyrics => 'New lyrics from the community';
-
-  @override
   String get accountChoiceTitle => 'Welcome to Zema';
 
   @override
@@ -1989,10 +1986,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Type the length as minutes:seconds, like 4:05';
 
   @override
-  String get contributeYoutubeNoSync =>
-      'YouTube videos can\'t be played in Zema, so they can\'t be synced. The lyrics and the link are sent without timings.';
-
-  @override
   String get contributeSharedHow =>
       'In Telegram, open the audio\'s menu, tap Share, and choose Zema. It opens here.';
 
@@ -2130,9 +2123,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contributeReviewTextOnly => 'Text only';
-
-  @override
-  String get contributeReviewYoutube => 'YouTube — not synced';
 
   @override
   String get contributeSubmit => 'Send';
@@ -3506,4 +3496,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String creditsTranslation(String language) {
     return 'Translation · $language';
   }
+
+  @override
+  String get contributeYoutubeSyncNote =>
+      'Next, the video plays in YouTube\'s own player so you can time the lines. By using it you agree to YouTube\'s Terms of Service.';
+
+  @override
+  String get youtubeTerms => 'YouTube Terms';
+
+  @override
+  String get googlePrivacy => 'Google Privacy Policy';
+
+  @override
+  String get contributeVideoOffline =>
+      'The video couldn\'t be loaded. Check your connection.';
+
+  @override
+  String get contributeVideoNotFound =>
+      'YouTube can\'t find this video. It may be private or deleted.';
+
+  @override
+  String get contributeVideoNotEmbeddable =>
+      'This video\'s owner only lets it play in YouTube.';
+
+  @override
+  String get contributeVideoProblem => 'This video can\'t be played here.';
+
+  @override
+  String get tapSyncUseApp => 'Use the YouTube app';
+
+  @override
+  String get tapSyncMessage =>
+      'The video opens in the YouTube app, with a small Zema window at the bottom. Press its button when each line starts. Zema reads only the video\'s title and position, on this phone. Come back to Zema when you finish.';
+
+  @override
+  String get tapSyncNeedsAccess =>
+      'This needs Notification access, to see where the video is, and Display over other apps, to show the window. Allow both, then try again.';
+
+  @override
+  String get tapSyncStart => 'Open YouTube';
+
+  @override
+  String get tapSyncWaiting => 'Play the video in YouTube';
+
+  @override
+  String get tapSyncUseVideo => 'Another video? Tap if it\'s the right one';
+
+  @override
+  String get tapSyncDone => 'Done. Back to Zema';
+
+  @override
+  String get tapSyncClose => 'Stop timing';
+
+  @override
+  String get homeDetectedUnknown => 'Zema doesn\'t have lyrics for this yet.';
+
+  @override
+  String get homeDetectedFind => 'Find the song';
+
+  @override
+  String get homeFloatingOffTitle => 'Floating lyrics are off';
+
+  @override
+  String get homeFloatingOffBody =>
+      'To show lyrics over YouTube and Telegram, Zema needs two permissions from you.';
+
+  @override
+  String get homeFloatingOffSetUp => 'Set up';
+
+  @override
+  String get actionNotNow => 'Not now';
+
+  @override
+  String get actionContinue => 'Continue';
+
+  @override
+  String get notificationAccessMessage =>
+      'Zema uses Notification access to see which song YouTube, YouTube Music or Telegram is playing and its position, also while Zema is closed, so it can show the lyrics. This stays on your phone. Zema never reads your notifications\' text. You can turn it off at any time.';
 }

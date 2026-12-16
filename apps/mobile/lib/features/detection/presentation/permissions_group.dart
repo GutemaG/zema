@@ -11,6 +11,7 @@ import '../../settings/presentation/widgets/settings_row.dart';
 import '../application/detection_providers.dart';
 import '../application/detection_settings.dart';
 import '../application/lyrics_overlay_sync.dart';
+import 'notification_access_dialog.dart';
 
 class PermissionsGroup extends ConsumerStatefulWidget {
   const PermissionsGroup({super.key, this.music = false});
@@ -90,7 +91,7 @@ class _PermissionsGroupState extends ConsumerState<PermissionsGroup> {
           row(
             l10n.detectionPermissionNotifications,
             ref.watch(detectionAccessProvider).value,
-            ref.read(playbackDetectorProvider).openAccessSettings,
+            () => openNotificationAccess(context, ref),
           ),
           row(
             l10n.detectionPermissionOverlay,

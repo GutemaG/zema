@@ -60,7 +60,8 @@ class OverlaySheet extends OverlayContent {
     'kind': 'lyrics',
     'key': key,
     'source': source,
-    'songId': songId,
+    // Empty for the user's own lyrics, which have no page in the catalog.
+    if (songId.isNotEmpty) 'songId': songId,
     'title': title,
     'artist': ?artist,
     'offsetMs': offset.inMilliseconds,

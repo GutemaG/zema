@@ -58,6 +58,8 @@ object LyricsOverlay {
     private val givenClocks = mutableMapOf<String, PlaybackClock>()
     private var mode = Mode.BUBBLE
     private var locked = false
+    private var appInFront = false
+    private var tapSyncing = false
     private var suspended = false
     private var root: FrameLayout? = null
     private var params: WindowManager.LayoutParams? = null
@@ -140,9 +142,21 @@ object LyricsOverlay {
     }
 
     fun setAppInFront(front: Boolean) {
-        if (front == suspended) return
-        suspended = front
-        if (front) {
+        appInFront = front
+        suspend()
+    }
+
+    /** Steps aside while lines are being timed in [TapSyncOverlay]. */
+    fun setTapSyncing(on: Boolean) {
+        tapSyncing = on
+        suspend()
+    }
+
+    private fun suspend() {
+        val aside = appInFront || tapSyncing
+        if (aside == suspended) return
+        suspended = aside
+        if (aside) {
             main.removeCallbacks(tick)
             removeHandle()
             root?.let { runCatching { windows.removeView(it) } }

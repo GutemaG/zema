@@ -23,6 +23,8 @@ enum ContributionError {
   timingCount('timing_count'),
   timingOrder('timing_order'),
   timingPastDuration('timing_past_duration'),
+
+  /// Only from a backend older than YouTube syncing.
   youtubeNotSynced('youtube_not_synced'),
   missingSong('missing_song'),
   missingRecording('missing_recording'),
@@ -178,9 +180,6 @@ List<ContributionError> timingErrors(
 }) {
   if (timing.recordingId != recording.id) {
     return [ContributionError.unknownRecording];
-  }
-  if (recording.source == RecordingSource.youtube) {
-    return [ContributionError.youtubeNotSynced];
   }
   final errors = <ContributionError>{};
   if (timing.starts.length != sungLines) {

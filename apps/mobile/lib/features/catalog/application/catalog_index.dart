@@ -93,18 +93,6 @@ final catalogEntriesProvider = StreamProvider<List<CatalogEntry>>(
   (ref) => ref.watch(databaseProvider).catalogDao.watchEntries(),
 );
 
-/// The songs most recently approved in the catalog, newest first (ties by
-/// title), for Home's community row. Updates whenever the index does.
-final newLyricsProvider = Provider<List<CatalogEntry>>((ref) {
-  const count = 10;
-  final entries = [...?ref.watch(catalogEntriesProvider).value]
-    ..sort((a, b) {
-      final newer = b.approvedAt.compareTo(a.approvedAt);
-      return newer != 0 ? newer : a.title.compareTo(b.title);
-    });
-  return entries.take(count).toList();
-});
-
 /// Refreshes the index when the app starts or comes back to the front, if
 /// it is stale, and at once when one of the user's contributions is
 /// approved, so its song can be matched. Failing is normal offline, so it is

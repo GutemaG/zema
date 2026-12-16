@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:zema_core/zema_core.dart';
 
+import '../../../app/links.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -13,6 +14,7 @@ import '../../library/application/tracks_query.dart';
 import '../../library/presentation/widgets/library_search_field.dart';
 import '../../library/presentation/widgets/track_row.dart';
 import '../application/drafts.dart';
+import '../application/moderation.dart';
 import '../application/recording.dart';
 
 /// The name a shared file had, from Zema's copy at [path]
@@ -157,6 +159,8 @@ class _RecordingStepState extends ConsumerState<RecordingStep> {
     final id = youtubeVideoId(_link.text);
     _edit(
       (draft) => draft.copyWith(
+        // Times belong to one video.
+        starts: draft.recording?.youtubeId == id ? null : const [],
         recording: () => id == null
             ? null
             : _recording(
@@ -238,11 +242,7 @@ class _RecordingStepState extends ConsumerState<RecordingStep> {
           .showSnackBar(SnackBar(content: Text(l10n.contributeLyricsFirst)));
       return;
     }
-    final youtube = _draft.recording?.source == RecordingSource.youtube;
-    _edit(
-      (draft) =>
-          draft.copyWith(step: youtube ? DraftStep.review : DraftStep.sync),
-    );
+    _edit((draft) => draft.copyWith(step: DraftStep.sync));
   }
 
   // The song on the phone the lyrics were started from stays: they are
@@ -372,7 +372,21 @@ class _RecordingStepState extends ConsumerState<RecordingStep> {
                             ),
                           ],
                           const SizedBox(height: 12),
-                          _Note(text: l10n.contributeYoutubeNoSync),
+                          _Note(text: l10n.contributeYoutubeSyncNote),
+                          Wrap(
+                            spacing: 8,
+                            children: [
+                              for (final (label, url) in [
+                                (l10n.youtubeTerms, ZemaLinks.youtubeTerms),
+                                (l10n.googlePrivacy, ZemaLinks.googlePrivacy),
+                              ])
+                                TextButton(
+                                  onPressed: () =>
+                                      ref.read(openUrlProvider)(url),
+                                  child: Text(label),
+                                ),
+                            ],
+                          ),
                         ],
                       )
                     : null,
@@ -424,11 +438,7 @@ class _RecordingStepState extends ConsumerState<RecordingStep> {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: _ready ? _next : null,
-                  child: Text(
-                    recording?.source == RecordingSource.youtube
-                        ? l10n.contributeNextReview
-                        : l10n.contributeNextSync,
-                  ),
+                  child: Text(l10n.contributeNextSync),
                 ),
               ),
               // Side by side, or stacked when large text doesn't fit.
