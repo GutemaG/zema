@@ -97,20 +97,46 @@ final catalogEntriesProvider = StreamProvider<List<CatalogEntry>>(
 /// it is stale, and at once when one of the user's contributions is
 /// approved, so its song can be matched. Failing is normal offline, so it is
 /// only logged. Kept alive by the app shell.
+/// How long a failed refresh of the index waits before each try again.
+const catalogRetryDelays = [
+  Duration(seconds: 15),
+  Duration(minutes: 1),
+  Duration(minutes: 5),
+];
+
 final catalogStartupRefreshProvider = Provider<void>((ref) {
-  void refresh({bool force = false}) => unawaited(
-    ref
-        .read(catalogIndexRefresherProvider)
-        .refresh(force: force)
-        .then<void>((_) {})
-        .catchError(
-          (Object e) => _log.info('Song index not refreshed', e),
-          test: (e) => e is ZemaFailure,
-        ),
-  );
+  Timer? retry;
+  var failures = 0;
+  void refresh({bool force = false}) {
+    retry?.cancel();
+    retry = null;
+    unawaited(
+      ref
+          .read(catalogIndexRefresherProvider)
+          .refresh(force: force)
+          .then<void>((_) => failures = 0)
+          .catchError((Object e) {
+            _log.info('Song index not refreshed', e);
+            // A slow answer or a bad connection must not leave a new phone
+            // without songs until the app is opened again.
+            if (failures < catalogRetryDelays.length) {
+              retry = Timer(catalogRetryDelays[failures++], refresh);
+            }
+          }, test: (e) => e is ZemaFailure),
+    );
+  }
+
   refresh();
-  final lifecycle = AppLifecycleListener(onResume: refresh);
-  ref.onDispose(lifecycle.dispose);
+  final lifecycle = AppLifecycleListener(
+    onResume: () {
+      failures = 0;
+      refresh();
+    },
+  );
+  ref.onDispose(() {
+    retry?.cancel();
+    lifecycle.dispose();
+  });
   ref.listen(contributionChangesProvider, (_, next) {
     if (next.value?.any((c) => c.status == ContributionStatus.approved) ??
         false) {

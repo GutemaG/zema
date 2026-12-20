@@ -109,6 +109,14 @@ final _titleChoiceProvider =
       return chooseDetectedSong(matcher.rank(title, artist: artist));
     });
 
+/// The songs a video or song titled [title] by [artist] may be, best first:
+/// offered when the user chooses the song, also after a wrong match.
+final detectedCandidatesProvider =
+    Provider.family<List<CatalogEntry>, (String, String?)>(
+      (ref, detected) =>
+          ref.watch(_titleChoiceProvider(detected))?.candidates ?? const [],
+    );
+
 typedef _OwnVideo = ({String? videoTitle, Song song, List<Duration?> starts});
 
 /// The user's own lyrics for YouTube videos, last changed first.
@@ -154,17 +162,37 @@ final detectedSongProvider = Provider<DetectedSong?>(
 );
 
 /// What Home shows: the song now detected, or else the one that just
-/// stopped if Zema couldn't tell what it is. YouTube stops when the user
-/// leaves it, so this is where they learn why no lyrics floated.
+/// stopped. YouTube stops when the user leaves it, so this is where they
+/// learn why no lyrics floated, answer which song it was, or correct a
+/// wrong answer.
 final homeDetectedSongProvider = Provider<DetectedSong?>((ref) {
   final now = ref.watch(detectedSongProvider);
   if (now != null || ref.watch(currentDetectionProvider) != null) return now;
   return switch (_songOf(ref, ref.watch(stoppedDetectionProvider))) {
-    final DetectedUnknown song => song,
-    final DetectedUnsure song => song,
-    _ => null,
+    final DetectedOwn _ => null,
+    final song => song,
   };
 });
+
+/// An answer given for [playback]'s title in the same app with another
+/// artist, or none: YouTube sends the channel only once a video has loaded,
+/// so the same video comes with and without it. Used only when every such
+/// answer is the same.
+DetectedMatchRow? _sameTitle(
+  Map<String, DetectedMatchRow> remembered,
+  DetectedPlayback playback,
+) {
+  if (playback.mediaId != null) return null;
+  final prefix =
+      '${playback.source}\n${normalizeSearchText(playback.title ?? '')}\n';
+  final rows = [
+    for (final MapEntry(:key, :value) in remembered.entries)
+      if (key.startsWith(prefix)) value,
+  ];
+  if (rows.isEmpty) return null;
+  final first = rows.first;
+  return rows.every((r) => r.songId == first.songId) ? first : null;
+}
 
 DetectedSong? _songOf(Ref ref, DetectedPlayback? playback) {
   final title = playback?.title;
@@ -172,7 +200,8 @@ DetectedSong? _songOf(Ref ref, DetectedPlayback? playback) {
   final remembered = ref.watch(_rememberedProvider).value;
   final catalog = ref.watch(_catalogByIdProvider);
   if (remembered == null || catalog == null) return null;
-  if (remembered[detectionKey(playback)] case final row?) {
+  if (remembered[detectionKey(playback)] ?? _sameTitle(remembered, playback)
+      case final row?) {
     final songId = row.songId;
     if (songId == null) return DetectedNotMezmur(playback);
     if (catalog[songId] case final song?) {

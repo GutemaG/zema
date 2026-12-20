@@ -765,6 +765,7 @@
   "listenHistoryAt": "{date}፣ {time}",
   "listenOpenInApp": "በዜማ ውስጥ ክፈት",
   "listenAddThisSong": "ይህን መዝሙር ጨምር",
+  "detectedWrongSong": "ሌላ መዝሙር ነው?",
   "detectedChooseTitle": "የትኛው መዝሙር እየተጫወተ ነው?",
   "settingsSectionOtherApps": "ሌሎች መተግበሪያዎች",
   "detectionSettingsTitle": "መለየት እና ተንሳፋፊ ግጥም",

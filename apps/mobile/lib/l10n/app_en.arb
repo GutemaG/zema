@@ -3616,6 +3616,10 @@
   "@listenAddThisSong": {
     "description": "Listen found nothing: starts writing the song's lyrics (a contribution draft)"
   },
+  "detectedWrongSong": "Wrong song?",
+  "@detectedWrongSong": {
+    "description": "Button on the Now detected card and the detected lyrics screen: choose the right song when Zema matched the video or song to the wrong one"
+  },
   "detectedChooseTitle": "Which song is playing?",
   "@detectedChooseTitle": {
     "description": "Title of the sheet for choosing the song playing in another app (YouTube, Telegram), opened from the floating lyrics' Choose another"

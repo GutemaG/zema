@@ -93,3 +93,45 @@ final syncableRecordingProvider = Provider.family<SyncableRecording?, String>((
       if (track.id != playing?.id) track,
   ]);
 });
+
+/// The first of [recordings] without a timing that is a YouTube video the
+/// sync step can play: its link is known, so none is asked for.
+Recording? youtubeToSync(List<RecordingInfo> recordings) {
+  for (final (:recording, :synced) in recordings) {
+    if (!synced &&
+        recording.source == RecordingSource.youtube &&
+        recording.youtubeId != null) {
+      return recording;
+    }
+  }
+  return null;
+}
+
+/// [youtubeToSync] for song [songId]. Null while loading or when none.
+final youtubeToSyncProvider = Provider.family<Recording?, String>((
+  ref,
+  songId,
+) {
+  final recordings = ref.watch(songRecordingsInfoProvider(songId)).value;
+  return recordings == null ? null : youtubeToSync(recordings);
+});
+
+/// What timing catalog [song] from YouTube starts: its YouTube recording
+/// [known] straight at the Sync step, or else a new YouTube recording,
+/// whose link is asked for once. [videoTitle] is the video's title, when
+/// it is known, so timing along with the YouTube app finds the video.
+ContributionDraft youtubeSyncDraft(
+  Song song, {
+  Recording? known,
+  String? videoTitle,
+}) => known != null
+    ? syncDraft(song, known).copyWith(videoTitle: () => videoTitle)
+    : recordingDraft(
+        song,
+        recording: Recording(
+          id: newRecordingId(),
+          songId: song.id,
+          source: RecordingSource.youtube,
+        ),
+        videoTitle: videoTitle,
+      );

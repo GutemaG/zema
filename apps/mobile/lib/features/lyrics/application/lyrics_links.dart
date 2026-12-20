@@ -64,27 +64,42 @@ final lyricsLinksProvider = StreamProvider<Map<int, LyricsLink>>(
   (ref) => ref.watch(lyricsLinksRepositoryProvider).watchLinks(),
 );
 
+/// Tracks matched between pauses that let the screen draw.
+const linkBatch = 50;
+
 /// Links every track without a manual choice to the catalog song its title
 /// matches (see [SongMatcher]), whenever the library or the song index
 /// change. Works offline from the saved index. Kept alive by the app shell.
+///
+/// With thousands of songs a large library takes a while, so it pauses
+/// every [linkBatch] tracks, and stops if the library or index changes
+/// meanwhile (the next run starts over).
 final lyricsLinkSyncProvider = Provider<void>((ref) {
   final tracks = ref.watch(libraryTracksProvider).value;
   final songs = ref.watch(catalogEntriesProvider).value;
   if (tracks == null || songs == null) return;
-  final matcher = SongMatcher(songs);
-  final links = <int, String>{
-    for (final track in tracks)
-      if (matcher.match(track) case final song?) track.id: song.id,
-  };
-  unawaited(
-    ref
-        .read(lyricsLinksRepositoryProvider)
+  final repository = ref.read(lyricsLinksRepositoryProvider);
+  var stale = false;
+  ref.onDispose(() => stale = true);
+  Future<void> link() async {
+    final matcher = SongMatcher(songs);
+    final links = <int, String>{};
+    for (final (i, track) in tracks.indexed) {
+      if (i > 0 && i % linkBatch == 0) {
+        await Future<void>.delayed(Duration.zero);
+        if (stale) return;
+      }
+      if (matcher.match(track) case final song?) links[track.id] = song.id;
+    }
+    await repository
         .replaceAutomatic(links)
         .catchError(
           (Object e) => _log.warning('Could not save lyrics links', e),
           test: (e) => e is ZemaFailure,
-        ),
-  );
+        );
+  }
+
+  unawaited(link());
 });
 
 /// The lyrics song [trackId] is linked to, or null: the user's choice, else

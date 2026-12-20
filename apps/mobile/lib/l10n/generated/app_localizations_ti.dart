@@ -2743,6 +2743,9 @@ class AppLocalizationsTi extends AppLocalizations {
   String get listenAddThisSong => 'ነዚ መዝሙር ወስኽ';
 
   @override
+  String get detectedWrongSong => 'ካልእ መዝሙር ድዩ?';
+
+  @override
   String get detectedChooseTitle => 'ኣየናይ መዝሙር እዩ ዝጻወት ዘሎ?';
 
   @override

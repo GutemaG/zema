@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:clock/clock.dart';
 import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zema/app/database/zema_database.dart';
@@ -110,6 +111,29 @@ void main() {
     expect(await r.refresh(force: true), IndexRefresh.notConfigured);
     expect(catalog.indexCalls, 0);
     expect(await saved(), isEmpty);
+  });
+
+  testWidgets('a failed start is tried again after a while', (tester) async {
+    catalog.failure = const NetworkFailure('slow');
+    final container = ProviderContainer(
+      overrides: [catalogIndexRefresherProvider.overrideWithValue(refresher())],
+    );
+    addTearDown(container.dispose);
+    container.listen(catalogStartupRefreshProvider, (_, _) {});
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    expect(catalog.indexCalls, 1);
+
+    catalog.failure = null;
+    await tester.pump(catalogRetryDelays.first);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    expect(catalog.indexCalls, 2);
+    expect(await tester.runAsync(saved), ['amlak', 'selam']);
+
+    // Once it worked, no more tries.
+    await tester.pump(catalogRetryDelays.last);
+    expect(catalog.indexCalls, 2);
   });
 
   test('calls made while one runs share it', () async {

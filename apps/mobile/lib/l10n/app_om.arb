@@ -765,6 +765,7 @@
   "listenHistoryAt": "{date}, {time}",
   "listenOpenInApp": "Zema keessatti bani",
   "listenAddThisSong": "Faarfannaa kana dabali",
+  "detectedWrongSong": "Faarfannaa biraati?",
   "detectedChooseTitle": "Faarfannaa kamtu taphachaa jira?",
   "settingsSectionOtherApps": "Appiiwwan biroo",
   "detectionSettingsTitle": "Adda baasuu fi walaloo bololi'aa",

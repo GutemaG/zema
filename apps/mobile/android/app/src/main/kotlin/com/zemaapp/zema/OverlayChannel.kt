@@ -54,6 +54,19 @@ class OverlayChannel(private val context: Context, messenger: BinaryMessenger) {
                     LyricsOverlay.hide()
                     result.success(null)
                 }
+                "openApp" -> {
+                    // Only the apps lyrics float over, which the manifest's
+                    // <queries> lets Zema see.
+                    val launch = (call.arguments as? String)?.let {
+                        context.packageManager.getLaunchIntentForPackage(it)
+                    }
+                    if (launch == null) {
+                        result.success(false)
+                    } else {
+                        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        result.success(runCatching { context.startActivity(launch) }.isSuccess)
+                    }
+                }
                 else -> result.notImplemented()
             }
         }

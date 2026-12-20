@@ -2809,6 +2809,9 @@ class AppLocalizationsOm extends AppLocalizations {
   String get listenAddThisSong => 'Faarfannaa kana dabali';
 
   @override
+  String get detectedWrongSong => 'Faarfannaa biraati?';
+
+  @override
   String get detectedChooseTitle => 'Faarfannaa kamtu taphachaa jira?';
 
   @override

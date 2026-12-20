@@ -2773,6 +2773,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listenAddThisSong => 'Add this song';
 
   @override
+  String get detectedWrongSong => 'Wrong song?';
+
+  @override
   String get detectedChooseTitle => 'Which song is playing?';
 
   @override

@@ -121,6 +121,38 @@ void main() {
     });
   });
 
+  group('youtubeToSync', () {
+    test('a YouTube recording without a timing, whose link is known', () {
+      expect(youtubeToSync([info(local), info(youtube)]), youtube);
+      expect(youtubeToSync([info(youtube, synced: true)]), isNull);
+      expect(
+        youtubeToSync([
+          info(
+            Recording(
+              id: 'rec-3',
+              songId: selam.id,
+              source: RecordingSource.youtube,
+            ),
+          ),
+        ]),
+        isNull,
+      );
+    });
+
+    test('a known video is timed at once; else its link is asked for', () {
+      final known = youtubeSyncDraft(selam, known: youtube, videoTitle: 'V');
+      expect(known.kind, ContributionKind.syncTiming);
+      expect(known.step, DraftStep.sync);
+      expect(known.recording, youtube);
+      expect(known.videoTitle, 'V');
+      final unknown = youtubeSyncDraft(selam, videoTitle: 'V');
+      expect(unknown.kind, ContributionKind.recording);
+      expect(unknown.step, DraftStep.recording);
+      expect(unknown.recording?.source, RecordingSource.youtube);
+      expect(unknown.recording?.songId, selam.id);
+    });
+  });
+
   test('a track with no lyrics starts a new song with its details', () {
     final draft = newSongDraftFor(
       track(4, '/music/Kidus.mp3', artist: 'Choir'),

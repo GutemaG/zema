@@ -18,6 +18,7 @@ import '../../../detection/application/lyrics_overlay_sync.dart';
 import '../../../detection/application/tap_sync_session.dart';
 import '../../../detection/data/playback_detector.dart';
 import '../../../detection/presentation/choose_detected_song_sheet.dart';
+import '../../../detection/presentation/detected_sync.dart';
 import 'home_section_header.dart';
 
 class NowDetectedCard extends ConsumerWidget {
@@ -26,9 +27,9 @@ class NowDetectedCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final detected = ref.watch(homeDetectedSongProvider);
-    if (detected == null || detected is DetectedNotMezmur) {
-      return const SizedBox.shrink();
-    }
+    // Shown also for a video marked "Not a mezmur", so that answer can be
+    // changed.
+    if (detected == null) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
     final text = Theme.of(context).textTheme;
@@ -42,9 +43,18 @@ class NowDetectedCard extends ConsumerWidget {
         return;
       }
       ref.read(overlayChoicesProvider.notifier).open(detected.key);
+      if (ref.read(overlayContentProvider) case final content?) {
+        await overlay.showOpen(content);
+      }
+      // The lyrics step aside while Zema is open: they show once the user
+      // is back in the app playing the song.
+      await overlay.openApp(detected.playback.source);
     }
 
     void open() => unawaited(context.push<void>(AppRoutes.detectedLyrics));
+    final sync = detected is DetectedMatch
+        ? detectedSyncAction(context, ref, detected)
+        : null;
 
     final (title, artist) = switch (detected) {
       DetectedMatch(:final song) => (song.title, song.artist),
@@ -118,7 +128,8 @@ class NowDetectedCard extends ConsumerWidget {
                         spacing: 8,
                         runSpacing: 4,
                         children: [
-                          if (ref.watch(otherAppsSupportedProvider))
+                          if (ref.watch(otherAppsSupportedProvider) &&
+                              detected is! DetectedNotMezmur)
                             OutlinedButton.icon(
                               onPressed: () => unawaited(float()),
                               icon: const Icon(
@@ -131,6 +142,20 @@ class NowDetectedCard extends ConsumerWidget {
                               onPressed: open,
                               icon: const Icon(Icons.lyrics_outlined),
                               label: Text(l10n.homeOpenLyrics),
+                            ),
+                          if (sync != null)
+                            OutlinedButton.icon(
+                              onPressed: sync,
+                              icon: const Icon(Icons.touch_app_outlined),
+                              label: Text(l10n.playerSyncAction),
+                            ),
+                          if (detected is DetectedMatch ||
+                              detected is DetectedNotMezmur)
+                            TextButton(
+                              onPressed: () => unawaited(
+                                showChooseDetectedSongSheet(context, detected),
+                              ),
+                              child: Text(l10n.detectedWrongSong),
                             ),
                         ],
                       ),
@@ -203,7 +228,8 @@ class _NoLyrics extends ConsumerWidget {
                   startContribution(
                     context,
                     ref,
-                    draft: youtubeDraftFor(playback.title ?? ''),
+                    draft: youtubeDraftFor(playback.title ?? '')
+                        .copyWith(videoTitle: () => playback.title),
                   ),
                 ),
                 child: Text(l10n.contributeAddLyrics),

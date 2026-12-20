@@ -60,6 +60,104 @@ void main() {
     expect(sure('Zerfe Kebede - Amlak Yimesgen Lezelalem'), isNull);
   });
 
+  group('real YouTube titles', () {
+    final m = SongMatcher([
+      _song(
+        'semeh',
+        'ስምህ',
+        transliteration: 'Semeh',
+        artist: 'Yidnekachew Teka',
+      ),
+      _song(
+        'selesemeh',
+        'ስለ ስምህ',
+        transliteration: 'Selesemeh',
+        artist: 'Abenezer Tagesse',
+      ),
+      _song(
+        'yizelqal',
+        'ይዘልቃል',
+        transliteration: 'Yizelqal',
+        artist: 'Tekeste Getnet',
+      ),
+      _song(
+        'selam-new',
+        'ሰላም ነው',
+        transliteration: 'Selam New',
+        artist: 'Azeb Hailu',
+      ),
+      _song(
+        'selam-eyesus',
+        'ሰላም ኢየሱስ ነው',
+        transliteration: 'Selam Eyesus New',
+        artist: 'Pastor Tamrat Haile',
+      ),
+      _song(
+        'eyesus-selame',
+        'ኢየሱስ ሰላሜ ነዉ',
+        transliteration: 'Eyesus Selame New',
+        artist: 'Yosef Bekele',
+      ),
+      _song(
+        'eyesus',
+        'ኢየሱስ',
+        transliteration: 'Eyesus',
+        artist: 'Tagay Woldemariam',
+      ),
+      _song(
+        'kebognal',
+        'ከቦኛል',
+        transliteration: 'Kebognal',
+        artist: 'Ayda Abraham',
+      ),
+      _song(
+        'abbaba',
+        'አባባ',
+        transliteration: 'Abbaba',
+        artist: 'Girum Tadesse',
+      ),
+    ]);
+    List<String> ranked(String title, String channel) => [
+      for (final c in m.rank(title, artist: channel)) c.song.id,
+    ];
+
+    test('the title that explains most of the video comes first', () {
+      expect(
+        ranked('ስለ ስምህ መልካምነት ማን ተናግሮ ይዘልቃል #mezmur', 'Christian_tik').first,
+        'selesemeh',
+      );
+    });
+
+    test('a shared surname is not the artist', () {
+      // "Haile" is in both names; the song is still the one the title is.
+      expect(ranked('Eyesus selame new', 'Mekdi Haile').take(1), [
+        anyOf('eyesus-selame', 'selam-eyesus'),
+      ]);
+      expect(
+        ranked('Eyesus selame new', 'Mekdi Haile').indexOf('selam-new'),
+        greaterThan(1),
+      );
+    });
+
+    test('a title written twice, one letter off in Latin, is sure', () {
+      final choice = chooseDetectedSong(
+        m.rank(
+          'ከቦኛል (Keboghal) - Ayda Abraham Official Video 2019',
+          artist: 'Ayda Abraham',
+        ),
+      );
+      expect(choice.sure?.id, 'kebognal');
+    });
+
+    test('a lyric line as the title only asks', () {
+      final choice = chooseDetectedSong(
+        m.rank('ስለ ስምህ መልካምነት ማን ተናግሮ ይዘልቃል', artist: 'Christian_tik'),
+      );
+      expect(choice.sure, isNull);
+      expect(choice.candidates.first.id, 'selesemeh');
+    });
+  });
+
   test('nothing close gives no candidates', () {
     final choice = chooseDetectedSong(matcher.rank('Lofi beats to study to'));
     expect(choice.sure, isNull);

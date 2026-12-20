@@ -12,6 +12,8 @@ import '../../lyrics/presentation/lyrics_view.dart';
 import '../application/detected_song.dart';
 import '../application/detection_settings.dart';
 import '../application/lyrics_overlay_sync.dart';
+import 'choose_detected_song_sheet.dart';
+import 'detected_sync.dart';
 
 class DetectedLyricsScreen extends ConsumerStatefulWidget {
   const DetectedLyricsScreen({super.key});
@@ -29,7 +31,8 @@ class _DetectedLyricsScreenState extends ConsumerState<DetectedLyricsScreen> {
   @override
   void initState() {
     super.initState();
-    if (ref.read(detectedSongProvider) case final DetectedMatch match) {
+    // Home also shows a video that stopped when the user left its app.
+    if (ref.read(homeDetectedSongProvider) case final DetectedMatch match) {
       _match = match;
     }
     _ticker = Timer.periodic(const Duration(milliseconds: 200), (_) => _tick());
@@ -63,13 +66,14 @@ class _DetectedLyricsScreenState extends ConsumerState<DetectedLyricsScreen> {
     final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
     final text = Theme.of(context).textTheme;
-    ref.listen(detectedSongProvider, (_, next) {
+    ref.listen(homeDetectedSongProvider, (_, next) {
       if (next is DetectedMatch) setState(() => _match = next);
     });
     final match = _match;
     if (match == null) return Scaffold(appBar: AppBar());
     final app = DetectionApp.labelOf(match.playback.source);
     final live = ref.watch(detectedSongProvider)?.key == match.key;
+    final sync = detectedSyncAction(context, ref, match);
 
     return Scaffold(
       appBar: AppBar(
@@ -89,6 +93,13 @@ class _DetectedLyricsScreenState extends ConsumerState<DetectedLyricsScreen> {
             ),
           ],
         ),
+        actions: [
+          TextButton(
+            onPressed: () =>
+                unawaited(showChooseDetectedSongSheet(context, match)),
+            child: Text(l10n.detectedWrongSong),
+          ),
+        ],
       ),
       body: SafeArea(
         child: Column(
@@ -112,6 +123,20 @@ class _DetectedLyricsScreenState extends ConsumerState<DetectedLyricsScreen> {
                 _ => const Center(child: CircularProgressIndicator()),
               },
             ),
+            if (sync != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  ZemaSpacing.screenSide,
+                  8,
+                  ZemaSpacing.screenSide,
+                  0,
+                ),
+                child: FilledButton.tonalIcon(
+                  onPressed: sync,
+                  icon: const Icon(Icons.touch_app_outlined),
+                  label: Text(l10n.playerSyncAction),
+                ),
+              ),
             if (!live)
               Padding(
                 padding: const EdgeInsets.all(ZemaSpacing.screenSide),

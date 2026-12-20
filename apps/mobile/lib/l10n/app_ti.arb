@@ -765,6 +765,7 @@
   "listenHistoryAt": "{date}፡ {time}",
   "listenOpenInApp": "ኣብ ዜማ ክፈት",
   "listenAddThisSong": "ነዚ መዝሙር ወስኽ",
+  "detectedWrongSong": "ካልእ መዝሙር ድዩ?",
   "detectedChooseTitle": "ኣየናይ መዝሙር እዩ ዝጻወት ዘሎ?",
   "settingsSectionOtherApps": "ካልኦት መተግበሪታት",
   "detectionSettingsTitle": "ምልላይን ዝንሳፈፍ ግጥምን",

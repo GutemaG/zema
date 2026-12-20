@@ -4692,6 +4692,12 @@ abstract class AppLocalizations {
   /// **'Add this song'**
   String get listenAddThisSong;
 
+  /// Button on the Now detected card and the detected lyrics screen: choose the right song when Zema matched the video or song to the wrong one
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong song?'**
+  String get detectedWrongSong;
+
   /// Title of the sheet for choosing the song playing in another app (YouTube, Telegram), opened from the floating lyrics' Choose another
   ///
   /// In en, this message translates to:

@@ -2748,6 +2748,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get listenAddThisSong => 'ይህን መዝሙር ጨምር';
 
   @override
+  String get detectedWrongSong => 'ሌላ መዝሙር ነው?';
+
+  @override
   String get detectedChooseTitle => 'የትኛው መዝሙር እየተጫወተ ነው?';
 
   @override

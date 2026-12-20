@@ -75,6 +75,11 @@ class _SongDetail extends ConsumerWidget {
     final syncable = entry == null
         ? null
         : ref.watch(syncableRecordingProvider(song.id));
+    // A video linked when the song was added is timed without its link
+    // being asked for again.
+    final youtube = entry == null
+        ? null
+        : ref.watch(youtubeToSyncProvider(song.id));
     final track = ref.watch(songTracksProvider(song.id)).firstOrNull;
     PopupMenuItem<void> item(String label, ContributionDraft draft) =>
         PopupMenuItem(
@@ -121,6 +126,11 @@ class _SongDetail extends ConsumerWidget {
                           syncable.recording,
                           trackId: syncable.track.id,
                         ),
+                      )
+                    else if (youtube != null)
+                      item(
+                        l10n.contributeEntrySyncRecording,
+                        youtubeSyncDraft(song, known: youtube),
                       ),
                   ],
                   if (canReport)

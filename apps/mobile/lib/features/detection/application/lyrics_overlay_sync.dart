@@ -83,7 +83,16 @@ final detectedLyricsProvider = FutureProvider.family<DetectedLyrics?, String>((
 }, retry: (_, _) => null);
 
 final overlayContentProvider = Provider<OverlayContent?>((ref) {
-  final detected = ref.watch(detectedSongProvider);
+  // A video that stopped when the user left its app floats only when they
+  // ask for it, from Home.
+  final detected =
+      ref.watch(detectedSongProvider) ??
+      switch (ref.watch(homeDetectedSongProvider)) {
+        final DetectedSong stopped
+            when ref.watch(overlayChoicesProvider)[stopped.key] ?? false =>
+          stopped,
+        _ => null,
+      };
   switch (detected) {
     case DetectedUnsure(:final candidates) when candidates.isNotEmpty:
       final best = candidates.first;

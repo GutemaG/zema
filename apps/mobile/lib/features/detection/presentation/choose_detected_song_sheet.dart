@@ -26,7 +26,15 @@ class ChooseDetectedSongSheet extends ConsumerWidget {
     return SongPickerSheet(
       title: AppLocalizations.of(context).detectedChooseTitle,
       subtitle: detected.playback.title,
-      suggestions: detected is DetectedUnsure ? detected.candidates : const [],
+      suggestions: switch (detected) {
+        DetectedUnsure(:final candidates) => candidates,
+        _ => ref.watch(
+          detectedCandidatesProvider((
+            detected.playback.title ?? '',
+            detected.playback.artist,
+          )),
+        ),
+      },
       checkedId: detected is DetectedMatch ? detected.song.id : null,
       onPick: (song) => ref
           .read(detectedMatchControllerProvider)

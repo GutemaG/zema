@@ -93,18 +93,47 @@ void main() {
     expect(song.how, DetectedHow.title);
   });
 
-  test('Home still says what stopped when it was not recognized', () async {
-    container.listen(homeDetectedSongProvider, (_, _) {});
-    DetectedPlayback stopped(String title) => DetectedPlayback(
-      source: 'com.google.android.youtube',
-      state: DetectedState.stopped,
-      title: title,
-    );
-    expect(await detect(stopped('Lofi beats')), isNull);
-    expect(container.read(homeDetectedSongProvider), isA<DetectedUnknown>());
+  test(
+    'Home still says what stopped, so it can be answered or corrected',
+    () async {
+      container.listen(homeDetectedSongProvider, (_, _) {});
+      DetectedPlayback stopped(String title) => DetectedPlayback(
+        source: 'com.google.android.youtube',
+        state: DetectedState.stopped,
+        title: title,
+      );
+      expect(await detect(stopped('Lofi beats')), isNull);
+      expect(container.read(homeDetectedSongProvider), isA<DetectedUnknown>());
 
-    await detect(stopped('ሰላም ለዚህ ቤት'));
-    expect(container.read(homeDetectedSongProvider), isNull);
+      await detect(stopped('ሰላም ለዚህ ቤት'));
+      expect(container.read(homeDetectedSongProvider), isA<DetectedMatch>());
+    },
+  );
+
+  test('an answer is used again when the channel is missing', () async {
+    await controller().confirm(
+      _playing('ቅዱስ ቅዱስ mezmur', artist: 'Christian_tik'),
+      _entry('kidus2', 'ቅዱስ ቅዱስ'),
+    );
+    final song = await detect(_playing('ቅዱስ ቅዱስ mezmur'));
+    expect(
+      song,
+      isA<DetectedMatch>()
+          .having((m) => m.song.id, 'song', 'kidus2')
+          .having((m) => m.how, 'how', DetectedHow.remembered),
+    );
+  });
+
+  test('answers that disagree for one title are not guessed from', () async {
+    await controller().confirm(
+      _playing('ቅዱስ ቅዱስ mezmur', artist: 'One'),
+      _entry('kidus', 'ቅዱስ ቅዱስ'),
+    );
+    await controller().confirm(
+      _playing('ቅዱስ ቅዱስ mezmur', artist: 'Two'),
+      _entry('kidus2', 'ቅዱስ ቅዱስ'),
+    );
+    expect(await detect(_playing('ቅዱስ ቅዱስ mezmur')), isA<DetectedUnsure>());
   });
 
   test('an unclear title asks, and the answer is remembered', () async {

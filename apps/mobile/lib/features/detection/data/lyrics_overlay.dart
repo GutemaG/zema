@@ -239,7 +239,15 @@ abstract interface class LyricsOverlay {
 
   Future<bool> show(OverlayContent content);
 
+  /// [show]s [content] with its lyrics open, not as the small button: the
+  /// user asked for them.
+  Future<bool> showOpen(OverlayContent content);
+
   Future<void> hide();
+
+  /// Brings app [package] to the front, where the lyrics float: they step
+  /// aside while Zema is open. False when it can't be opened.
+  Future<bool> openApp(String package);
 
   /// Gives the sheets of [source] its clock: at [at], [position] and
   /// [playing]. For sources Android doesn't report, such as Zema itself.
@@ -271,7 +279,13 @@ class NoLyricsOverlay implements LyricsOverlay {
   Future<bool> show(OverlayContent content) async => false;
 
   @override
+  Future<bool> showOpen(OverlayContent content) async => false;
+
+  @override
   Future<void> hide() async {}
+
+  @override
+  Future<bool> openApp(String package) async => false;
 
   @override
   Future<void> setClock(
@@ -314,7 +328,19 @@ class AndroidLyricsOverlay implements LyricsOverlay {
       await _call<bool>('show', 'Showing lyrics', content.toMap()) ?? false;
 
   @override
+  Future<bool> showOpen(OverlayContent content) async =>
+      await _call<bool>('show', 'Showing lyrics', {
+        ...content.toMap(),
+        'mode': 'panel',
+      }) ??
+      false;
+
+  @override
   Future<void> hide() => _call<void>('hide', 'Hiding lyrics');
+
+  @override
+  Future<bool> openApp(String package) async =>
+      await _call<bool>('openApp', 'Opening $package', package) ?? false;
 
   @override
   Future<void> setClock(
