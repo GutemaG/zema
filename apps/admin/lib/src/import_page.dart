@@ -326,6 +326,7 @@ String _problem(SongImportRow row) => switch (row.problem) {
   ImportProblem.badYear => Strings.problemBadYear,
   ImportProblem.badDuration => Strings.problemBadDuration,
   ImportProblem.badTiming => Strings.problemBadTiming,
+  ImportProblem.badYoutube => Strings.problemBadYoutube,
   ImportProblem.badSong || null =>
     '${Strings.problemBadSong}: ${row.errors.map((e) => e.code).join(', ')}',
 };

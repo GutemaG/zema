@@ -4,6 +4,7 @@ import '../contribute/contribution_rules.dart';
 import '../contribute/duration_text.dart';
 import '../contribute/paste_lyrics.dart';
 import '../contribute/song_slug.dart';
+import '../contribute/youtube.dart';
 import '../failures.dart';
 import '../lyrics/lrc_import.dart';
 import '../lyrics/lyrics_models.dart';
@@ -25,6 +26,9 @@ enum ImportProblem {
 
   /// A `duration` that isn't m:ss.
   badDuration,
+
+  /// A `youtube` value that isn't a YouTube video link or id.
+  badYoutube,
 
   /// LRC whose time tags don't fit its lines, or start past its `duration`.
   badTiming,
@@ -112,6 +116,15 @@ const importColumns = {
   'genre': ['genre'],
   'year': ['year'],
   'duration': ['duration', 'length'],
+  'youtube': [
+    'youtube',
+    'youtube id',
+    'youtubeid',
+    'youtube video id',
+    'youtubevideoid',
+    'youtube link',
+    'youtube url',
+  ],
 };
 
 final _columnByName = {
@@ -181,7 +194,8 @@ List<SongImportRow> readImportTable(List<List<String>> table) {
 /// One song from [record] (column name to value, see [importColumns]).
 /// Lyrics may separate lines with `\n` written out; a blank line starts a
 /// new section. Lyrics with LRC time tags are synced, as a recording of a
-/// local file named [fileName] (or after the song).
+/// local file named [fileName] (or after the song). A `youtube` link or id
+/// makes the recording that video, synced or not.
 SongImportRow readImportRecord(
   int number,
   Map<String, String> record, {
@@ -232,6 +246,13 @@ SongImportRow readImportRecord(
   if (field('duration') != null && duration == null) {
     return fail(ImportProblem.badDuration);
   }
+  final youtubeId = switch (field('youtube')) {
+    null => null,
+    final text => youtubeVideoId(text),
+  };
+  if (field('youtube') != null && youtubeId == null) {
+    return fail(ImportProblem.badYoutube);
+  }
 
   List<LyricSection> sections;
   List<String> playOrder;
@@ -262,17 +283,30 @@ SongImportRow readImportRecord(
     recording = Recording(
       id: r.id,
       songId: id,
-      source: RecordingSource.localFile,
+      source: youtubeId == null
+          ? RecordingSource.localFile
+          : RecordingSource.youtube,
       artist: field('artist') ?? tagged.artist,
       duration: duration,
       offset: r.offset,
-      fileName: fileName ?? '$id.lrc',
+      youtubeId: youtubeId,
+      fileName: youtubeId == null ? fileName ?? '$id.lrc' : null,
     );
     timing = imported.timing;
   } else {
     final pasted = splitPastedLyrics(lyrics);
     sections = pasted.sections;
     playOrder = pasted.playOrder;
+    if (youtubeId != null) {
+      recording = Recording(
+        id: newRecordingId(),
+        songId: id,
+        source: RecordingSource.youtube,
+        artist: field('artist'),
+        duration: duration,
+        youtubeId: youtubeId,
+      );
+    }
   }
 
   final song = Song(

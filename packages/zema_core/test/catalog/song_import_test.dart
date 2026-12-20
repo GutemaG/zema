@@ -83,16 +83,44 @@ void main() {
       );
     });
 
+    test('a youtube link or id makes the recording that video', () {
+      final rows = readImportFile(
+        'songs.json',
+        jsonEncode([
+          {'title': 'A', 'lyrics': 'a', 'youtubeVideoId': 'hfXmqHrOi4I'},
+          {
+            'title': 'B',
+            'lyrics': '[00:01]b',
+            'youtube': 'https://youtu.be/hfXmqHrOi4I?t=3',
+          },
+          {'title': 'C', 'lyrics': 'c', 'youtube': 'https://example.com/x'},
+          {'title': 'D', 'lyrics': 'd', 'youtube': null},
+        ]),
+      );
+      final plain = rows[0].song!;
+      expect(plain.recording!.source, RecordingSource.youtube);
+      expect(plain.recording!.youtubeId, 'hfXmqHrOi4I');
+      expect(plain.recording!.songId, plain.song.id);
+      expect(plain.timing, isNull);
+      final synced = rows[1].song!;
+      expect(synced.recording!.youtubeId, 'hfXmqHrOi4I');
+      expect(synced.recording!.fileName, isNull);
+      expect(synced.timing!.recordingId, synced.recording!.id);
+      expect(rows[2].problem, ImportProblem.badYoutube);
+      expect(rows[3].song!.recording, isNull);
+    });
+
     test('each problem is named', () {
       final rows = readImportTable([
-        ['title', 'lyrics', 'id', 'year', 'duration'],
-        ['', 'a', '', '', ''],
-        ['T', ' ', '', '', ''],
-        ['T', 'a', 'Not A Slug', '', ''],
-        ['T', 'a', '', '99', ''],
-        ['T', 'a', '', '', 'long'],
-        ['T', '[00:05]a\n[01:30]b', '', '', '1:00'],
-        ['T' * 300, 'a', '', '', ''],
+        ['title', 'lyrics', 'id', 'year', 'duration', 'youtube'],
+        ['', 'a', '', '', '', ''],
+        ['T', ' ', '', '', '', ''],
+        ['T', 'a', 'Not A Slug', '', '', ''],
+        ['T', 'a', '', '99', '', ''],
+        ['T', 'a', '', '', 'long', ''],
+        ['T', 'a', '', '', '', 'not a video'],
+        ['T', '[00:05]a\n[01:30]b', '', '', '1:00', ''],
+        ['T' * 300, 'a', '', '', '', ''],
       ]);
       expect(
         [for (final r in rows) r.problem],
@@ -102,6 +130,7 @@ void main() {
           ImportProblem.badId,
           ImportProblem.badYear,
           ImportProblem.badDuration,
+          ImportProblem.badYoutube,
           isNotNull,
           ImportProblem.badSong,
         ],
