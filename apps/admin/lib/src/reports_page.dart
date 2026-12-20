@@ -29,7 +29,7 @@ String reasonLabel(ReportReason reason) => switch (reason) {
   ReportReason.other => Strings.otherReason,
 };
 
-String _statusLabel(ReportStatus? status) => switch (status) {
+String statusLabel(ReportStatus? status) => switch (status) {
   null => Strings.all,
   ReportStatus.open => Strings.open,
   ReportStatus.resolved => Strings.resolved,
@@ -76,7 +76,7 @@ class ReportsPage extends ConsumerWidget {
             children: [
               for (final s in [...ReportStatus.values, null])
                 ChoiceChip(
-                  label: Text(_statusLabel(s)),
+                  label: Text(statusLabel(s)),
                   selected: status == s,
                   onSelected: (_) =>
                       ref.read(reportStatusProvider.notifier).pick(s),
@@ -112,7 +112,7 @@ class ReportsPage extends ConsumerWidget {
                               reasonLabel(report.reason),
                               formatAge(report.createdAt),
                               if (report.status != ReportStatus.open)
-                                _statusLabel(report.status)
+                                statusLabel(report.status)
                               else if (DateTime.now()
                                       .difference(report.createdAt)
                                       .inDays >=

@@ -152,6 +152,41 @@ void main() {
       );
     });
 
+    test('feedback: sent by anyone, read and resolved', () async {
+      final catalog = SupabaseCatalogRepository(url: localUrl, key: key!);
+      final message = 'Feedback ${random.nextInt(1 << 32)}';
+      addTearDown(
+        () => service.from('feedback').delete().eq('message', message),
+      );
+      await catalog.sendFeedback(
+        kind: FeedbackKind.problem,
+        message: message,
+        installId: 'install-${random.nextInt(1 << 32)}',
+        contact: 'me@example.com',
+        appInfo: 'Zema test',
+        feedbackId:
+            '00000000-0000-4000-8000-${random.nextInt(1 << 32).toRadixString(16).padLeft(12, '0')}',
+      );
+      final moderator = await user(moderator: true);
+      final feedback = (await moderator.feedback(ReportStatus.open))
+          .singleWhere((f) => f.message == message);
+      expect(feedback.kind, FeedbackKind.problem);
+      expect(feedback.contact, 'me@example.com');
+      expect(feedback.appInfo, 'Zema test');
+
+      await moderator.resolveFeedback(feedback.id, ReportStatus.dismissed);
+      expect(
+        (await moderator.feedback(null))
+            .singleWhere((f) => f.id == feedback.id)
+            .status,
+        ReportStatus.dismissed,
+      );
+      await expectLater(
+        (await user()).feedback(null),
+        throwsA(refused('not_moderator')),
+      );
+    });
+
     test('songs: hidden from listeners, then shown again', () async {
       final moderator = await user(moderator: true);
       final catalog = SupabaseCatalogRepository(url: localUrl, key: key!);

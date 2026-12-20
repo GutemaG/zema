@@ -81,9 +81,10 @@ audience (not for children), news app = no, government app = no.
 |---|---|---|---|
 | Email, name (Google account) | Yes, optional (only when signed in) | Account | No |
 | User IDs | Yes | Account, contributions | No |
-| Device or other IDs | Yes: a random install ID, stored hashed | Fraud prevention (report and lookup limits) | No |
+| Device or other IDs | Yes: a random install ID, stored hashed | Fraud prevention (report, feedback and lookup limits) | No |
 | Backup (track list, favorites, playlists, settings) | Yes, optional | Backup | No |
 | Lyrics, translations, edits | Yes | App function (user content, shown publicly) | No |
+| Feedback: message, optional email or phone, app version, phone system, language | Yes, optional (Settings → Send feedback) | App functionality, developer communications | No |
 | Audio | **No**: the recording stays on the phone; only fingerprints (hashes that can't be turned back into sound) are sent | | |
 | Music files | No: read on the phone only | | |
 | Notifications | No: only media title and position are read, on the phone | | |

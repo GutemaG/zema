@@ -139,6 +139,36 @@ class FakeCatalogRepository implements CatalogRepository {
     ));
   }
 
+  /// The feedback accepted by [sendFeedback], in order.
+  final feedback = <FakeFeedback>[];
+
+  /// The feedback IDs passed to [sendFeedback], accepted or not, in order.
+  final feedbackIds = <String?>[];
+
+  /// Thrown by [sendFeedback] (after [failure]).
+  ZemaFailure? feedbackFailure;
+
+  @override
+  Future<void> sendFeedback({
+    required FeedbackKind kind,
+    required String message,
+    required String installId,
+    String? contact,
+    String? appInfo,
+    String? feedbackId,
+  }) async {
+    feedbackIds.add(feedbackId);
+    if (failure case final failure?) throw failure;
+    if (feedbackFailure case final failure?) throw failure;
+    feedback.add((
+      kind: kind,
+      message: message,
+      contact: contact,
+      appInfo: appInfo,
+      feedbackId: feedbackId,
+    ));
+  }
+
   /// What [contributionSettings] answers.
   ContributionSettings settings = ContributionSettings.defaults;
 
@@ -177,6 +207,15 @@ class FakeCatalogRepository implements CatalogRepository {
     return creditMap[songId] ?? SongCredits.empty;
   }
 }
+
+/// Feedback [FakeCatalogRepository] accepted.
+typedef FakeFeedback = ({
+  FeedbackKind kind,
+  String message,
+  String? contact,
+  String? appInfo,
+  String? feedbackId,
+});
 
 /// A report [FakeCatalogRepository] accepted.
 typedef FakeReport = ({

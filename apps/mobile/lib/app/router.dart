@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/feedback/presentation/feedback_screen.dart';
 import '../features/clips/presentation/clip_screen.dart';
 import '../features/onboarding/application/onboarding.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
@@ -150,6 +151,10 @@ GoRouter buildRouter(Ref ref, {String initialLocation = AppRoutes.home}) {
           GoRoute(
             path: AppRoutes.detectionSettingsPath,
             builder: (_, _) => const DetectionSettingsScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.feedbackPath,
+            builder: (_, _) => const FeedbackScreen(),
           ),
         ],
       ),

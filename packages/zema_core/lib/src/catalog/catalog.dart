@@ -152,6 +152,21 @@ enum ReportReason {
   other,
 }
 
+/// What a listener's feedback about the app is about. [wire] is the
+/// backend's name.
+enum FeedbackKind {
+  problem('problem'),
+  idea('idea'),
+  other('other');
+
+  const FeedbackKind(this.wire);
+
+  final String wire;
+
+  static FeedbackKind? fromWire(String? wire) =>
+      values.where((k) => k.wire == wire).firstOrNull;
+}
+
 /// The shared lyrics catalog. Implementations throw [ZemaFailure]s only.
 abstract interface class CatalogRepository {
   /// Every approved song.
@@ -180,6 +195,20 @@ abstract interface class CatalogRepository {
     String? note,
     String? reportId,
     String? language,
+  });
+
+  /// Sends feedback about the app: [message], with an optional [contact]
+  /// (email or phone) for a reply and [appInfo] (version, phone system,
+  /// language). [installId] and [feedbackId] work as for [report]: at most
+  /// 5 a day ([RateLimitFailure] past it), and a copy sent again is stored
+  /// once.
+  Future<void> sendFeedback({
+    required FeedbackKind kind,
+    required String message,
+    required String installId,
+    String? contact,
+    String? appInfo,
+    String? feedbackId,
   });
 
   /// The contribution thresholds the backend uses.

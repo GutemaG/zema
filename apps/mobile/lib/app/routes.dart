@@ -97,6 +97,8 @@ abstract final class AppRoutes {
   static const String hiddenSongs = '$settings/$hiddenSongsPath';
   static const String detectionSettingsPath = 'detection';
   static const String detectionSettings = '$settings/$detectionSettingsPath';
+  static const String feedbackPath = 'feedback';
+  static const String feedback = '$settings/$feedbackPath';
 
   /// S11a for the folder at [path].
   static String folder(String path) => Uri(

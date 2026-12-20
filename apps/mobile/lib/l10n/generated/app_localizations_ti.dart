@@ -333,6 +333,46 @@ class AppLocalizationsTi extends AppLocalizations {
   String get settingsTerms => 'ውዕል ኣጠቓቕማ';
 
   @override
+  String get settingsFeedback => 'ርእይቶ ስደድ';
+
+  @override
+  String get feedbackKindPrompt => 'ብዛዕባ እንታይ እዩ?';
+
+  @override
+  String get feedbackKindProblem => 'ጸገም ኣሎ';
+
+  @override
+  String get feedbackKindIdea => 'ሓሳብ';
+
+  @override
+  String get feedbackKindOther => 'ካልእ';
+
+  @override
+  String get feedbackMessage => 'መልእኽትኻ';
+
+  @override
+  String get feedbackContact => 'ንመልሲ ኢመይል ወይ ስልኪ (ኣማራጺ)';
+
+  @override
+  String get feedbackPrivacyNote =>
+      'ስሪት ኣፕ፣ ስርዓት ስልኪ ከምኡ\'ውን ቋንቋ ኣፕ ሓቢርና ንሰድድ። መሕለፊ ቃል ኣይተእቱ።';
+
+  @override
+  String get feedbackSend => 'ስደድ';
+
+  @override
+  String get feedbackSent => 'የቐንየልና! ርእይቶኻ በጺሑና ኣሎ።';
+
+  @override
+  String get feedbackOffline => 'ርክብ የለን። መልእኽትኻ ኣብዚ ኣሎ፤ ደጊምካ ፈትን።';
+
+  @override
+  String get feedbackLimited => 'ንሎሚ ዝለዓለ ቁጽሪ ርእይቶ ሰዲድካ ኣለኻ። ጽባሕ ደጊምካ ፈትን።';
+
+  @override
+  String get feedbackFailed => 'ርእይቶኻ ምስዳድ ኣይተኻእለን። ጸኒሕካ ደጊምካ ፈትን።';
+
+  @override
   String get errorNotFoundTitle => 'ገጽ ኣይተረኽበን';
 
   @override

@@ -20,7 +20,8 @@ select tables_are(
     'search_entries', 'search_entry_words', 'search_vocab', 'search_syllable_consonants',
     'recording_fingerprints', 'fingerprint_hashes', 'identify_counts',
     'pending_fingerprints', 'track_prints', 'track_print_keys', 'song_translations', 'translation_languages',
-    'contribution_settings', 'parts', 'part_revisions', 'points_ledger', 'song_fetches'
+    'contribution_settings', 'parts', 'part_revisions', 'points_ledger', 'song_fetches',
+    'feedback'
   ],
   'the catalog has exactly the expected tables'
 );

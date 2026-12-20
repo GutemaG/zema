@@ -51,7 +51,7 @@ void main() {
       ];
       expect(tops, orderedEquals([...tops]..sort()));
       expect(find.byType(SettingsGroup), findsNWidgets(5));
-      expect(find.byType(SettingsRow), findsNWidgets(18));
+      expect(find.byType(SettingsRow), findsNWidgets(19));
       for (final label in [
         'Language',
         'Appearance',

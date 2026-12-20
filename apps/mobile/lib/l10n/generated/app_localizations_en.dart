@@ -336,6 +336,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTerms => 'Terms of use';
 
   @override
+  String get settingsFeedback => 'Send feedback';
+
+  @override
+  String get feedbackKindPrompt => 'What is it about?';
+
+  @override
+  String get feedbackKindProblem => 'Something\'s wrong';
+
+  @override
+  String get feedbackKindIdea => 'An idea';
+
+  @override
+  String get feedbackKindOther => 'Something else';
+
+  @override
+  String get feedbackMessage => 'Your message';
+
+  @override
+  String get feedbackContact => 'Email or phone for a reply (optional)';
+
+  @override
+  String get feedbackPrivacyNote =>
+      'We also send the app version, phone system and app language. Don\'t include passwords.';
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get feedbackSent => 'Thanks! We got your feedback.';
+
+  @override
+  String get feedbackOffline =>
+      'No connection. Your message is still here, so try again.';
+
+  @override
+  String get feedbackLimited =>
+      'You\'ve sent the most feedback for today. Try again tomorrow.';
+
+  @override
+  String get feedbackFailed => 'Couldn\'t send your feedback. Try again later.';
+
+  @override
   String get errorNotFoundTitle => 'Page not found';
 
   @override

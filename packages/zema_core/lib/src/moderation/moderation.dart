@@ -51,6 +51,32 @@ class ModeratorReport {
   final DateTime createdAt;
 }
 
+/// A listener's feedback about the app, as moderators see it (never which
+/// install sent it).
+class ModeratorFeedback {
+  const ModeratorFeedback({
+    required this.id,
+    required this.kind,
+    required this.message,
+    required this.status,
+    required this.createdAt,
+    this.contact,
+    this.appInfo,
+  });
+
+  final String id;
+  final FeedbackKind kind;
+  final String message;
+
+  /// An email or phone number for a reply, when the listener gave one.
+  final String? contact;
+
+  /// App version, phone system and app language.
+  final String? appInfo;
+  final ReportStatus status;
+  final DateTime createdAt;
+}
+
 /// A catalog song as moderators list it: approved, or hidden from listeners.
 class ModeratedSong {
   const ModeratedSong({
@@ -145,6 +171,17 @@ abstract interface class ModerationRepository {
 
   /// Marks report [id] resolved or dismissed.
   Future<void> resolveReport(String id, ReportStatus status);
+
+  /// Feedback about the app with [status] (every status when null), newest
+  /// first.
+  Future<List<ModeratorFeedback>> feedback(
+    ReportStatus? status, {
+    int limit = 100,
+    int offset = 0,
+  });
+
+  /// Marks feedback [id] resolved or dismissed.
+  Future<void> resolveFeedback(String id, ReportStatus status);
 
   /// Approved and hidden songs whose title, artist or id contain [query],
   /// by title.

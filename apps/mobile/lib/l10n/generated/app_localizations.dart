@@ -702,6 +702,84 @@ abstract class AppLocalizations {
   /// **'Terms of use'**
   String get settingsTerms;
 
+  /// Settings row and screen title for sending feedback about the app to the Zema team.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get settingsFeedback;
+
+  /// Above the choice of feedback kind.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it about?'**
+  String get feedbackKindPrompt;
+
+  /// Feedback kind: a problem or bug.
+  ///
+  /// In en, this message translates to:
+  /// **'Something\'s wrong'**
+  String get feedbackKindProblem;
+
+  /// Feedback kind: a suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'An idea'**
+  String get feedbackKindIdea;
+
+  /// Feedback kind: anything else.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get feedbackKindOther;
+
+  /// Label of the feedback message field.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get feedbackMessage;
+
+  /// Label of the optional contact field.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone for a reply (optional)'**
+  String get feedbackContact;
+
+  /// Under the feedback form: what else is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'We also send the app version, phone system and app language. Don\'t include passwords.'**
+  String get feedbackPrivacyNote;
+
+  /// Button that sends the feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get feedbackSend;
+
+  /// Snackbar after feedback is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! We got your feedback.'**
+  String get feedbackSent;
+
+  /// Snackbar when feedback can't be sent offline; the form keeps the text.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Your message is still here, so try again.'**
+  String get feedbackOffline;
+
+  /// Snackbar when the daily feedback limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve sent the most feedback for today. Try again tomorrow.'**
+  String get feedbackLimited;
+
+  /// Snackbar when the backend refuses feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your feedback. Try again later.'**
+  String get feedbackFailed;
+
   /// Title when the app is asked to open a screen that does not exist.
   ///
   /// In en, this message translates to:

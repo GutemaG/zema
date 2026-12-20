@@ -338,6 +338,50 @@ class AppLocalizationsOm extends AppLocalizations {
   String get settingsTerms => 'Haala itti fayyadamaa';
 
   @override
+  String get settingsFeedback => 'Yaada ergi';
+
+  @override
+  String get feedbackKindPrompt => 'Waa\'ee maalii?';
+
+  @override
+  String get feedbackKindProblem => 'Rakkoon jira';
+
+  @override
+  String get feedbackKindIdea => 'Yaada haaraa';
+
+  @override
+  String get feedbackKindOther => 'Kan biraa';
+
+  @override
+  String get feedbackMessage => 'Ergaa kee';
+
+  @override
+  String get feedbackContact =>
+      'Deebii argachuuf imeelii ykn bilbila (dirqama miti)';
+
+  @override
+  String get feedbackPrivacyNote =>
+      'Lakkoofsa gosa appii, sirna bilbilaa fi afaan appii waliin ni ergina. Jecha icciitii hin galchin.';
+
+  @override
+  String get feedbackSend => 'Ergi';
+
+  @override
+  String get feedbackSent => 'Galatoomi! Yaada kee argannee jirra.';
+
+  @override
+  String get feedbackOffline =>
+      'Walqunnamtiin hin jiru. Ergaan kee ammayyuu asuma jira; irra deebi\'ii yaali.';
+
+  @override
+  String get feedbackLimited =>
+      'Yaada har\'aa isa ol\'aanaa ergiteerta. Boru irra deebi\'ii yaali.';
+
+  @override
+  String get feedbackFailed =>
+      'Yaada kee erguun hin danda\'amne. Booda irra deebi\'ii yaali.';
+
+  @override
   String get errorNotFoundTitle => 'Fuulli hin argamne';
 
   @override

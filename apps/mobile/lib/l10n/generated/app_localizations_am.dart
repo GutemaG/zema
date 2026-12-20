@@ -333,6 +333,46 @@ class AppLocalizationsAm extends AppLocalizations {
   String get settingsTerms => 'የአጠቃቀም ደንቦች';
 
   @override
+  String get settingsFeedback => 'አስተያየት ይላኩ';
+
+  @override
+  String get feedbackKindPrompt => 'ስለ ምንድን ነው?';
+
+  @override
+  String get feedbackKindProblem => 'የሆነ ችግር አለ';
+
+  @override
+  String get feedbackKindIdea => 'ሐሳብ';
+
+  @override
+  String get feedbackKindOther => 'ሌላ';
+
+  @override
+  String get feedbackMessage => 'መልዕክትዎ';
+
+  @override
+  String get feedbackContact => 'ለምላሽ ኢሜይል ወይም ስልክ (አማራጭ)';
+
+  @override
+  String get feedbackPrivacyNote =>
+      'የመተግበሪያውን ስሪት፣ የስልኩን ስርዓት እና የመተግበሪያውን ቋንቋ አብረን እንልካለን። የይለፍ ቃል አያስገቡ።';
+
+  @override
+  String get feedbackSend => 'ላክ';
+
+  @override
+  String get feedbackSent => 'እናመሰግናለን! አስተያየትዎ ደርሶናል።';
+
+  @override
+  String get feedbackOffline => 'ግንኙነት የለም። መልዕክትዎ እዚሁ አለ፤ እንደገና ይሞክሩ።';
+
+  @override
+  String get feedbackLimited => 'ለዛሬ ከፍተኛውን የአስተያየት መጠን ልከዋል። ነገ እንደገና ይሞክሩ።';
+
+  @override
+  String get feedbackFailed => 'አስተያየትዎን መላክ አልተቻለም። ቆይተው እንደገና ይሞክሩ።';
+
+  @override
   String get errorNotFoundTitle => 'ገጹ አልተገኘም';
 
   @override

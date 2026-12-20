@@ -13,6 +13,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../account/application/account_providers.dart';
 import '../../account/presentation/widgets/sign_in_prompt.dart';
 import '../../contribute/application/moderation.dart';
+import '../../feedback/application/feedback_sender.dart';
 import '../../library/application/library_access_controller.dart';
 import '../../library/application/library_providers.dart';
 import '../../library/application/library_sync_controller.dart';
@@ -274,6 +275,11 @@ class SettingsScreen extends ConsumerWidget {
           SettingsGroup(
             title: l10n.settingsSectionAbout,
             children: [
+              if (ref.watch(canSendFeedbackProvider))
+                SettingsRow(
+                  label: l10n.settingsFeedback,
+                  onTap: () => unawaited(context.push(AppRoutes.feedback)),
+                ),
               SettingsRow(
                 label: l10n.settingsVersion,
                 value: version.when(

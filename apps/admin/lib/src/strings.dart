@@ -15,6 +15,13 @@ abstract final class Strings {
   static const contributions = 'Contributions';
   static const fingerprints = 'Fingerprints';
   static const reports = 'Reports';
+  static const feedback = 'Feedback';
+  static const feedbackEmpty = 'No feedback here.';
+  static const feedbackProblem = 'Problem';
+  static const feedbackIdea = 'Idea';
+  static const feedbackOther = 'Other';
+  static const replyTo = 'Reply to';
+  static const noContact = 'No contact given';
   static const catalog = 'Catalog';
   static const comingSoon = 'Coming soon.';
   static const all = 'All';

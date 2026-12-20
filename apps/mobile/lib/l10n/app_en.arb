@@ -438,6 +438,58 @@
   "@settingsTerms": {
     "description": "Settings row that opens the terms of use web page."
   },
+  "settingsFeedback": "Send feedback",
+  "@settingsFeedback": {
+    "description": "Settings row and screen title for sending feedback about the app to the Zema team."
+  },
+  "feedbackKindPrompt": "What is it about?",
+  "@feedbackKindPrompt": {
+    "description": "Above the choice of feedback kind."
+  },
+  "feedbackKindProblem": "Something's wrong",
+  "@feedbackKindProblem": {
+    "description": "Feedback kind: a problem or bug."
+  },
+  "feedbackKindIdea": "An idea",
+  "@feedbackKindIdea": {
+    "description": "Feedback kind: a suggestion."
+  },
+  "feedbackKindOther": "Something else",
+  "@feedbackKindOther": {
+    "description": "Feedback kind: anything else."
+  },
+  "feedbackMessage": "Your message",
+  "@feedbackMessage": {
+    "description": "Label of the feedback message field."
+  },
+  "feedbackContact": "Email or phone for a reply (optional)",
+  "@feedbackContact": {
+    "description": "Label of the optional contact field."
+  },
+  "feedbackPrivacyNote": "We also send the app version, phone system and app language. Don't include passwords.",
+  "@feedbackPrivacyNote": {
+    "description": "Under the feedback form: what else is sent."
+  },
+  "feedbackSend": "Send",
+  "@feedbackSend": {
+    "description": "Button that sends the feedback."
+  },
+  "feedbackSent": "Thanks! We got your feedback.",
+  "@feedbackSent": {
+    "description": "Snackbar after feedback is sent."
+  },
+  "feedbackOffline": "No connection. Your message is still here, so try again.",
+  "@feedbackOffline": {
+    "description": "Snackbar when feedback can't be sent offline; the form keeps the text."
+  },
+  "feedbackLimited": "You've sent the most feedback for today. Try again tomorrow.",
+  "@feedbackLimited": {
+    "description": "Snackbar when the daily feedback limit is reached."
+  },
+  "feedbackFailed": "Couldn't send your feedback. Try again later.",
+  "@feedbackFailed": {
+    "description": "Snackbar when the backend refuses feedback."
+  },
   "errorNotFoundTitle": "Page not found",
   "@errorNotFoundTitle": {
     "description": "Title when the app is asked to open a screen that does not exist."

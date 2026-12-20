@@ -4,7 +4,8 @@ import 'package:zema_core/zema_core.dart';
 import 'supabase_auth_repository.dart';
 
 /// Reports and hidden songs through the backend's moderator functions:
-/// `moderator_reports`, `resolve_report`, `moderator_songs`,
+/// `moderator_reports`, `resolve_report`, `moderator_feedback`,
+/// `resolve_feedback`, `moderator_songs`,
 /// `moderator_song`, `set_song_hidden`, `recent_changes`, `song_parts`,
 /// `set_part_locked` and `import_songs`. A refusal the backend names (`not_moderator`,
 /// `unknown_report`, `unknown_song`, ...) becomes a [ContributionFailure]
@@ -45,6 +46,35 @@ class SupabaseModerationRepository implements ModerationRepository {
     'resolve_report',
     (client) => client.rpc<void>(
       'resolve_report',
+      params: {'id': id, 'status': status.wire},
+    ),
+  );
+
+  @override
+  Future<List<ModeratorFeedback>> feedback(
+    ReportStatus? status, {
+    int limit = 100,
+    int offset = 0,
+  }) => _rows(
+    'moderator_feedback',
+    {'only_status': status?.wire, 'max_rows': limit, 'skip': offset},
+    (row) => ModeratorFeedback(
+      id: _string(row['id']),
+      kind: FeedbackKind.fromWire(row['kind'] as String?) ?? FeedbackKind.other,
+      message: _string(row['message']),
+      contact: row['contact'] as String?,
+      appInfo: row['app_info'] as String?,
+      status:
+          ReportStatus.fromWire(_string(row['status'])) ?? ReportStatus.open,
+      createdAt: _time(row['created_at']),
+    ),
+  );
+
+  @override
+  Future<void> resolveFeedback(String id, ReportStatus status) => _run(
+    'resolve_feedback',
+    (client) => client.rpc<void>(
+      'resolve_feedback',
       params: {'id': id, 'status': status.wire},
     ),
   );

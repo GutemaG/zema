@@ -99,6 +99,25 @@ class SupabaseCatalogRepository
   }
 
   @override
+  Future<void> sendFeedback({
+    required FeedbackKind kind,
+    required String message,
+    required String installId,
+    String? contact,
+    String? appInfo,
+    String? feedbackId,
+  }) async {
+    await _call('submit_feedback', {
+      'kind': kind.wire,
+      'message': message,
+      'install_id': installId,
+      'contact': ?contact,
+      'app_info': ?appInfo,
+      'feedback_id': ?feedbackId,
+    });
+  }
+
+  @override
   Future<ContributionSettings> contributionSettings() async =>
       ContributionSettings.fromJson(await _call('contribution_rules'));
 

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zema_admin/src/app.dart';
 import 'package:zema_admin/src/catalog_page.dart';
+import 'package:zema_admin/src/feedback_page.dart';
 import 'package:zema_admin/src/format.dart';
 import 'package:zema_admin/src/import_page.dart';
 import 'package:zema_admin/src/recent_changes_page.dart';
@@ -40,7 +41,50 @@ ModeratedSong _song(String id, {bool hidden = false}) => ModeratedSong(
   updatedAt: _now,
 );
 
+ModeratorFeedback _feedback(
+  String id, {
+  ReportStatus status = ReportStatus.open,
+  String? contact,
+}) => ModeratorFeedback(
+  id: id,
+  kind: FeedbackKind.idea,
+  message: 'Message $id',
+  contact: contact,
+  appInfo: 'Zema 1.0.0 (3) · Android API 35 · am',
+  status: status,
+  createdAt: _now.subtract(const Duration(hours: 1)),
+);
+
 class _Repository implements ModerationRepository {
+  List<ModeratorFeedback> feedbackList = [
+    _feedback('f1', contact: 'me@example.com'),
+    _feedback('f2', status: ReportStatus.resolved),
+  ];
+  final feedbackStatuses = <ReportStatus?>[];
+  final closedFeedback = <(String, ReportStatus)>[];
+
+  @override
+  Future<List<ModeratorFeedback>> feedback(
+    ReportStatus? status, {
+    int limit = 100,
+    int offset = 0,
+  }) async {
+    feedbackStatuses.add(status);
+    return [
+      for (final f in feedbackList)
+        if (status == null || f.status == status) f,
+    ];
+  }
+
+  @override
+  Future<void> resolveFeedback(String id, ReportStatus status) async {
+    closedFeedback.add((id, status));
+    feedbackList = [
+      for (final f in feedbackList)
+        f.id == id ? _feedback(id, status: status, contact: f.contact) : f,
+    ];
+  }
+
   List<ModeratorReport> reportList = [
     _report('r1'),
     _report('r2', status: ReportStatus.resolved, songId: null),
@@ -285,6 +329,31 @@ void main() {
       expect(container.read(adminPageProvider), AdminPage.catalog);
       expect(container.read(catalogQueryProvider), 'selam');
       expect(container.read(selectedSongProvider), 'selam');
+    });
+  });
+
+  group('feedback', () {
+    testWidgets('open feedback with its contact and app info', (tester) async {
+      await pump(tester, const FeedbackPage());
+      expect(repository.feedbackStatuses.single, ReportStatus.open);
+      expect(find.text('Message f1'), findsOneWidget);
+      expect(find.textContaining(Strings.feedbackIdea), findsOneWidget);
+      expect(find.text('${Strings.replyTo}: me@example.com'), findsOneWidget);
+      expect(find.text('Zema 1.0.0 (3) · Android API 35 · am'), findsOneWidget);
+      expect(find.text('Message f2'), findsNothing);
+
+      await tester.tap(find.text(Strings.all));
+      await tester.pumpAndSettle();
+      expect(find.text('Message f2'), findsOneWidget);
+      expect(find.text(Strings.noContact), findsOneWidget);
+    });
+
+    testWidgets('resolve one: it leaves the open list', (tester) async {
+      await pump(tester, const FeedbackPage());
+      await tester.tap(find.text(Strings.resolve));
+      await tester.pumpAndSettle();
+      expect(repository.closedFeedback, [('f1', ReportStatus.resolved)]);
+      expect(find.text(Strings.feedbackEmpty), findsOneWidget);
     });
   });
 
