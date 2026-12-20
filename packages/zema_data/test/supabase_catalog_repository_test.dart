@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
@@ -54,24 +55,44 @@ void main() {
   tearDown(() => repository.close());
 
   group('index', () {
+    /// Answers song_index with [rows], a page at a time as asked, never more
+    /// than [cap] rows a request (the server's row limit).
+    void serveIndex(List<Map<String, Object?>> rows, {int cap = 1000}) =>
+        answerWith((request) {
+          final offset = int.parse(
+            request.url.queryParameters['offset'] ?? '0',
+          );
+          final limit = int.parse(request.url.queryParameters['limit']!);
+          return json(rows.skip(offset).take(min(limit, cap)).toList());
+        });
+
+    Map<String, Object?> row(String id) => {
+      'id': id,
+      'title': id,
+      'transliteration': null,
+      'artist': null,
+      'album': null,
+      'synced': false,
+      'version': 1,
+      'approved_at': '2026-10-29T08:15:34Z',
+    };
+
     test('calls song_index and reads its rows', () async {
-      answerWith(
-        (_) => json([
-          {
-            'id': 'selam',
-            'title': 'ሰላም',
-            'transliteration': 'Selam',
-            'artist': 'Zema',
-            'album': null,
-            'synced': true,
-            'version': 18,
-            'approved_at': '2026-10-29T08:15:34.56386+00:00',
-          },
-        ]),
-      );
+      serveIndex([
+        {
+          'id': 'selam',
+          'title': 'ሰላም',
+          'transliteration': 'Selam',
+          'artist': 'Zema',
+          'album': null,
+          'synced': true,
+          'version': 18,
+          'approved_at': '2026-10-29T08:15:34.56386+00:00',
+        },
+      ]);
       final index = await repository.index();
-      expect(requests.single.url.path, '/rest/v1/rpc/song_index');
-      expect(requests.single.headers['apikey'], 'anon-key');
+      expect(requests.first.url.path, '/rest/v1/rpc/song_index');
+      expect(requests.first.headers['apikey'], 'anon-key');
       expect(index, [
         CatalogEntry(
           id: 'selam',
@@ -83,6 +104,19 @@ void main() {
           approvedAt: DateTime.parse('2026-10-29T08:15:34.56386Z'),
         ),
       ]);
+    });
+
+    test('more songs than one answer holds come in pages', () async {
+      final ids = [for (var i = 0; i < 2500; i++) 's${'$i'.padLeft(4, '0')}'];
+      serveIndex([for (final id in ids) row(id)]);
+      expect([for (final e in await repository.index()) e.id], ids);
+      expect(requests, hasLength(4)); // three pages, then an empty one
+    });
+
+    test('a server cap below a page still gives every song', () async {
+      final ids = [for (var i = 0; i < 1500; i++) 's${'$i'.padLeft(4, '0')}'];
+      serveIndex([for (final id in ids) row(id)], cap: 400);
+      expect([for (final e in await repository.index()) e.id], ids);
     });
 
     test('a row of the wrong shape is a LyricsFormatFailure', () async {

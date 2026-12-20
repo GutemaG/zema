@@ -32,10 +32,24 @@ class SupabaseCatalogRepository
 
   final SupabaseClient _client;
 
+  /// The songs asked for per request. The server answers at most a set
+  /// number of rows a call (1000 by default), so the index comes in pages.
+  static const indexPage = 1000;
+
   @override
   Future<List<CatalogEntry>> index() async {
-    final rows = await _call('song_index');
-    return _parse(() => [for (final row in _rows(rows)) _entry(row)]);
+    final entries = <CatalogEntry>[];
+    while (true) {
+      final rows = await _callRange(
+        'song_index',
+        entries.length,
+        entries.length + indexPage - 1,
+      );
+      final page = _parse(() => [for (final row in _rows(rows)) _entry(row)]);
+      // Moves on by what came, in case the server's cap is below a page.
+      if (page.isEmpty) return entries;
+      entries.addAll(page);
+    }
   }
 
   @override
@@ -280,6 +294,15 @@ class SupabaseCatalogRepository
 
   /// Releases the client's connections and background isolate.
   Future<void> close() => _client.dispose();
+
+  /// Rows [from] to [to] (inclusive) of what [function] returns.
+  Future<Object?> _callRange(String function, int from, int to) async {
+    try {
+      return await _client.rpc<Object?>(function).range(from, to);
+    } on Object catch (e) {
+      throw backendFailure(function, e);
+    }
+  }
 
   Future<Object?> _call(String function, [Map<String, Object?>? params]) async {
     try {

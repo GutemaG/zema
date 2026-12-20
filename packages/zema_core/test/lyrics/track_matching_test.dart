@@ -92,6 +92,32 @@ void main() {
       expect(match('ቅዱስ', artist: 'Someone else'), isNull);
     });
 
+    test('a short title does not link a longer song that contains it', () {
+      // "ጸሎት" is in the title, but most of the title is another song.
+      expect(match('ጸሎት ያለ ማቋረጥ በፊትህ'), isNull);
+      expect(match('Tselot Yasfeligal Amlak'), isNull);
+    });
+
+    test('words with only the same few consonants are not the same', () {
+      // "like" and "Aloka" are both "lk"; "hello" and "ሁሌ" both "hl".
+      final m = SongMatcher([
+        _song('aloka', 'ኣሎካ', transliteration: 'Aloka'),
+        _song('hule', 'ሁሌ', transliteration: 'Hule'),
+      ]);
+      for (final title in ['Someone Like You', 'Hello', 'Like']) {
+        expect(m.match(_track(title)), isNull, reason: title);
+      }
+    });
+
+    test('a one-word title does not link a track by another artist', () {
+      expect(match('Amlak', artist: 'Teddy Afro'), isNull);
+      expect(match('Amlak', artist: 'Zerfe Kebede'), 'amlak');
+    });
+
+    test('the artist in the title is not part of the song', () {
+      expect(match('Zerfe Kebede - Amlak (Official Video) 2021'), 'amlak');
+    });
+
     test('a track with an empty or noise-only title does not link', () {
       expect(match('Official Video'), isNull);
     });

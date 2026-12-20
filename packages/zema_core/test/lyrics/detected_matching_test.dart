@@ -55,6 +55,11 @@ void main() {
     expect(sure('ቅዱስ ቅዱስ', artist: 'Choir B'), 'kidus2');
   });
 
+  test('a longer song that contains a title is not sure', () {
+    expect(sure('ሰላም ለዚህ ቤት ይሁን ዘወትር ስምህ ይባረክ'), isNull);
+    expect(sure('Zerfe Kebede - Amlak Yimesgen Lezelalem'), isNull);
+  });
+
   test('nothing close gives no candidates', () {
     final choice = chooseDetectedSong(matcher.rank('Lofi beats to study to'));
     expect(choice.sure, isNull);
