@@ -2869,6 +2869,23 @@ class AppLocalizationsAm extends AppLocalizations {
       'ዜማ በእነዚህ መተግበሪያዎች ውስጥ የሚጫወተውን ርዕስ እና ቦታ ብቻ ያነባል። በድምጽ ሲለይ፣ ከስልክዎ የሚወጡት የጣት አሻራዎች ብቻ ናቸው፣ ቅጂው በፍጹም አይወጣም።';
 
   @override
+  String get detectionBackground => 'ዳራ';
+
+  @override
+  String detectionBackgroundNumber(int number) {
+    return 'ዳራ $number';
+  }
+
+  @override
+  String get detectionView => 'የተዘረጋ ግጥም';
+
+  @override
+  String get detectionViewFocus => 'አንድ ትልቅ መስመር';
+
+  @override
+  String get detectionViewList => 'ሁሉም መስመሮች';
+
+  @override
   String get detectionPreviewLine => 'እየተዘመረ ያለው መስመር';
 
   @override

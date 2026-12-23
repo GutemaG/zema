@@ -120,8 +120,18 @@ Ethiopic text needs extra vertical space: never use line height below 1.4 for Ge
 - Library tab chips (Tracks, Folders, Albums, Artists, Favorites, Playlists): active chip
   = `text` background with `bg` text.
 - Track row: tile, title, artist · duration, Synced/Text badge, overflow menu.
-- Floating lyrics card: current line + next line, lock / expand / close; collapsed
-  bubble with the ዜ logo.
+- Floating lyrics, on a background the user picks (`OverlayBackground.kt`): Zema's own
+  gradient from the palette (default), seven other colors, the flat dark card, or see-through.
+  White text needs 4.5:1 on every gradient:
+  - Card: current line + next line over the full width. A tap shows the buttons (lock, minimize, expand, close) for 5 s.
+  - Bubble: Zema's mark in a ring; snaps to the side of the screen.
+  - Panel: the current line large over the next one (default), or all lines with the
+    current one in a pill.
+  - Style sheet, from the panel's bottom left: view, background, text size, timing. The
+    first three are in Settings → Detection & floating lyrics too.
+  - No song or line progress: it distracts from the words.
+  - Dragging any of them shows an ✕ at the bottom of the screen; letting go on it closes
+    the lyrics.
 - Settings rows: grouped cards with toggles (`primary` when on) and value rows (›).
 
 ## Screens designed so far

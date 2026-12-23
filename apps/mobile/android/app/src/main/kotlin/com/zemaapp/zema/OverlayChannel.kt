@@ -37,7 +37,13 @@ class OverlayChannel(private val context: Context, messenger: BinaryMessenger) {
                         context,
                         (args["textSp"] as? Number)?.toFloat(),
                         args["start"] as? String,
+                        args["background"] as? String,
+                        args["view"] as? String,
                     )
+                    result.success(null)
+                }
+                "setColors" -> {
+                    LyricsOverlay.setColors(context, (call.arguments as? Map<*, *>).orEmpty())
                     result.success(null)
                 }
                 "clock" -> {

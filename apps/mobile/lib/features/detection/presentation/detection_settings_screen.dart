@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/features.dart';
 import '../../../app/backend/backend_providers.dart';
 import '../../../app/database/database_provider.dart';
+import '../../../app/theme/palette_provider.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -32,6 +33,27 @@ class DetectionSettingsScreen extends ConsumerStatefulWidget {
 
 class _DetectionSettingsScreenState
     extends ConsumerState<DetectionSettingsScreen> {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    // The floating lyrics can be styled from their own window too.
+    void reload() => ref.invalidate(detectionSettingsProvider);
+    _lifecycle = AppLifecycleListener(onResume: reload);
+    unawaited(
+      Future.microtask(() {
+        if (mounted) reload();
+      }),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
   Future<void> _clear(
     String title,
     String message,
@@ -73,6 +95,11 @@ class _DetectionSettingsScreenState
       OverlayStart.bubble => l10n.detectionShowBubble,
       OverlayStart.bar => l10n.detectionShowBar,
       OverlayStart.tap => l10n.detectionShowOnTap,
+    };
+
+    String viewName(OverlayView view) => switch (view) {
+      OverlayView.focus => l10n.detectionViewFocus,
+      OverlayView.list => l10n.detectionViewList,
     };
 
     final shareFingerprints = ref.watch(shareFingerprintsProvider) ?? false;
@@ -159,7 +186,41 @@ class _DetectionSettingsScreenState
           SettingsGroup(
             title: l10n.detectionSectionAppearance,
             children: [
-              _Preview(appearance: appearance),
+              _Preview(
+                appearance: appearance,
+                colors: ref.watch(paletteProvider).dark,
+              ),
+              if (appearance.backgrounds.isNotEmpty)
+                _Backgrounds(
+                  appearance: appearance,
+                  onPick: (id) => unawaited(
+                    controller.setAppearance(
+                      appearance.copyWith(background: id),
+                    ),
+                  ),
+                ),
+              SettingsRow(
+                label: l10n.detectionView,
+                value: viewName(appearance.view),
+                onTap: settings == null
+                    ? null
+                    : () async {
+                        final picked = await showChoicePicker<OverlayView>(
+                          context,
+                          title: l10n.detectionView,
+                          options: [
+                            for (final view in OverlayView.values)
+                              (view, viewName(view)),
+                          ],
+                          current: appearance.view,
+                        );
+                        if (picked != null) {
+                          await controller.setAppearance(
+                            appearance.copyWith(view: picked),
+                          );
+                        }
+                      },
+              ),
               LyricsStepper(
                 label: l10n.lyricsTextSize,
                 value: '${appearance.textSize.round()}',
@@ -291,10 +352,71 @@ class _DetectionSettingsScreenState
   }
 }
 
-class _Preview extends StatelessWidget {
-  const _Preview({required this.appearance});
+class _Backgrounds extends StatelessWidget {
+  const _Backgrounds({required this.appearance, required this.onPick});
 
   final OverlayAppearance appearance;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    return Semantics(
+      label: l10n.detectionBackground,
+      container: true,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        child: Row(
+          children: [
+            for (final (i, b) in appearance.backgrounds.indexed)
+              Semantics(
+                button: true,
+                selected: b.id == appearance.background,
+                label: l10n.detectionBackgroundNumber(i + 1),
+                child: InkResponse(
+                  key: ValueKey('background-${b.id}'),
+                  radius: 28,
+                  onTap: () => onPick(b.id),
+                  child: Container(
+                    width: 44,
+                    height: 44,
+                    margin: const EdgeInsets.symmetric(horizontal: 6),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        begin: Alignment.topRight,
+                        end: Alignment.bottomLeft,
+                        colors: [b.from, b.to],
+                      ),
+                      border: Border.all(
+                        color: b.id == appearance.background
+                            ? colors.text
+                            : colors.line,
+                        width: b.id == appearance.background ? 3 : 1,
+                      ),
+                    ),
+                    child: b.id == appearance.background
+                        ? Icon(Icons.check, size: 20, color: b.text)
+                        : null,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Preview extends StatelessWidget {
+  const _Preview({required this.appearance, required this.colors});
+
+  final OverlayAppearance appearance;
+
+  /// The floating lyrics' colors, which aren't the screen's in light mode.
+  final ZemaColors colors;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -305,8 +427,16 @@ class _Preview extends StatelessWidget {
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: OverlayColors.surface,
-        borderRadius: BorderRadius.circular(16),
+        gradient: LinearGradient(
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+          colors: [
+            appearance.picked?.from ?? colors.surface,
+            appearance.picked?.to ?? colors.surface,
+          ],
+        ),
+        border: Border.all(color: colors.line),
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -314,16 +444,16 @@ class _Preview extends StatelessWidget {
           Text(
             AppLocalizations.of(context).detectionPreviewLine,
             style: TextStyle(
-              color: OverlayColors.text,
-              fontSize: appearance.textSize,
-              fontWeight: FontWeight.w600,
+              color: appearance.picked?.text ?? colors.primaryText,
+              fontSize: appearance.textSize * 1.1,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             AppLocalizations.of(context).detectionPreviewNext,
             style: TextStyle(
-              color: OverlayColors.muted,
+              color: appearance.picked?.muted ?? colors.muted,
               fontSize: appearance.textSize * 0.8,
             ),
           ),

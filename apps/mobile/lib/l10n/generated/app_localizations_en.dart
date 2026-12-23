@@ -2896,6 +2896,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Zema reads only the title and position of what plays in these apps. When identifying by sound, only fingerprints leave your phone, never the recording.';
 
   @override
+  String get detectionBackground => 'Background';
+
+  @override
+  String detectionBackgroundNumber(int number) {
+    return 'Background $number';
+  }
+
+  @override
+  String get detectionView => 'Expanded lyrics';
+
+  @override
+  String get detectionViewFocus => 'One big line';
+
+  @override
+  String get detectionViewList => 'All lines';
+
+  @override
   String get detectionPreviewLine => 'The line being sung';
 
   @override

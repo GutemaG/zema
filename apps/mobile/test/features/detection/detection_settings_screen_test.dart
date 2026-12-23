@@ -38,7 +38,24 @@ class _FakeDetector extends NoPlaybackDetector {
 }
 
 class _FakeOverlay extends NoLyricsOverlay {
-  var saved = const OverlayAppearance();
+  var saved = const OverlayAppearance(
+    backgrounds: [
+      (
+        id: 'zema',
+        from: Colors.blue,
+        to: Colors.teal,
+        text: Colors.white,
+        muted: Colors.white70,
+      ),
+      (
+        id: 'dusk',
+        from: Colors.pink,
+        to: Colors.purple,
+        text: Colors.white,
+        muted: Colors.white70,
+      ),
+    ],
+  );
   var opened = 0;
 
   @override
@@ -160,6 +177,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(overlay.saved.textSize, 20);
     expect(find.text('20'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('background-dusk')));
+    await tester.pumpAndSettle();
+    expect(overlay.saved.background, 'dusk');
+
+    // Styled from the floating window meanwhile: kept, not overwritten.
+    overlay.saved = overlay.saved.copyWith(background: 'zema');
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Expanded lyrics'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('All lines'));
+    await tester.pumpAndSettle();
+    expect(overlay.saved.view, OverlayView.list);
+    expect(overlay.saved.background, 'zema');
 
     await tester.tap(find.text('Show lyrics as'));
     await tester.pumpAndSettle();

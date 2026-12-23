@@ -16,6 +16,12 @@
     <string name="overlay_minimize">ግጥሚ ንእሽቶ ግበር</string>
     <string name="overlay_close">ግጥሚ ዕጸው</string>
     <string name="overlay_open_app">ኣብ ዜማ ክፈት</string>
+    <string name="overlay_style">ቅዲ ግጥሚ</string>
+    <string name="overlay_close_style">ቅዲ ግጥሚ ዕጸው</string>
+    <string name="overlay_background">ድሕረ ባይታ %1$d</string>
+    <string name="overlay_view_focus">ሓደ ዓቢ መስመር</string>
+    <string name="overlay_view_list">ኩሉ መስመራት</string>
+    <string name="overlay_text_size">ዓቐን ጽሑፍ</string>
     <string name="overlay_text_smaller">ንእሽቶ ጽሑፍ</string>
     <string name="overlay_text_bigger">ዓቢ ጽሑፍ</string>
     <string name="overlay_sync_later">ግጥሚ ደንጒዩ</string>

@@ -220,9 +220,3 @@ extension ZemaColorsContext on BuildContext {
     return colors!;
   }
 }
-
-abstract final class OverlayColors {
-  static const surface = Color(0xFF1C2638);
-  static const text = Color(0xFFF4F6FA);
-  static const muted = Color(0xFF9BA7BA);
-}

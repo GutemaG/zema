@@ -16,6 +16,12 @@
     <string name="overlay_minimize">Walaloo xiqqeessi</string>
     <string name="overlay_close">Walaloo cufi</string>
     <string name="overlay_open_app">Zema keessatti bani</string>
+    <string name="overlay_style">Bifa walaloo</string>
+    <string name="overlay_close_style">Bifa walaloo cufi</string>
+    <string name="overlay_background">Duubee %1$d</string>
+    <string name="overlay_view_focus">Sarara guddaa tokko</string>
+    <string name="overlay_view_list">Sararoota hunda</string>
+    <string name="overlay_text_size">Hamma barreeffamaa</string>
     <string name="overlay_text_smaller">Barreeffama xiqqaa</string>
     <string name="overlay_text_bigger">Barreeffama guddaa</string>
     <string name="overlay_sync_later">Walaloo boodatti</string>

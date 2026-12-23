@@ -4926,6 +4926,36 @@ abstract class AppLocalizations {
   /// **'Zema reads only the title and position of what plays in these apps. When identifying by sound, only fingerprints leave your phone, never the recording.'**
   String get detectionPrivacy;
 
+  /// Label above the choice of backgrounds of the floating lyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get detectionBackground;
+
+  /// Screen reader name of one background color of the floating lyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Background {number}'**
+  String detectionBackgroundNumber(int number);
+
+  /// Settings row: how the expanded floating lyrics show.
+  ///
+  /// In en, this message translates to:
+  /// **'Expanded lyrics'**
+  String get detectionView;
+
+  /// Expanded floating lyrics show only the current line, large.
+  ///
+  /// In en, this message translates to:
+  /// **'One big line'**
+  String get detectionViewFocus;
+
+  /// Expanded floating lyrics show the whole song.
+  ///
+  /// In en, this message translates to:
+  /// **'All lines'**
+  String get detectionViewList;
+
   /// Sample current line in the floating lyrics preview
   ///
   /// In en, this message translates to:

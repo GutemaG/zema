@@ -16,6 +16,12 @@
     <string name="overlay_minimize">Minimize lyrics</string>
     <string name="overlay_close">Close lyrics</string>
     <string name="overlay_open_app">Open in Zema</string>
+    <string name="overlay_style">Lyrics style</string>
+    <string name="overlay_close_style">Close lyrics style</string>
+    <string name="overlay_background">Background %1$d</string>
+    <string name="overlay_view_focus">One big line</string>
+    <string name="overlay_view_list">All lines</string>
+    <string name="overlay_text_size">Text size</string>
     <string name="overlay_text_smaller">Smaller text</string>
     <string name="overlay_text_bigger">Bigger text</string>
     <string name="overlay_sync_later">Lyrics later</string>

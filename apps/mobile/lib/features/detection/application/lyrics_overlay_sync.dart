@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 import 'package:zema_core/zema_core.dart';
 
+import '../../../app/theme/palette_provider.dart';
 import '../../catalog/data/catalog_lyrics_repository.dart';
 import '../../lyrics/application/lyrics_links.dart';
 import '../../lyrics/application/track_lyrics.dart';
@@ -145,6 +146,15 @@ final overlayContentProvider = Provider<OverlayContent?>((ref) {
 final overlayAccessProvider = FutureProvider.autoDispose<bool>(
   (ref) => ref.watch(lyricsOverlayProvider).canShow(),
 );
+
+/// Gives the floating lyrics the picked palette. Always its dark colors: they
+/// float over videos and other apps, not on Zema's own background. Only for
+/// the app itself, as the overlay's own engine doesn't load the settings.
+final overlayColorsSyncProvider = Provider<void>((ref) {
+  unawaited(
+    ref.watch(lyricsOverlayProvider).setColors(ref.watch(paletteProvider).dark),
+  );
+});
 
 final overlayHideDelayProvider = Provider<Duration>(
   (ref) => const Duration(seconds: 10),

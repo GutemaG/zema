@@ -2864,6 +2864,23 @@ class AppLocalizationsTi extends AppLocalizations {
       'ዜማ ኣብዞም መተግበሪታት ዝጻወት ዘሎ ኣርእስትን ቦታን ጥራይ እዩ ዘንብብ። ብድምጺ ክልለ ከሎ፡ ካብ ስልክኻ ዝወጽእ ኣሰር ድምጺ ጥራይ እዩ፡ እቲ ቅዳሕ ፈጺሙ ኣይወጽእን።';
 
   @override
+  String get detectionBackground => 'ድሕረ ባይታ';
+
+  @override
+  String detectionBackgroundNumber(int number) {
+    return 'ድሕረ ባይታ $number';
+  }
+
+  @override
+  String get detectionView => 'ዝተዘርግሐ ግጥሚ';
+
+  @override
+  String get detectionViewFocus => 'ሓደ ዓቢ መስመር';
+
+  @override
+  String get detectionViewList => 'ኩሉ መስመራት';
+
+  @override
   String get detectionPreviewLine => 'ዝዝመር ዘሎ መስመር';
 
   @override

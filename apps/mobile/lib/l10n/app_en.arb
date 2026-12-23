@@ -3772,6 +3772,31 @@
   "@detectionPrivacy": {
     "description": "Privacy note at the bottom of the detection settings"
   },
+  "detectionBackground": "Background",
+  "@detectionBackground": {
+    "description": "Label above the choice of backgrounds of the floating lyrics."
+  },
+  "detectionBackgroundNumber": "Background {number}",
+  "@detectionBackgroundNumber": {
+    "description": "Screen reader name of one background color of the floating lyrics.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "detectionView": "Expanded lyrics",
+  "@detectionView": {
+    "description": "Settings row: how the expanded floating lyrics show."
+  },
+  "detectionViewFocus": "One big line",
+  "@detectionViewFocus": {
+    "description": "Expanded floating lyrics show only the current line, large."
+  },
+  "detectionViewList": "All lines",
+  "@detectionViewList": {
+    "description": "Expanded floating lyrics show the whole song."
+  },
   "detectionPreviewLine": "The line being sung",
   "@detectionPreviewLine": {
     "description": "Sample current line in the floating lyrics preview"

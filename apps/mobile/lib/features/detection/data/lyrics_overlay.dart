@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:logging/logging.dart';
 
+import '../../../app/theme/zema_colors.dart';
+
 final _log = Logger('detection.overlay');
 
 @immutable
@@ -191,11 +193,27 @@ class OverlayNotMezmur extends OverlayAction {
 
 enum OverlayStart { bubble, bar, tap }
 
+/// How the expanded lyrics show: the current line large, or the whole song.
+enum OverlayView { focus, list }
+
+/// A background the floating lyrics can have, with the text colors on it.
+/// Android's overlay defines them.
+typedef OverlayBackground = ({
+  String id,
+  Color from,
+  Color to,
+  Color text,
+  Color muted,
+});
+
 @immutable
 class OverlayAppearance {
   const OverlayAppearance({
     this.textSize = 18,
     this.start = OverlayStart.bubble,
+    this.view = OverlayView.focus,
+    this.background = 'zema',
+    this.backgrounds = const [],
   });
 
   static const minText = 12.0;
@@ -203,14 +221,34 @@ class OverlayAppearance {
 
   final double textSize;
   final OverlayStart start;
+  final OverlayView view;
 
-  OverlayAppearance copyWith({double? textSize, OverlayStart? start}) =>
-      OverlayAppearance(
-        textSize: textSize ?? this.textSize,
-        start: start ?? this.start,
-      );
+  /// The id of the picked one of [backgrounds].
+  final String background;
+  final List<OverlayBackground> backgrounds;
 
-  Map<String, Object?> toMap() => {'textSp': textSize, 'start': start.name};
+  OverlayBackground? get picked =>
+      backgrounds.where((b) => b.id == background).firstOrNull;
+
+  OverlayAppearance copyWith({
+    double? textSize,
+    OverlayStart? start,
+    OverlayView? view,
+    String? background,
+  }) => OverlayAppearance(
+    textSize: textSize ?? this.textSize,
+    start: start ?? this.start,
+    view: view ?? this.view,
+    background: background ?? this.background,
+    backgrounds: backgrounds,
+  );
+
+  Map<String, Object?> toMap() => {
+    'textSp': textSize,
+    'start': start.name,
+    'view': view.name,
+    'background': background,
+  };
 
   static OverlayAppearance fromMap(Object? value) {
     if (value is! Map) return const OverlayAppearance();
@@ -219,6 +257,25 @@ class OverlayAppearance {
       start:
           OverlayStart.values.asNameMap()[value['start']] ??
           OverlayStart.bubble,
+      view: OverlayView.values.asNameMap()[value['view']] ?? OverlayView.focus,
+      background: value['background'] as String? ?? 'zema',
+      backgrounds: [
+        for (final b in value['backgrounds'] as List? ?? const [])
+          if (b case {
+            'id': final String id,
+            'from': final int from,
+            'to': final int to,
+            'text': final int text,
+            'muted': final int muted,
+          })
+            (
+              id: id,
+              from: Color(from),
+              to: Color(to),
+              text: Color(text),
+              muted: Color(muted),
+            ),
+      ],
     );
   }
 
@@ -226,10 +283,19 @@ class OverlayAppearance {
   bool operator ==(Object other) =>
       other is OverlayAppearance &&
       other.textSize == textSize &&
-      other.start == start;
+      other.start == start &&
+      other.view == view &&
+      other.background == background &&
+      listEquals(other.backgrounds, backgrounds);
 
   @override
-  int get hashCode => Object.hash(textSize, start);
+  int get hashCode => Object.hash(
+    textSize,
+    start,
+    view,
+    background,
+    Object.hashAll(backgrounds),
+  );
 }
 
 abstract interface class LyricsOverlay {
@@ -262,6 +328,9 @@ abstract interface class LyricsOverlay {
   Future<OverlayAppearance> appearance();
 
   Future<void> setAppearance(OverlayAppearance appearance);
+
+  /// Draws the lyrics in [colors] from now on, also while Zema is closed.
+  Future<void> setColors(ZemaColors colors);
 
   Stream<OverlayAction> get actions;
 }
@@ -301,6 +370,9 @@ class NoLyricsOverlay implements LyricsOverlay {
 
   @override
   Future<void> setAppearance(OverlayAppearance appearance) async {}
+
+  @override
+  Future<void> setColors(ZemaColors colors) async {}
 
   @override
   Stream<OverlayAction> get actions => const Stream.empty();
@@ -365,6 +437,20 @@ class AndroidLyricsOverlay implements LyricsOverlay {
   @override
   Future<void> setAppearance(OverlayAppearance appearance) =>
       _call<void>('setAppearance', 'Saving the appearance', appearance.toMap());
+
+  @override
+  Future<void> setColors(ZemaColors colors) =>
+      _call<void>('setColors', 'Saving the colors', {
+        'surface': colors.surface.toARGB32(),
+        'line': colors.line.toARGB32(),
+        'text': colors.text.toARGB32(),
+        'muted': colors.muted.toARGB32(),
+        'faint': colors.faint.toARGB32(),
+        'primary': colors.primary.toARGB32(),
+        'onPrimary': colors.onPrimary.toARGB32(),
+        'primaryText': colors.primaryText.toARGB32(),
+        'soft': colors.soft.toARGB32(),
+      });
 
   @override
   Stream<OverlayAction> get actions => _events

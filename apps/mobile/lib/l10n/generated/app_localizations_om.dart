@@ -2937,6 +2937,23 @@ class AppLocalizationsOm extends AppLocalizations {
       'Zema mata-duree fi iddoo wanta appiiwwan kana keessatti taphatuu qofa dubbisa. Sagaleedhaan yeroo adda baasu, mallattoo qubaa qofatu bilbila kee keessaa baha, waraabbiin gonkumaa hin bahu.';
 
   @override
+  String get detectionBackground => 'Duubee';
+
+  @override
+  String detectionBackgroundNumber(int number) {
+    return 'Duubee $number';
+  }
+
+  @override
+  String get detectionView => 'Walaloo bal\'ate';
+
+  @override
+  String get detectionViewFocus => 'Sarara guddaa tokko';
+
+  @override
+  String get detectionViewList => 'Sararoota hunda';
+
+  @override
   String get detectionPreviewLine => 'Sarara faarfatamaa jiru';
 
   @override

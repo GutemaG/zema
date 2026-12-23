@@ -16,6 +16,12 @@
     <string name="overlay_minimize">ግጥም አሳንስ</string>
     <string name="overlay_close">ግጥም ዝጋ</string>
     <string name="overlay_open_app">በዜማ ውስጥ ክፈት</string>
+    <string name="overlay_style">የግጥም ገጽታ</string>
+    <string name="overlay_close_style">የግጥም ገጽታን ዝጋ</string>
+    <string name="overlay_background">ዳራ %1$d</string>
+    <string name="overlay_view_focus">አንድ ትልቅ መስመር</string>
+    <string name="overlay_view_list">ሁሉም መስመሮች</string>
+    <string name="overlay_text_size">የጽሑፍ መጠን</string>
     <string name="overlay_text_smaller">ትንሽ ጽሑፍ</string>
     <string name="overlay_text_bigger">ትልቅ ጽሑፍ</string>
     <string name="overlay_sync_later">ግጥም ዘግይቶ</string>

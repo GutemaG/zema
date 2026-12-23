@@ -148,6 +148,7 @@ class AppShell extends ConsumerWidget {
     ref.listen(listenedMatchSyncProvider, (_, _) {});
     ref.listen(lyricsOverlaySyncProvider, (_, _) {});
     ref.listen(playerOverlayClockProvider, (_, _) {});
+    ref.listen(overlayColorsSyncProvider, (_, _) {});
     ref.listen(incomingSharesProvider, (_, next) {
       if (next case AsyncData(:final value)) {
         unawaited(_contributeShared(context, ref, value));
