@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/app_version_provider.dart';
 import '../../../app/l10n/language_providers.dart';
 import '../../../app/links.dart';
 import '../../../app/routes.dart';
@@ -18,7 +19,6 @@ import '../../library/application/library_access_controller.dart';
 import '../../library/application/library_providers.dart';
 import '../../library/application/library_sync_controller.dart';
 import '../../lyrics/presentation/lyrics_settings_group.dart';
-import '../application/app_version_provider.dart';
 import '../application/settings_controller.dart';
 import '../data/app_settings.dart';
 import 'widgets/appearance_picker.dart';

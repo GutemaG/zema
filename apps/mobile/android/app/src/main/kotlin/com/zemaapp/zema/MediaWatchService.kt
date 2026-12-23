@@ -20,6 +20,11 @@ class MediaWatchService : NotificationListenerService() {
         attach(list ?: emptyList())
     }
 
+    override fun onCreate() {
+        CrashLog.install(this)
+        super.onCreate()
+    }
+
     override fun onListenerConnected() {
         super.onListenerConnected()
         val manager = getSystemService(Context.MEDIA_SESSION_SERVICE) as MediaSessionManager

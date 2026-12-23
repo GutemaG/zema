@@ -35,7 +35,7 @@ import 'package:zema/features/library/data/audio_permission_service.dart';
 import 'package:zema/features/library/data/audio_share_service.dart';
 import 'package:zema/features/library/data/library_scanner.dart';
 import 'package:zema/features/player/data/zema_audio_handler.dart';
-import 'package:zema/features/settings/application/app_version_provider.dart';
+import 'package:zema/app/app_version_provider.dart';
 import 'package:zema/features/settings/application/settings_bootstrap.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 

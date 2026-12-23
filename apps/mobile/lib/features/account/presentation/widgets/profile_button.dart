@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/routes.dart';
 import '../../../../app/theme/zema_spacing.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../contribute/presentation/my_contributions_screen.dart';
 import '../../application/account_providers.dart';
 import '../../application/profile.dart';
-import '../../../contribute/presentation/my_contributions_screen.dart';
 import 'account_avatar.dart';
 
 /// The Home header's account button: the avatar, or a guest icon, opening

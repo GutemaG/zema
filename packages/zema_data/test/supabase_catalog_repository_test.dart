@@ -106,6 +106,16 @@ void main() {
       ]);
     });
 
+    test('indexStamp reads the stamp; an older backend has none', () async {
+      answerWith((_) => json('abc'));
+      expect(await repository.indexStamp(), 'abc');
+      expect(requests.single.url.path, '/rest/v1/rpc/song_index_stamp');
+      answerWith(
+        (_) => json({'code': 'PGRST202', 'message': 'not found'}, 404),
+      );
+      expect(await repository.indexStamp(), isNull);
+    });
+
     test('more songs than one answer holds come in pages', () async {
       final ids = [for (var i = 0; i < 2500; i++) 's${'$i'.padLeft(4, '0')}'];
       serveIndex([for (final id in ids) row(id)]);

@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:logging/logging.dart';
+import 'package:path_provider/path_provider.dart';
 
+import 'app/crash_log.dart';
 import 'app/l10n/app_language.dart';
 import 'app/licenses.dart';
 import 'app/zema_app.dart';
@@ -30,6 +32,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   _setUpLogging();
   registerFontLicenses();
+  await _keepCrashes();
 
   // Load settings before the first frame so the saved palette and language
   // are used from the start (no flash of the defaults).
@@ -46,6 +49,16 @@ Future<void> main() async {
     ),
   );
   unawaited(scheduleAutoBackup());
+}
+
+/// Keeps the last crash for the listener to add to feedback. Zema starts
+/// without it when there is no folder to write to.
+Future<void> _keepCrashes() async {
+  try {
+    CrashLog(await getApplicationSupportDirectory()).install();
+  } on Exception catch (e) {
+    Logger('main').warning('Crashes are not kept', e);
+  }
 }
 
 /// Starts the background playback service. The notification channel is

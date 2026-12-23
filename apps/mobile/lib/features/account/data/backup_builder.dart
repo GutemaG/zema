@@ -6,7 +6,7 @@ import '../../../app/database/backup_dao.dart';
 import '../../../app/database/unmatched_dao.dart';
 import '../../../app/database/zema_database.dart';
 import '../../../app/theme/zema_palette.dart';
-import '../../lyrics/application/lyrics_prefs.dart';
+import '../../../app/lyrics_prefs.dart';
 import '../../settings/data/app_settings.dart';
 
 /// Builds the backup document from the database and the settings: library

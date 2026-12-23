@@ -22,7 +22,6 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.zemaapp.zema"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -47,6 +46,10 @@ android {
         }
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
@@ -65,7 +68,17 @@ flutter {
     source = "../.."
 }
 
+// Unit tests package the Flutter assets the app build copies; the Flutter
+// plugin doesn't tell Gradle so.
+tasks.matching { it.name == "packageDebugUnitTestForUnitTest" }.configureEach {
+    dependsOn("copyFlutterAssetsDebug")
+}
+
 dependencies {
     // Reads and writes the tags inside music files (TagChannel).
     implementation("net.jthink:jaudiotagger:3.0.1")
+
+    // Run with `./gradlew :app:testDebugUnitTest` from android/.
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.16")
 }

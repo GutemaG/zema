@@ -8,7 +8,7 @@ import 'package:zema/app/backend/backend_providers.dart';
 import 'package:zema/app/database/database_provider.dart';
 import 'package:zema/app/database/zema_database.dart';
 import 'package:zema/app/preferences_provider.dart';
-import 'package:zema/features/catalog/application/lyrics_download.dart';
+import 'package:zema/features/lyrics/application/lyrics_download.dart';
 import 'package:zema/features/lyrics/application/lyrics_links.dart';
 import 'package:zema_core/zema_core.dart';
 

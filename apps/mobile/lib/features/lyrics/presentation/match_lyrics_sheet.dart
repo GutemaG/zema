@@ -7,8 +7,8 @@ import 'package:zema_core/zema_core.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../library/presentation/widgets/library_search_field.dart';
 import '../../catalog/application/catalog_index.dart';
+import '../../library/presentation/widgets/library_search_field.dart';
 import '../application/lyrics_links.dart';
 
 /// Opens the lyrics picker for [track]. Picking a song links it by hand and

@@ -470,6 +470,18 @@
   "@feedbackPrivacyNote": {
     "description": "Under the feedback form: what else is sent."
   },
+  "feedbackCrash": "Include details of the last crash",
+  "@feedbackCrash": {
+    "description": "Checkbox on the feedback form, shown after Zema crashed."
+  },
+  "feedbackCrashNote": "Only the kind of error and where in the app it happened.",
+  "@feedbackCrashNote": {
+    "description": "Under feedbackCrash: what the details hold."
+  },
+  "feedbackCrashShow": "See the details",
+  "@feedbackCrashShow": {
+    "description": "Button that shows the crash details that would be sent."
+  },
   "feedbackSend": "Send",
   "@feedbackSend": {
     "description": "Button that sends the feedback."

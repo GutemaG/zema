@@ -8,7 +8,7 @@ import 'package:zema_core/zema_core.dart';
 import 'backend_errors.dart';
 
 /// The catalog served by a Supabase backend (see `backend/`), through its
-/// RPC functions `song_index`, `get_song`, `search_songs`, `submit_report`,
+/// RPC functions `song_index`, `song_index_stamp`, `get_song`, `search_songs`, `submit_report`,
 /// `contribution_rules`, `wanted_songs`, `part_states`,
 /// `identify_audio`, `missing_fingerprints`, `share_fingerprint`,
 /// `offline_fingerprints` and `get_fingerprints`.
@@ -49,6 +49,16 @@ class SupabaseCatalogRepository
       // Moves on by what came, in case the server's cap is below a page.
       if (page.isEmpty) return entries;
       entries.addAll(page);
+    }
+  }
+
+  @override
+  Future<String?> indexStamp() async {
+    try {
+      return await _call('song_index_stamp') as String?;
+    } on BackendFailure {
+      // A backend from before the function.
+      return null;
     }
   }
 

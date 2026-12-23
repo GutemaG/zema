@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:http/http.dart' as http;
 import 'package:supabase/supabase.dart';
 import 'package:test/test.dart';
 import 'package:zema_core/zema_core.dart';
@@ -381,7 +382,13 @@ void main() {
       );
       String install() => 'install-${random.nextInt(1 << 32)}';
 
-      final catalog = SupabaseCatalogRepository(url: localUrl, key: key!);
+      // Two installs confirm each other only from different networks.
+      final network = _FromNetwork();
+      final catalog = SupabaseCatalogRepository(
+        url: localUrl,
+        key: key!,
+        httpClient: network,
+      );
       try {
         expect(
           await catalog.matchTrack(print(), installId: install()),
@@ -391,6 +398,7 @@ void main() {
           await catalog.shareTrackPrint(s.id, print(), installId: install()),
           FingerprintShare.pending,
         );
+        network.address = '203.0.113.${random.nextInt(255)}';
         expect(
           await catalog.shareTrackPrint(
             s.id,
@@ -512,4 +520,19 @@ void main() {
       }
     });
   });
+}
+
+/// Sends requests as if from [address].
+class _FromNetwork extends http.BaseClient {
+  final _inner = http.Client();
+  var address = '198.51.100.1';
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    request.headers['x-forwarded-for'] = address;
+    return _inner.send(request);
+  }
+
+  @override
+  void close() => _inner.close();
 }

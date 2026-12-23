@@ -4,15 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 import 'package:zema_core/zema_core.dart';
 
-import '../../../app/database/own_copies_dao.dart';
 import '../../../app/database/drafts_dao.dart';
+import '../../../app/database/own_copies_dao.dart';
+import '../../catalog/data/catalog_lyrics_repository.dart';
 import '../../contribute/application/drafts.dart';
 import '../../contribute/application/own_copies.dart';
-import '../../player/application/player_providers.dart';
-import '../../catalog/data/catalog_lyrics_repository.dart';
 import '../../identify/application/track_sound_links.dart';
+import '../../player/application/player_providers.dart';
+import '../../../app/lyrics_prefs.dart';
 import 'lyrics_links.dart';
-import 'lyrics_prefs.dart';
 
 final _log = Logger('lyrics.track');
 

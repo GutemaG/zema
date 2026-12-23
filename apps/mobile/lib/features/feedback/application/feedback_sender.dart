@@ -6,12 +6,12 @@ import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zema_core/zema_core.dart';
 
+import '../../../app/app_version_provider.dart';
 import '../../../app/backend/backend_providers.dart';
 import '../../../app/l10n/language_providers.dart';
 import '../../../app/preferences_provider.dart';
 import '../../catalog/application/report_sender.dart';
 import '../../library/data/media_store_library_scanner.dart';
-import '../../settings/application/app_version_provider.dart';
 
 final _log = Logger('feedback');
 
@@ -52,19 +52,21 @@ class FeedbackSender {
   final Future<String> Function() _appInfo;
 
   /// Sends [message] as [feedbackId], a UUID the screen keeps between tries,
-  /// so a try whose answer was lost isn't stored twice.
+  /// so a try whose answer was lost isn't stored twice. [crash], the details
+  /// of a crash, goes under the message, cut to the room left.
   Future<FeedbackOutcome> send({
     required FeedbackKind kind,
     required String message,
     required String feedbackId,
     String? contact,
+    String? crash,
   }) async {
     final catalog = _catalog;
     if (catalog == null) return FeedbackOutcome.failed;
     try {
       await catalog.sendFeedback(
         kind: kind,
-        message: message,
+        message: withCrash(message, crash),
         installId: installId(_preferences),
         contact: contact,
         appInfo: await _appInfo(),
@@ -82,6 +84,15 @@ class FeedbackSender {
       return FeedbackOutcome.failed;
     }
   }
+}
+
+/// [message] with [crash] under it, together at most [maxFeedbackLength].
+String withCrash(String message, String? crash) {
+  if (crash == null) return message;
+  final all = '$message\n\n— Crash —\n$crash';
+  return all.length <= maxFeedbackLength
+      ? all
+      : all.substring(0, maxFeedbackLength);
 }
 
 /// What is sent with feedback, e.g. `Zema 1.0.0 (3) · Android 15 (API 35)

@@ -13,8 +13,8 @@ import '../../../app/database/fingerprints_dao.dart';
 import '../../../app/database/zema_database.dart';
 import '../../../app/preferences_provider.dart';
 import '../../catalog/application/report_sender.dart';
-import '../../lyrics/data/lyrics_links_repository.dart';
 import '../../lyrics/application/lyrics_links.dart';
+import '../../lyrics/data/lyrics_links_repository.dart';
 import '../data/audio_decoder.dart';
 import 'track_sound_links.dart';
 

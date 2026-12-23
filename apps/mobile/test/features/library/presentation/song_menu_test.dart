@@ -11,7 +11,7 @@ import 'package:zema/features/clips/application/clip_controller.dart';
 import 'package:zema/features/clips/data/clip_encoder.dart';
 import 'package:zema/features/library/application/library_access_controller.dart';
 import 'package:zema/features/library/presentation/add_to_playlist_sheet.dart';
-import 'package:zema/features/lyrics/application/lyrics_prefs.dart';
+import 'package:zema/app/lyrics_prefs.dart';
 import 'package:zema/features/library/presentation/album_screen.dart';
 import 'package:zema/features/library/presentation/artist_screen.dart';
 import 'package:zema/features/library/presentation/song_info_screen.dart';

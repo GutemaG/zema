@@ -9,7 +9,7 @@ import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../catalog/application/report_sender.dart';
-import '../application/lyrics_prefs.dart';
+import '../../../app/lyrics_prefs.dart';
 import '../application/track_lyrics.dart';
 import '../application/translation_languages.dart';
 import '../application/translations.dart';

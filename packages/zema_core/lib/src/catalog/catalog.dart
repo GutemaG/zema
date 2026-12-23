@@ -172,6 +172,10 @@ abstract interface class CatalogRepository {
   /// Every approved song.
   Future<List<CatalogEntry>> index();
 
+  /// A stamp that changes whenever [index] would answer something else, or
+  /// null when the backend can't tell.
+  Future<String?> indexStamp();
+
   /// The approved song [id] with its recordings and timings, or null.
   Future<SongDocument?> song(String id);
 

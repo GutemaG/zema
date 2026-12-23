@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../lyrics/application/lyrics_prefs.dart';
 import '../../lyrics/application/track_lyrics.dart';
 import '../../player/application/player_providers.dart';
+import '../../../app/lyrics_prefs.dart';
 import '../../settings/application/settings_controller.dart';
 import '../data/lyrics_overlay.dart';
 import 'lyrics_overlay_sync.dart';

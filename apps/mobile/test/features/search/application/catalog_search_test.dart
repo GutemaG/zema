@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zema/app/backend/backend_providers.dart';
-import 'package:zema/features/search/application/catalog_search.dart';
+import 'package:zema/features/catalog/application/catalog_search.dart';
 import 'package:zema_core/zema_core.dart';
 
 import '../../../helpers/fake_catalog.dart';

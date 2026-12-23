@@ -80,6 +80,24 @@ void main() {
     expect(catalog.indexCalls, 2);
   });
 
+  test('an index the catalog says is unchanged is not fetched again', () async {
+    catalog.stamp = 'a';
+    final r = refresher();
+    await withClock(Clock.fixed(start), r.refresh);
+
+    final later = start.add(const Duration(hours: 1));
+    expect(
+      await withClock(Clock.fixed(later), r.refresh),
+      IndexRefresh.unchanged,
+    );
+    expect(catalog.indexCalls, 1);
+    expect(r.refreshedAt, later);
+
+    catalog.stamp = 'b';
+    expect(await r.refresh(force: true), IndexRefresh.refreshed);
+    expect(catalog.indexCalls, 2);
+  });
+
   test('songs removed from the catalog drop out', () async {
     final r = refresher();
     await r.refresh();

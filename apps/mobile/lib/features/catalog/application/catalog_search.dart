@@ -5,7 +5,7 @@ import 'package:logging/logging.dart';
 import 'package:zema_core/zema_core.dart';
 
 import '../../../app/backend/backend_providers.dart';
-import '../../catalog/application/catalog_index.dart';
+import 'catalog_index.dart';
 
 final _log = Logger('search.catalog');
 

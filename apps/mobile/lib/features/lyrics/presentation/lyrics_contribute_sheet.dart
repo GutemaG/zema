@@ -13,7 +13,7 @@ import '../../account/application/account_providers.dart';
 import '../../catalog/application/report_sender.dart';
 import '../../contribute/application/contribution_starts.dart';
 import '../../contribute/presentation/start_contribution.dart';
-import '../application/lyrics_prefs.dart';
+import '../../../app/lyrics_prefs.dart';
 import '../application/track_lyrics.dart';
 import '../application/translations.dart';
 import 'lyrics_view.dart';

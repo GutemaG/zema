@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zema/app/database/zema_database.dart';
 import 'package:zema/features/account/data/backup_builder.dart';
-import 'package:zema/features/lyrics/application/lyrics_prefs.dart';
+import 'package:zema/app/lyrics_prefs.dart';
 import 'package:zema/features/settings/data/app_settings.dart';
 import 'package:zema_core/zema_core.dart';
 

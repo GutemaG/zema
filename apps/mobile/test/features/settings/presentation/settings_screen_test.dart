@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
-import 'package:zema/features/lyrics/application/lyrics_prefs.dart';
+import 'package:zema/app/lyrics_prefs.dart';
 import 'package:zema/app/links.dart';
 import 'package:zema/app/licenses.dart';
 import 'package:zema/app/theme/zema_colors.dart';

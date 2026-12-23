@@ -7,9 +7,9 @@ import 'package:zema_core/zema_core.dart';
 
 import '../../../app/database/database_provider.dart';
 import '../../../app/database/detected_matches_dao.dart';
-import '../../../app/database/zema_database.dart';
 import '../../../app/database/drafts_dao.dart';
 import '../../../app/database/own_copies_dao.dart';
+import '../../../app/database/zema_database.dart';
 import '../../catalog/application/catalog_index.dart';
 import '../../contribute/application/drafts.dart';
 import '../../contribute/application/own_copies.dart';

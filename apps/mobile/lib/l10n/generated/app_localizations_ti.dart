@@ -358,6 +358,15 @@ class AppLocalizationsTi extends AppLocalizations {
       'ስሪት ኣፕ፣ ስርዓት ስልኪ ከምኡ\'ውን ቋንቋ ኣፕ ሓቢርና ንሰድድ። መሕለፊ ቃል ኣይተእቱ።';
 
   @override
+  String get feedbackCrash => 'ዝርዝር ናይ መወዳእታ ብልሽት ኣካትት';
+
+  @override
+  String get feedbackCrashNote => 'ዓይነት ጌጋን ኣብ ውሽጢ ኣፕ ዘጋጠመሉ ቦታን ጥራይ።';
+
+  @override
+  String get feedbackCrashShow => 'ዝርዝር ርአ';
+
+  @override
   String get feedbackSend => 'ስደድ';
 
   @override

@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:zema/app/crash_log.dart';
 import 'package:zema/app/routes.dart';
 import 'package:zema/features/feedback/application/feedback_sender.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
@@ -14,23 +17,24 @@ final _l10n = lookupAppLocalizations(const Locale('en'));
 /// Settings, with the backend [catalog] (none when null).
 Future<void> _pumpSettings(
   WidgetTester tester,
-  FakeCatalogRepository? catalog,
-) async {
+  FakeCatalogRepository? catalog, {
+  CrashLog? crashes,
+}) async {
   useScreen(tester, size: const Size(400, 900));
   await pumpZemaApp(
     tester,
     catalog: catalog,
     backendConfigured: catalog != null,
     overrides: [
+      crashLogProvider.overrideWith((ref) => crashes),
       feedbackAppInfoProvider.overrideWithValue(
         () async => 'Zema 1.0.0 (3) · Android API 35 · en',
       ),
     ],
   );
   await tester.pumpAndSettle();
-  GoRouter.of(
-    tester.element(find.byType(Scaffold).first),
-  ).go(AppRoutes.settings);
+  GoRouter.of(tester.element(find.byType(Scaffold).first))
+      .go(AppRoutes.settings);
   await tester.pumpAndSettle();
 }
 
@@ -116,6 +120,58 @@ void main() {
 
     expect(find.text(_l10n.feedbackLimited), findsOneWidget);
     expect(catalog.feedback, isEmpty);
+  });
+
+  group('after a crash', () {
+    late Directory folder;
+    late CrashLog crashes;
+
+    setUp(() {
+      folder = Directory.systemTemp.createTempSync('feedback');
+      crashes = CrashLog(folder)..record(StateError('x'), null);
+    });
+    tearDown(() => folder.deleteSync(recursive: true));
+
+    testWidgets('its details go with the feedback, once', (tester) async {
+      final catalog = FakeCatalogRepository();
+      await _pumpSettings(tester, catalog, crashes: crashes);
+      await _openForm(tester);
+      await tester.ensureVisible(find.text(_l10n.feedbackCrashShow));
+      await tester.tap(find.text(_l10n.feedbackCrashShow));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('StateError'), findsOneWidget);
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
+
+      await _fill(tester);
+      await tester.ensureVisible(_send);
+      await tester.tap(_send);
+      await tester.pumpAndSettle();
+      expect(
+        catalog.feedback.single.message,
+        allOf(startsWith('Please add Oromo search'), contains('StateError')),
+      );
+      expect(crashes.read(), isNull);
+    });
+
+    testWidgets('unticked, they stay on the phone', (tester) async {
+      final catalog = FakeCatalogRepository();
+      await _pumpSettings(tester, catalog, crashes: crashes);
+      await _openForm(tester);
+      await _fill(tester);
+      await tester.ensureVisible(find.text(_l10n.feedbackCrash));
+      await tester.tap(find.text(_l10n.feedbackCrash));
+      await tester.pump();
+      await tester.ensureVisible(_send);
+      await tester.tap(_send);
+      await tester.pumpAndSettle();
+      expect(catalog.feedback.single.message, 'Please add Oromo search');
+    });
+  });
+
+  test('a long crash is cut to what the backend takes', () {
+    expect(withCrash('hi', 'x' * 5000), hasLength(maxFeedbackLength));
+    expect(withCrash('hi', null), 'hi');
   });
 
   testWidgets('a build without a backend has no feedback row', (tester) async {

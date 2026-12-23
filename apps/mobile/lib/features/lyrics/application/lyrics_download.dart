@@ -6,9 +6,9 @@ import 'package:zema_core/zema_core.dart';
 
 import '../../../app/database/cached_songs_dao.dart';
 import '../../../app/database/database_provider.dart';
-import '../../lyrics/application/lyrics_links.dart';
-import '../data/catalog_lyrics_repository.dart';
-import 'catalog_index.dart';
+import '../../catalog/application/catalog_index.dart';
+import '../../catalog/data/catalog_lyrics_repository.dart';
+import 'lyrics_links.dart';
 
 final _log = Logger('catalog.download');
 

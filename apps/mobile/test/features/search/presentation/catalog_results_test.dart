@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:zema/app/routes.dart';
 import 'package:zema/features/library/application/library_access_controller.dart';
 import 'package:zema/features/lyrics/presentation/song_detail_screen.dart';
-import 'package:zema/features/search/application/catalog_search.dart';
+import 'package:zema/features/catalog/application/catalog_search.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
 import 'package:zema/shared/widgets/empty_state.dart';
 import 'package:zema_core/zema_core.dart';

@@ -9,10 +9,10 @@ import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/format_bytes.dart';
-import '../../catalog/application/lyrics_download.dart';
+import '../../../app/lyrics_prefs.dart';
 import '../../settings/presentation/widgets/settings_group.dart';
 import '../../settings/presentation/widgets/settings_row.dart';
-import '../application/lyrics_prefs.dart';
+import '../application/lyrics_download.dart';
 import 'lyrics_options_sheet.dart';
 
 /// S28's Lyrics section: text size, show transliteration and the default

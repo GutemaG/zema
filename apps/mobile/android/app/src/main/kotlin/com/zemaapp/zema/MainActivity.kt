@@ -20,6 +20,7 @@ class MainActivity : AudioServiceActivity() {
     private var tags: TagChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        CrashLog.install(this)
         OverlayEngine.stop()
         super.onCreate(savedInstanceState)
     }

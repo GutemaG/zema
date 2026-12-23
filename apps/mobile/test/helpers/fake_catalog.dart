@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:zema/features/lyrics/application/translation_languages.dart';
 import 'package:zema_core/zema_core.dart';
 
@@ -78,6 +79,15 @@ class FakeCatalogRepository implements CatalogRepository {
         catalogEntry(song, version: versions[song.id] ?? 1),
     ];
   }
+
+  /// What [indexStamp] answers; [failure] is left to [index].
+  String? stamp;
+
+  @override
+  Future<String?> indexStamp() =>
+      // At once: inside runAsync, songs read under the fake clock are only
+      // answered before the first wait.
+      SynchronousFuture(stamp);
 
   @override
   Future<SongDocument?> song(String id) async {

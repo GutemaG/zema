@@ -8,48 +8,20 @@ import 'package:zema_core/zema_core.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../../app/database/database_provider.dart';
-import '../../lyrics/application/lyrics_prefs.dart';
-import '../../lyrics/presentation/lyrics_view.dart';
 import '../../detection/application/detection_providers.dart';
 import '../../detection/application/lyrics_overlay_sync.dart';
 import '../../detection/application/tap_sync_session.dart';
 import '../../detection/presentation/notification_access_dialog.dart';
-import '../../player/application/player_providers.dart';
-import 'lyrics_step.dart';
+import '../../lyrics/presentation/lyrics_view.dart';
+import '../../../app/lyrics_prefs.dart';
 import '../application/drafts.dart';
 import '../application/moderation.dart';
 import '../application/recording.dart';
 import '../data/sync_player.dart';
 import '../data/youtube_sync_player.dart';
-
-/// How far a nudge moves a start, and how often holding repeats it.
-const nudgeStep = Duration(milliseconds: 100);
-const _nudgeRepeat = Duration(milliseconds: 150);
-
-/// The recording's audio on this phone: Zema's copy of a shared file, or
-/// the library track the draft points at; for a YouTube video `youtube:<id>`,
-/// which only a [VideoSyncPlayer] plays. Null when it's gone.
-Future<Uri?> recordingAudio(WidgetRef ref, ContributionDraft draft) async {
-  final recording = draft.recording;
-  if (recording == null) return null;
-  if (recording.source == RecordingSource.telegram) {
-    final path = draft.audioPath;
-    return path == null ? null : Uri.file(path);
-  }
-  if (recording.source == RecordingSource.youtube) {
-    final id = recording.youtubeId;
-    return id == null ? null : Uri(scheme: 'youtube', path: id);
-  }
-  if (recording.source != RecordingSource.localFile) return null;
-  final trackId = draft.trackId;
-  if (trackId == null) return null;
-  final tracks = await ref.read(databaseProvider).libraryDao.tracksByIds([
-    trackId,
-  ]);
-  final track = tracks.firstOrNull;
-  return track == null ? null : Uri.parse(track.uri);
-}
+import 'lyrics_step.dart';
+import 'sync_playback.dart';
+import 'widgets/hold_to_repeat.dart';
 
 /// S21, step 3, the List view: the recording plays, and a tap times each
 /// sung line in turn. A timed line can be nudged or redone from. A YouTube
@@ -65,19 +37,25 @@ class SyncStep extends ConsumerStatefulWidget {
   ConsumerState<SyncStep> createState() => _SyncStepState();
 }
 
-enum _Audio { loading, ready, missing }
-
 /// S21's views: the List and Focus views time lines; Preview plays the
 /// result in the shared lyrics view.
 enum _View { list, focus, preview }
 
-class _SyncStepState extends ConsumerState<SyncStep> {
-  late final SyncPlayer _player =
+class _SyncStepState extends ConsumerState<SyncStep>
+    with SyncPlayback<SyncStep> {
+  @override
+  int get draftId => widget.id;
+
+  @override
+  ContributionDraft get draft => widget.draft;
+
+  @override
+  SyncPlayer openPlayer() =>
       widget.draft.recording?.source == RecordingSource.youtube
       ? ref.read(videoSyncPlayerProvider)()
       : ref.read(syncPlayerProvider)();
 
-  VideoSyncPlayer? get _video => switch (_player) {
+  VideoSyncPlayer? get _video => switch (player) {
     final VideoSyncPlayer video => video,
     _ => null,
   };
@@ -88,14 +66,6 @@ class _SyncStepState extends ConsumerState<SyncStep> {
   /// While a dialog is open the video is taken away: nothing may be drawn
   /// over YouTube's player.
   var _asking = false;
-  late final AppLifecycleListener _lifecycle;
-  final _subscriptions = <StreamSubscription<Object?>>[];
-  final _currentKey = GlobalKey();
-
-  var _audio = _Audio.loading;
-  var _position = Duration.zero;
-  Duration? _duration;
-  var _playing = false;
   var _speed = 1.0;
 
   /// The timed line whose controls are open.
@@ -106,67 +76,24 @@ class _SyncStepState extends ConsumerState<SyncStep> {
   /// The timing view to go back to after Preview.
   var _timingView = _View.list;
 
-  late final List<LineOccurrence> _lines = expandPlayOrder(widget.draft.song)
-      .occurrences;
-
-  List<Duration?> get _starts => startsFor(widget.draft.starts, _lines.length);
-
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(
-      onPause: () => unawaited(_player.pause()),
-      onResume: () {
-        if (_tapSync != null) unawaited(_endTapSync());
-      },
-    );
-    _subscriptions
-      ..add(_player.positions.listen((p) => setState(() => _position = p)))
-      ..add(_player.playing.listen((p) => setState(() => _playing = p)));
     if (_video case final video?) {
-      _subscriptions
-        ..add(video.durations.listen((d) => setState(() => _duration = d)))
+      subscriptions
+        ..add(video.durations.listen((d) => setState(() => duration = d)))
         ..add(video.problems.listen((p) => setState(() => _problem = p)));
     }
-    // After the first frame: loading changes providers (the draft's starts,
-    // the main player), which isn't allowed while building.
-    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_load()));
   }
 
-  Future<void> _load() async {
-    // Only one thing plays at a time.
-    unawaited(ref.read(audioHandlerProvider).pause());
-    if (widget.draft.starts.length != _lines.length) {
-      _changeStarts((starts) => starts);
-    }
-    final uri = await recordingAudio(ref, widget.draft);
-    if (!mounted) return;
-    if (uri == null) {
-      setState(() => _audio = _Audio.missing);
-      return;
-    }
-    try {
-      final duration = await _player.load(uri);
-      // Coming back to a draft part-way synced: ready a little before the
-      // next line to time.
-      final starts = _starts;
-      if (nextUntimed(starts) case final next? when next > 0) {
-        await _player.seek(redoPosition(starts, next));
-      }
-      if (mounted) {
-        setState(() {
-          _duration = duration ?? _duration;
-          _audio = _Audio.ready;
-        });
-        _revealCurrent();
-      }
-    } on Object catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _audio = _Audio.missing;
-        if (e is VideoFailure) _problem = e.problem;
-      });
-    }
+  @override
+  void onResumed() {
+    if (_tapSync != null) unawaited(_endTapSync());
+  }
+
+  @override
+  void onLoadFailed(Object error) {
+    if (error is VideoFailure) _problem = error.problem;
   }
 
   /// Times the lines while the YouTube app plays the video: explains it,
@@ -175,7 +102,7 @@ class _SyncStepState extends ConsumerState<SyncStep> {
     final l10n = AppLocalizations.of(context);
     final videoId = widget.draft.recording?.youtubeId;
     if (videoId == null) return;
-    await _player.pause();
+    await player.pause();
     final access = await ref.read(playbackDetectorProvider).hasAccess();
     final overlay = await ref.read(lyricsOverlayProvider).canShow();
     if (!mounted) return;
@@ -207,15 +134,15 @@ class _SyncStepState extends ConsumerState<SyncStep> {
     if (!overlay) return ref.read(lyricsOverlayProvider).openSettings();
     final session = TapSyncSession(
       container: ProviderScope.containerOf(context, listen: false),
-      video: TapSyncVideo(title: widget.draft.videoTitle, duration: _duration),
-      lines: _lines,
+      video: TapSyncVideo(title: widget.draft.videoTitle, duration: duration),
+      lines: lines,
       l10n: l10n,
       // Not from the widget: it isn't rebuilt while YouTube is in front.
       starts: () => startsFor(
         (ref.read(draftEditorProvider(widget.id)).value ?? widget.draft).starts,
-        _lines.length,
+        lines.length,
       ),
-      change: _changeStarts,
+      change: changeStarts,
     );
     if (!await session.start()) return;
     if (!mounted) return session.stop();
@@ -223,7 +150,7 @@ class _SyncStepState extends ConsumerState<SyncStep> {
       _tapSync = session;
       _selected = null;
     });
-    final starts = _starts;
+    final starts = lineStarts;
     final next = nextUntimed(starts);
     final from = next == null ? Duration.zero : redoPosition(starts, next);
     await ref.read(openUrlProvider)(
@@ -238,28 +165,19 @@ class _SyncStepState extends ConsumerState<SyncStep> {
     final session = _tapSync;
     setState(() => _tapSync = null);
     await session?.stop();
-    _revealCurrent();
+    revealCurrent();
   }
 
   @override
   void dispose() {
-    _lifecycle.dispose();
-    for (final s in _subscriptions) {
-      unawaited(s.cancel());
-    }
     unawaited(_tapSync?.stop());
-    unawaited(_player.dispose());
     super.dispose();
   }
 
-  void _edit(ContributionDraft Function(ContributionDraft draft) change) =>
-      ref.read(draftEditorProvider(widget.id).notifier).edit(change);
-
-  /// Changes the starts of the latest draft (holding a nudge repeats faster
-  /// than the screen rebuilds).
-  void _changeStarts(List<Duration?> Function(List<Duration?> starts) change) =>
-      _edit((draft) {
-        final starts = change(startsFor(draft.starts, _lines.length));
+  @override
+  void changeStarts(List<Duration?> Function(List<Duration?> starts) change) =>
+      editDraft((draft) {
+        final starts = change(startsFor(draft.starts, lines.length));
         final recording = draft.recording;
         // A length typed for a video that turns out longer is dropped.
         final tooShort = switch (recording) {
@@ -282,16 +200,16 @@ class _SyncStepState extends ConsumerState<SyncStep> {
   );
 
   void _tap() {
-    final position = _player.position;
-    _changeStarts((starts) => tapNext(starts, position));
+    final position = player.position;
+    changeStarts((starts) => tapNext(starts, position));
     _selected = null;
-    _revealCurrent();
+    revealCurrent();
   }
 
   void _undo() {
-    _changeStarts(undoLastTap);
+    changeStarts(undoLastTap);
     _selected = null;
-    _revealCurrent();
+    revealCurrent();
   }
 
   /// Opens the controls of timed line [index] and moves the recording to
@@ -299,44 +217,21 @@ class _SyncStepState extends ConsumerState<SyncStep> {
   void _select(int index) {
     if (_selected == index) return setState(() => _selected = null);
     setState(() => _selected = index);
-    if (_starts[index] case final start?) unawaited(_player.seek(start));
+    if (lineStarts[index] case final start?) unawaited(player.seek(start));
   }
 
   void _nudge(int index, Duration by) =>
-      _changeStarts((starts) => nudgeStart(starts, index, by));
+      changeStarts((starts) => nudgeStart(starts, index, by));
 
   Future<void> _redo(int index) async {
-    final starts = _starts;
+    final starts = lineStarts;
     final at = redoPosition(starts, index);
-    _changeStarts((starts) => redoFrom(starts, index));
+    changeStarts((starts) => redoFrom(starts, index));
     setState(() => _selected = null);
-    await _player.seek(at);
-    await _player.play();
-    _revealCurrent();
+    await player.seek(at);
+    await player.play();
+    revealCurrent();
   }
-
-  void _revealCurrent() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    final context = _currentKey.currentContext;
-    if (context != null && context.mounted) {
-      unawaited(
-        Scrollable.ensureVisible(
-          context,
-          alignment: 0.3,
-          duration: const Duration(milliseconds: 200),
-        ),
-      );
-    }
-  });
-
-  /// Moves playback by [seconds] (back when negative), within the recording.
-  Future<void> _skip(int seconds) async {
-    var at = _player.position + Duration(seconds: seconds);
-    if (at < Duration.zero) at = Duration.zero;
-    if (_duration case final total? when at > total) at = total;
-    await _player.seek(at);
-  }
-
-  Future<void> _playPause() => _playing ? _player.pause() : _player.play();
 
   Future<void> _startPreview() async {
     setState(() {
@@ -344,20 +239,20 @@ class _SyncStepState extends ConsumerState<SyncStep> {
       _view = _View.preview;
       _selected = null;
     });
-    await _player.seek(Duration.zero);
-    await _player.play();
+    await player.seek(Duration.zero);
+    await player.play();
   }
 
   Future<void> _endPreview() async {
     setState(() => _view = _timingView);
-    await _player.pause();
-    _revealCurrent();
+    await player.pause();
+    revealCurrent();
   }
 
   Future<void> _toggleSpeed() async {
     final speed = _speed == 1.0 ? 0.75 : 1.0;
     setState(() => _speed = speed);
-    await _player.setSpeed(speed);
+    await player.setSpeed(speed);
   }
 
   /// The button for [_startTapSync], where it works.
@@ -380,7 +275,7 @@ class _SyncStepState extends ConsumerState<SyncStep> {
       youtubeMinSide,
       math.max(youtubeMinSide, size.height * 0.4),
     );
-    final problem = _audio == _Audio.missing ? null : _problem;
+    final problem = audio == SyncAudio.missing ? null : _problem;
     return Column(
       children: [
         // Nothing may cover the player, and it stays in view in every mode.
@@ -423,11 +318,11 @@ class _SyncStepState extends ConsumerState<SyncStep> {
     final colors = context.zemaColors;
     final textTheme = Theme.of(context).textTheme;
     final tapSync = _tapSyncButton(l10n);
-    final starts = _starts;
+    final starts = lineStarts;
     final current = nextUntimed(starts);
     final synced = current == null && starts.isNotEmpty;
 
-    if (_audio == _Audio.missing) {
+    if (audio == SyncAudio.missing) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -444,7 +339,7 @@ class _SyncStepState extends ConsumerState<SyncStep> {
               ?tapSync,
               OutlinedButton(
                 onPressed: () =>
-                    _edit((d) => d.copyWith(step: DraftStep.recording)),
+                    editDraft((d) => d.copyWith(step: DraftStep.recording)),
                 child: Text(l10n.contributeSyncChooseRecording),
               ),
             ],
@@ -455,29 +350,30 @@ class _SyncStepState extends ConsumerState<SyncStep> {
 
     final bar = _ViewBar(
       view: _view,
-      canPreview: starts.any((s) => s != null) && _audio == _Audio.ready,
+      canPreview: starts.any((s) => s != null) && audio == SyncAudio.ready,
       onView: (view) => setState(() {
         _view = view;
         _selected = null;
       }),
       onPreview: () => unawaited(_startPreview()),
       onEndPreview: () => unawaited(_endPreview()),
-      onSkip: () =>
-          _edit((d) => d.copyWith(starts: const [], step: DraftStep.review)),
+      onSkip: () => editDraft(
+        (d) => d.copyWith(starts: const [], step: DraftStep.review),
+      ),
     );
     final playback = Padding(
       padding: const EdgeInsets.symmetric(horizontal: ZemaSpacing.screenSide),
       child: _PlaybackBar(
-        position: _position,
-        duration: _duration,
-        playing: _playing,
+        position: position,
+        duration: duration,
+        playing: playing,
         speed: _speed,
         slider: _video == null,
-        ready: _audio == _Audio.ready,
-        onPlayPause: () => unawaited(_playPause()),
-        onSkip: (seconds) => unawaited(_skip(seconds)),
+        ready: audio == SyncAudio.ready,
+        onPlayPause: () => unawaited(playPause()),
+        onSkip: (seconds) => unawaited(skip(seconds)),
         onSpeed: () => unawaited(_toggleSpeed()),
-        onSeek: (at) => unawaited(_player.seek(at)),
+        onSeek: (at) => unawaited(player.seek(at)),
       ),
     );
 
@@ -489,16 +385,16 @@ class _SyncStepState extends ConsumerState<SyncStep> {
             playback,
             Expanded(
               child: LyricsLines(
-                lines: _lines,
+                lines: lines,
                 synced: true,
-                current: lineAt(starts, _position),
+                current: lineAt(starts, position),
                 musicBefore: musicBreaks([
                   for (final s in starts.takeWhile((s) => s != null)) s!,
                 ]),
                 display: ref.watch(lyricsDisplayProvider),
                 onTapLine: (i) {
                   if (starts[i] case final start?) {
-                    unawaited(_player.seek(start));
+                    unawaited(player.seek(start));
                   }
                 },
               ),
@@ -511,22 +407,22 @@ class _SyncStepState extends ConsumerState<SyncStep> {
             bar,
             Expanded(
               child: _FocusView(
-                lines: _lines,
+                lines: lines,
                 sections: widget.draft.song.sections,
                 starts: starts,
-                position: _position,
-                duration: _duration,
-                playing: _playing,
-                ready: _audio == _Audio.ready,
+                position: position,
+                duration: duration,
+                playing: playing,
+                ready: audio == SyncAudio.ready,
                 tapHeight: _video == null ? 200 : 120,
                 onTap: synced
-                    ? () => _edit((d) => d.copyWith(step: DraftStep.review))
-                    : _playing
+                    ? () => editDraft((d) => d.copyWith(step: DraftStep.review))
+                    : playing
                     ? _tap
-                    : () => unawaited(_player.play()),
+                    : () => unawaited(player.play()),
                 onUndo: starts.any((s) => s != null) ? _undo : null,
-                onPlayPause: () => unawaited(_playPause()),
-                onSkip: (seconds) => unawaited(_skip(seconds)),
+                onPlayPause: () => unawaited(playPause()),
+                onSkip: (seconds) => unawaited(skip(seconds)),
               ),
             ),
           ],
@@ -543,17 +439,16 @@ class _SyncStepState extends ConsumerState<SyncStep> {
             horizontal: ZemaSpacing.screenSide,
           ),
           child: _PlaybackBar(
-            position: _position,
-            duration: _duration,
-            playing: _playing,
+            position: position,
+            duration: duration,
+            playing: playing,
             speed: _speed,
             slider: _video == null,
-            ready: _audio == _Audio.ready,
-            onPlayPause: () =>
-                unawaited(_playing ? _player.pause() : _player.play()),
-            onSkip: (seconds) => unawaited(_skip(seconds)),
+            ready: audio == SyncAudio.ready,
+            onPlayPause: () => unawaited(playPause()),
+            onSkip: (seconds) => unawaited(skip(seconds)),
             onSpeed: () => unawaited(_toggleSpeed()),
-            onSeek: (at) => unawaited(_player.seek(at)),
+            onSeek: (at) => unawaited(player.seek(at)),
           ),
         ),
         Expanded(
@@ -564,13 +459,13 @@ class _SyncStepState extends ConsumerState<SyncStep> {
               ZemaSpacing.screenSide,
               8,
             ),
-            itemCount: _lines.length,
+            itemCount: lines.length,
             itemBuilder: (context, i) {
               final start = starts[i];
               final isCurrent = i == current;
               final selected = i == _selected && start != null;
               return Container(
-                key: isCurrent ? _currentKey : ValueKey(i),
+                key: isCurrent ? currentKey : ValueKey(i),
                 margin: const EdgeInsets.only(bottom: 4),
                 decoration: BoxDecoration(
                   color: isCurrent || selected ? colors.surface : null,
@@ -600,7 +495,7 @@ class _SyncStepState extends ConsumerState<SyncStep> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      _lines[i].line.text,
+                                      lines[i].line.text,
                                       style: textTheme.bodyLarge?.copyWith(
                                         color: start != null || isCurrent
                                             ? colors.text
@@ -698,10 +593,11 @@ class _SyncStepState extends ConsumerState<SyncStep> {
                 height: _video == null ? 72 : 60,
                 child: FilledButton(
                   onPressed: synced
-                      ? () => _edit((d) => d.copyWith(step: DraftStep.review))
-                      : _playing
+                      ? () =>
+                            editDraft((d) => d.copyWith(step: DraftStep.review))
+                      : playing
                       ? _tap
-                      : () => unawaited(_player.play()),
+                      : () => unawaited(player.play()),
                   style: FilledButton.styleFrom(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(ZemaRadius.large),
@@ -711,7 +607,7 @@ class _SyncStepState extends ConsumerState<SyncStep> {
                   child: Text(
                     synced
                         ? l10n.contributeNextReview
-                        : _playing
+                        : playing
                         ? l10n.contributeSyncTap
                         : l10n.contributeSyncPressPlay,
                     textAlign: TextAlign.center,
@@ -1137,7 +1033,7 @@ class _PlaybackBar extends StatelessWidget {
 }
 
 /// A button that acts once when tapped and keeps acting while held.
-class _HoldButton extends StatefulWidget {
+class _HoldButton extends StatelessWidget {
   const _HoldButton({
     required this.icon,
     required this.label,
@@ -1149,36 +1045,9 @@ class _HoldButton extends StatefulWidget {
   final VoidCallback onStep;
 
   @override
-  State<_HoldButton> createState() => _HoldButtonState();
-}
-
-class _HoldButtonState extends State<_HoldButton> {
-  Timer? _timer;
-
-  void _stop() {
-    _timer?.cancel();
-    _timer = null;
-  }
-
-  @override
-  void dispose() {
-    _stop();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-    onLongPressStart: (_) =>
-        _timer = Timer.periodic(_nudgeRepeat, (_) => widget.onStep()),
-    onLongPressEnd: (_) => _stop(),
-    onLongPressCancel: _stop,
-    // A label, not a tooltip: a tooltip's own long press would win.
-    child: Semantics(
-      label: widget.label,
-      child: IconButton.outlined(
-        onPressed: widget.onStep,
-        icon: Icon(widget.icon),
-      ),
-    ),
+  Widget build(BuildContext context) => HoldToRepeat(
+    label: label,
+    onStep: onStep,
+    child: IconButton.outlined(onPressed: onStep, icon: Icon(icon)),
   );
 }

@@ -5,16 +5,16 @@ import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zema_core/zema_core.dart';
 
-import '../../identify/application/track_sound_links.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../contribute/application/contribution_starts.dart';
 import '../../contribute/presentation/start_contribution.dart';
+import '../../identify/application/track_sound_links.dart';
 import '../../player/application/player_providers.dart';
+import '../../../app/lyrics_prefs.dart';
 import '../application/lyrics_links.dart';
-import '../application/lyrics_prefs.dart';
 import '../application/track_lyrics.dart';
 import '../application/translations.dart';
 

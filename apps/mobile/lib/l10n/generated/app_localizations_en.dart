@@ -361,6 +361,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'We also send the app version, phone system and app language. Don\'t include passwords.';
 
   @override
+  String get feedbackCrash => 'Include details of the last crash';
+
+  @override
+  String get feedbackCrashNote =>
+      'Only the kind of error and where in the app it happened.';
+
+  @override
+  String get feedbackCrashShow => 'See the details';
+
+  @override
   String get feedbackSend => 'Send';
 
   @override

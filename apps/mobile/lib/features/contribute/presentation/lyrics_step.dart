@@ -7,8 +7,8 @@ import 'package:zema_core/zema_core.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../catalog/application/catalog_search.dart';
 import '../../lyrics/application/lyrics_links.dart';
-import '../../search/application/catalog_search.dart';
 import '../application/contribution_starts.dart';
 import '../application/drafts.dart';
 

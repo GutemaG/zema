@@ -750,6 +750,24 @@ abstract class AppLocalizations {
   /// **'We also send the app version, phone system and app language. Don\'t include passwords.'**
   String get feedbackPrivacyNote;
 
+  /// Checkbox on the feedback form, shown after Zema crashed.
+  ///
+  /// In en, this message translates to:
+  /// **'Include details of the last crash'**
+  String get feedbackCrash;
+
+  /// Under feedbackCrash: what the details hold.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the kind of error and where in the app it happened.'**
+  String get feedbackCrashNote;
+
+  /// Button that shows the crash details that would be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'See the details'**
+  String get feedbackCrashShow;
+
   /// Button that sends the feedback.
   ///
   /// In en, this message translates to:

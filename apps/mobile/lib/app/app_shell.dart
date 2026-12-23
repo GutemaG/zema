@@ -5,27 +5,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zema_core/zema_core.dart';
 
-import '../features/identify/application/track_sound_links.dart';
+import '../features/account/application/account_providers.dart';
+import '../features/catalog/application/catalog_index.dart';
+import '../features/catalog/application/report_sender.dart';
+import '../features/contribute/application/my_contributions.dart';
+import '../features/contribute/application/recording.dart';
+import '../features/contribute/data/shared_audio.dart';
+import '../features/contribute/presentation/my_contributions_screen.dart';
 import '../features/detection/application/detected_song.dart';
 import '../features/detection/application/lyrics_overlay_sync.dart';
 import '../features/detection/application/player_overlay.dart';
 import '../features/detection/presentation/choose_detected_song_sheet.dart';
-import '../features/account/application/account_providers.dart';
-import '../features/contribute/application/my_contributions.dart';
-import '../features/contribute/application/recording.dart';
-import '../features/contribute/presentation/my_contributions_screen.dart';
-import '../features/contribute/data/shared_audio.dart';
 import '../features/identify/application/listen_controller.dart';
 import '../features/identify/application/offline_catalog.dart';
 import '../features/identify/application/pending_lookups.dart';
 import '../features/identify/application/quick_listen.dart';
 import '../features/identify/application/shared_fingerprints.dart';
+import '../features/identify/application/track_sound_links.dart';
 import '../features/identify/data/quick_launch.dart';
 import '../features/library/application/library_providers.dart';
 import '../features/library/application/library_sync_controller.dart';
 import '../features/library/application/play_history.dart';
-import '../features/catalog/application/catalog_index.dart';
-import '../features/catalog/application/report_sender.dart';
 import '../features/lyrics/application/lyrics_links.dart';
 import '../features/player/application/player_providers.dart';
 import '../features/player/presentation/mini_player.dart';
@@ -176,6 +176,10 @@ class AppShell extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     ref.listen(contributionChangesProvider, (_, next) {
       if (next case AsyncData(:final value)) {
+        // An approved song joins the index, so it can be matched at once.
+        if (value.any((c) => c.status == ContributionStatus.approved)) {
+          ref.read(catalogIndexRefresherProvider).refresh(force: true).ignore();
+        }
         final messenger = ScaffoldMessenger.of(context);
         for (final c in value) {
           if (c.status == ContributionStatus.approved) continue;

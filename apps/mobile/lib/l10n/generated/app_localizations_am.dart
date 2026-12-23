@@ -358,6 +358,15 @@ class AppLocalizationsAm extends AppLocalizations {
       'የመተግበሪያውን ስሪት፣ የስልኩን ስርዓት እና የመተግበሪያውን ቋንቋ አብረን እንልካለን። የይለፍ ቃል አያስገቡ።';
 
   @override
+  String get feedbackCrash => 'የመጨረሻውን ብልሽት ዝርዝር አካትት';
+
+  @override
+  String get feedbackCrashNote => 'የስህተቱን ዓይነት እና በመተግበሪያው ውስጥ የተከሰተበትን ቦታ ብቻ።';
+
+  @override
+  String get feedbackCrashShow => 'ዝርዝሩን አሳይ';
+
+  @override
   String get feedbackSend => 'ላክ';
 
   @override

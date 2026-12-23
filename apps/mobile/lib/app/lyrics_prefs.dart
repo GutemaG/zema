@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../app/preferences_provider.dart';
-import '../../../app/theme/player_backgrounds.dart';
+import 'preferences_provider.dart';
+import 'theme/player_backgrounds.dart';
 
 /// How the lyrics view shows lines, remembered across restarts.
 class LyricsDisplay {

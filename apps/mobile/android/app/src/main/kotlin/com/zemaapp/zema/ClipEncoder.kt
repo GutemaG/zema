@@ -2,11 +2,9 @@ package com.zemaapp.zema
 
 import android.content.Context
 import android.graphics.BitmapFactory
-import android.media.AudioFormat
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
-import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.net.Uri
@@ -120,102 +118,42 @@ class ClipEncoder(
 
     /** The clip's part of [uri] as 16-bit PCM, at most two channels, padded to its length. */
     private fun decode(uri: Uri): Pcm {
-        val extractor = MediaExtractor()
-        try {
-            extractor.setDataSource(context, uri, null)
-            val track = (0 until extractor.trackCount).firstOrNull {
-                extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true
-            } ?: throw IllegalArgumentException("No audio track")
-            extractor.selectTrack(track)
-            extractor.seekTo(request.startUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
-            val format = extractor.getTrackFormat(track)
-            val codec = MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!)
-            try {
-                codec.configure(format, null, null, 0)
-                codec.start()
-                return decodeRun(extractor, codec, format)
-            } finally {
-                runCatching { codec.stop() }
-                codec.release()
-            }
-        } finally {
-            extractor.release()
-        }
-    }
-
-    private fun decodeRun(extractor: MediaExtractor, codec: MediaCodec, format: MediaFormat): Pcm {
-        var rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-        var channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-        var float = false
         var out = ShortArray(0)
         var length = 0
-        val info = MediaCodec.BufferInfo()
-        var inputDone = false
-        var lastProgress = System.nanoTime()
-        decoding@ while (true) {
-            stopIfCancelled()
-            if (System.nanoTime() - lastProgress > STALL_NANOS) throw IllegalStateException("Decoder stopped")
-            var fed = false
-            while (!inputDone) {
-                val i = codec.dequeueInputBuffer(0)
-                if (i < 0) break
-                val size = extractor.readSampleData(codec.getInputBuffer(i)!!, 0)
-                if (size < 0 || extractor.sampleTime > request.endUs) {
-                    codec.queueInputBuffer(i, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
-                    inputDone = true
-                } else {
-                    codec.queueInputBuffer(i, 0, size, extractor.sampleTime, 0)
-                    extractor.advance()
-                }
-                fed = true
-                lastProgress = System.nanoTime()
+        val decoded = AudioDecoder.decode(
+            context, uri, request.startUs, request.endUs, ::stopIfCancelled,
+        ) { chunk ->
+            val (buffer, info) = chunk.buffer to chunk.info
+            val keep = minOf(chunk.channels, 2)
+            val total = samplesIn(chunk.rate, keep)
+            if (out.size != total) {
+                out = out.copyOf(total)
+                length = minOf(length, total)
             }
-            var drained = false
-            while (true) {
-                val o = codec.dequeueOutputBuffer(info, if (fed || drained) 0 else 5_000)
-                if (o == MediaCodec.INFO_TRY_AGAIN_LATER) break
-                if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                    val f = codec.outputFormat
-                    rate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-                    channels = f.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-                    float = f.containsKey(MediaFormat.KEY_PCM_ENCODING) &&
-                        f.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
-                    continue
-                }
-                if (o < 0) continue
-                drained = true
-                lastProgress = System.nanoTime()
-                val keep = minOf(channels, 2)
-                val total = (request.durationUs * rate / 1_000_000).toInt() * keep
-                if (out.size != total) {
-                    out = out.copyOf(total)
-                    length = minOf(length, total)
-                }
-                val buffer = codec.getOutputBuffer(o)!!.order(ByteOrder.LITTLE_ENDIAN)
-                val width = if (float) 4 else 2
-                val frames = info.size / (width * channels)
-                for (k in 0 until frames) {
-                    val t = info.presentationTimeUs + k * 1_000_000L / rate
-                    if (t < request.startUs) continue
-                    if (t >= request.endUs || length >= total) break
-                    for (c in 0 until keep) {
-                        val at = info.offset + (k * channels + c) * width
-                        out[length++] = if (float) {
-                            (buffer.getFloat(at) * 32767).toInt().coerceIn(-32768, 32767).toShort()
-                        } else {
-                            buffer.getShort(at)
-                        }
+            val width = if (chunk.float) 4 else 2
+            val frames = info.size / (width * chunk.channels)
+            for (k in 0 until frames) {
+                val t = info.presentationTimeUs + k * 1_000_000L / chunk.rate
+                if (t < request.startUs) continue
+                if (t >= request.endUs || length >= total) break
+                for (c in 0 until keep) {
+                    val at = info.offset + (k * chunk.channels + c) * width
+                    out[length++] = if (chunk.float) {
+                        (buffer.getFloat(at) * 32767).toInt().coerceIn(-32768, 32767).toShort()
+                    } else {
+                        buffer.getShort(at)
                     }
                 }
-                codec.releaseOutputBuffer(o, false)
-                if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break@decoding
-                if (info.presentationTimeUs >= request.endUs) break@decoding
             }
+            info.presentationTimeUs < request.endUs
         }
-        val keep = minOf(channels, 2)
-        val total = (request.durationUs * rate / 1_000_000).toInt() * keep
-        return Pcm(out.copyOf(total), rate, keep)
+        val keep = minOf(decoded.channels, 2)
+        return Pcm(out.copyOf(samplesIn(decoded.rate, keep)), decoded.rate, keep)
     }
+
+    /** The samples the whole clip takes. */
+    private fun samplesIn(rate: Int, channels: Int) =
+        (request.durationUs * rate / 1_000_000).toInt() * channels
 
     private fun fade(pcm: Pcm) {
         val frames = pcm.samples.size / pcm.channels

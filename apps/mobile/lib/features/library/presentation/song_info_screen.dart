@@ -7,10 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zema_core/zema_core.dart';
 
+import '../../../app/database/zema_database.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../../app/database/zema_database.dart';
 import '../application/song_info.dart';
 import '../data/cover_store.dart';
 import '../data/music_file_tags.dart';

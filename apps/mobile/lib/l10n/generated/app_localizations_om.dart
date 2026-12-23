@@ -364,6 +364,16 @@ class AppLocalizationsOm extends AppLocalizations {
       'Lakkoofsa gosa appii, sirna bilbilaa fi afaan appii waliin ni ergina. Jecha icciitii hin galchin.';
 
   @override
+  String get feedbackCrash => 'Bal\'ina cufamuu tasaa isa dhumaa dabali';
+
+  @override
+  String get feedbackCrashNote =>
+      'Gosa dogoggoraa fi bakka appii keessatti itti uumame qofa.';
+
+  @override
+  String get feedbackCrashShow => 'Bal\'ina isaa ilaali';
+
+  @override
   String get feedbackSend => 'Ergi';
 
   @override

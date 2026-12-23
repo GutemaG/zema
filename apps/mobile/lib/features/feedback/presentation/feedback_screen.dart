@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zema_core/zema_core.dart';
 
+import '../../../app/crash_log.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -29,6 +30,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   final _feedbackId = randomUuid();
   FeedbackKind? _kind;
   var _sending = false;
+  var _withCrash = true;
 
   @override
   void initState() {
@@ -45,7 +47,11 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     super.dispose();
   }
 
-  Future<void> _send(FeedbackKind kind) async {
+  Future<void> _send(
+    FeedbackKind kind,
+    CrashLog? crashes,
+    String? crash,
+  ) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
@@ -58,7 +64,9 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           message: _message.text.trim(),
           contact: contact.isEmpty ? null : contact,
           feedbackId: _feedbackId,
+          crash: _withCrash ? crash : null,
         );
+    if (outcome == FeedbackOutcome.sent) crashes?.clear();
     if (!mounted) return;
     setState(() => _sending = false);
     final text = switch (outcome) {
@@ -73,12 +81,28 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     if (outcome == FeedbackOutcome.sent) navigator.pop();
   }
 
+  Future<void> _showCrash(String crash) => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(AppLocalizations.of(context).feedbackCrash),
+      content: SingleChildScrollView(child: SelectableText(crash)),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(MaterialLocalizations.of(context).closeButtonLabel),
+        ),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.zemaColors;
     final textTheme = Theme.of(context).textTheme;
     final kind = _kind;
+    final crashes = ref.watch(crashLogProvider).value;
+    final crash = crashes?.read();
     final ready = kind != null && _message.text.trim().isNotEmpty && !_sending;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsFeedback)),
@@ -143,6 +167,26 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                 counterText: '',
               ),
             ),
+            if (crash != null) ...[
+              const SizedBox(height: 8),
+              CheckboxListTile(
+                value: _withCrash,
+                onChanged: _sending
+                    ? null
+                    : (on) => setState(() => _withCrash = on ?? false),
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                title: Text(l10n.feedbackCrash),
+                subtitle: Text(l10n.feedbackCrashNote),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  onPressed: () => unawaited(_showCrash(crash)),
+                  child: Text(l10n.feedbackCrashShow),
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
             Text(
               l10n.feedbackPrivacyNote,
@@ -152,7 +196,9 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: FilledButton(
-                onPressed: ready ? () => unawaited(_send(kind)) : null,
+                onPressed: ready
+                    ? () => unawaited(_send(kind, crashes, crash))
+                    : null,
                 child: _sending
                     ? const SizedBox.square(
                         dimension: 18,
