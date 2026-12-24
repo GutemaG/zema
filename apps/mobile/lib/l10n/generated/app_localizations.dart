@@ -2214,6 +2214,18 @@ abstract class AppLocalizations {
   /// **'Not on this phone'**
   String get songDetailNotOnPhone;
 
+  /// Song page: button that opens the song's YouTube video over its lyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Play video'**
+  String get songPlayVideo;
+
+  /// Song page: button for a song that isn't on the phone and has no known video.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a YouTube link'**
+  String get songAddVideoLink;
+
   /// Song page info row label.
   ///
   /// In en, this message translates to:

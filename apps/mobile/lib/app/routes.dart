@@ -43,6 +43,14 @@ abstract final class AppRoutes {
   static String clip(int id) =>
       Uri(path: clipPath, queryParameters: {'id': '$id'}).toString();
 
+  /// Song [songId]'s YouTube [recordingId] over its lyrics, above the shell
+  /// so nothing covers the video.
+  static const String songVideoPath = '/song-video';
+  static String songVideo(String songId, String recordingId) => Uri(
+    path: songVideoPath,
+    queryParameters: {'id': songId, 'recording': recordingId},
+  ).toString();
+
   /// Listen (intent 009), above the shell; opened from Home.
   static const String listen = '/listen';
 

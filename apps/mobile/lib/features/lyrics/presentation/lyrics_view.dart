@@ -191,9 +191,14 @@ class LyricsLines extends StatefulWidget {
     this.musicBefore = const {},
     this.translation,
     this.onTapLine,
+    this.compact = false,
   });
 
   final List<LineOccurrence> lines;
+
+  /// Closer lines from the very top, for lyrics scrolled by hand in a small
+  /// space: no line has to be kept a third of the way down.
+  final bool compact;
 
   /// Shown under each line it translates.
   final SongTranslation? translation;
@@ -321,8 +326,8 @@ class _LyricsLinesState extends State<LyricsLines> {
                 return LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: const [
-                    Colors.transparent,
+                  colors: [
+                    widget.compact ? Colors.black : Colors.transparent,
                     Colors.black,
                     Colors.black,
                     Colors.transparent,
@@ -336,9 +341,11 @@ class _LyricsLinesState extends State<LyricsLines> {
                 // where the current line is kept.
                 padding: EdgeInsets.fromLTRB(
                   24,
-                  constraints.maxHeight * alignment,
+                  widget.compact ? 0 : constraints.maxHeight * alignment,
                   24,
-                  constraints.maxHeight * (1 - alignment),
+                  widget.compact
+                      ? fadeHeight
+                      : constraints.maxHeight * (1 - alignment),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -360,6 +367,7 @@ class _LyricsLinesState extends State<LyricsLines> {
                             ? _LineState.past
                             : _LineState.ahead,
                         display: widget.display,
+                        compact: widget.compact,
                         translation: widget.translation?.of(line.line.text),
                         onTap: onTapLine == null ? null : () => onTapLine(i),
                       ),
@@ -382,6 +390,7 @@ class _Line extends StatelessWidget {
     required this.state,
     required this.display,
     required this.onTap,
+    this.compact = false,
     this.translation,
   });
 
@@ -390,11 +399,13 @@ class _Line extends StatelessWidget {
 
   /// Space above and below each line.
   static const gap = 22.0;
+  static const compactGap = 8.0;
 
   final LineOccurrence line;
   final _LineState state;
   final LyricsDisplay display;
   final VoidCallback? onTap;
+  final bool compact;
 
   /// The line in the listener's translation language, shown under it.
   final String? translation;
@@ -419,7 +430,7 @@ class _Line extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(ZemaRadius.small),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: gap),
+          padding: EdgeInsets.symmetric(vertical: compact ? compactGap : gap),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

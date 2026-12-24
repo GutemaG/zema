@@ -20,11 +20,13 @@ import '../../library/presentation/add_to_playlist_sheet.dart';
 import '../../player/application/player_providers.dart';
 import '../../../app/lyrics_prefs.dart';
 import '../application/lyrics_links.dart';
+import '../application/song_video.dart';
 import '../application/track_lyrics.dart';
 import 'lyrics_view.dart';
 import 'report_lyrics_sheet.dart';
 
-/// S07: one song's title, transliteration, artist and album, Play,
+/// S07: one song's title, transliteration, artist and album, Play (or, for
+/// a song not on the phone, Play video or Add a YouTube link),
 /// favorite and add to playlist (for its first linked track), tabs with
 /// the full lyrics, the song's recordings and its info, and for catalog
 /// songs Report wrong lyrics in the menu, with Suggest a correction, Link a
@@ -218,12 +220,13 @@ class _Header extends ConsumerWidget {
             style: textTheme.bodyMedium?.copyWith(color: colors.muted),
           ),
           const SizedBox(height: 12),
-          if (track == null)
+          if (track == null) ...[
             Text(
               l10n.songDetailNotOnPhone,
               style: textTheme.bodyMedium?.copyWith(color: colors.faint),
-            )
-          else
+            ),
+            _VideoButton(song: song),
+          ] else
             Row(
               children: [
                 FilledButton.icon(
@@ -260,6 +263,45 @@ class _Header extends ConsumerWidget {
     );
   }
 }
+
+/// For a song not on the phone: Play video when a YouTube video of it is
+/// known, else Add a YouTube link where songs can be contributed to.
+class _VideoButton extends ConsumerWidget {
+  const _VideoButton({required this.song});
+
+  final Song song;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final recordings = ref.watch(songRecordingsInfoProvider(song.id)).value;
+    if (recordings == null) return const SizedBox.shrink();
+    final video = videoToWatch(recordings);
+    final canAdd =
+        ref.watch(accountsAvailableProvider) &&
+        ref.watch(catalogEntryProvider(song.id)) != null;
+    if (video == null && !canAdd) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: video != null
+          ? FilledButton.icon(
+              icon: const Icon(Icons.play_arrow),
+              label: Text(l10n.songPlayVideo),
+              onPressed: () => _watch(context, video),
+            )
+          : OutlinedButton.icon(
+              icon: const Icon(Icons.add_link),
+              label: Text(l10n.songAddVideoLink),
+              onPressed: () => unawaited(
+                startContribution(context, ref, draft: youtubeSyncDraft(song)),
+              ),
+            ),
+    );
+  }
+}
+
+void _watch(BuildContext context, Recording video) =>
+    unawaited(context.push<void>(AppRoutes.songVideo(video.songId, video.id)));
 
 /// Each section once, in play order; a section sung again shows as a
 /// "↻" marker.
@@ -357,7 +399,8 @@ class _LyricsTab extends StatelessWidget {
 }
 
 /// The song's recordings: artist, source, duration and whether its lyrics
-/// are synced. The one the lyrics view uses ([usedRecording]) is marked.
+/// are synced. The one the lyrics view uses ([usedRecording]) is marked. A
+/// YouTube video plays when tapped.
 class _RecordingsTab extends ConsumerWidget {
   const _RecordingsTab({required this.song});
 
@@ -384,6 +427,16 @@ class _RecordingsTab extends ConsumerWidget {
         children: [
           for (final (:recording, :synced) in recordings)
             ListTile(
+              leading: isWatchable(recording)
+                  ? Icon(
+                      Icons.play_circle_outline,
+                      color: colors.primaryText,
+                      semanticLabel: l10n.songPlayVideo,
+                    )
+                  : null,
+              onTap: isWatchable(recording)
+                  ? () => _watch(context, recording)
+                  : null,
               title: Text(recording.artist ?? l10n.unknownArtist),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

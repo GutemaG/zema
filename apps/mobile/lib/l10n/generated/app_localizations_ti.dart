@@ -1256,6 +1256,12 @@ class AppLocalizationsTi extends AppLocalizations {
   String get songDetailNotOnPhone => 'ኣብዚ ስልኪ የለን';
 
   @override
+  String get songPlayVideo => 'ቪድዮ ኣጻውት';
+
+  @override
+  String get songAddVideoLink => 'ሊንክ YouTube ወስኽ';
+
+  @override
   String get songDetailAlbum => 'ኣልበም';
 
   @override

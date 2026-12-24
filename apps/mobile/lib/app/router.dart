@@ -35,6 +35,7 @@ import '../features/library/presentation/library_screen.dart';
 import '../features/library/presentation/playlist_screen.dart';
 import '../features/library/presentation/song_info_screen.dart';
 import '../features/lyrics/presentation/song_detail_screen.dart';
+import '../features/lyrics/presentation/song_video_screen.dart';
 import '../features/onboarding/application/onboarding.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/player/presentation/now_playing_screen.dart';
@@ -189,6 +190,13 @@ GoRouter buildRouter(Ref ref, {String initialLocation = AppRoutes.home}) {
         path: AppRoutes.songInfoPath,
         builder: (_, state) => SongInfoScreen(
           trackId: int.tryParse(state.uri.queryParameters['id'] ?? ''),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.songVideoPath,
+        builder: (_, state) => SongVideoScreen(
+          songId: state.uri.queryParameters['id'],
+          recordingId: state.uri.queryParameters['recording'],
         ),
       ),
       GoRoute(

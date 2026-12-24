@@ -1269,6 +1269,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get songDetailNotOnPhone => 'Not on this phone';
 
   @override
+  String get songPlayVideo => 'Play video';
+
+  @override
+  String get songAddVideoLink => 'Add a YouTube link';
+
+  @override
   String get songDetailAlbum => 'Album';
 
   @override

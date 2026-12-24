@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,9 +17,9 @@ import '../application/drafts.dart';
 import '../application/moderation.dart';
 import '../application/recording.dart';
 import '../data/sync_player.dart';
-import '../data/youtube_sync_player.dart';
 import 'lyrics_step.dart';
 import 'sync_playback.dart';
+import 'video_player_box.dart';
 import '../../../shared/widgets/hold_to_repeat.dart';
 
 /// S21, step 3, the List view: the recording plays, and a tap times each
@@ -270,17 +269,13 @@ class _SyncStepState extends ConsumerState<SyncStep>
     if (video == null) return _steps(context);
     final l10n = AppLocalizations.of(context);
     final size = MediaQuery.sizeOf(context);
-    final height = (size.width * 9 / 16).clamp(
-      youtubeMinSide,
-      math.max(youtubeMinSide, size.height * 0.4),
-    );
     final problem = audio == SyncAudio.missing ? null : _problem;
     return Column(
       children: [
         // Nothing may cover the player, and it stays in view in every mode.
         SizedBox(
           width: double.infinity,
-          height: height.toDouble(),
+          height: videoPlayerHeight(size),
           child: _asking ? const ColoredBox(color: Colors.black) : video.view(),
         ),
         if (problem != null)
@@ -291,7 +286,7 @@ class _SyncStepState extends ConsumerState<SyncStep>
               ZemaSpacing.screenSide,
               0,
             ),
-            child: Text(_videoProblem(l10n, problem)),
+            child: Text(videoProblemText(l10n, problem)),
           ),
         const SizedBox(height: 8),
         // On a very short screen the rest scrolls under the player.
@@ -331,7 +326,7 @@ class _SyncStepState extends ConsumerState<SyncStep>
               Text(
                 _problem == null
                     ? l10n.contributeSyncNoAudio
-                    : _videoProblem(l10n, _problem!),
+                    : videoProblemText(l10n, _problem!),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
@@ -909,14 +904,6 @@ class _FocusView extends StatelessWidget {
     );
   }
 }
-
-String _videoProblem(AppLocalizations l10n, VideoProblem problem) =>
-    switch (problem) {
-      VideoProblem.offline => l10n.contributeVideoOffline,
-      VideoProblem.notFound => l10n.contributeVideoNotFound,
-      VideoProblem.notEmbeddable => l10n.contributeVideoNotEmbeddable,
-      VideoProblem.other => l10n.contributeVideoProblem,
-    };
 
 /// A start as m:ss.t, the way S21 shows it.
 String formatSyncTime(Duration d) {

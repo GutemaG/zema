@@ -1279,6 +1279,12 @@ class AppLocalizationsOm extends AppLocalizations {
   String get songDetailNotOnPhone => 'Bilbila kana irratti hin jiru';
 
   @override
+  String get songPlayVideo => 'Viidiyoo taphachiisi';
+
+  @override
+  String get songAddVideoLink => 'Geessituu YouTube dabali';
+
+  @override
   String get songDetailAlbum => 'Albaamii';
 
   @override

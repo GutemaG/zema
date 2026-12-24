@@ -115,6 +115,8 @@ Outside the app (Android only)
 **Purpose:** everything about one song.
 - Header: art, title, transliteration, artist, album. Actions: Play, favorite,
   add to playlist (C04), share.
+- **Not on the phone:** Play video opens the song's YouTube video over its lyrics, which
+  follow it when they are timed for that video. Without a known video: Add a YouTube link.
 - **Lyrics tab:** structured lyrics — verses, chorus blocks with "↻ repeat" markers;
   font size A−/A+. Shows "No lyrics yet" + "Add lyrics" (P2) when missing.
 - **Recordings tab** (P2): versions by different artists, each with source (YouTube /

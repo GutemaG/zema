@@ -1257,6 +1257,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get songDetailNotOnPhone => 'በዚህ ስልክ ላይ የለም';
 
   @override
+  String get songPlayVideo => 'ቪዲዮ አጫውት';
+
+  @override
+  String get songAddVideoLink => 'የ YouTube አገናኝ ጨምር';
+
+  @override
   String get songDetailAlbum => 'አልበም';
 
   @override

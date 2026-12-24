@@ -129,8 +129,8 @@ What Zema does, and the rule it follows (checked December 16, 2026):
 
 | Rule | In Zema |
 |---|---|
-| Only YouTube's own player, 200×200 px or larger, nothing over it ([minimum functionality](https://developers.google.com/youtube/terms/required-minimum-functionality)) | The sync step shows it above everything else; it is taken away while a dialog is open |
-| No autoplay, no background play, no separate audio ([policy guide](https://developers.google.com/youtube/terms/developer-policies-guide)) | It starts when the user presses play and pauses when Zema leaves the screen; there is no download |
+| Only YouTube's own player, 200×200 px or larger, nothing over it ([minimum functionality](https://developers.google.com/youtube/terms/required-minimum-functionality)) | The sync step and a song's video page show it above everything else; it is taken away while a dialog is open |
+| No autoplay, no background play, no separate audio ([policy guide](https://developers.google.com/youtube/terms/developer-policies-guide)) | It starts when the user presses play (or Play video on a song's page) and pauses when Zema leaves the screen; there is no download |
 | The app names itself in the Referer | `https://com.zemaapp.zema` |
 | Link YouTube's terms and Google's privacy policy | Recording step, terms page, privacy page |
 | YouTube data kept 30 days at most | Titles and thumbnails are deleted and looked up again |
