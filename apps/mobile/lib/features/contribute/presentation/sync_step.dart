@@ -21,7 +21,7 @@ import '../data/sync_player.dart';
 import '../data/youtube_sync_player.dart';
 import 'lyrics_step.dart';
 import 'sync_playback.dart';
-import 'widgets/hold_to_repeat.dart';
+import '../../../shared/widgets/hold_to_repeat.dart';
 
 /// S21, step 3, the List view: the recording plays, and a tap times each
 /// sung line in turn. A timed line can be nudged or redone from. A YouTube
@@ -200,8 +200,7 @@ class _SyncStepState extends ConsumerState<SyncStep>
   );
 
   void _tap() {
-    final position = player.position;
-    changeStarts((starts) => tapNext(starts, position));
+    tapLine(player.position);
     _selected = null;
     revealCurrent();
   }
@@ -420,7 +419,7 @@ class _SyncStepState extends ConsumerState<SyncStep>
                     : playing
                     ? _tap
                     : () => unawaited(player.play()),
-                onUndo: starts.any((s) => s != null) ? _undo : null,
+                onUndo: lastTapped(starts) != null ? _undo : null,
                 onPlayPause: () => unawaited(playPause()),
                 onSkip: (seconds) => unawaited(skip(seconds)),
               ),

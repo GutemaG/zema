@@ -230,6 +230,51 @@ void main() {
       ]);
     });
 
+    testWidgets('removing or adding a line keeps the other lines\' times', (
+      tester,
+    ) async {
+      Duration s(int seconds) => Duration(seconds: seconds);
+      await open(
+        tester,
+        ContributionDraft(
+          song: _song,
+          recording: _onPhone,
+          trackId: 1,
+          starts: [s(1), s(3), s(6), s(9)],
+        ),
+      );
+      await tester.pumpAndSettle();
+      final box = find.byType(TextField);
+      await tester.enterText(box, 'Verse one\n\nThe chorus\n\nThe chorus');
+      expect((await saved(tester))!.starts, [s(1), s(6), s(9)]);
+
+      // Emptied, then typed back: the times come back.
+      await tester.enterText(box, '');
+      expect((await saved(tester))!.starts, isEmpty);
+      await tester.enterText(
+        box,
+        'Verse one\nVerse two\nNew\n\nThe chorus\n\nThe chorus',
+      );
+      expect((await saved(tester))!.starts, [s(1), s(3), null, s(6), s(9)]);
+
+      await tester.tap(find.text(_l10n.contributionKindSync));
+      await tester.pumpAndSettle();
+      expect(find.text('0:09.0'), findsOneWidget);
+      final down = find.byTooltip(_l10n.editorSyncLine);
+      await tester.tap(down);
+      await tester.pumpAndSettle();
+      // Past the next line: goes back instead of timing it.
+      player.position = s(7);
+      await tester.tap(down);
+      await tester.pumpAndSettle();
+      expect(player.seeks.last, Duration.zero);
+      expect((await saved(tester))!.starts[2], isNull);
+      player.position = const Duration(milliseconds: 4150);
+      await tester.tap(down);
+      await tester.pumpAndSettle();
+      expect((await saved(tester))!.starts, [s(1), s(3), s(4), s(6), s(9)]);
+    });
+
     testWidgets('− and + move a line; Undo takes the change back; its time '
         'plays from there', (tester) async {
       await open(

@@ -37,6 +37,72 @@ void main() {
     expect(undoLastTap(none), same(none));
   });
 
+  group('changed lyrics', () {
+    Song song(List<String> lines) => Song(
+      id: '',
+      title: 'T',
+      sections: [
+        LyricSection(
+          id: 'v1',
+          kind: SectionKind.verse,
+          lines: [for (final l in lines) LyricLine(l)],
+        ),
+      ],
+    );
+    final before = song(['one', 'two', 'three', 'four']);
+    final starts = [s(1), s(2), s(3), s(4)];
+    List<Duration?> carry(List<String> after) =>
+        carryStarts(before, starts, song(after));
+
+    test('lines that stay keep their times', () {
+      expect(carry(['one', 'three', 'four']), [s(1), s(3), s(4)]);
+      expect(carry(['two', 'four']), [s(2), s(4)]);
+      expect(carry(['one', 'two', 'new', 'three', 'four']), [
+        s(1),
+        s(2),
+        null,
+        s(3),
+        s(4),
+      ]);
+      expect(carry(['new', 'one', 'three', 'four']), [null, s(1), s(3), s(4)]);
+      expect(carry([]), isEmpty);
+    });
+
+    test('a reworded, split, joined or moved line keeps a time', () {
+      expect(carry(['one', 'TWO', 'three', 'four']), starts);
+      expect(carry(['one', 'tw', 'o', 'three', 'four']), [
+        s(1),
+        s(2),
+        null,
+        s(3),
+        s(4),
+      ]);
+      expect(carry(['one', 'two three', 'four']), [s(1), s(2), s(4)]);
+      expect(carry(['two', 'one', 'three', 'four']), starts);
+    });
+
+    test('untimed stays untimed', () {
+      expect(carryStarts(before, const [], song(['one'])), isEmpty);
+      expect(
+        carryStarts(before, [s(1), s(2), null, null], song(['two', 'four'])),
+        [s(2), null],
+      );
+    });
+  });
+
+  test('a line added between timed ones is timed between them', () {
+    final starts = [s(1), null, s(5), s(8)];
+    expect(tapNext(starts, s(3)), [s(1), s(3), s(5), s(8)]);
+    expect(tapNext(starts, s(6)), same(starts));
+    expect(isPastNext(starts, s(6)), isTrue);
+    expect(isPastNext(starts, s(3)), isFalse);
+    expect(isPastNext([s(1), null], s(60)), isFalse);
+    expect(undoLastTap(starts), [null, null, s(5), s(8)]);
+    final first = [null, s(5)];
+    expect(undoLastTap(first), same(first));
+    expect(backPosition(first), isNull);
+  });
+
   test('nudging keeps a gap from the neighbours and stays above zero', () {
     final starts = [s(1), s(2), s(3)];
     expect(nudgeStart(starts, 1, s(0.1)), [s(1), s(2.1), s(3)]);
@@ -63,7 +129,7 @@ void main() {
 
   test('Back plays from the start of the line above the one taken back', () {
     expect(backPosition([s(1), s(10), null]), s(1));
-    expect(backPosition([s(1), null, s(20)]), s(1));
+    expect(backPosition([s(1), s(10), null, s(20)]), s(1));
     expect(backPosition([s(1), null]), Duration.zero);
     expect(backPosition([null, null]), isNull);
   });

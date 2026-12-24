@@ -5,63 +5,67 @@ import 'package:zema_core/zema_core.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../app/lyrics_prefs.dart';
+import '../application/track_lyrics.dart';
 import '../application/translation_languages.dart';
+import '../application/translations.dart';
 
 /// What the language picker returns: the chosen [code], null for Off, or
 /// [add] when the user chose to translate into another language.
 typedef LanguageChoice = ({String? code, bool add});
 
-/// Opens the translation language picker on [context]; [current] is
-/// marked. With [only], it lists just those languages (a song's
-/// translations), with Off first when [allowOff], and when [canAdd]
-/// "Translate into another language" last. Without it: the suggested
-/// languages, then every language, with a search box. [progress] shows
-/// beside a language how much of it is done ("3/6"). Returns null when
-/// dismissed.
+/// Opens the translation language picker on [context]: the suggested
+/// languages, then every language, with a search box; [current] is marked.
+/// [progress] shows beside a language how much of it is done ("3/6").
+/// Returns null when dismissed.
 Future<LanguageChoice?> showTranslationLanguageSheet(
   BuildContext context, {
   String? current,
-  bool allowOff = false,
-  List<String>? only,
-  bool canAdd = false,
   Map<String, String> progress = const {},
 }) => showModalBottomSheet<LanguageChoice>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
-  builder: (sheet) => only == null
-      ? DraggableScrollableSheet(
-          expand: false,
-          initialChildSize: 0.75,
-          maxChildSize: 0.95,
-          builder: (_, scroll) => _LanguageList(
-            scroll: scroll,
-            current: current,
-            allowOff: allowOff,
-            progress: progress,
-          ),
-        )
-      : _SongLanguages(
-          languages: only,
-          current: current,
-          allowOff: allowOff,
-          canAdd: canAdd,
-        ),
+  builder: (_) => DraggableScrollableSheet(
+    expand: false,
+    initialChildSize: 0.75,
+    maxChildSize: 0.95,
+    builder: (_, scroll) =>
+        _LanguageList(scroll: scroll, current: current, progress: progress),
+  ),
 );
 
-/// A song's own languages: Off, each translation, and Translate into
-/// another language.
-class _SongLanguages extends ConsumerWidget {
-  const _SongLanguages({
-    required this.languages,
-    required this.current,
-    required this.allowOff,
-    required this.canAdd,
-  });
+/// Opens the translation choice for [lyrics]: Off, the song's own languages,
+/// and with [onTranslate] translating it into another.
+Future<void> showLyricsTranslationSheet(
+  BuildContext context,
+  WidgetRef ref,
+  TrackLyrics lyrics, {
+  VoidCallback? onTranslate,
+}) async {
+  // Read up front: the player can close while the sheet is open.
+  final display = ref.read(lyricsDisplayProvider.notifier);
+  final choice = await showModalBottomSheet<LanguageChoice>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (_) =>
+        _SongLanguages(songId: lyrics.song.id, canAdd: onTranslate != null),
+  );
+  if (choice == null || !context.mounted) return;
+  if (choice.add) {
+    onTranslate?.call();
+    return;
+  }
+  await display.setTranslationLanguage(choice.code);
+}
 
-  final List<String> languages;
-  final String? current;
-  final bool allowOff;
+/// A song's own languages: Off, each translation, and Translate into
+/// another language. Follows them as they load.
+class _SongLanguages extends ConsumerWidget {
+  const _SongLanguages({required this.songId, required this.canAdd});
+
+  final String songId;
   final bool canAdd;
 
   @override
@@ -70,6 +74,11 @@ class _SongLanguages extends ConsumerWidget {
     final colors = context.zemaColors;
     final textTheme = Theme.of(context).textTheme;
     final known = ref.watch(translationLanguagesProvider);
+    final languages = songId.isEmpty
+        ? const <String>[]
+        : ref.watch(songTranslationLanguagesProvider(songId));
+    final chosen = ref.watch(lyricsDisplayProvider).translationLanguage;
+    final current = languages.contains(chosen) ? chosen : null;
     Widget choice(String label, String? code, {String? subtitle}) {
       final selected = code == current;
       return ListTile(
@@ -99,7 +108,7 @@ class _SongLanguages extends ConsumerWidget {
                 style: textTheme.titleLarge?.copyWith(color: colors.text),
               ),
             ),
-            if (allowOff) choice(l10n.lyricsTranslationOff, null),
+            choice(l10n.lyricsTranslationOff, null),
             for (final code in languages)
               choice(
                 languageLabel(code, known),
@@ -134,13 +143,11 @@ class _LanguageList extends ConsumerStatefulWidget {
   const _LanguageList({
     required this.scroll,
     required this.current,
-    required this.allowOff,
     required this.progress,
   });
 
   final ScrollController scroll;
   final String? current;
-  final bool allowOff;
   final Map<String, String> progress;
 
   @override
@@ -251,7 +258,6 @@ class _LanguageListState extends ConsumerState<_LanguageList> {
             ),
           for (final l in found) language(l),
         ] else ...[
-          if (widget.allowOff) choice(l10n.lyricsTranslationOff, null),
           if (started.isNotEmpty) ...[
             heading(l10n.translateLanguageStarted),
             for (final l in started) language(l),

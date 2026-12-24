@@ -150,7 +150,7 @@ void main() {
       await _pump(tester);
       expect(find.text('Galatoomi'), findsWidgets);
       expect(find.text(_first), findsOneWidget);
-      expect(find.byTooltip(_l10n.lyricsOptions), findsOneWidget);
+      expect(find.byTooltip(_l10n.lyricsTranslation), findsOneWidget);
       expect(find.byTooltip(_l10n.songMenu('Galatoomi')), findsOneWidget);
     });
 
@@ -301,7 +301,7 @@ void main() {
       await app.at(tester, 11000);
       expect(_style(tester, _chorus).color, _colors(tester).primaryText);
 
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+      await tester.tap(find.byTooltip(_l10n.songMenu('Galatoomi')));
       await _settle(tester);
       await tester.tap(find.byTooltip(_l10n.lyricsOffsetLater));
       await tester.pumpAndSettle();
@@ -334,7 +334,7 @@ void main() {
       // Lines show 1 s later, so 11 s is still the second line.
       expect(_style(tester, _second).color, _colors(tester).primaryText);
 
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+      await tester.tap(find.byTooltip(_l10n.songMenu('Galatoomi')));
       await _settle(tester);
       expect(find.text('+1.0 s'), findsOneWidget);
       await tester.tap(find.byTooltip(_l10n.lyricsOffsetEarlier));
@@ -352,7 +352,7 @@ void main() {
     testWidgets('seeking includes the offset', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final app = await _pump(tester);
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+      await tester.tap(find.byTooltip(_l10n.songMenu('Galatoomi')));
       await _settle(tester);
       await tester.tap(find.byTooltip(_l10n.lyricsOffsetLater));
       await tester.pumpAndSettle();
@@ -372,7 +372,7 @@ void main() {
       await tester.pumpAndSettle();
       final before = _style(tester, _last).fontSize!;
 
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+      await tester.tap(find.byTooltip(_l10n.songMenu('Galatoomi')));
       await _settle(tester);
       for (var i = 0; i < 4; i++) {
         await tester.tap(find.byTooltip(_l10n.lyricsTextLarger));
@@ -387,12 +387,22 @@ void main() {
       expect(_place(tester, _last), inInclusiveRange(0.15, 0.38));
     });
 
-    testWidgets('the options have no transliteration switch', (tester) async {
+    testWidgets('the translation button is only about translation; size and '
+        'timing are in the song menu', (tester) async {
       await _pump(tester);
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+      await tester.tap(find.byTooltip(_l10n.lyricsTranslation));
       await _settle(tester);
-      expect(find.text(_l10n.lyricsTranslation), findsOneWidget);
-      expect(find.text(_l10n.lyricsShowTransliteration), findsNothing);
+      expect(find.text(_l10n.lyricsTranslationOff), findsOneWidget);
+      expect(find.text(_l10n.lyricsTextSize), findsNothing);
+      expect(find.text(_l10n.lyricsSyncOffset), findsNothing);
+      expect(find.text(_l10n.reportLyrics), findsNothing);
+      await tester.tapAt(const Offset(200, 20));
+      await _settle(tester);
+
+      await tester.tap(find.byTooltip(_l10n.songMenu('Galatoomi')));
+      await _settle(tester);
+      expect(find.text(_l10n.lyricsTextSize), findsOneWidget);
+      expect(find.text(_l10n.lyricsSyncOffset), findsOneWidget);
     });
 
     testWidgets('transliteration shows under each line when on', (
@@ -428,7 +438,7 @@ void main() {
       await tester.pump();
       expect(app.backend.position, const Duration(milliseconds: 5000));
 
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+      await tester.tap(find.byTooltip(_l10n.songMenu('Galatoomi')));
       await _settle(tester);
       expect(find.text(_l10n.lyricsSyncOffset), findsNothing);
     });
@@ -526,26 +536,26 @@ void main() {
           transliteration: true,
         );
         await app.at(tester, 20000);
-        await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+        await tester.tap(find.byTooltip(_l10n.songMenu('ብርሃን ሆንልን')));
         await _settle(tester);
         expect(tester.takeException(), isNull);
       });
     }
 
-    testWidgets('Report wrong lyrics in the options opens the report sheet '
+    testWidgets('Report wrong lyrics in the song menu opens the report sheet '
         'for the song and recording shown', (tester) async {
       final catalog = FakeCatalogRepository(
         lyrics: BundledLyricsRepository(DiskAssetBundle()),
       );
       await _pump(tester, catalog: catalog);
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
+      await tester.tap(find.byTooltip(_l10n.songMenu('Galatoomi')));
       await _settle(tester);
       await tester.ensureVisible(find.text(_l10n.reportLyrics));
       await tester.tap(find.text(_l10n.reportLyrics));
       await _settle(tester);
 
-      // The options closed; only the report sheet is open.
-      expect(find.text(_l10n.lyricsOptions), findsNothing);
+      // The menu closed; only the report sheet is open.
+      expect(find.text(_l10n.lyricsTextSize), findsNothing);
       expect(find.byType(ReportLyricsSheet), findsOneWidget);
       await tester.tap(find.text(_l10n.reportReasonWrongTiming));
       await tester.pump();
@@ -832,9 +842,7 @@ void main() {
           ];
 
     Future<void> choose(WidgetTester tester, String language) async {
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
-      await _settle(tester);
-      await tester.tap(find.text(_l10n.lyricsTranslation));
+      await tester.tap(find.byTooltip(_l10n.lyricsTranslation));
       await _settle(tester);
       await tester.tap(find.text(language).last);
       await _settle(tester);
@@ -848,9 +856,6 @@ void main() {
       expect(find.text('God loved us'), findsNothing);
 
       await choose(tester, 'English');
-      expect(find.text('English'), findsOneWidget, reason: 'the row says it');
-      await tester.tapAt(const Offset(200, 20));
-      await _settle(tester);
       expect(find.text('God loved us'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text('God loved us')).dy,
@@ -861,9 +866,7 @@ void main() {
     testWidgets('the choice lists only the song\'s languages, and Translate '
         'into another language', (tester) async {
       await _pump(tester, catalog: catalog());
-      await tester.tap(find.byTooltip(_l10n.lyricsOptions));
-      await _settle(tester);
-      await tester.tap(find.text(_l10n.lyricsTranslation));
+      await tester.tap(find.byTooltip(_l10n.lyricsTranslation));
       await _settle(tester);
       expect(find.text('English'), findsOneWidget);
       expect(find.text('ትግርኛ'), findsNothing);

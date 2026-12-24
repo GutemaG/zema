@@ -6,6 +6,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app/theme/clip_colors.dart';
 import '../data/clip_encoder.dart';
+import 'clip_gradient.dart';
+
+export 'clip_gradient.dart' show ClipGradientStyle;
 
 /// What fills a clip's background.
 enum ClipBackground {
@@ -20,6 +23,9 @@ enum ClipBackground {
 
   /// One of [clipPlainColors].
   color,
+
+  /// One of [clipMixedColors], in a [ClipGradientStyle].
+  mixed,
 }
 
 /// How the lyrics move through a clip.
@@ -116,6 +122,8 @@ class ClipLook {
     this.background = ClipBackground.song,
     this.photo,
     this.color = 0,
+    this.mix = 0,
+    this.mixStyle = ClipGradientStyle.blend,
     this.dim,
     this.textSize = ClipTextSize.medium,
     this.textColor = 0,
@@ -141,6 +149,11 @@ class ClipLook {
 
   /// Index into [clipPlainColors] for [ClipBackground.color].
   final int color;
+
+  /// Index into [clipMixedColors] for [ClipBackground.mixed], and how those
+  /// colours are put together.
+  final int mix;
+  final ClipGradientStyle mixStyle;
 
   /// How much the background is darkened behind the text, 0 to [maxDim];
   /// null for [defaultDim].
@@ -183,7 +196,7 @@ class ClipLook {
 
   /// No dimming for colours; 40 % behind pictures.
   double get defaultDim => switch (background) {
-    ClipBackground.song || ClipBackground.color => 0,
+    ClipBackground.song || ClipBackground.color || ClipBackground.mixed => 0,
     ClipBackground.cover || ClipBackground.photo => 0.4,
   };
 
@@ -193,6 +206,8 @@ class ClipLook {
     ClipBackground? background,
     Object? photo = _keep,
     int? color,
+    int? mix,
+    ClipGradientStyle? mixStyle,
     Object? dim = _keep,
     ClipTextSize? textSize,
     int? textColor,
@@ -213,6 +228,8 @@ class ClipLook {
     background: background ?? this.background,
     photo: photo == _keep ? this.photo : photo as String?,
     color: color ?? this.color,
+    mix: mix ?? this.mix,
+    mixStyle: mixStyle ?? this.mixStyle,
     dim: dim == _keep ? this.dim : dim as double?,
     textSize: textSize ?? this.textSize,
     textColor: textColor ?? this.textColor,
@@ -244,6 +261,8 @@ class ClipLook {
         (background == ClipBackground.photo ? ClipBackground.song : background)
             .name,
     'color': color,
+    'mix': mix,
+    'mixStyle': mixStyle.name,
     'dim': dim,
     'textSize': textSize.name,
     'textColor': textColor,
@@ -279,6 +298,12 @@ class ClipLook {
           ClipBackground.song,
         ),
         color: index(j['color'], clipPlainColors.length),
+        mix: index(j['mix'], clipMixedColors.length),
+        mixStyle: pick(
+          ClipGradientStyle.values,
+          j['mixStyle'],
+          ClipGradientStyle.blend,
+        ),
         dim: dim?.clamp(0, maxDim),
         textSize: pick(ClipTextSize.values, j['textSize'], ClipTextSize.medium),
         textColor: index(j['textColor'], clipTextColors.length),

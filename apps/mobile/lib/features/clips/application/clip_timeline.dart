@@ -81,24 +81,45 @@ Duration snapToLine(
   return best ?? t;
 }
 
-/// The line start after (or with [forward] false, before) [t]; a second on
-/// when there are no lines.
-Duration stepToLine(
-  List<Duration> starts,
-  Duration t, {
-  required bool forward,
+/// [t] a whole second later (or, with [forward] false, earlier).
+Duration stepSecond(Duration t, {required bool forward}) {
+  final second = Duration(seconds: t.inSeconds + (forward ? 1 : -1));
+  return second < Duration.zero ? Duration.zero : second;
+}
+
+/// The clip from [start] to [end] with its start moved to [newStart] or its
+/// end to [newEnd], exactly. The other end stays, unless the clip would get
+/// too short: then the whole clip moves.
+({Duration start, Duration end}) moveClipEdge(
+  Duration start,
+  Duration end,
+  Duration length, {
+  Duration? newStart,
+  Duration? newEnd,
 }) {
-  const tolerance = Duration(milliseconds: 50);
-  if (forward) {
-    for (final s in starts) {
-      if (s > t + tolerance) return s;
-    }
-    return starts.isEmpty ? t + const Duration(seconds: 1) : t;
+  final kept = end - start;
+  if (newStart != null) {
+    start = newStart;
+    if (end - start < minClipLength) end = start + kept;
+  } else if (newEnd != null) {
+    end = newEnd;
+    if (end - start < minClipLength) start = end - kept;
   }
-  for (final s in starts.reversed) {
-    if (s < t - tolerance) return s;
+  return clampClipRange(start, end, length, movedStart: newStart != null);
+}
+
+/// A clip [wanted] long from [start]; from earlier when the track ends
+/// before that.
+({Duration start, Duration end}) clipRangeOf(
+  Duration start,
+  Duration wanted,
+  Duration length,
+) {
+  if (length > Duration.zero && start + wanted > length) {
+    start = length - wanted;
   }
-  return starts.isEmpty ? t - const Duration(seconds: 1) : Duration.zero;
+  if (start < Duration.zero) start = Duration.zero;
+  return clampClipRange(start, start + wanted, length, movedStart: true);
 }
 
 /// [start] to [end] kept inside the track's [length], between

@@ -13,7 +13,7 @@ import '../../../app/lyrics_prefs.dart';
 import '../../settings/presentation/widgets/settings_group.dart';
 import '../../settings/presentation/widgets/settings_row.dart';
 import '../application/lyrics_download.dart';
-import 'lyrics_options_sheet.dart';
+import 'lyrics_steppers.dart';
 
 /// S28's Lyrics section: text size, show transliteration and the default
 /// sync offset, shared with Now Playing and Song detail; then the

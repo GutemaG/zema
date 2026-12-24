@@ -13,7 +13,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/format_bytes.dart';
 import '../../identify/application/offline_catalog.dart';
 import '../../identify/application/shared_fingerprints.dart';
-import '../../lyrics/presentation/lyrics_options_sheet.dart';
+import '../../lyrics/presentation/lyrics_steppers.dart';
 import '../../settings/presentation/widgets/choice_picker.dart';
 import '../../settings/presentation/widgets/settings_group.dart';
 import '../../settings/presentation/widgets/settings_row.dart';

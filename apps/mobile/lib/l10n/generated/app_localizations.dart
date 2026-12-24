@@ -1266,28 +1266,28 @@ abstract class AppLocalizations {
   /// **'Stop'**
   String get clipStop;
 
-  /// Clip editor: moves the clip start to the previous lyric line.
+  /// Clip editor: moves the clip start a second back.
   ///
   /// In en, this message translates to:
-  /// **'Start a line earlier'**
+  /// **'Start a second earlier'**
   String get clipStartEarlier;
 
-  /// Clip editor: moves the clip start to the next lyric line.
+  /// Clip editor: moves the clip start a second on.
   ///
   /// In en, this message translates to:
-  /// **'Start a line later'**
+  /// **'Start a second later'**
   String get clipStartLater;
 
-  /// Clip editor: moves the clip end to the previous lyric line.
+  /// Clip editor: moves the clip end a second back.
   ///
   /// In en, this message translates to:
-  /// **'End a line earlier'**
+  /// **'End a second earlier'**
   String get clipEndEarlier;
 
-  /// Clip editor: moves the clip end to the next lyric line.
+  /// Clip editor: moves the clip end a second on.
   ///
   /// In en, this message translates to:
-  /// **'End a line later'**
+  /// **'End a second later'**
   String get clipEndLater;
 
   /// Clip editor switch: make the video with silent audio.
@@ -1409,6 +1409,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Colour'**
   String get clipBackgroundColor;
+
+  /// Clip background: a gradient of two or three colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed colours'**
+  String get clipBackgroundMixed;
+
+  /// Mixed background style: colours run from corner to corner.
+  ///
+  /// In en, this message translates to:
+  /// **'Blend'**
+  String get clipMixBlend;
+
+  /// Mixed background style: soft lights on a dark colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Glow'**
+  String get clipMixGlow;
+
+  /// Mixed background style: waves of colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Waves'**
+  String get clipMixWaves;
 
   /// Screen reader label of a background colour swatch.
   ///
@@ -1572,11 +1596,71 @@ abstract class AppLocalizations {
   /// **'Zema mark'**
   String get clipMark;
 
-  /// The part of the song in the clip, and its length.
+  /// Clip editor: label above the clip's start time.
   ///
   /// In en, this message translates to:
-  /// **'{start} – {end} · {seconds} s'**
-  String clipRange(String start, String end, int seconds);
+  /// **'Start'**
+  String get clipStart;
+
+  /// Clip editor: label above the clip's end time.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get clipEnd;
+
+  /// Title of the sheet that picks the clip's start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the clip at'**
+  String get clipStartAt;
+
+  /// Title of the sheet that picks the clip's end.
+  ///
+  /// In en, this message translates to:
+  /// **'End the clip at'**
+  String get clipEndAt;
+
+  /// Above the lyric lines to start the clip at.
+  ///
+  /// In en, this message translates to:
+  /// **'Or start at a line'**
+  String get clipStartAtLine;
+
+  /// Above the lyric lines to end the clip after.
+  ///
+  /// In en, this message translates to:
+  /// **'Or end after a line'**
+  String get clipEndAfterLine;
+
+  /// Short for minutes, beside the minutes wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get clipMinutes;
+
+  /// Short for seconds, beside the seconds wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'s'**
+  String get clipSeconds;
+
+  /// Button that takes the time on the wheels, e.g. 1:41.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {time}'**
+  String clipUseTime(String time);
+
+  /// How long the clip is.
+  ///
+  /// In en, this message translates to:
+  /// **'Length: {seconds} s'**
+  String clipLength(int seconds);
+
+  /// Button that makes the clip this long.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String clipLengthChoice(int seconds);
 
   /// Button that makes the lyrics video.
   ///
@@ -2033,12 +2117,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Music only'**
   String get lyricsInstrumental;
-
-  /// Button and sheet title for how lyrics show.
-  ///
-  /// In en, this message translates to:
-  /// **'Lyrics options'**
-  String get lyricsOptions;
 
   /// Switch: show each lyric line in Latin letters below it.
   ///
@@ -5523,24 +5601,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Colour {number}'**
   String playerBackgroundColor(int number);
-
-  /// Text size choice in the player's song menu.
-  ///
-  /// In en, this message translates to:
-  /// **'Small text'**
-  String get lyricsTextSmall;
-
-  /// Text size choice in the player's song menu.
-  ///
-  /// In en, this message translates to:
-  /// **'Medium text'**
-  String get lyricsTextMedium;
-
-  /// Text size choice in the player's song menu.
-  ///
-  /// In en, this message translates to:
-  /// **'Large text'**
-  String get lyricsTextLarge;
 
   /// Status of the user's own lyrics or sync that are only a draft on this phone
   ///

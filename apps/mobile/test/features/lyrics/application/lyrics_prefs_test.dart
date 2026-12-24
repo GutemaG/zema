@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zema/app/preferences_provider.dart';
 import 'package:zema/app/lyrics_prefs.dart';
-import 'package:zema/features/lyrics/presentation/lyrics_options_sheet.dart';
+import 'package:zema/features/lyrics/presentation/lyrics_steppers.dart';
 
 Future<(ProviderContainer, SharedPreferences)> _container([
   Map<String, Object> saved = const {},

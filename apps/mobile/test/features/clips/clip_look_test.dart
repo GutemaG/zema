@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zema/app/theme/clip_colors.dart';
 import 'package:zema/features/clips/application/clip_look.dart';
 import 'package:zema/features/clips/data/clip_encoder.dart';
 import 'package:zema/features/clips/application/clip_timeline.dart';
@@ -57,10 +58,44 @@ void main() {
       expect(snapToLine(starts, _s * 25), _s * 25);
     });
 
-    test('steps go line by line, or a second without lines', () {
-      expect(stepToLine(starts, _s * 20, forward: true), _s * 31);
-      expect(stepToLine(starts, _s * 20, forward: false), _s * 12);
-      expect(stepToLine(const [], _s * 20, forward: true), _s * 21);
+    test('steps land on whole seconds', () {
+      const at = Duration(seconds: 101, milliseconds: 300);
+      expect(stepSecond(at, forward: true), _s * 102);
+      expect(stepSecond(at, forward: false), _s * 100);
+      expect(stepSecond(Duration.zero, forward: false), Duration.zero);
+    });
+
+    test('a new start or end is exact; the other end stays', () {
+      expect(moveClipEdge(_s * 60, _s * 90, _s * 200, newStart: _s * 71), (
+        start: _s * 71,
+        end: _s * 90,
+      ));
+      expect(moveClipEdge(_s * 60, _s * 90, _s * 200, newEnd: _s * 83), (
+        start: _s * 60,
+        end: _s * 83,
+      ));
+    });
+
+    test('past the other end, the whole clip moves', () {
+      expect(moveClipEdge(_s * 60, _s * 90, _s * 200, newStart: _s * 120), (
+        start: _s * 120,
+        end: _s * 150,
+      ));
+      expect(moveClipEdge(_s * 60, _s * 90, _s * 200, newEnd: _s * 40), (
+        start: _s * 10,
+        end: _s * 40,
+      ));
+    });
+
+    test('a length counts from the start, or back from the song\'s end', () {
+      expect(clipRangeOf(_s * 60, _s * 30, _s * 200), (
+        start: _s * 60,
+        end: _s * 90,
+      ));
+      expect(clipRangeOf(_s * 190, _s * 30, _s * 200), (
+        start: _s * 170,
+        end: _s * 200,
+      ));
     });
 
     test('the range stays 5 s to 2 min inside the track', () {
@@ -134,6 +169,8 @@ void main() {
       await const ClipLook(
         background: ClipBackground.photo,
         photo: '/p.jpg',
+        mix: 3,
+        mixStyle: ClipGradientStyle.waves,
         dim: 0.3,
         textSize: ClipTextSize.large,
         textColor: 2,
@@ -148,6 +185,7 @@ void main() {
       final back = ClipLook.fromPrefs(prefs);
       expect(back.background, ClipBackground.song);
       expect(back.photo, isNull);
+      expect((back.mix, back.mixStyle), (3, ClipGradientStyle.waves));
       expect(back.dim, 0.3);
       expect(back.textSize, ClipTextSize.large);
       expect(back.textColor, 2);
@@ -193,6 +231,44 @@ void main() {
         ClipLook.fromPrefs(await SharedPreferences.getInstance()).background,
         ClipBackground.song,
       );
+    });
+  });
+
+  test('white text reads on every mixed colour', () {
+    for (final color in clipMixedColors.expand((mix) => mix)) {
+      expect(
+        1.05 / (color.computeLuminance() + 0.05),
+        greaterThanOrEqualTo(4.5),
+        reason: '$color',
+      );
+    }
+  });
+
+  testWidgets('each mixed style paints its own background', (tester) async {
+    await tester.runAsync(() async {
+      final seen = <int>{};
+      for (final style in ClipGradientStyle.values) {
+        final scene = ClipScene(
+          title: 'Song',
+          look: ClipLook(
+            background: ClipBackground.mixed,
+            mix: 1,
+            mixStyle: style,
+            mark: false,
+          ),
+        );
+        final image = await _decode(await scene.background());
+        final data = (await image.toByteData())!;
+        final colors = {
+          for (var i = 0; i < 40; i++)
+            data.getUint32(((i * 47 + 20) * 1080 + 27 * i) * 4),
+        };
+        expect(colors.length, greaterThan(10), reason: '$style');
+        seen.add(Object.hashAll(colors));
+        image.dispose();
+        scene.dispose();
+      }
+      expect(seen, hasLength(ClipGradientStyle.values.length));
     });
   });
 

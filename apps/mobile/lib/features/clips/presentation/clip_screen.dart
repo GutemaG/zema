@@ -10,10 +10,14 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/format_duration.dart';
 import '../application/clip_controller.dart';
 import '../application/clip_look.dart';
+import '../../../shared/widgets/hold_to_repeat.dart';
+import '../application/clip_gradient.dart';
 import 'clip_preview.dart';
+import 'clip_time_sheet.dart';
 
-/// Share clip: pick the part of the song (handles snap to lines, Play to
-/// hear it with the preview following) and its look, then Make video,
+/// Share clip: pick the part of the song (to the second, by a lyric line,
+/// or with the slider, whose handles snap to lines; Play to hear it with
+/// the preview following) and its look, then Make video,
 /// Share and Save.
 class ClipScreen extends ConsumerWidget {
   const ClipScreen({super.key, required this.trackId});
@@ -133,7 +137,7 @@ class _Body extends ConsumerWidget {
             ],
           ),
           SizedBox(
-            height: 220,
+            height: 240,
             child: TabBarView(
               children: [
                 _RangeTab(trackId: trackId),
@@ -254,45 +258,36 @@ class _RangeTab extends ConsumerWidget {
       children: [
         Row(
           children: [
-            _Step(
-              icon: Icons.chevron_left,
-              tooltip: l10n.clipStartEarlier,
-              onPressed: making
-                  ? null
-                  : () => controller.step(start: true, forward: false),
-            ),
-            _Step(
-              icon: Icons.chevron_right,
-              tooltip: l10n.clipStartLater,
-              onPressed: making
-                  ? null
-                  : () => controller.step(start: true, forward: true),
-            ),
-            Expanded(
-              child: Text(
-                l10n.clipRange(
-                  formatDuration(clip.start),
-                  formatDuration(clip.end),
-                  clip.length.inSeconds,
+            for (final start in [true, false]) ...[
+              if (!start) const SizedBox(width: 12),
+              Expanded(
+                child: _Edge(
+                  label: start ? l10n.clipStart : l10n.clipEnd,
+                  time: start ? clip.start : clip.end,
+                  earlier: start ? l10n.clipStartEarlier : l10n.clipEndEarlier,
+                  later: start ? l10n.clipStartLater : l10n.clipEndLater,
+                  onStep: making
+                      ? null
+                      : (forward) =>
+                            controller.step(start: start, forward: forward),
+                  onPick: making
+                      ? null
+                      : () async {
+                          final time = await showClipTimeSheet(
+                            context,
+                            start: start,
+                            time: start ? clip.start : clip.end,
+                            length: track.duration,
+                            lines: controller.edgeLines(start: start),
+                          );
+                          if (time == null) return;
+                          start
+                              ? controller.setEdge(start: time)
+                              : controller.setEdge(end: time);
+                        },
                 ),
-                textAlign: TextAlign.center,
-                style: textTheme.bodyMedium?.copyWith(color: colors.muted),
               ),
-            ),
-            _Step(
-              icon: Icons.chevron_left,
-              tooltip: l10n.clipEndEarlier,
-              onPressed: making
-                  ? null
-                  : () => controller.step(start: false, forward: false),
-            ),
-            _Step(
-              icon: Icons.chevron_right,
-              tooltip: l10n.clipEndLater,
-              onPressed: making
-                  ? null
-                  : () => controller.step(start: false, forward: true),
-            ),
+            ],
           ],
         ),
         if (track.duration > Duration.zero)
@@ -313,6 +308,31 @@ class _RangeTab extends ConsumerWidget {
                     Duration(milliseconds: v.end.round()),
                   ),
           ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.clipLength(clip.length.inSeconds),
+                style: textTheme.bodyMedium?.copyWith(color: colors.muted),
+              ),
+            ),
+            for (final seconds in const [15, 30, 60])
+              if (track.duration == Duration.zero ||
+                  track.duration.inSeconds >= seconds)
+                Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: ChoiceChip(
+                    label: Text(l10n.clipLengthChoice(seconds)),
+                    showCheckmark: false,
+                    selected: clip.length.inSeconds == seconds,
+                    onSelected: making
+                        ? null
+                        : (_) =>
+                              controller.setLength(Duration(seconds: seconds)),
+                  ),
+                ),
+          ],
+        ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(l10n.clipWithoutSong),
@@ -349,20 +369,155 @@ class _RangeTab extends ConsumerWidget {
   }
 }
 
-class _Step extends StatelessWidget {
-  const _Step({
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
+/// The clip's start or end: − and + move it a second (held, they keep
+/// going), and tapping the time picks another.
+class _Edge extends StatelessWidget {
+  const _Edge({
+    required this.label,
+    required this.time,
+    required this.earlier,
+    required this.later,
+    required this.onStep,
+    required this.onPick,
   });
 
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback? onPressed;
+  final String label;
+  final Duration time;
+  final String earlier;
+  final String later;
+  final ValueChanged<bool>? onStep;
+  final VoidCallback? onPick;
+
+  Widget _step(IconData icon, String label, {required bool forward}) {
+    final step = onStep;
+    final button = IconButton(
+      icon: Icon(icon),
+      onPressed: step == null ? null : () => step(forward),
+    );
+    return step == null
+        ? button
+        : HoldToRepeat(
+            label: label,
+            onStep: () => step(forward),
+            child: button,
+          );
+  }
 
   @override
-  Widget build(BuildContext context) =>
-      IconButton(icon: Icon(icon), tooltip: tooltip, onPressed: onPressed);
+  Widget build(BuildContext context) {
+    final colors = context.zemaColors;
+    final textTheme = Theme.of(context).textTheme;
+    return Material(
+      color: colors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(ZemaRadius.medium),
+        side: BorderSide(color: colors.line),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Row(
+        children: [
+          _step(Icons.remove, earlier, forward: false),
+          Expanded(
+            child: InkWell(
+              onTap: onPick,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    children: [
+                      Text(
+                        label,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.muted,
+                        ),
+                      ),
+                      Text(
+                        formatDuration(time),
+                        style: textTheme.titleLarge?.copyWith(
+                          color: colors.primary,
+                          fontWeight: FontWeight.w700,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          _step(Icons.add, later, forward: true),
+        ],
+      ),
+    );
+  }
+}
+
+/// A small picture of [colors] in [style], to choose it.
+class _MixStyle extends StatelessWidget {
+  const _MixStyle({
+    required this.colors,
+    required this.style,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final List<Color> colors;
+  final ClipGradientStyle style;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final zema = context.zemaColors;
+    final radius = BorderRadius.circular(ZemaRadius.small);
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: InkWell(
+        borderRadius: radius,
+        onTap: onTap,
+        child: Column(
+          children: [
+            Container(
+              width: 72,
+              height: 96,
+              foregroundDecoration: BoxDecoration(
+                borderRadius: radius,
+                border: Border.all(
+                  color: selected ? zema.primary : zema.line,
+                  width: selected ? 3 : 1,
+                ),
+              ),
+              child: ClipRRect(
+                borderRadius: radius,
+                child: CustomPaint(painter: _MixPainter(colors, style)),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(label, style: Theme.of(context).textTheme.bodySmall),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MixPainter extends CustomPainter {
+  const _MixPainter(this.colors, this.style);
+
+  final List<Color> colors;
+  final ClipGradientStyle style;
+
+  @override
+  void paint(Canvas canvas, Size size) =>
+      paintClipGradient(canvas, size, colors, style);
+
+  @override
+  bool shouldRepaint(_MixPainter old) =>
+      old.colors != colors || old.style != style;
 }
 
 class _LookTab extends ConsumerWidget {
@@ -488,6 +643,7 @@ class _LookTab extends ConsumerWidget {
               (ClipBackground.song, l10n.clipBackgroundSong),
               (ClipBackground.cover, l10n.clipBackgroundCover),
               (ClipBackground.photo, l10n.clipBackgroundPhoto),
+              (ClipBackground.mixed, l10n.clipBackgroundMixed),
               (ClipBackground.color, l10n.clipBackgroundColor),
             ])
               ChoiceChip(
@@ -520,6 +676,35 @@ class _LookTab extends ConsumerWidget {
             label: l10n.clipColorNumber,
             onSelected: (i) => set(look.copyWith(color: i)),
           ),
+        if (look.background == ClipBackground.mixed) ...[
+          _Swatches(
+            colors: [for (final mix in clipMixedColors) mix.first],
+            mixes: clipMixedColors,
+            selected: look.mix,
+            label: l10n.clipColorNumber,
+            onSelected: (i) => set(look.copyWith(mix: i)),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              for (final (style, label) in [
+                (ClipGradientStyle.blend, l10n.clipMixBlend),
+                (ClipGradientStyle.glow, l10n.clipMixGlow),
+                (ClipGradientStyle.waves, l10n.clipMixWaves),
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: _MixStyle(
+                    colors: clipMixedColors[look.mix],
+                    style: style,
+                    label: label,
+                    selected: look.mixStyle == style,
+                    onTap: () => set(look.copyWith(mixStyle: style)),
+                  ),
+                ),
+            ],
+          ),
+        ],
         heading(l10n.clipDim),
         Slider(
           max: ClipLook.maxDim,
@@ -674,9 +859,13 @@ class _Swatches extends StatelessWidget {
     required this.selected,
     required this.label,
     required this.onSelected,
+    this.mixes,
   });
 
   final List<Color> colors;
+
+  /// Drawn in place of [colors] when given.
+  final List<List<Color>>? mixes;
   final int selected;
   final String Function(int) label;
   final ValueChanged<int> onSelected;
@@ -704,6 +893,14 @@ class _Swatches extends StatelessWidget {
                     height: 36,
                     decoration: BoxDecoration(
                       color: color,
+                      gradient: switch (mixes) {
+                        final mixes? => LinearGradient(
+                          begin: Alignment.topRight,
+                          end: Alignment.bottomLeft,
+                          colors: mixes[i].reversed.toList(),
+                        ),
+                        null => null,
+                      },
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: i == selected ? zema.primary : zema.line,

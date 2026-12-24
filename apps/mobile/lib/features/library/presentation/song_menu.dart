@@ -11,13 +11,16 @@ import '../../../app/theme/player_backgrounds.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../catalog/application/report_sender.dart';
 import '../../clips/application/clip_controller.dart';
 import '../../contribute/application/own_copies.dart';
 import '../../detection/application/lyrics_overlay_sync.dart';
 import '../../detection/application/player_overlay.dart';
 import '../../lyrics/application/lyrics_links.dart';
 import '../../lyrics/application/track_lyrics.dart';
+import '../../lyrics/presentation/lyrics_steppers.dart';
 import '../../lyrics/presentation/match_lyrics_sheet.dart';
+import '../../lyrics/presentation/report_lyrics_sheet.dart';
 import '../../player/application/player_providers.dart';
 import '../../player/presentation/queue_sheet.dart';
 import '../../player/presentation/sleep_timer_sheet.dart';
@@ -31,8 +34,8 @@ import 'add_to_playlist_sheet.dart';
 import 'widgets/track_art.dart';
 
 /// Opens C03, the song menu, for [track]. From Now Playing ([inPlayer]) it
-/// starts with the lyrics text size and the player's background, and also
-/// has the queue and the sleep timer.
+/// starts with the lyrics (text size, sync timing, Report wrong lyrics) and
+/// the player's background, and also has the queue and the sleep timer.
 Future<void> showSongMenu(
   BuildContext context,
   Track track, {
@@ -49,7 +52,8 @@ Future<void> showSongMenu(
     // dragging down from the top of the list closes it.
     builder: (_) => DraggableScrollableSheet(
       expand: false,
-      initialChildSize: inPlayer ? 0.8 : 0.6,
+      // Leaves lyrics in view above, to see their size and timing change.
+      initialChildSize: 0.6,
       minChildSize: 0.3,
       maxChildSize: 0.92,
       snap: true,
@@ -148,10 +152,8 @@ class SongMenu extends ConsumerWidget {
     final linked = linkedSong != null;
     final hasLyrics =
         linked || ref.watch(trackOwnCopyProvider(track.id)).value != null;
-    final unsentDraft = ref
-        .watch(trackLyricsProvider(track.id))
-        .value
-        ?.localDraftId;
+    final shown = ref.watch(trackLyricsProvider(track.id)).value;
+    final unsentDraft = shown?.localDraftId;
     final overlay = ref.read(lyricsOverlayProvider);
     final choices = ref.read(overlayChoicesProvider.notifier);
     final queue = ref.read(playerStateProvider).value;
@@ -204,8 +206,8 @@ class SongMenu extends ConsumerWidget {
             Divider(height: 1, color: colors.line),
             if (unsentDraft != null)
               ListTile(
-                leading: Icon(Icons.send_outlined, color: colors.text),
-                title: Text(l10n.lyricsSendAction),
+                leading: Icon(Icons.edit_note, color: colors.text),
+                title: Text(l10n.lyricsEditLocal),
                 subtitle: Text(l10n.lyricsNotSent),
                 onTap: close(
                   () async =>
@@ -214,7 +216,25 @@ class SongMenu extends ConsumerWidget {
               ),
             if (inPlayer) ...[
               _SectionTitle(l10n.songDetailLyricsTab),
-              const _TextSizes(),
+              const LyricsTextSizeStepper(),
+              if (shown?.recording case final recording?
+                  when shown?.synced != null)
+                LyricsOffsetStepper(recordingId: recording.id),
+              if (shown != null &&
+                  shown.localDraftId == null &&
+                  ref.watch(canReportProvider(shown.song.id)))
+                item(
+                  Icons.flag_outlined,
+                  l10n.reportLyrics,
+                  close(() async {
+                    if (!host.mounted) return;
+                    await showReportLyricsSheet(
+                      host,
+                      songId: shown.song.id,
+                      recordingId: shown.recording?.id,
+                    );
+                  }),
+                ),
               _SectionTitle(l10n.playerMenuBackground),
               _Backgrounds(track: track),
               _SectionTitle(l10n.playerMenuMore),
@@ -390,68 +410,6 @@ class _SectionTitle extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// The lyrics text size as three choices: small, medium and large.
-class _TextSizes extends ConsumerWidget {
-  const _TextSizes();
-
-  static const _sizes = [0.9, 1.0, 1.3];
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.zemaColors;
-    final textTheme = Theme.of(context).textTheme;
-    final scale = ref.watch(lyricsDisplayProvider.select((d) => d.textScale));
-    var chosen = 0;
-    for (var i = 1; i < _sizes.length; i++) {
-      if ((_sizes[i] - scale).abs() < (_sizes[chosen] - scale).abs()) {
-        chosen = i;
-      }
-    }
-    final labels = [
-      l10n.lyricsTextSmall,
-      l10n.lyricsTextMedium,
-      l10n.lyricsTextLarge,
-    ];
-    return ListTile(
-      title: Text(l10n.lyricsTextSize),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final (i, size) in _sizes.indexed)
-            Semantics(
-              selected: i == chosen,
-              child: Tooltip(
-                message: labels[i],
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: () => unawaited(
-                    ref.read(lyricsDisplayProvider.notifier).setScale(size),
-                  ),
-                  child: SizedBox.square(
-                    dimension: ZemaSpacing.minTap,
-                    child: Center(
-                      child: Text(
-                        'A',
-                        style: textTheme.titleMedium?.copyWith(
-                          fontSize: 16.0 + i * 7,
-                          fontWeight: i == chosen
-                              ? FontWeight.w800
-                              : FontWeight.w500,
-                          color: i == chosen ? colors.text : colors.faint,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
 }
 
 /// The player's backgrounds as a row of swatches: the song's cover first,

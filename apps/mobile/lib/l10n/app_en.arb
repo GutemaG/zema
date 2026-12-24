@@ -917,21 +917,21 @@
   "@clipStop": {
     "description": "Stops playing the chosen part in the clip editor."
   },
-  "clipStartEarlier": "Start a line earlier",
+  "clipStartEarlier": "Start a second earlier",
   "@clipStartEarlier": {
-    "description": "Clip editor: moves the clip start to the previous lyric line."
+    "description": "Clip editor: moves the clip start a second back."
   },
-  "clipStartLater": "Start a line later",
+  "clipStartLater": "Start a second later",
   "@clipStartLater": {
-    "description": "Clip editor: moves the clip start to the next lyric line."
+    "description": "Clip editor: moves the clip start a second on."
   },
-  "clipEndEarlier": "End a line earlier",
+  "clipEndEarlier": "End a second earlier",
   "@clipEndEarlier": {
-    "description": "Clip editor: moves the clip end to the previous lyric line."
+    "description": "Clip editor: moves the clip end a second back."
   },
-  "clipEndLater": "End a line later",
+  "clipEndLater": "End a second later",
   "@clipEndLater": {
-    "description": "Clip editor: moves the clip end to the next lyric line."
+    "description": "Clip editor: moves the clip end a second on."
   },
   "clipWithoutSong": "Without the song",
   "@clipWithoutSong": {
@@ -1017,6 +1017,22 @@
   "clipBackgroundColor": "Colour",
   "@clipBackgroundColor": {
     "description": "Clip background: a plain colour."
+  },
+  "clipBackgroundMixed": "Mixed colours",
+  "@clipBackgroundMixed": {
+    "description": "Clip background: a gradient of two or three colours."
+  },
+  "clipMixBlend": "Blend",
+  "@clipMixBlend": {
+    "description": "Mixed background style: colours run from corner to corner."
+  },
+  "clipMixGlow": "Glow",
+  "@clipMixGlow": {
+    "description": "Mixed background style: soft lights on a dark colour."
+  },
+  "clipMixWaves": "Waves",
+  "@clipMixWaves": {
+    "description": "Mixed background style: waves of colour."
   },
   "clipColorNumber": "Colour {number}",
   "@clipColorNumber": {
@@ -1146,16 +1162,60 @@
   "@clipMark": {
     "description": "Clip look: the small Zema mark in the corner."
   },
-  "clipRange": "{start} – {end} · {seconds} s",
-  "@clipRange": {
-    "description": "The part of the song in the clip, and its length.",
+  "clipStart": "Start",
+  "@clipStart": {
+    "description": "Clip editor: label above the clip's start time."
+  },
+  "clipEnd": "End",
+  "@clipEnd": {
+    "description": "Clip editor: label above the clip's end time."
+  },
+  "clipStartAt": "Start the clip at",
+  "@clipStartAt": {
+    "description": "Title of the sheet that picks the clip's start."
+  },
+  "clipEndAt": "End the clip at",
+  "@clipEndAt": {
+    "description": "Title of the sheet that picks the clip's end."
+  },
+  "clipStartAtLine": "Or start at a line",
+  "@clipStartAtLine": {
+    "description": "Above the lyric lines to start the clip at."
+  },
+  "clipEndAfterLine": "Or end after a line",
+  "@clipEndAfterLine": {
+    "description": "Above the lyric lines to end the clip after."
+  },
+  "clipMinutes": "min",
+  "@clipMinutes": {
+    "description": "Short for minutes, beside the minutes wheel."
+  },
+  "clipSeconds": "s",
+  "@clipSeconds": {
+    "description": "Short for seconds, beside the seconds wheel."
+  },
+  "clipUseTime": "Use {time}",
+  "@clipUseTime": {
+    "description": "Button that takes the time on the wheels, e.g. 1:41.",
     "placeholders": {
-      "start": {
+      "time": {
         "type": "String"
-      },
-      "end": {
-        "type": "String"
-      },
+      }
+    }
+  },
+  "clipLength": "Length: {seconds} s",
+  "@clipLength": {
+    "description": "How long the clip is.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "clipLengthChoice": "{seconds} s",
+  "@clipLengthChoice": {
+    "description": "Button that makes the clip this long.",
+    "placeholders": {
       "seconds": {
         "type": "int"
       }
@@ -1537,10 +1597,6 @@
   "lyricsInstrumental": "Music only",
   "@lyricsInstrumental": {
     "description": "Read out for the • • • shown in synced lyrics while only music plays."
-  },
-  "lyricsOptions": "Lyrics options",
-  "@lyricsOptions": {
-    "description": "Button and sheet title for how lyrics show."
   },
   "lyricsShowTransliteration": "Show Translations",
   "@lyricsShowTransliteration": {
@@ -4186,18 +4242,6 @@
         "type": "int"
       }
     }
-  },
-  "lyricsTextSmall": "Small text",
-  "@lyricsTextSmall": {
-    "description": "Text size choice in the player's song menu."
-  },
-  "lyricsTextMedium": "Medium text",
-  "@lyricsTextMedium": {
-    "description": "Text size choice in the player's song menu."
-  },
-  "lyricsTextLarge": "Large text",
-  "@lyricsTextLarge": {
-    "description": "Text size choice in the player's song menu."
   },
   "lyricsNotSent": "Not sent yet",
   "lyricsSendAction": "Send lyrics",

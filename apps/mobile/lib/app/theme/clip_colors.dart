@@ -23,6 +23,18 @@ const clipPlainColors = <Color>[
   Color(0xFF2E2E2E),
 ];
 
+/// Colours a clip's background can mix, two or three each, the darkest
+/// first; white text reads on all of them (4.5:1 or more).
+const clipMixedColors = <List<Color>>[
+  [Color(0xFF4A1450), Color(0xFFAC2E50), Color(0xFFB2500F)],
+  [Color(0xFF1E1B5E), Color(0xFF7040C4), Color(0xFFBC3466)],
+  [Color(0xFF0B2A4A), Color(0xFF1569A4), Color(0xFF0E746F)],
+  [Color(0xFF0A2F2A), Color(0xFF1B7755), Color(0xFF5A6E12)],
+  [Color(0xFF3A0F3D), Color(0xFFA02A6E), Color(0xFF5A3FC0)],
+  [Color(0xFF3B1A08), Color(0xFF965A0A), Color(0xFF8A2E1B)],
+  [Color(0xFF0E1440), Color(0xFF3146B8)],
+];
+
 /// Colours for a clip's lyrics; all light, for dark or dimmed backgrounds.
 const clipTextColors = <Color>[
   Color(0xFFFFFFFF),

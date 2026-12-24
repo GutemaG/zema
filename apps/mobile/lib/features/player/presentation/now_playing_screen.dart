@@ -24,7 +24,7 @@ import '../../library/presentation/song_menu.dart';
 import '../../library/presentation/widgets/track_art.dart';
 import '../../lyrics/application/track_lyrics.dart';
 import '../../lyrics/presentation/lyrics_contribute_sheet.dart';
-import '../../lyrics/presentation/lyrics_options_sheet.dart';
+import '../../lyrics/presentation/translation_language_sheet.dart';
 import '../../lyrics/presentation/lyrics_view.dart';
 import '../../lyrics/presentation/song_credits.dart';
 import '../../../app/lyrics_prefs.dart';
@@ -489,7 +489,7 @@ class _HandleState extends State<_Handle> {
   }
 }
 
-/// Lyrics options (when there are lyrics), Contribute (when there is
+/// Translation (when there are lyrics), Contribute (when there is
 /// something to do with them, or their status to see) and the song menu.
 class _BottomActions extends ConsumerWidget {
   const _BottomActions({required this.track});
@@ -522,12 +522,13 @@ class _BottomActions extends ConsumerWidget {
           child: lyrics == null
               ? null
               : IconButton(
-                  tooltip: l10n.lyricsOptions,
+                  tooltip: l10n.lyricsTranslation,
                   style: style,
-                  icon: const Icon(Icons.text_fields),
+                  icon: const Icon(Icons.translate),
                   onPressed: () => unawaited(
-                    showLyricsOptionsSheet(
+                    showLyricsTranslationSheet(
                       _SheetHost.of(context),
+                      ref,
                       lyrics,
                       onTranslate: translate,
                     ),

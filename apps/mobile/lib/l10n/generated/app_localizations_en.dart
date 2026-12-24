@@ -690,16 +690,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clipStop => 'Stop';
 
   @override
-  String get clipStartEarlier => 'Start a line earlier';
+  String get clipStartEarlier => 'Start a second earlier';
 
   @override
-  String get clipStartLater => 'Start a line later';
+  String get clipStartLater => 'Start a second later';
 
   @override
-  String get clipEndEarlier => 'End a line earlier';
+  String get clipEndEarlier => 'End a second earlier';
 
   @override
-  String get clipEndLater => 'End a line later';
+  String get clipEndLater => 'End a second later';
 
   @override
   String get clipWithoutSong => 'Without the song';
@@ -763,6 +763,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clipBackgroundColor => 'Colour';
+
+  @override
+  String get clipBackgroundMixed => 'Mixed colours';
+
+  @override
+  String get clipMixBlend => 'Blend';
+
+  @override
+  String get clipMixGlow => 'Glow';
+
+  @override
+  String get clipMixWaves => 'Waves';
 
   @override
   String clipColorNumber(int number) {
@@ -855,8 +867,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clipMark => 'Zema mark';
 
   @override
-  String clipRange(String start, String end, int seconds) {
-    return '$start – $end · $seconds s';
+  String get clipStart => 'Start';
+
+  @override
+  String get clipEnd => 'End';
+
+  @override
+  String get clipStartAt => 'Start the clip at';
+
+  @override
+  String get clipEndAt => 'End the clip at';
+
+  @override
+  String get clipStartAtLine => 'Or start at a line';
+
+  @override
+  String get clipEndAfterLine => 'Or end after a line';
+
+  @override
+  String get clipMinutes => 'min';
+
+  @override
+  String get clipSeconds => 's';
+
+  @override
+  String clipUseTime(String time) {
+    return 'Use $time';
+  }
+
+  @override
+  String clipLength(int seconds) {
+    return 'Length: $seconds s';
+  }
+
+  @override
+  String clipLengthChoice(int seconds) {
+    return '$seconds s';
   }
 
   @override
@@ -1172,9 +1218,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lyricsInstrumental => 'Music only';
-
-  @override
-  String get lyricsOptions => 'Lyrics options';
 
   @override
   String get lyricsShowTransliteration => 'Show Translations';
@@ -3250,15 +3293,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String playerBackgroundColor(int number) {
     return 'Colour $number';
   }
-
-  @override
-  String get lyricsTextSmall => 'Small text';
-
-  @override
-  String get lyricsTextMedium => 'Medium text';
-
-  @override
-  String get lyricsTextLarge => 'Large text';
 
   @override
   String get lyricsNotSent => 'Not sent yet';

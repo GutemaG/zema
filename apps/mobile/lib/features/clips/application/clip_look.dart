@@ -8,6 +8,7 @@ import '../../../app/theme/clip_colors.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_typography.dart';
 import '../data/clip_encoder.dart';
+import 'clip_gradient.dart';
 import 'clip_look_choices.dart';
 
 export 'clip_look_choices.dart';
@@ -326,6 +327,13 @@ Future<ui.Picture> _paintBase(ClipScene scene, ui.Size size) async {
       );
   } else if (scene.look.background == ClipBackground.color) {
     canvas.drawRect(area, Paint()..color = clipPlainColors[scene.look.color]);
+  } else if (scene.look.background == ClipBackground.mixed) {
+    paintClipGradient(
+      canvas,
+      size,
+      clipMixedColors[scene.look.mix],
+      scene.look.mixStyle,
+    );
   } else {
     final (light, dark) = await _tones(scene);
     canvas

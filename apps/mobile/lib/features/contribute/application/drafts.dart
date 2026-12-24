@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:clock/clock.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
@@ -97,6 +98,10 @@ class DraftEditor extends AsyncNotifier<ContributionDraft?> {
   ContributionDraft? _unsaved;
   Future<void> _saving = Future.value();
 
+  /// The draft when its lines were last timed: lyrics typed back after
+  /// being removed get their times back from it.
+  ContributionDraft? _timed;
+
   @override
   Future<ContributionDraft?> build() async {
     final database = ref.read(databaseProvider);
@@ -114,12 +119,34 @@ class DraftEditor extends AsyncNotifier<ContributionDraft?> {
     return (await database.draftsDao.get(id))?.draft;
   }
 
-  /// Applies [change] to the draft; it is saved shortly after.
+  /// [next] with the lines that stay from [current] keeping their times.
+  ContributionDraft _keepTimes(
+    ContributionDraft current,
+    ContributionDraft next,
+  ) {
+    if (!listEquals(next.starts, current.starts) ||
+        next.recording != current.recording ||
+        next.kind != current.kind ||
+        next.songId != current.songId) {
+      _timed = next;
+      return next;
+    }
+    final timed = _timed ??= current;
+    if (next.song == current.song) return next;
+    int count(List<Duration?> starts) => starts.nonNulls.length;
+    final kept = carryStarts(current.song, current.starts, next.song);
+    final back = carryStarts(timed.song, timed.starts, next.song);
+    return next.copyWith(starts: count(back) > count(kept) ? back : kept);
+  }
+
+  /// Applies [change] to the draft; it is saved shortly after. When it
+  /// changes the lyrics, the lines that stay keep their times.
   void edit(ContributionDraft Function(ContributionDraft draft) change) {
     final current = state.value;
     if (current == null) return;
-    final next = change(current);
-    if (next == current) return;
+    final changed = change(current);
+    if (changed == current) return;
+    final next = _keepTimes(current, changed);
     state = AsyncData(next);
     _unsaved = next;
     _timer?.cancel();

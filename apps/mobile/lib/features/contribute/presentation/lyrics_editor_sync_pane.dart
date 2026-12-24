@@ -8,7 +8,7 @@ import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'sync_playback.dart';
-import 'widgets/hold_to_repeat.dart';
+import '../../../shared/widgets/hold_to_repeat.dart';
 import 'sync_step.dart';
 
 /// The Sync tab: the song plays on its own player; the down arrow gives the
@@ -65,7 +65,7 @@ class _SyncPaneState extends ConsumerState<EditorSyncPane>
     final position = tappedAt(player.position);
     widget.onWork();
     _remember();
-    changeStarts((starts) => tapNext(starts, position));
+    tapLine(position);
     revealCurrent();
   }
 
@@ -132,7 +132,7 @@ class _SyncPaneState extends ConsumerState<EditorSyncPane>
     }
     final starts = lineStarts;
     final current = nextUntimed(starts);
-    final tapped = starts.lastIndexWhere((s) => s != null);
+    final tapped = lastTapped(starts);
     final playingLine = playing ? lineAt(starts, position) : null;
     final ready = audio == SyncAudio.ready;
     final anyTimed = starts.any((s) => s != null);
@@ -248,7 +248,7 @@ class _SyncPaneState extends ConsumerState<EditorSyncPane>
                     child: _BigButton(
                       icon: Icons.keyboard_arrow_up,
                       label: l10n.editorSyncBack,
-                      onPressed: anyTimed && ready
+                      onPressed: tapped != null && ready
                           ? () => unawaited(_up())
                           : null,
                       filled: false,

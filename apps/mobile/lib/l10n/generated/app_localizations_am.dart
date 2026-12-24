@@ -680,16 +680,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get clipStop => 'አቁም';
 
   @override
-  String get clipStartEarlier => 'አንድ መስመር ቀደም ብለህ ጀምር';
+  String get clipStartEarlier => 'አንድ ሰከንድ ቀደም ብለህ ጀምር';
 
   @override
-  String get clipStartLater => 'አንድ መስመር ዘግይተህ ጀምር';
+  String get clipStartLater => 'አንድ ሰከንድ ዘግይተህ ጀምር';
 
   @override
-  String get clipEndEarlier => 'አንድ መስመር ቀደም ብለህ ጨርስ';
+  String get clipEndEarlier => 'አንድ ሰከንድ ቀደም ብለህ ጨርስ';
 
   @override
-  String get clipEndLater => 'አንድ መስመር ዘግይተህ ጨርስ';
+  String get clipEndLater => 'አንድ ሰከንድ ዘግይተህ ጨርስ';
 
   @override
   String get clipWithoutSong => 'ያለ መዝሙሩ';
@@ -753,6 +753,18 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get clipBackgroundColor => 'ቀለም';
+
+  @override
+  String get clipBackgroundMixed => 'ድብልቅ ቀለሞች';
+
+  @override
+  String get clipMixBlend => 'ቅልቅል';
+
+  @override
+  String get clipMixGlow => 'ፍካት';
+
+  @override
+  String get clipMixWaves => 'ሞገድ';
 
   @override
   String clipColorNumber(int number) {
@@ -844,8 +856,42 @@ class AppLocalizationsAm extends AppLocalizations {
   String get clipMark => 'የዜማ ምልክት';
 
   @override
-  String clipRange(String start, String end, int seconds) {
-    return '$start – $end · $seconds ሰ';
+  String get clipStart => 'መጀመሪያ';
+
+  @override
+  String get clipEnd => 'መጨረሻ';
+
+  @override
+  String get clipStartAt => 'ክሊፑ የሚጀምርበት ሰዓት';
+
+  @override
+  String get clipEndAt => 'ክሊፑ የሚያበቃበት ሰዓት';
+
+  @override
+  String get clipStartAtLine => 'ወይም ከአንድ መስመር ጀምር';
+
+  @override
+  String get clipEndAfterLine => 'ወይም ከአንድ መስመር በኋላ ጨርስ';
+
+  @override
+  String get clipMinutes => 'ደቂቃ';
+
+  @override
+  String get clipSeconds => 'ሰከንድ';
+
+  @override
+  String clipUseTime(String time) {
+    return '$time ተጠቀም';
+  }
+
+  @override
+  String clipLength(int seconds) {
+    return 'ርዝመት፦ $seconds ሰ';
+  }
+
+  @override
+  String clipLengthChoice(int seconds) {
+    return '$seconds ሰ';
   }
 
   @override
@@ -1160,9 +1206,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get lyricsInstrumental => 'ሙዚቃ ብቻ';
-
-  @override
-  String get lyricsOptions => 'የግጥም አማራጮች';
 
   @override
   String get lyricsShowTransliteration => 'የላቲን አጻጻፍ አሳይ';
@@ -3217,15 +3260,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String playerBackgroundColor(int number) {
     return 'ቀለም $number';
   }
-
-  @override
-  String get lyricsTextSmall => 'ትንሽ ጽሑፍ';
-
-  @override
-  String get lyricsTextMedium => 'መካከለኛ ጽሑፍ';
-
-  @override
-  String get lyricsTextLarge => 'ትልቅ ጽሑፍ';
 
   @override
   String get lyricsNotSent => 'ገና አልተላከም';

@@ -128,7 +128,8 @@ class ClipState {
   final Duration end;
   final ClipLook look;
 
-  /// The frame at [start], or at the playing line while [playing].
+  /// The frame at [start], at the playing line while [playing], or at the
+  /// last line after [end] was moved.
   final ClipPreview? preview;
 
   /// Whether the selection is playing in the editor.
@@ -483,29 +484,13 @@ class ClipController extends Notifier<ClipState> {
       track.duration,
       movedStart: movedStart,
     );
-    if (range.start == state.start && range.end == state.end) return;
-    unawaited(stop());
-    state = state.copyWith(
-      start: range.start,
-      end: range.end,
-      phase: ClipPhase.ready,
-      clearClip: true,
-    );
-    _showRowAt(range.start);
+    _useRange(range);
   }
 
-  /// Moves the start (or the end) to the next or previous line.
-  void step({required bool start, required bool forward}) {
-    final at = start ? state.start : state.end;
-    final to = stepToLine(lineStarts, at, forward: forward);
-    final track = state.track;
-    if (track == null) return;
-    final range = clampClipRange(
-      start ? to : state.start,
-      start ? state.end : to,
-      track.duration,
-      movedStart: start,
-    );
+  void _useRange(({Duration start, Duration end}) range) {
+    if (state.phase == ClipPhase.making) return;
+    final sameStart = range.start == state.start;
+    if (sameStart && range.end == state.end) return;
     unawaited(stop());
     state = state.copyWith(
       start: range.start,
@@ -513,7 +498,55 @@ class ClipController extends Notifier<ClipState> {
       phase: ClipPhase.ready,
       clearClip: true,
     );
-    _showRowAt(range.start);
+    // The line the moved end is at: the first, or the last one shown.
+    _showRowAt(
+      sameStart ? range.end - const Duration(milliseconds: 1) : range.start,
+    );
+  }
+
+  /// Moves the start or the end to exactly the time given.
+  void setEdge({Duration? start, Duration? end}) {
+    final track = state.track;
+    if (track == null) return;
+    _useRange(
+      moveClipEdge(
+        state.start,
+        state.end,
+        track.duration,
+        newStart: start,
+        newEnd: end,
+      ),
+    );
+  }
+
+  /// Moves the start (or the end) by a second.
+  void step({required bool start, required bool forward}) => start
+      ? setEdge(start: stepSecond(state.start, forward: forward))
+      : setEdge(end: stepSecond(state.end, forward: forward));
+
+  /// Makes the clip [length] long, from its start.
+  void setLength(Duration length) {
+    final track = state.track;
+    if (track == null) return;
+    _useRange(clipRangeOf(state.start, length, track.duration));
+  }
+
+  /// The lines to choose the clip's start (or its end) by: when each starts
+  /// (or when it is over). Empty without timing.
+  List<({String text, Duration time})> edgeLines({required bool start}) {
+    final starts = lineStarts;
+    return [
+      for (final (i, text) in lines.indexed)
+        if (i < starts.length && text.trim().isNotEmpty)
+          (
+            text: text,
+            time: start
+                ? starts[i]
+                : i + 1 < starts.length
+                ? starts[i + 1]
+                : state.track?.duration ?? starts[i],
+          ),
+    ];
   }
 
   /// Plays the selection, pausing the main player, with the preview

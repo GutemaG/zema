@@ -698,16 +698,16 @@ class AppLocalizationsOm extends AppLocalizations {
   String get clipStop => 'Dhaabi';
 
   @override
-  String get clipStartEarlier => 'Sarara tokko dursii jalqabi';
+  String get clipStartEarlier => 'Sekondii tokko dursii jalqabi';
 
   @override
-  String get clipStartLater => 'Sarara tokko boodatti jalqabi';
+  String get clipStartLater => 'Sekondii tokko boodatti jalqabi';
 
   @override
-  String get clipEndEarlier => 'Sarara tokko dursii xumuri';
+  String get clipEndEarlier => 'Sekondii tokko dursii xumuri';
 
   @override
-  String get clipEndLater => 'Sarara tokko boodatti xumuri';
+  String get clipEndLater => 'Sekondii tokko boodatti xumuri';
 
   @override
   String get clipWithoutSong => 'Faarfannaa malee';
@@ -771,6 +771,18 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get clipBackgroundColor => 'Halluu';
+
+  @override
+  String get clipBackgroundMixed => 'Halluuwwan walmakaa';
+
+  @override
+  String get clipMixBlend => 'Makaa';
+
+  @override
+  String get clipMixGlow => 'Ifa';
+
+  @override
+  String get clipMixWaves => 'Dambalii';
 
   @override
   String clipColorNumber(int number) {
@@ -863,8 +875,42 @@ class AppLocalizationsOm extends AppLocalizations {
   String get clipMark => 'Mallattoo Zema';
 
   @override
-  String clipRange(String start, String end, int seconds) {
-    return '$start – $end · sek $seconds';
+  String get clipStart => 'Jalqaba';
+
+  @override
+  String get clipEnd => 'Xumura';
+
+  @override
+  String get clipStartAt => 'Kiliippiin yeroo itti jalqabu';
+
+  @override
+  String get clipEndAt => 'Kiliippiin yeroo itti xumuramu';
+
+  @override
+  String get clipStartAtLine => 'Yookaan sarara tokko irraa jalqabi';
+
+  @override
+  String get clipEndAfterLine => 'Yookaan sarara tokko booda xumuri';
+
+  @override
+  String get clipMinutes => 'daq';
+
+  @override
+  String get clipSeconds => 'sek';
+
+  @override
+  String clipUseTime(String time) {
+    return '$time fayyadami';
+  }
+
+  @override
+  String clipLength(int seconds) {
+    return 'Dheerina: sek $seconds';
+  }
+
+  @override
+  String clipLengthChoice(int seconds) {
+    return 'sek $seconds';
   }
 
   @override
@@ -1181,9 +1227,6 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get lyricsInstrumental => 'Muuziqaa qofa';
-
-  @override
-  String get lyricsOptions => 'Filannoo walaloo';
 
   @override
   String get lyricsShowTransliteration => 'Qubee Laatiinii agarsiisi';
@@ -3296,15 +3339,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String playerBackgroundColor(int number) {
     return 'Halluu $number';
   }
-
-  @override
-  String get lyricsTextSmall => 'Barreeffama xiqqaa';
-
-  @override
-  String get lyricsTextMedium => 'Barreeffama giddugaleessaa';
-
-  @override
-  String get lyricsTextLarge => 'Barreeffama guddaa';
 
   @override
   String get lyricsNotSent => 'Ammallee hin ergamne';

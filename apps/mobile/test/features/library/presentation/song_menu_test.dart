@@ -318,13 +318,15 @@ void main() {
       ]) {
         expect(find.text(heading), findsOneWidget, reason: heading);
       }
-      await tester.tap(find.byTooltip(_l10n.lyricsTextLarge));
+      await tester.tap(find.byTooltip(_l10n.lyricsTextLarger));
+      await tester.pump();
+      await tester.tap(find.byTooltip(_l10n.lyricsTextLarger));
       await tester.pump();
       await tester.tap(find.bySemanticsLabel(_l10n.playerBackgroundColor(2)));
       await tester.pumpAndSettle();
 
       final prefs = await savedPreferences();
-      expect(prefs.getDouble(LyricsDisplayController.scaleKey), 1.3);
+      expect(prefs.getDouble(LyricsDisplayController.scaleKey), 1.2);
       expect(
         prefs.getString(LyricsDisplayController.backgroundKey),
         PlayerBackground.values[2].name,

@@ -143,6 +143,17 @@ mixin SyncPlayback<T extends ConsumerStatefulWidget> on ConsumerState<T> {
         ),
       );
 
+  /// Times the next line at [at]. When a line after it already starts
+  /// before then, playback goes back to just before the line instead.
+  void tapLine(Duration at) {
+    final starts = lineStarts;
+    if (nextUntimed(starts) case final next? when isPastNext(starts, at)) {
+      unawaited(player.seek(redoPosition(starts, next)));
+      return;
+    }
+    changeStarts((starts) => tapNext(starts, at));
+  }
+
   /// Moves playback by [seconds] (back when negative), within the recording.
   Future<void> skip(int seconds) async {
     var at = player.position + Duration(seconds: seconds);
