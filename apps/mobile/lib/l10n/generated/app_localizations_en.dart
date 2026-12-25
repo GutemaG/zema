@@ -684,7 +684,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get songShareClip => 'Share clip';
 
   @override
-  String get songSharePicture => 'Share as picture';
+  String get songShareCard => 'Share lyrics card';
 
   @override
   String get cardPreview => 'Preview of the picture';
@@ -701,12 +701,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardShapeTall => 'Tall';
 
   @override
-  String cardBackgroundNumber(int number) {
-    return 'Background $number';
-  }
+  String get cardTextSize => 'Text size';
 
   @override
-  String get cardGennaGreeting => 'Melkam Genna';
+  String get cardAlignLeft => 'Left';
+
+  @override
+  String get cardOwnText => 'Your own text';
+
+  @override
+  String get cardOwnTextHint => 'Add a greeting, a name or anything you like';
+
+  @override
+  String get cardShowLink => 'Show the link on the card';
+
+  @override
+  String get cardMovePhoto => 'Drag the photo on the preview to move it';
+
+  @override
+  String get cardPhotoFailed => 'Zema can\'t use this photo. Try another one.';
 
   @override
   String get cardSaved => 'Saved to your gallery';

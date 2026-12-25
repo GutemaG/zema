@@ -214,8 +214,10 @@ GoRouter buildRouter(Ref ref, {String initialLocation = AppRoutes.home}) {
       ),
       GoRoute(
         path: AppRoutes.cardPath,
-        builder: (_, state) =>
-            LyricCardScreen(songId: state.uri.queryParameters['id']),
+        builder: (_, state) => LyricCardScreen(
+          songId: state.uri.queryParameters['id'],
+          trackId: int.tryParse(state.uri.queryParameters['track'] ?? ''),
+        ),
       ),
       GoRoute(
         path: AppRoutes.myContributions,

@@ -154,9 +154,12 @@ class SongMenu extends ConsumerWidget {
     final link = linkedSong == null
         ? null
         : ref.watch(songLinkTextProvider(linkedSong.id));
-    final hasLyrics =
-        linked || ref.watch(trackOwnCopyProvider(track.id)).value != null;
     final shown = ref.watch(trackLyricsProvider(track.id)).value;
+    // Lyrics from the catalog, or the user's own: sent, saved or a draft.
+    final hasLyrics =
+        linked ||
+        shown != null ||
+        ref.watch(trackOwnCopyProvider(track.id)).value != null;
     final unsentDraft = shown?.localDraftId;
     final overlay = ref.read(lyricsOverlayProvider);
     final choices = ref.read(overlayChoicesProvider.notifier);
@@ -337,13 +340,13 @@ class SongMenu extends ConsumerWidget {
                   () async => unawaited(router.push(AppRoutes.clip(track.id))),
                 ),
               ),
-            if (linkedSong != null && sharing.isSupported)
+            if (hasLyrics && sharing.isSupported)
               item(
                 Icons.image_outlined,
-                l10n.songSharePicture,
+                l10n.songShareCard,
                 close(
                   () async =>
-                      unawaited(router.push(AppRoutes.card(linkedSong.id))),
+                      unawaited(router.push(AppRoutes.trackCard(track.id))),
                 ),
               ),
             item(

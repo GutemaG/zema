@@ -43,3 +43,6 @@ const clipTextColors = <Color>[
   Color(0xFFA8E6CF),
   Color(0xFFF7B2C4),
 ];
+
+/// What darkens a photo behind a card's words, and their shadow on it.
+const cardShade = Color(0xFF000000);

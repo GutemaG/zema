@@ -119,10 +119,14 @@ Outside the app (Android only)
 - **Share lyrics link** for catalog songs, also in the song menu (C03) and with a clip:
   a web page (`https://zema-admin.pages.dev/s/<song id>`) that opens here when Zema is
   installed. See [admin-website.md](admin-website.md).
-- **Share as picture** (also in C03): up to 4 lines on a square or tall card, with the
+- **Share lyrics card** (also in C03, for any song with lyrics, the user's own included;
+  one not in the catalog has no address or link): up to 4 lines on a square or tall card, with the
   title, artist, Zema mark and the song's address; Share sends the link along, Save
-  puts it in Pictures/Zema. Three own designs (Genna night, two tibeb ones) and the
-  clip colours. A Genna greeting is offered from 17 December to 19 January.
+  puts it in Pictures/Zema. Three tabs: Lines; Background
+  (shape, any photo from the phone with a darkness slider and dragging to move it, mixed
+  colours as blend, glow or waves, plain colours); Text (size, left or centre, colour, and
+  the user's own words above the lyrics, empty by default; a switch hides the printed
+  address, and Share still sends the link).
 - **Share clip › Look › Background › Video** plays a video from the phone behind the
   lyrics, filling the frame, repeated when short, from a chosen time. **Video sound** is off
   at first; on, it plays softly under the song, or alone with Without the song. It uses the

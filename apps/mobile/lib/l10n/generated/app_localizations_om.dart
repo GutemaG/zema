@@ -692,7 +692,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get songShareClip => 'Kiliippii qoodi';
 
   @override
-  String get songSharePicture => 'Akka suuraatti qoodi';
+  String get songShareCard => 'Kaardii walaloo qoodi';
 
   @override
   String get cardPreview => 'Dur-mul\'ata suuraa';
@@ -709,12 +709,27 @@ class AppLocalizationsOm extends AppLocalizations {
   String get cardShapeTall => 'Dheeraa';
 
   @override
-  String cardBackgroundNumber(int number) {
-    return 'Duubbee $number';
-  }
+  String get cardTextSize => 'Hamma barreeffamaa';
 
   @override
-  String get cardGennaGreeting => 'Baga Ayyaana Qillee geessan';
+  String get cardAlignLeft => 'Bitaa';
+
+  @override
+  String get cardOwnText => 'Barreeffama kee';
+
+  @override
+  String get cardOwnTextHint =>
+      'Nagaa gaafannaa, maqaa ykn waan barbaadde dabali';
+
+  @override
+  String get cardShowLink => 'Liinkii kaardii irratti agarsiisi';
+
+  @override
+  String get cardMovePhoto => 'Suuraa sochoosuuf dur-mul\'ata irratti harkisi';
+
+  @override
+  String get cardPhotoFailed =>
+      'Zema suuraa kana fayyadamuu hin danda\'u. Kan biraa yaali.';
 
   @override
   String get cardSaved => 'Gaalarii keessatti olkaa\'ameera';

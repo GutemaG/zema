@@ -7,6 +7,7 @@ import 'package:zema/app/database/zema_database.dart' show ZemaDatabase;
 import 'package:zema/app/routes.dart';
 import 'package:zema/app/theme/player_backgrounds.dart';
 import 'package:zema/app/theme/zema_colors.dart';
+import 'package:zema/features/cards/presentation/lyric_card_view.dart';
 import 'package:zema/features/clips/application/clip_controller.dart';
 import 'package:zema/features/clips/data/clip_encoder.dart';
 import 'package:zema/features/library/application/library_access_controller.dart';
@@ -134,47 +135,70 @@ void main() {
       expect(find.text(_l10n.songChangeLyrics), findsNothing);
     });
 
-    testWidgets('Share clip shows for lyrics saved on this phone, not yet '
-        'approved', (tester) async {
-      final app = await _pump(
-        tester,
-        overrides: [
-          clipEncoderProvider.overrideWithValue(AndroidClipEncoder()),
-        ],
-      );
-      final tracks = (await tester.runAsync(app.db.libraryDao.allTracks))!;
-      await tester.runAsync(
-        () => app.db.ownCopiesDao.add(
-          OwnCopy(
-            contributionId: localCopyId(1),
-            kind: ContributionKind.newSong,
-            song: const Song(
-              id: '',
-              title: 'Amlak',
-              sections: [
-                LyricSection(
-                  id: 'v1',
-                  kind: SectionKind.verse,
-                  lines: [LyricLine('Line one')],
-                ),
-              ],
-              playOrder: ['v1'],
+    testWidgets(
+      'Share clip and card show for lyrics saved on this phone, not yet '
+      'approved',
+      (tester) async {
+        final app = await _pump(
+          tester,
+          overrides: [
+            clipEncoderProvider.overrideWithValue(AndroidClipEncoder()),
+          ],
+        );
+        final tracks = (await tester.runAsync(app.db.libraryDao.allTracks))!;
+        await tester.runAsync(
+          () => app.db.ownCopiesDao.add(
+            OwnCopy(
+              contributionId: localCopyId(1),
+              kind: ContributionKind.newSong,
+              song: const Song(
+                id: '',
+                title: 'Amlak',
+                sections: [
+                  LyricSection(
+                    id: 'v1',
+                    kind: SectionKind.verse,
+                    lines: [LyricLine('Line one')],
+                  ),
+                ],
+                playOrder: ['v1'],
+              ),
+              trackId: tracks.firstWhere((t) => t.title == 'Amlak').id,
+              submittedAt: DateTime.utc(2026, 11, 27),
             ),
-            trackId: tracks.firstWhere((t) => t.title == 'Amlak').id,
-            submittedAt: DateTime.utc(2026, 11, 27),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      await _openMenu(tester, 'Amlak');
-      expect(find.text(_l10n.songShareClip), findsOneWidget);
-      await tester.tapAt(const Offset(10, 10));
-      await tester.pumpAndSettle();
+        await _openMenu(tester, 'Amlak');
+        expect(find.text(_l10n.songShareClip), findsOneWidget);
+        await tester.tapAt(const Offset(10, 10));
+        await tester.pumpAndSettle();
 
-      await _openMenu(tester, 'Kidus');
-      expect(find.text(_l10n.songShareClip), findsNothing);
-    });
+        await _openMenu(tester, 'Kidus');
+        expect(find.text(_l10n.songShareClip), findsNothing);
+        expect(find.text(_l10n.songShareCard), findsNothing);
+        await tester.tapAt(const Offset(10, 10));
+        await tester.pumpAndSettle();
+
+        // The card has those lyrics, the file's artist, and no web address:
+        // the song isn't in the catalog.
+        await _openMenu(tester, 'Amlak');
+        await tester.ensureVisible(find.text(_l10n.songShareCard));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(_l10n.songShareCard));
+        for (var i = 0; i < 8; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+        }
+        final card = tester.widget<LyricCardView>(find.byType(LyricCardView));
+        expect(card.lines, ['Line one']);
+        expect((card.title, card.artist), ('Amlak', 'Zerfe'));
+        expect(card.songId, isNull);
+      },
+    );
 
     testWidgets('Play next and Add to queue, with a snackbar', (tester) async {
       final app = await _pump(tester);

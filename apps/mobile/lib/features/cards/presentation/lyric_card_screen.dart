@@ -8,35 +8,53 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
-import 'package:zema_core/zema_core.dart';
 
 import '../../../app/not_found_screen.dart';
-import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../catalog/application/song_link.dart';
 import '../../clips/application/clip_controller.dart';
+import '../../clips/application/clip_look.dart' show decodeClipCover;
 import '../../lyrics/application/lyrics_links.dart';
 import '../../lyrics/presentation/lyrics_view.dart';
-import '../application/card_background.dart';
 import '../application/lyric_card.dart';
+import 'lyric_card_options.dart';
 import 'lyric_card_view.dart';
 
 final _log = Logger('cards');
 
-/// Share as picture: pick up to [maxCardLines] lines of the song, a shape and
-/// a background, then Share (with the song's link) or Save.
+/// Share lyrics card: pick up to [maxCardLines] lines of the catalog song
+/// [songId], or of the lyrics shown for track [trackId], a background and how
+/// the text looks, then Share (with the song's link, if it has one) or Save.
 class LyricCardScreen extends ConsumerWidget {
-  const LyricCardScreen({super.key, required this.songId});
+  const LyricCardScreen({super.key, this.songId, this.trackId});
 
   final String? songId;
+  final int? trackId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final id = songId;
-    if (id == null) return const NotFoundScreen();
-    return switch (ref.watch(songProvider(id))) {
-      AsyncValue(value: final song?) => _Editor(song: song),
+    final AsyncValue<CardSong?> card;
+    if (songId case final id?) {
+      card = ref
+          .watch(songProvider(id))
+          .whenData(
+            (song) => song == null
+                ? null
+                : (
+                    song: song,
+                    title: song.title,
+                    artist: song.artist,
+                    linkId: song.id,
+                  ),
+          );
+    } else if (trackId case final id?) {
+      card = ref.watch(trackCardProvider(id));
+    } else {
+      return const NotFoundScreen();
+    }
+    return switch (card) {
+      AsyncValue(value: final card?) => _Editor(card: card),
       AsyncData() => const NotFoundScreen(),
       AsyncError(:final error) => Scaffold(
         appBar: AppBar(),
@@ -51,9 +69,9 @@ class LyricCardScreen extends ConsumerWidget {
 }
 
 class _Editor extends ConsumerStatefulWidget {
-  const _Editor({required this.song});
+  const _Editor({required this.card});
 
-  final Song song;
+  final CardSong card;
 
   @override
   ConsumerState<_Editor> createState() => _EditorState();
@@ -61,14 +79,71 @@ class _Editor extends ConsumerStatefulWidget {
 
 class _EditorState extends ConsumerState<_Editor> {
   final _picture = GlobalKey();
-  late final _season = isGennaSeason(ref.read(cardTodayProvider));
-  late var _greeting = _season;
   late var _chosen = {
-    for (var i = 0; i < 2 && i < cardLines(widget.song).length; i++) i,
+    for (var i = 0; i < 2 && i < cardLines(widget.card.song).length; i++) i,
   };
-  var _shape = CardShape.square;
-  var _background = CardBackground.values.first;
+  var _look = const CardLook();
+
+  /// The last photo picked, kept while a colour is tried instead.
+  PhotoBackground? _photo;
   var _busy = false;
+
+  @override
+  void dispose() {
+    _photo?.photo.dispose();
+    super.dispose();
+  }
+
+  void _setLook(CardLook look) => setState(() {
+    _look = look;
+    if (look.background case final PhotoBackground photo) _photo = photo;
+  });
+
+  Future<void> _pickPhoto() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).cardPhotoFailed;
+    ui.Image? image;
+    try {
+      final path = await ref.read(clipPicturePickerProvider)();
+      if (path == null) return;
+      image = await decodeClipCover(
+        await File(path).readAsBytes(),
+        width: 1440,
+      );
+    } on Exception catch (e, s) {
+      _log.warning('Could not use a photo', e, s);
+    }
+    if (image == null) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(failed)));
+      return;
+    }
+    if (!mounted) {
+      image.dispose();
+      return;
+    }
+    final old = _photo?.photo;
+    _setLook(_look.copyWith(background: PhotoBackground(image)));
+    // The old one is still drawn until the next frame.
+    if (old != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+    }
+  }
+
+  void _drag(DragUpdateDetails details, Size shown) {
+    final background = _look.background;
+    if (background is! PhotoBackground || _busy) return;
+    final scale = _look.shape.width / shown.width;
+    _setLook(
+      _look.copyWith(
+        background: background.moved(
+          details.delta * scale,
+          Size(_look.shape.width, _look.shape.height),
+        ),
+      ),
+    );
+  }
 
   /// The card as a PNG file, in the folder shared files are read from.
   Future<File> _render() async {
@@ -115,26 +190,25 @@ class _EditorState extends ConsumerState<_Editor> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final song = widget.song;
-    final link = ref.watch(songLinkTextProvider(song.id));
+    final (:song, :title, :artist, :linkId) = widget.card;
+    final link = linkId == null
+        ? null
+        : ref.watch(songLinkTextProvider(linkId));
     final encoder = ref.watch(clipEncoderProvider);
     final lines = cardLines(song);
     final chosen = _chosen.toList()..sort();
-    final artist = song.artist;
-    final name = artist == null ? song.title : '${song.title} – $artist';
+    final name = artist == null ? title : '$title – $artist';
     final ready = chosen.isNotEmpty && !_busy;
 
     final card = LyricCardView(
       lines: [for (final i in chosen) lines[i]],
-      title: song.title,
+      title: title,
       artist: artist,
-      songId: link == null ? null : song.id,
-      greeting: _season && _greeting ? l10n.cardGennaGreeting : null,
-      background: _background,
-      shape: _shape,
+      songId: link == null ? null : linkId,
+      look: _look,
     );
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.songSharePicture)),
+      appBar: AppBar(title: Text(l10n.songShareCard)),
       // A bottom bar, so messages show above the buttons, not on them.
       bottomNavigationBar: SafeArea(
         child: Padding(
@@ -204,9 +278,19 @@ class _EditorState extends ConsumerState<_Editor> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
                       child: AspectRatio(
-                        aspectRatio: _shape.width / _shape.height,
-                        child: FittedBox(
-                          child: RepaintBoundary(key: _picture, child: card),
+                        aspectRatio: _look.shape.width / _look.shape.height,
+                        child: LayoutBuilder(
+                          builder: (context, box) => GestureDetector(
+                            onPanUpdate: _look.background is PhotoBackground
+                                ? (d) => _drag(d, box.biggest)
+                                : null,
+                            child: FittedBox(
+                              child: RepaintBoundary(
+                                key: _picture,
+                                child: card,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -214,105 +298,23 @@ class _EditorState extends ConsumerState<_Editor> {
                 ),
               ),
             ),
-            Expanded(flex: 6, child: _options(l10n, lines, chosen)),
+            Expanded(
+              flex: 6,
+              child: LyricCardOptions(
+                look: _look,
+                photo: _photo,
+                lines: lines,
+                chosen: _chosen,
+                address: LyricCardView.addressOf(card.songId),
+                onLook: _setLook,
+                onPickPhoto: () => unawaited(_pickPhoto()),
+                onLine: (i) =>
+                    setState(() => _chosen = toggleCardLine(_chosen, i)),
+              ),
+            ),
           ],
         ),
       ),
-    );
-  }
-
-  Widget _options(AppLocalizations l10n, List<String> lines, List<int> chosen) {
-    final colors = context.zemaColors;
-    final textTheme = Theme.of(context).textTheme;
-    const side = EdgeInsets.symmetric(horizontal: ZemaSpacing.screenSide);
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 8),
-      children: [
-        SizedBox(
-          height: 64,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: side,
-            itemCount: CardBackground.values.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 10),
-            itemBuilder: (_, i) {
-              final background = CardBackground.values[i];
-              final selected = background == _background;
-              return Semantics(
-                button: true,
-                selected: selected,
-                label: l10n.cardBackgroundNumber(i + 1),
-                child: GestureDetector(
-                  onTap: () => setState(() => _background = background),
-                  child: Container(
-                    width: 64,
-                    foregroundDecoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: selected ? colors.primaryText : colors.line,
-                        width: selected ? 3 : 1,
-                      ),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: CustomPaint(
-                        painter: CardBackgroundPainter(background),
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-        Padding(
-          padding: side.copyWith(top: 12),
-          child: Wrap(
-            spacing: 8,
-            children: [
-              ChoiceChip(
-                label: Text(l10n.cardShapeSquare),
-                selected: _shape == CardShape.square,
-                onSelected: (_) => setState(() => _shape = CardShape.square),
-              ),
-              ChoiceChip(
-                label: Text(l10n.cardShapeTall),
-                selected: _shape == CardShape.tall,
-                onSelected: (_) => setState(() => _shape = CardShape.tall),
-              ),
-              if (_season)
-                FilterChip(
-                  label: Text(l10n.cardGennaGreeting),
-                  selected: _greeting,
-                  onSelected: (on) => setState(() => _greeting = on),
-                ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: side.copyWith(top: 12, bottom: 4),
-          child: Semantics(
-            header: true,
-            child: Text(
-              l10n.cardLinesHeading(maxCardLines),
-              style: textTheme.titleSmall?.copyWith(color: colors.muted),
-            ),
-          ),
-        ),
-        for (final (i, line) in lines.indexed)
-          CheckboxListTile(
-            dense: true,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: chosen.contains(i),
-            onChanged: chosen.length >= maxCardLines && !chosen.contains(i)
-                ? null
-                : (_) => setState(() => _chosen = toggleCardLine(_chosen, i)),
-            title: Text(
-              line,
-              style: textTheme.bodyLarge?.copyWith(color: colors.text),
-            ),
-          ),
-      ],
     );
   }
 }

@@ -909,8 +909,8 @@
   "@songShareClip": {
     "description": "Song menu: make a short video of the song with its lyrics."
   },
-  "songSharePicture": "Share as picture",
-  "@songSharePicture": {
+  "songShareCard": "Share lyrics card",
+  "@songShareCard": {
     "description": "Song menu, song page and screen title: make a picture of a few lyric lines to share."
   },
   "cardPreview": "Preview of the picture",
@@ -934,18 +934,33 @@
   "@cardShapeTall": {
     "description": "Card shape for stories and statuses."
   },
-  "cardBackgroundNumber": "Background {number}",
-  "@cardBackgroundNumber": {
-    "description": "Label of a background swatch for screen readers.",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      }
-    }
+  "cardTextSize": "Text size",
+  "@cardTextSize": {
+    "description": "Card editor: above the slider for the size of the lyrics."
   },
-  "cardGennaGreeting": "Melkam Genna",
-  "@cardGennaGreeting": {
-    "description": "Genna (Ethiopian Christmas) greeting printed on a card, and the chip that turns it on."
+  "cardAlignLeft": "Left",
+  "@cardAlignLeft": {
+    "description": "Card editor: the text starts at the left."
+  },
+  "cardOwnText": "Your own text",
+  "@cardOwnText": {
+    "description": "Card editor: words the user adds above the lyrics."
+  },
+  "cardOwnTextHint": "Add a greeting, a name or anything you like",
+  "@cardOwnTextHint": {
+    "description": "Under Your own text when it is empty."
+  },
+  "cardShowLink": "Show the link on the card",
+  "@cardShowLink": {
+    "description": "Switch for the song's web address printed on the picture."
+  },
+  "cardMovePhoto": "Drag the photo on the preview to move it",
+  "@cardMovePhoto": {
+    "description": "Card editor hint with a photo background."
+  },
+  "cardPhotoFailed": "Zema can't use this photo. Try another one.",
+  "@cardPhotoFailed": {
+    "description": "The picked photo can't be read."
   },
   "cardSaved": "Saved to your gallery",
   "@cardSaved": {

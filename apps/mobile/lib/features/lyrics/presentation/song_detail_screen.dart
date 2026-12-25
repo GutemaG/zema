@@ -127,7 +127,7 @@ class _SongDetail extends ConsumerWidget {
             ),
             if (sharing.isSupported)
               IconButton(
-                tooltip: l10n.songSharePicture,
+                tooltip: l10n.songShareCard,
                 icon: const Icon(Icons.image_outlined),
                 onPressed: () =>
                     unawaited(context.push<void>(AppRoutes.card(song.id))),

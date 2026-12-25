@@ -1257,8 +1257,8 @@ abstract class AppLocalizations {
   /// Song menu, song page and screen title: make a picture of a few lyric lines to share.
   ///
   /// In en, this message translates to:
-  /// **'Share as picture'**
-  String get songSharePicture;
+  /// **'Share lyrics card'**
+  String get songShareCard;
 
   /// Label of the card preview for screen readers.
   ///
@@ -1284,17 +1284,47 @@ abstract class AppLocalizations {
   /// **'Tall'**
   String get cardShapeTall;
 
-  /// Label of a background swatch for screen readers.
+  /// Card editor: above the slider for the size of the lyrics.
   ///
   /// In en, this message translates to:
-  /// **'Background {number}'**
-  String cardBackgroundNumber(int number);
+  /// **'Text size'**
+  String get cardTextSize;
 
-  /// Genna (Ethiopian Christmas) greeting printed on a card, and the chip that turns it on.
+  /// Card editor: the text starts at the left.
   ///
   /// In en, this message translates to:
-  /// **'Melkam Genna'**
-  String get cardGennaGreeting;
+  /// **'Left'**
+  String get cardAlignLeft;
+
+  /// Card editor: words the user adds above the lyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own text'**
+  String get cardOwnText;
+
+  /// Under Your own text when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a greeting, a name or anything you like'**
+  String get cardOwnTextHint;
+
+  /// Switch for the song's web address printed on the picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the link on the card'**
+  String get cardShowLink;
+
+  /// Card editor hint with a photo background.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the photo on the preview to move it'**
+  String get cardMovePhoto;
+
+  /// The picked photo can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Zema can\'t use this photo. Try another one.'**
+  String get cardPhotoFailed;
 
   /// Snackbar after saving the picture.
   ///

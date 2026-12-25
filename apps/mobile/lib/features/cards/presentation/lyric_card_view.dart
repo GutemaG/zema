@@ -1,22 +1,20 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/links.dart';
+import '../../../app/theme/clip_colors.dart';
 import '../../../app/theme/zema_typography.dart';
-import '../application/card_background.dart';
 import '../application/lyric_card.dart';
 
-/// The picture itself, laid out at [shape]'s size whatever the phone's text
+/// The picture itself, laid out at its shape's size whatever the phone's text
 /// size is.
 class LyricCardView extends StatelessWidget {
   const LyricCardView({
     super.key,
     required this.lines,
     required this.title,
-    required this.background,
-    required this.shape,
+    required this.look,
     this.artist,
     this.songId,
-    this.greeting,
   });
 
   final List<String> lines;
@@ -25,64 +23,93 @@ class LyricCardView extends StatelessWidget {
 
   /// The catalog song whose address is printed; null for none.
   final String? songId;
-  final String? greeting;
-  final CardBackground background;
-  final CardShape shape;
+  final CardLook look;
 
   /// A longer address wouldn't fit on one line, and nobody would type it.
   static const _longestAddress = 44;
 
+  /// The address printed for the catalog song [songId]; null for none.
+  static String? addressOf(String? songId) {
+    if (songId == null) return null;
+    final link = ZemaLinks.song(songId);
+    final address = '${link.host}${link.path}';
+    return address.length <= _longestAddress ? address : null;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final color = background.text;
+    final shape = look.shape;
+    final background = look.background;
+    final color = clipTextColors[look.textColor];
+    final side = look.centered ? TextAlign.center : TextAlign.left;
     TextStyle style(double size, FontWeight weight, {double alpha = 1}) =>
         TextStyle(
+          // Nothing from the app's own text, such as letter spacing, so the
+          // lines are drawn just as they were measured.
+          inherit: false,
+          textBaseline: TextBaseline.alphabetic,
           fontFamily: ZemaTypography.latinFamily,
           fontFamilyFallback: ZemaTypography.fallback,
           fontSize: size,
           fontWeight: weight,
           height: ZemaTypography.ethiopicLineHeight,
           color: color.withValues(alpha: alpha),
+          shadows: background is PhotoBackground
+              ? [Shadow(color: cardShade.withValues(alpha: 0.5), blurRadius: 6)]
+              : null,
         );
-    final link = songId == null ? null : ZemaLinks.song(songId!);
-    final address = link == null ? null : '${link.host}${link.path}';
+    final address = look.showLink ? addressOf(songId) : null;
     final tall = shape == CardShape.tall;
-    return MediaQuery.withNoTextScaling(
+    return MediaQuery(
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.noScaling, boldText: false),
       child: SizedBox(
         width: shape.width,
         height: shape.height,
         child: CustomPaint(
           painter: CardBackgroundPainter(background),
           child: Padding(
-            // Clear of the woven bands, and of the buttons stories put on top.
+            // Clear of the buttons stories put on top.
             padding: EdgeInsets.fromLTRB(
               28,
-              tall ? 72 : 40,
+              tall ? 72 : 28,
               28,
-              tall ? 64 : 38,
+              tall ? 64 : 26,
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (greeting case final greeting?)
-                  Text(greeting, style: style(15, FontWeight.w600)),
+                if (look.ownText.trim() case final own when own.isNotEmpty)
+                  Text(
+                    own,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: side,
+                    style: style(16, FontWeight.w600),
+                  ),
                 Expanded(
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(maxWidth: shape.width - 56),
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final text = lines.join('\n');
+                      final base = style(1, FontWeight.w700);
+                      return Align(
+                        alignment: look.centered
+                            ? Alignment.center
+                            : Alignment.centerLeft,
                         child: Text(
-                          lines.join('\n'),
-                          style: style(
-                            (lines.length <= 2 ? 30 : 25) + (tall ? 5 : 0),
-                            FontWeight.w700,
+                          text,
+                          textAlign: side,
+                          style: base.copyWith(
+                            fontSize: fittedCardText(
+                              text,
+                              base,
+                              look.textSizeFor(lines.length),
+                              box.biggest,
+                            ),
                           ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -118,7 +145,7 @@ class LyricCardView extends StatelessWidget {
                     ),
                   ],
                 ),
-                if (address != null && address.length <= _longestAddress)
+                if (address != null)
                   Text(
                     address,
                     maxLines: 1,

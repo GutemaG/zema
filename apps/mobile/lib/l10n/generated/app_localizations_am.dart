@@ -674,7 +674,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get songShareClip => 'ክሊፕ አጋራ';
 
   @override
-  String get songSharePicture => 'በምስል አጋራ';
+  String get songShareCard => 'የግጥም ካርድ አጋራ';
 
   @override
   String get cardPreview => 'የምስሉ ቅድመ እይታ';
@@ -691,12 +691,25 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cardShapeTall => 'ረጅም';
 
   @override
-  String cardBackgroundNumber(int number) {
-    return 'ዳራ $number';
-  }
+  String get cardTextSize => 'የጽሑፍ መጠን';
 
   @override
-  String get cardGennaGreeting => 'መልካም ገና';
+  String get cardAlignLeft => 'ግራ';
+
+  @override
+  String get cardOwnText => 'የራስዎ ጽሑፍ';
+
+  @override
+  String get cardOwnTextHint => 'ሰላምታ፣ ስም ወይም የፈለጉትን ይጨምሩ';
+
+  @override
+  String get cardShowLink => 'ሊንኩን በካርዱ ላይ አሳይ';
+
+  @override
+  String get cardMovePhoto => 'ፎቶውን ለማንቀሳቀስ በቅድመ እይታው ላይ ይጎትቱት';
+
+  @override
+  String get cardPhotoFailed => 'ዜማ ይህን ፎቶ መጠቀም አይችልም። ሌላ ይሞክሩ።';
 
   @override
   String get cardSaved => 'በጋለሪዎ ተቀምጧል';

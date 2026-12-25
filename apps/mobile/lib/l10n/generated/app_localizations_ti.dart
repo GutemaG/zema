@@ -674,7 +674,7 @@ class AppLocalizationsTi extends AppLocalizations {
   String get songShareClip => 'ክሊፕ ኣካፍል';
 
   @override
-  String get songSharePicture => 'ብስእሊ ኣካፍል';
+  String get songShareCard => 'ካርድ ግጥሚ ኣካፍል';
 
   @override
   String get cardPreview => 'ቅድመ-ትርኢት ስእሊ';
@@ -691,12 +691,25 @@ class AppLocalizationsTi extends AppLocalizations {
   String get cardShapeTall => 'ነዊሕ';
 
   @override
-  String cardBackgroundNumber(int number) {
-    return 'ድሕረ-ባይታ $number';
-  }
+  String get cardTextSize => 'ዓቐን ጽሑፍ';
 
   @override
-  String get cardGennaGreeting => 'ርሑስ በዓል ልደት';
+  String get cardAlignLeft => 'ጸጋም';
+
+  @override
+  String get cardOwnText => 'ናትካ ጽሑፍ';
+
+  @override
+  String get cardOwnTextHint => 'ሰላምታ፣ ስም ወይ ዝደለኻዮ ወስኽ';
+
+  @override
+  String get cardShowLink => 'ነቲ ሊንክ ኣብቲ ካርድ ኣርኢ';
+
+  @override
+  String get cardMovePhoto => 'ነቲ ስእሊ ንምንቅስቓስ ኣብ ቅድመ-ትርኢት ስሓቦ';
+
+  @override
+  String get cardPhotoFailed => 'ዜማ ነዚ ስእሊ ክጥቀመሉ ኣይክእልን። ካልእ ፈትን።';
 
   @override
   String get cardSaved => 'ኣብ ጋለሪኹም ተዓቂቡ';
