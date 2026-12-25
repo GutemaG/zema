@@ -231,15 +231,21 @@ void main() {
       expect(find.byType(TrackRow), findsNothing);
     });
 
-    testWidgets('asks for audio access like Library', (tester) async {
+    testWidgets('without audio access, offers it above the catalog search', (tester) async {
       await _pump(
         tester,
         permissions: FakeAudioPermissionService(current: AudioAccess.denied),
         explained: false,
       );
 
-      expect(find.text(_l10n.libraryAccessTitle), findsOneWidget);
-      expect(find.byType(TextField), findsNothing);
+      expect(find.text(_l10n.libraryAccessDeniedMessage), findsOneWidget);
+      expect(find.byType(TextField), findsOneWidget);
+
+      await tester.tap(find.text(_l10n.libraryAccessAllow));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.libraryAccessDeniedMessage), findsNothing);
+      await _type(tester, 'amlak');
+      expect(find.byType(TrackRow), findsWidgets);
     });
 
     testWidgets('fits at 1.3× on a small phone, light and dark', (

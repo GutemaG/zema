@@ -1,0 +1,118 @@
+/* Zema's public pages: cotton white, deep green ink, and adey abeba yellow kept
+   for one thing, the line being sung. */
+@font-face{font-family:"Zema Serif";src:url(noto-serif-ethiopic.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+1200-1399,U+2D80-2DDE,U+AB01-AB2E}
+@font-face{font-family:"Zema Serif";src:url(noto-serif-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  color-scheme:light dark;
+  --bg:#f6faf5;--card:#fff;--ink:#13271e;--muted:#4f6459;--line:#d5e0d7;
+  --green:#0b6e4f;--on-green:#fff;--sung:#f2b01e;--on-sung:#13271e;
+  --serif:"Zema Serif","Noto Serif Ethiopic",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Ethiopic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c1712;--card:#14241c;--ink:#e9f3ec;--muted:#9fb5a8;--line:#263a30;
+  --green:#63d3a4;--on-green:#0c1712;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--sans)}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+a{color:var(--green);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--sung);outline-offset:2px}
+.hidden,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:absolute;z-index:9;padding:.75rem 1rem;background:var(--card)}
+h1,h2{font-family:var(--serif);line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+button,.actions a{font:inherit;font-weight:600;min-height:2.75rem;padding:.5rem 1.1rem;border-radius:.5rem;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.actions a:hover{border-color:var(--green)}
+
+.top::before{content:"";display:block;height:12px;background:var(--green) url(tibeb.svg) repeat-x}
+.top .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;justify-content:space-between;padding-block:1rem}
+.brand{font:700 1.5rem/1.2 var(--serif);color:var(--ink);text-decoration:none}
+.brand span{color:var(--green)}
+.search{display:flex;gap:.5rem;flex:1 1 18rem;max-width:30rem}
+.search input{flex:1;min-width:0;font:inherit;min-height:2.75rem;padding:.5rem .9rem;border:1px solid var(--muted);border-radius:.5rem;background:var(--card);color:var(--ink)}
+.search input::placeholder{color:var(--muted);opacity:1}
+.search button{background:var(--green);border-color:var(--green);color:var(--on-green)}
+
+main{padding-block:1.5rem 4rem;min-height:70vh}
+.page-title{font-size:clamp(1.6rem,1.2rem + 1.8vw,2.4rem);margin:.5rem 0 1rem}
+.filter{display:flex;gap:1.5rem;border-bottom:1px solid var(--line)}
+.filter a{padding:.6rem 0;color:var(--muted);text-decoration:none;font-weight:600}
+.filter a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--green)}
+.songs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));column-gap:2.5rem}
+.songs li{border-bottom:1px solid var(--line)}
+.songs a{display:block;height:100%;padding:1rem 0;color:inherit;text-decoration:none}
+.songs span{display:block;overflow-wrap:anywhere}
+.name{font:600 1.15rem/1.5 var(--serif)}
+.songs a:hover .name{color:var(--green)}
+.sub{color:var(--muted);font-size:.94rem}
+.match{font-family:var(--serif);font-size:.94rem;margin-top:.35rem;padding-left:.75rem;border-left:3px solid var(--line)}
+.songs .tag{display:inline-block;margin-top:.5rem;padding:.05rem .55rem;font-size:.82rem;font-weight:600;border:1px solid var(--green);border-radius:.3rem;color:var(--green)}
+.songs .synced{background:var(--green);color:var(--on-green)}
+.pages{display:flex;gap:1.5rem;margin-top:2rem;font-weight:600}
+.empty{margin-top:1.5rem}
+
+.song h1{font-size:clamp(1.8rem,1.3rem + 2.2vw,2.8rem);margin:.25rem 0}
+.latin-title{font-size:1.15rem;margin:0;color:var(--muted)}
+.by{margin:.35rem 0 1.25rem;color:var(--muted)}
+.player{z-index:2}
+.screen{aspect-ratio:16/9;min-height:200px;width:100%;display:grid;place-items:center;background:#0a3d2d;border-radius:.6rem;overflow:hidden}
+.screen iframe{width:100%;height:100%;border:0;display:block}
+#play{border:0;background:#f6faf5;color:#13271e;gap:.6rem;padding-inline:1.4rem}
+#play svg{width:1.3rem;fill:#0b6e4f}
+.note{color:var(--muted);font-size:.94rem;margin:.6rem 0}
+.note:empty{display:none}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+#open{background:var(--green);border-color:var(--green);color:var(--on-green)}
+
+.lyrics{font-family:var(--serif)}
+.lyrics-head{display:flex;justify-content:space-between;align-items:center;margin:2rem 0 .5rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.lyrics-head h2{font-size:1.15rem;margin:0}
+.lyrics-head button{font-family:var(--sans);font-size:.94rem}
+[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.lyrics section{margin:1.5rem 0}
+.lyrics h3{font:600 .94rem/1.4 var(--sans);color:var(--muted);margin:0 0 .25rem}
+.chorus{padding-left:1rem;border-left:3px solid var(--green)}
+.lyrics ul{list-style:none;margin:0;padding:0}
+.line{display:block;width:100%;font:500 1.25rem/1.65 var(--serif);text-align:left;overflow-wrap:anywhere;padding:.2rem 0;color:var(--ink)}
+.line .latin{display:none;font:400 1rem/1.5 var(--sans);color:var(--muted)}
+.with-latin .latin{display:block}
+button.line{border:0;background:none;border-radius:.4rem;padding:.35rem .6rem;margin-left:-.6rem;width:calc(100% + .6rem);min-height:0;transition:background-color .2s,color .2s}
+button.line:hover{background:var(--card)}
+.following .line{color:var(--muted)}
+.lyrics .line.now{background:var(--sung);color:var(--on-sung);font-weight:700}
+.line.now .latin{color:inherit}
+
+@media (max-width:55.99rem){
+  /* The video stays in view while the lyrics scroll under it. */
+  .watching .side{display:contents}
+  .watching .song{display:block}
+  .watching .player{position:sticky;top:0;margin-inline:-1.25rem;background:var(--bg)}
+  .watching .screen{border-radius:0}
+  .watching .line{scroll-margin-top:16rem}
+}
+@media (min-width:56rem){
+  .song{display:grid;grid-template-columns:minmax(0,27rem) minmax(0,1fr);gap:4rem;align-items:start}
+  .side{position:sticky;top:1.5rem}
+  .lyrics-head{margin-top:.5rem}
+  .line{font-size:1.4rem}
+}
+/* A phone on its side: video beside the words. */
+@media (max-height:30rem) and (min-width:40rem) and (max-width:55.99rem){
+  .watching .song{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+  .watching .side{display:block;position:sticky;top:0}
+  .watching .side>:not(.player){display:none}
+  .watching .player{position:static;margin:0}
+  .watching .line{scroll-margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+footer{border-top:1px solid var(--line);padding-block:1.25rem 2rem;display:flex;gap:1.5rem;flex-wrap:wrap}
+
+/* Privacy, terms and account deletion. */
+.doc>*{max-width:44rem}
+.doc h1{font-size:clamp(1.7rem,1.3rem + 1.8vw,2.4rem);margin:.5rem 0}
+.doc h2{font-size:1.25rem;margin:2.25rem 0 .5rem}
+.doc .date{color:var(--muted);margin:0 0 1.5rem}
+.doc li{margin:.35rem 0}
+.doc table{border-collapse:collapse}
+.doc :is(td,th){border-bottom:1px solid var(--line);padding:.6rem .75rem .6rem 0;text-align:left;vertical-align:top}

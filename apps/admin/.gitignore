@@ -49,3 +49,6 @@ app.*.map.json
 
 # Cloudflare wrangler cache
 .wrangler/
+
+# Written by tool/site_config.mjs
+/site/config.generated.js

@@ -189,6 +189,8 @@
   "songHidden": "\"{title}\" dhokfameera",
   "songShare": "Qoodi",
   "songShareFailed": "Faarfannaa kanaaf qooduu banuun hin danda'amne",
+  "songShareLink": "Geessituu walaloo qoodi",
+  "songShareLinkFailed": "Qooduu banuun hin danda'amne",
   "songShareClip": "Kiliippii qoodi",
   "clipTitle": "Kiliippii qoodi",
   "clipPreview": "Dur-mul'ata viidiyoo",

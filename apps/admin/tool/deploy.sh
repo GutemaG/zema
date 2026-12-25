@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the admin website against the hosted backend and uploads it to
+# Builds the admin website and the public pages against the hosted backend and uploads it to
 # Cloudflare Pages. Run `npx wrangler login` once first. See docs/admin-website.md.
 set -euo pipefail
 
@@ -12,5 +12,7 @@ if [[ ! -f $config ]]; then
   exit 1
 fi
 
+node --test site/*.test.js
+node tool/site_config.mjs "$config"
 flutter build web --release --dart-define-from-file="$config"
 npx wrangler pages deploy build/web --project-name "$project" --branch main

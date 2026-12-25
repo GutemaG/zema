@@ -1236,6 +1236,18 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open sharing for this song'**
   String get songShareFailed;
 
+  /// Song menu and song page: send a web link to the song's lyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Share lyrics link'**
+  String get songShareLink;
+
+  /// Snackbar when the share sheet could not be opened for a link.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open sharing'**
+  String get songShareLinkFailed;
+
   /// Song menu: make a short video of the song with its lyrics.
   ///
   /// In en, this message translates to:

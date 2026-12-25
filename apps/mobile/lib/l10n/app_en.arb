@@ -897,6 +897,14 @@
   "@songShareFailed": {
     "description": "Snackbar when the share sheet could not be opened."
   },
+  "songShareLink": "Share lyrics link",
+  "@songShareLink": {
+    "description": "Song menu and song page: send a web link to the song's lyrics."
+  },
+  "songShareLinkFailed": "Couldn't open sharing",
+  "@songShareLinkFailed": {
+    "description": "Snackbar when the share sheet could not be opened for a link."
+  },
   "songShareClip": "Share clip",
   "@songShareClip": {
     "description": "Song menu: make a short video of the song with its lyrics."

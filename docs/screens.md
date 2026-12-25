@@ -108,6 +108,7 @@ Outside the app (Android only)
 - Results grouped by type; each song row has favorite toggle and song menu (C03).
 - Searches both the local library and the cloud lyrics catalog (cloud results need
   network; local works offline).
+- Without music access the catalog is still searched; a row offers to allow access.
 - Recent searches (clearable) and popular songs when the field is empty.
 - No results: "Add this song's lyrics" → S19 (P2).
 
@@ -115,6 +116,9 @@ Outside the app (Android only)
 **Purpose:** everything about one song.
 - Header: art, title, transliteration, artist, album. Actions: Play, favorite,
   add to playlist (C04), share.
+- **Share lyrics link** for catalog songs, also in the song menu (C03) and with a clip:
+  a web page (`https://zema-admin.pages.dev/s/<song id>`) that opens here when Zema is
+  installed. See [admin-website.md](admin-website.md).
 - **Not on the phone:** Play video opens the song's YouTube video over its lyrics, which
   follow it when they are timed for that video. Without a known video: Add a YouTube link.
 - **Lyrics tab:** structured lyrics — verses, chorus blocks with "↻ repeat" markers;

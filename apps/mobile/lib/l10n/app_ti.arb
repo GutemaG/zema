@@ -189,6 +189,8 @@
   "songHidden": "\"{title}\" ተሓቢኡ",
   "songShare": "ኣካፍል",
   "songShareFailed": "ነዚ መዝሙር ምክፋል ምኽፋት ኣይተኻእለን",
+  "songShareLink": "ሊንክ ግጥሚ ኣካፍል",
+  "songShareLinkFailed": "ምክፋል ምኽፋት ኣይተኻእለን",
   "songShareClip": "ክሊፕ ኣካፍል",
   "clipTitle": "ክሊፕ ኣካፍል",
   "clipPreview": "ቅድመ-ትርኢት ቪድዮ",

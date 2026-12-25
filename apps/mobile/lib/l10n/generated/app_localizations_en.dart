@@ -675,6 +675,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get songShareFailed => 'Couldn\'t open sharing for this song';
 
   @override
+  String get songShareLink => 'Share lyrics link';
+
+  @override
+  String get songShareLinkFailed => 'Couldn\'t open sharing';
+
+  @override
   String get songShareClip => 'Share clip';
 
   @override

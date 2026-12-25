@@ -683,6 +683,12 @@ class AppLocalizationsOm extends AppLocalizations {
       'Faarfannaa kanaaf qooduu banuun hin danda\'amne';
 
   @override
+  String get songShareLink => 'Geessituu walaloo qoodi';
+
+  @override
+  String get songShareLinkFailed => 'Qooduu banuun hin danda\'amne';
+
+  @override
   String get songShareClip => 'Kiliippii qoodi';
 
   @override

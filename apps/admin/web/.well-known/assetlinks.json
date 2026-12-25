@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zemaapp.zema",
+      "sha256_cert_fingerprints": ["25:98:CE:61:91:6B:C9:85:CA:AD:21:9D:87:17:E1:E2:44:B4:13:21:83:11:C5:4D:B1:91:BF:D6:53:67:41:E2"]
+    }
+  }
+]

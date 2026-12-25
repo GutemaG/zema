@@ -69,6 +69,12 @@ GoRouter buildRouter(Ref ref, {String initialLocation = AppRoutes.home}) {
     },
     routes: [
       GoRoute(path: '/', redirect: (_, _) => AppRoutes.home),
+      // A shared link (ZemaLinks.song), over Home so Back stays in Zema.
+      GoRoute(
+        path: '/s/:id',
+        redirect: (_, state) =>
+            AppRoutes.song(state.pathParameters['id']!, base: AppRoutes.home),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),

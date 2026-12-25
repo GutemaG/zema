@@ -13,8 +13,10 @@ import 'package:zema_core/zema_core.dart';
 
 import '../../../app/database/database_provider.dart';
 import '../../../app/preferences_provider.dart';
+import '../../catalog/application/song_link.dart';
 import '../../library/application/artwork_provider.dart';
 import '../../library/application/song_info.dart';
+import '../../lyrics/application/lyrics_links.dart';
 import '../../lyrics/application/track_lyrics.dart';
 import '../../player/application/player_providers.dart';
 import '../data/clip_encoder.dart';
@@ -714,7 +716,12 @@ class ClipController extends Notifier<ClipState> {
   Future<bool> share() async {
     final clip = state.clip;
     if (clip == null) return false;
-    return ref.read(clipEncoderProvider).share(clip.path, text: shareText);
+    final song = ref.read(trackSongProvider(trackId)).value;
+    // The link brings whoever sees the clip to the song's lyrics.
+    final text = song == null
+        ? shareText
+        : ref.read(songLinkTextProvider(song.id)) ?? shareText;
+    return ref.read(clipEncoderProvider).share(clip.path, text: text);
   }
 
   Future<bool> save() async {

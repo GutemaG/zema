@@ -5,25 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy · Zema</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<style>
-:root{color-scheme:light dark;--fg:#1d1b20;--muted:#5f5a66;--bg:#fbf9fc;--line:#e3dfe8;--accent:#4a5bd4}
-@media (prefers-color-scheme:dark){:root{--fg:#ece8f0;--muted:#a9a3b2;--bg:#09101a;--line:#253042;--accent:#9aa8ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Ethiopic",sans-serif}
-main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:8px}header img{width:40px;height:40px;border-radius:10px}
-header a{color:inherit;text-decoration:none;font-weight:600;font-size:20px}
-h1{font-size:28px;line-height:1.25;margin:24px 0 4px}h2{font-size:19px;margin:32px 0 8px}
-.date{color:var(--muted);margin:0 0 24px}a{color:var(--accent)}
-nav{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
-table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-li{margin:4px 0}
-</style>
+<link rel="stylesheet" href="site/site.css">
 </head>
 <body>
-<main>
-<header><img src="icons/Icon-192.png" alt=""><a href="privacy.html">Zema</a></header>
+<header class="top"><div class="wrap"><a class="brand" href="/songs">Zema <span lang="am">ዜማ</span></a></div></header>
+<main class="wrap doc">
 <h1>Privacy policy</h1>
-<p class="date">Last updated 24 December 2026</p>
+<p class="date">Last updated 25 December 2026</p>
 
 <p>Zema is a music player and synced-lyrics app for Ethiopian Orthodox mezmur and other
 songs. This policy explains what Zema collects, why, and the choices you have. Zema has
@@ -35,8 +23,8 @@ no ads, does not sell data, and does not use analytics or tracking services.</p>
 <li><strong>Your music stays on your phone.</strong> Zema reads your audio files to play
 them and match them to songs. The files, their names and your listening history are not
 sent anywhere.</li>
-<li><strong>Song information is downloaded.</strong> Zema asks our server for songs,
-lyrics and translations. The server sees an ordinary web request, as any website does.</li>
+<li><strong>Song information is downloaded.</strong> Zema, and its web pages, ask our server
+for songs, lyrics and translations, and send it what you search for. The server sees an ordinary web request, as any website does.</li>
 <li><strong>Identifying a song by sound.</strong> When you use Listen, Zema records a
 few seconds through the microphone and turns them into a fingerprint: a list of numbers
 that can't be turned back into sound. Only the fingerprint is sent to find the song. The
@@ -87,7 +75,8 @@ name as the contributor. Your email address is never shown to other users.</p>
 <li><strong>YouTube</strong>: Zema uses YouTube API Services. When you link a video to
 lyrics, Zema asks YouTube for its title and picture (kept on your phone for up to 30
 days). That video, and one you open with Play video on a song's page, plays in YouTube's
-own player, in its privacy-enhanced mode. YouTube then receives what any website with a YouTube video sends, such as your IP address, under the
+own player, in its privacy-enhanced mode. On Zema's web pages, nothing is loaded from
+YouTube until you press Play video. YouTube then receives what any website with a YouTube video sends, such as your IP address, under the
 <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Zema sends
 YouTube nothing about you or your account. Videos can also open in the YouTube app, under
 YouTube's own policy.</li>
@@ -118,7 +107,7 @@ changes will also be shown in the app.</p>
 <h2>Contact</h2>
 <p>Questions or requests about your data: <a href="mailto:birhanu.gudisa.tolosa@gmail.com">birhanu.gudisa.tolosa@gmail.com</a></p>
 
-<nav><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="delete-account.html">Delete your account</a></nav>
 </main>
+<footer class="wrap"><a href="/songs">Songs</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="delete-account.html">Delete your account</a></footer>
 </body>
 </html>

@@ -100,6 +100,15 @@ class FakeAudioShareService implements AudioShareService {
     shared.add(track);
     return true;
   }
+
+  final sharedTexts = <String>[];
+
+  @override
+  Future<bool> shareText(String text) async {
+    if (fails) return false;
+    sharedTexts.add(text);
+    return true;
+  }
 }
 
 /// An in-memory database that closes its streams synchronously, so widget

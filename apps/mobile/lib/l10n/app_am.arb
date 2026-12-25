@@ -189,6 +189,8 @@
   "songHidden": "\"{title}\" ተደብቋል",
   "songShare": "አጋራ",
   "songShareFailed": "ለዚህ መዝሙር ማጋራትን መክፈት አልተቻለም",
+  "songShareLink": "የግጥሙን አገናኝ አጋራ",
+  "songShareLinkFailed": "ማጋራትን መክፈት አልተቻለም",
   "songShareClip": "ክሊፕ አጋራ",
   "clipTitle": "ክሊፕ አጋራ",
   "clipPreview": "የቪዲዮው ቅድመ እይታ",

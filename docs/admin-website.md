@@ -38,6 +38,29 @@ gives a CSV to start from.
 It builds with `apps/mobile/config/backend.prod.local.json` (URL and anon key only) and
 uploads `build/web`. Deploying on push waits for CI on GitHub.
 
+## Public pages
+
+The same site serves pages anyone can open, made on request by Cloudflare Pages
+Functions (`functions/`, with the logic in `site/`), without Flutter:
+
+- `/s/<song id>`: a song's lyrics and its YouTube video. When that video is timed, the
+  lyrics follow it. A timing made for a phone file is never used for a video.
+- `/songs`: the newest songs, `?video=1` those with a video, `?q=` search.
+
+They read the public tables with the anon key (not `get_song`, which counts fetches for
+"wanted songs") and are cached for 10 minutes. They carry `noindex`, so search engines
+leave them out: remove it in `site/pages.js` once Zema has its own domain and the right
+to publish the lyrics. Colours and type are in `web/site/site.css`.
+
+`/s/…` links open in the app: `web/.well-known/assetlinks.json` lists the keys Zema is
+signed with (see [play-store.md](play-store.md) §5), and the address is also in
+`AndroidManifest.xml` and `apps/mobile/lib/app/links.dart`.
+
+Test: `node --test site/*.test.js`. Run them locally, after a `flutter build web`:
+
+    node tool/site_config.mjs ../mobile/config/backend.prod.local.json
+    npx wrangler pages dev build/web
+
 ## Running locally
 
     cd apps/admin

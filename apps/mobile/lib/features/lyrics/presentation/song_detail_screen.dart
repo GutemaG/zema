@@ -13,9 +13,11 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/format_duration.dart';
 import '../../account/application/account_providers.dart';
 import '../../catalog/application/report_sender.dart';
+import '../../catalog/application/song_link.dart';
 import '../../contribute/application/contribution_starts.dart';
 import '../../contribute/presentation/start_contribution.dart';
 import '../../library/application/favorites.dart';
+import '../../library/application/library_providers.dart';
 import '../../library/presentation/add_to_playlist_sheet.dart';
 import '../../player/application/player_providers.dart';
 import '../../../app/lyrics_prefs.dart';
@@ -70,6 +72,7 @@ class _SongDetail extends ConsumerWidget {
     final display = ref.watch(lyricsDisplayProvider);
     final displayController = ref.read(lyricsDisplayProvider.notifier);
     final canReport = ref.watch(canReportProvider(song.id));
+    final sharing = ref.watch(audioShareServiceProvider);
     // A catalog song in a build with accounts can be contributed to.
     final entry = ref.watch(accountsAvailableProvider)
         ? ref.watch(catalogEntryProvider(song.id))
@@ -93,6 +96,21 @@ class _SongDetail extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           actions: [
+            if (ref.watch(songLinkTextProvider(song.id)) case final link?
+                when sharing.isSupported)
+              IconButton(
+                tooltip: l10n.songShareLink,
+                icon: const Icon(Icons.share_outlined),
+                onPressed: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  if (await sharing.shareText(link)) return;
+                  messenger
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(content: Text(l10n.songShareLinkFailed)),
+                    );
+                },
+              ),
             IconButton(
               tooltip: l10n.lyricsTextSmaller,
               icon: const Icon(Icons.text_decrease),

@@ -665,6 +665,12 @@ class AppLocalizationsTi extends AppLocalizations {
   String get songShareFailed => 'ነዚ መዝሙር ምክፋል ምኽፋት ኣይተኻእለን';
 
   @override
+  String get songShareLink => 'ሊንክ ግጥሚ ኣካፍል';
+
+  @override
+  String get songShareLinkFailed => 'ምክፋል ምኽፋት ኣይተኻእለን';
+
+  @override
   String get songShareClip => 'ክሊፕ ኣካፍል';
 
   @override

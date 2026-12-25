@@ -48,6 +48,16 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="audio/*"/>
             </intent-filter>
+            <!-- Song links. Verified by the site's .well-known/assetlinks.json,
+                 so they open here without a chooser. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https"/>
+                <data android:host="zema-admin.pages.dev"/>
+                <data android:pathPrefix="/s/"/>
+            </intent-filter>
         </activity>
         <service
             android:name=".MediaWatchService"

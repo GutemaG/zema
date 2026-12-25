@@ -17,7 +17,7 @@ import '../../catalog/application/catalog_search.dart';
 import '../../contribute/presentation/start_contribution.dart';
 import '../../identify/presentation/listen_button.dart';
 import '../../library/application/album_grouping.dart';
-import '../../library/presentation/library_access_gate.dart';
+import '../../library/application/library_access_controller.dart';
 import '../../library/presentation/song_menu.dart';
 import '../../library/presentation/widgets/album_tile.dart';
 import '../../library/presentation/widgets/artist_row.dart';
@@ -36,7 +36,8 @@ enum SearchScope { all, songs, lyrics, artists, albums }
 /// S06: songs, artists and albums on the phone, found while typing with
 /// any keyboard (see `normalizeSearchText` and `matchScore`), and catalog
 /// songs by title (from the index) or by a lyric line (from the server,
-/// or downloaded songs offline).
+/// or downloaded songs offline). Without music access only the catalog is
+/// searched, under a row that offers to allow it.
 class SearchScreen extends ConsumerWidget {
   const SearchScreen({super.key});
 
@@ -45,7 +46,7 @@ class SearchScreen extends ConsumerWidget {
     return TabPage(
       title: AppLocalizations.of(context).navSearch,
       actions: [if (ref.watch(listenEnabledProvider)) const ListenButton()],
-      child: const LibraryAccessGate(child: _SearchBody()),
+      child: const _SearchBody(),
     );
   }
 }
@@ -129,6 +130,7 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
             onSubmitted: (_) => _remember(),
           ),
         ),
+        const _AccessRow(),
         if (searching)
           _ScopeChips(
             scope: _scope,
@@ -158,9 +160,18 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
 
   Widget _buildResults(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final index = ref.watch(librarySearchIndexProvider);
-    if (index == null) return const Center(child: CircularProgressIndicator());
-    final results = index.search(_query);
+    final access = ref.watch(libraryAccessProvider);
+    final SearchResults results;
+    if (access.hasError || (access.value ?? LibraryAccess.granted) !=
+        LibraryAccess.granted) {
+      results = const SearchResults.empty();
+    } else {
+      final index = ref.watch(librarySearchIndexProvider);
+      if (index == null) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      results = index.search(_query);
+    }
     final withLyrics =
         _scope == SearchScope.all || _scope == SearchScope.lyrics;
     var lyricMatches = const <CatalogMatch>[];
@@ -298,6 +309,62 @@ class _SearchBodyState extends ConsumerState<_SearchBody> {
             _AlbumRow(album: album, onTap: _remember),
         ],
       ],
+    );
+  }
+}
+
+/// Without music access: says why the phone's songs are missing, and offers
+/// to allow it.
+class _AccessRow extends ConsumerWidget {
+  const _AccessRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.zemaColors;
+    final controller = ref.read(libraryAccessProvider.notifier);
+    final (text, label, onPressed) = switch (ref
+        .watch(libraryAccessProvider)
+        .value) {
+      LibraryAccess.needsExplanation || LibraryAccess.denied => (
+        l10n.libraryAccessDeniedMessage,
+        l10n.libraryAccessAllow,
+        controller.allow,
+      ),
+      LibraryAccess.permanentlyDenied => (
+        l10n.libraryAccessSettingsMessage,
+        l10n.libraryAccessOpenSettings,
+        controller.openSettings,
+      ),
+      _ => (null, null, null),
+    };
+    if (text == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        ZemaSpacing.screenSide,
+        8,
+        ZemaSpacing.screenSide - 4,
+        0,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: colors.muted),
+            ),
+          ),
+          TextButton(
+            onPressed: onPressed,
+            style: TextButton.styleFrom(
+              foregroundColor: colors.primaryText,
+              minimumSize: const Size(ZemaSpacing.minTap, ZemaSpacing.minTap),
+            ),
+            child: Text(label!),
+          ),
+        ],
+      ),
     );
   }
 }

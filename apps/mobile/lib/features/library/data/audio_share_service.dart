@@ -14,6 +14,10 @@ abstract interface class AudioShareService {
   /// Opens the system share sheet for [track]'s file. Returns false if it
   /// couldn't be opened.
   Future<bool> share(Track track);
+
+  /// Opens the system share sheet for [text], such as a song's link.
+  /// Returns false if it couldn't be opened.
+  Future<bool> shareText(String text);
 }
 
 /// Android: the share sheet with the MediaStore content URI, readable by
@@ -41,6 +45,17 @@ class AndroidAudioShareService implements AudioShareService {
       return false;
     }
   }
+
+  @override
+  Future<bool> shareText(String text) async {
+    try {
+      await _channel.invokeMethod<void>('shareText', {'text': text});
+      return true;
+    } on PlatformException catch (e) {
+      _log.warning('Could not share a link: ${e.code}', e);
+      return false;
+    }
+  }
 }
 
 class UnsupportedAudioShareService implements AudioShareService {
@@ -51,4 +66,7 @@ class UnsupportedAudioShareService implements AudioShareService {
 
   @override
   Future<bool> share(Track track) async => false;
+
+  @override
+  Future<bool> shareText(String text) async => false;
 }

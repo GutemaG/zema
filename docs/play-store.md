@@ -68,7 +68,14 @@ Served with the admin website (static files in `apps/admin/web/`, published by
 - Account deletion: https://zema-admin.pages.dev/delete-account
 
 Replace `CONTACT_EMAIL` in the three pages with the support address before deploying.
-If the site moves to its own domain, update these and `apps/mobile/lib/app/links.dart`.
+If the site moves to its own domain, update these, `apps/mobile/lib/app/links.dart` and
+the link filter in `AndroidManifest.xml`. Links already shared use the old address, so
+keep it redirecting.
+
+**Song links** open in the app only if `apps/admin/web/.well-known/assetlinks.json` lists
+the key it was signed with. It has the upload key. Once the app is in Play Console, add
+the **app signing key's SHA-256** (App integrity → App signing) as a second entry in
+`sha256_cert_fingerprints` and deploy, or links open the browser in the Play version.
 
 ## 6. Play Console forms
 

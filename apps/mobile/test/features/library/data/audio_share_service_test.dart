@@ -32,12 +32,26 @@ void main() {
     });
   });
 
+  test('Android shares a link as text', () async {
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(_library, (call) async {
+      calls.add(call);
+      return null;
+    });
+
+    expect(await const AndroidAudioShareService().shareText('x'), isTrue);
+
+    expect(calls.single.method, 'shareText');
+    expect(calls.single.arguments, {'text': 'x'});
+  });
+
   test('a failure to open the share sheet returns false', () async {
     messenger.setMockMethodCallHandler(_library, (call) async {
       throw PlatformException(code: 'share_failed');
     });
 
     expect(await const AndroidAudioShareService().share(_track), isFalse);
+    expect(await const AndroidAudioShareService().shareText('x'), isFalse);
   });
 
   test('elsewhere sharing is unsupported', () async {

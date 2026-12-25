@@ -665,6 +665,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get songShareFailed => 'ለዚህ መዝሙር ማጋራትን መክፈት አልተቻለም';
 
   @override
+  String get songShareLink => 'የግጥሙን አገናኝ አጋራ';
+
+  @override
+  String get songShareLinkFailed => 'ማጋራትን መክፈት አልተቻለም';
+
+  @override
   String get songShareClip => 'ክሊፕ አጋራ';
 
   @override

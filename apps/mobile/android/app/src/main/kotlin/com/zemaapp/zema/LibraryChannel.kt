@@ -79,6 +79,20 @@ class LibraryChannel(private val context: Context, messenger: BinaryMessenger) :
                     }
                 }
             }
+            "shareText" -> {
+                val text = call.argument<String>("text")
+                if (text == null) {
+                    result.error("bad_args", "shareText needs a text", null)
+                } else {
+                    try {
+                        shareText(text)
+                        result.success(null)
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Sharing a link failed", e)
+                        result.error("share_failed", e.message, null)
+                    }
+                }
+            }
             else -> result.notImplemented()
         }
     }
@@ -241,6 +255,16 @@ class LibraryChannel(private val context: Context, messenger: BinaryMessenger) :
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(chooser)
+    }
+
+    private fun shareText(text: String) {
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
+        context.startActivity(
+            Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
     }
 
     private class PermissionMissing : Exception("Audio access not granted")

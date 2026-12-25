@@ -12,6 +12,7 @@ import '../../../app/theme/zema_colors.dart';
 import '../../../app/theme/zema_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../catalog/application/report_sender.dart';
+import '../../catalog/application/song_link.dart';
 import '../../clips/application/clip_controller.dart';
 import '../../contribute/application/own_copies.dart';
 import '../../detection/application/lyrics_overlay_sync.dart';
@@ -150,6 +151,9 @@ class SongMenu extends ConsumerWidget {
     final lyrics = ref.read(lyricsLinksControllerProvider);
     final linkedSong = ref.watch(trackSongProvider(track.id)).value;
     final linked = linkedSong != null;
+    final link = linkedSong == null
+        ? null
+        : ref.watch(songLinkTextProvider(linkedSong.id));
     final hasLyrics =
         linked || ref.watch(trackOwnCopyProvider(track.id)).value != null;
     final shown = ref.watch(trackLyricsProvider(track.id)).value;
@@ -365,6 +369,16 @@ class SongMenu extends ConsumerWidget {
                 l10n.songDelete,
                 close(() async {
                   if (host.mounted) await deleteTracks(host, [track]);
+                }),
+              ),
+            if (link != null && sharing.isSupported)
+              item(
+                Icons.link,
+                l10n.songShareLink,
+                close(() async {
+                  if (!await sharing.shareText(link)) {
+                    notify(l10n.songShareLinkFailed);
+                  }
                 }),
               ),
             if (sharing.isSupported)

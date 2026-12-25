@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zema/app/routes.dart';
 import 'package:zema/features/library/application/library_access_controller.dart';
+import 'package:zema/features/library/data/audio_permission_service.dart';
 import 'package:zema/features/lyrics/presentation/song_detail_screen.dart';
 import 'package:zema/features/catalog/application/catalog_search.dart';
 import 'package:zema/l10n/generated/app_localizations.dart';
@@ -46,6 +47,7 @@ Future<FakeCatalogRepository> _pump(
   bool cached = false,
   ZemaFailure? failAfterStart,
   bool backendConfigured = true,
+  AudioPermissionService? permissions,
 }) async {
   useScreen(tester, size: const Size(400, 1200));
   final catalog = FakeCatalogRepository(
@@ -63,6 +65,7 @@ Future<FakeCatalogRepository> _pump(
     database: db,
     catalog: catalog,
     backendConfigured: backendConfigured,
+    permissions: permissions,
     savedPrefs: {LibraryAccessController.explainedKey: true},
   );
   await _settle(tester);
@@ -133,6 +136,26 @@ void main() {
           .toString(),
       '/search/song?id=birhan-honlin',
     );
+  });
+
+  testWidgets('without music access, catalog songs are still found', (
+    tester,
+  ) async {
+    final catalog = await _pump(
+      tester,
+      permissions: FakeAudioPermissionService(
+        current: AudioAccess.permanentlyDenied,
+      ),
+    );
+    catalog.searchHits['bechelema'] = [_birhanLine];
+    expect(find.text(_l10n.libraryAccessOpenSettings), findsOneWidget);
+
+    await _type(tester, 'selam');
+    expect(find.widgetWithText(ListTile, 'ሰላም ለዚህ ቤት'), findsOneWidget);
+
+    await _type(tester, 'bechelema');
+    await _answer(tester);
+    expect(_row('በጨለማ መንገድ ምራን'), findsOneWidget);
   });
 
   testWidgets('typing on sends only the last query', (tester) async {
