@@ -43,6 +43,11 @@ abstract final class AppRoutes {
   static String clip(int id) =>
       Uri(path: clipPath, queryParameters: {'id': '$id'}).toString();
 
+  /// Share as picture for the song [songId], above the shell.
+  static const String cardPath = '/card';
+  static String card(String songId) =>
+      Uri(path: cardPath, queryParameters: {'id': songId}).toString();
+
   /// Song [songId]'s YouTube [recordingId] over its lyrics, above the shell
   /// so nothing covers the video.
   static const String songVideoPath = '/song-video';

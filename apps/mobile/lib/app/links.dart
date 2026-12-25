@@ -10,7 +10,8 @@ abstract final class ZemaLinks {
     required String id,
     required String title,
     String? artist,
-  }) => '${artist == null || artist.isEmpty ? title : '$title – $artist'}'
+  }) =>
+      '${artist == null || artist.isEmpty ? title : '$title – $artist'}'
       '\n${song(id)}';
 
   static final privacy = Uri.parse('https://zema-admin.pages.dev/privacy');

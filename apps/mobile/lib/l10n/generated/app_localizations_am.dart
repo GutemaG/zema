@@ -674,6 +674,37 @@ class AppLocalizationsAm extends AppLocalizations {
   String get songShareClip => 'ክሊፕ አጋራ';
 
   @override
+  String get songSharePicture => 'በምስል አጋራ';
+
+  @override
+  String get cardPreview => 'የምስሉ ቅድመ እይታ';
+
+  @override
+  String cardLinesHeading(int max) {
+    return 'ስንኞች፣ እስከ $max';
+  }
+
+  @override
+  String get cardShapeSquare => 'ካሬ';
+
+  @override
+  String get cardShapeTall => 'ረጅም';
+
+  @override
+  String cardBackgroundNumber(int number) {
+    return 'ዳራ $number';
+  }
+
+  @override
+  String get cardGennaGreeting => 'መልካም ገና';
+
+  @override
+  String get cardSaved => 'በጋለሪዎ ተቀምጧል';
+
+  @override
+  String get cardSaveFailed => 'ምስሉን ማስቀመጥ አልተቻለም';
+
+  @override
   String get clipTitle => 'ክሊፕ አጋራ';
 
   @override
@@ -1287,8 +1318,8 @@ class AppLocalizationsAm extends AppLocalizations {
   String get lyricsVerse => 'አንቀጽ';
 
   @override
-  String lyricsRepeat(String section) {
-    return '↻ $section';
+  String lyricsRepeat(String section, int count) {
+    return '$section × $count';
   }
 
   @override

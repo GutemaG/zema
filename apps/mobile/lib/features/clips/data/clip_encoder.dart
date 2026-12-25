@@ -145,11 +145,11 @@ abstract interface class ClipEncoder {
 
   ClipJob encode(ClipRequest request);
 
-  /// Copies the clip at [path] to the gallery as [name]. Returns false if it
+  /// Copies the clip (or a lyric card, a PNG) at [path] to the gallery as [name]. Returns false if it
   /// couldn't.
   Future<bool> saveToGallery(String path, {required String name});
 
-  /// Opens the share menu with the clip at [path] and [text]. Returns false
+  /// Opens the share menu with the clip or card at [path] and [text]. Returns false
   /// if it couldn't.
   Future<bool> share(String path, {required String text});
 }

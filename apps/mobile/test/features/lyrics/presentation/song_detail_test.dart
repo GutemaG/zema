@@ -86,6 +86,28 @@ Future<void> _search(WidgetTester tester, String query) async {
   await _settle(tester);
 }
 
+/// Settles in small steps, for pages with a spinner until the database
+/// answers.
+Future<void> _steps(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+  }
+  await tester.pumpAndSettle();
+}
+
+class _OneSong extends FakeCatalogRepository {
+  _OneSong(this._song) : super(entries: [catalogEntry(_song)]);
+
+  final Song _song;
+
+  @override
+  Future<SongDocument?> song(String id) async =>
+      SongDocument(song: _song, recordings: const [], timings: const []);
+}
+
 void main() {
   group('Lyric search', () {
     testWidgets('a Lyrics group shows the song with its matching line', (
@@ -153,7 +175,7 @@ void main() {
   });
 
   group('Song detail', () {
-    testWidgets('header, lyrics with chorus and repeat markers', (
+    testWidgets('header, and lyrics with every chorus written out', (
       tester,
     ) async {
       await _pump(tester);
@@ -163,13 +185,51 @@ void main() {
       expect(find.text('Galatoomi'), findsWidgets);
       expect(find.text('Zema Samples · Zema Samples'), findsOneWidget);
       expect(find.text(_l10n.playerPlay), findsOneWidget);
-      // Each section once; the chorus's two later repeats are markers.
-      expect(find.text('Galatoomi, galatoomi'), findsOneWidget);
+      // The chorus after each verse is written out; the last one is sung twice.
+      expect(find.text('Galatoomi, galatoomi'), findsNWidgets(2));
       expect(find.text(_l10n.lyricsChorus), findsOneWidget);
       expect(
-        find.text(_l10n.lyricsRepeat(_l10n.lyricsChorus)),
-        findsNWidgets(2),
+        find.text(_l10n.lyricsRepeat(_l10n.lyricsChorus, 2)),
+        findsOneWidget,
       );
+    });
+
+    testWidgets('a section sung again right away shows once, with how often', (
+      tester,
+    ) async {
+      const song = Song(
+        id: 'rtlh',
+        title: 'Song',
+        sections: [
+          LyricSection(
+            id: 'c1',
+            kind: SectionKind.chorus,
+            lines: [LyricLine('First chorus')],
+          ),
+          LyricSection(
+            id: 'c2',
+            kind: SectionKind.chorus,
+            lines: [LyricLine('Other chorus')],
+          ),
+        ],
+        playOrder: ['c1', 'c1', 'c1', 'c2', 'c1'],
+      );
+      useScreen(tester, size: const Size(400, 1200));
+      await pumpZemaApp(
+        tester,
+        location: AppRoutes.library,
+        catalog: _OneSong(song),
+      );
+      await _steps(tester);
+      _go(tester, AppRoutes.song('rtlh'));
+      await _steps(tester);
+
+      expect(
+        find.text(_l10n.lyricsRepeat(_l10n.lyricsChorus, 3)),
+        findsOneWidget,
+      );
+      expect(find.text('First chorus'), findsNWidgets(2));
+      expect(find.text('Other chorus'), findsOneWidget);
     });
 
     testWidgets('Play plays the linked track', (tester) async {

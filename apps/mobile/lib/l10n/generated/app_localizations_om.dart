@@ -692,6 +692,37 @@ class AppLocalizationsOm extends AppLocalizations {
   String get songShareClip => 'Kiliippii qoodi';
 
   @override
+  String get songSharePicture => 'Akka suuraatti qoodi';
+
+  @override
+  String get cardPreview => 'Dur-mul\'ata suuraa';
+
+  @override
+  String cardLinesHeading(int max) {
+    return 'Sararoota, hanga $max';
+  }
+
+  @override
+  String get cardShapeSquare => 'Iskuweerii';
+
+  @override
+  String get cardShapeTall => 'Dheeraa';
+
+  @override
+  String cardBackgroundNumber(int number) {
+    return 'Duubbee $number';
+  }
+
+  @override
+  String get cardGennaGreeting => 'Baga Ayyaana Qillee geessan';
+
+  @override
+  String get cardSaved => 'Gaalarii keessatti olkaa\'ameera';
+
+  @override
+  String get cardSaveFailed => 'Suuraa olkaa\'uun hin danda\'amne';
+
+  @override
   String get clipTitle => 'Kiliippii qoodi';
 
   @override
@@ -1309,8 +1340,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get lyricsVerse => 'Bo\'oo';
 
   @override
-  String lyricsRepeat(String section) {
-    return '↻ $section';
+  String lyricsRepeat(String section, int count) {
+    return '$section × $count';
   }
 
   @override

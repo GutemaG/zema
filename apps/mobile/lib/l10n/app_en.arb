@@ -909,6 +909,52 @@
   "@songShareClip": {
     "description": "Song menu: make a short video of the song with its lyrics."
   },
+  "songSharePicture": "Share as picture",
+  "@songSharePicture": {
+    "description": "Song menu, song page and screen title: make a picture of a few lyric lines to share."
+  },
+  "cardPreview": "Preview of the picture",
+  "@cardPreview": {
+    "description": "Label of the card preview for screen readers."
+  },
+  "cardLinesHeading": "Lines, up to {max}",
+  "@cardLinesHeading": {
+    "description": "Heading over the lines to choose from.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cardShapeSquare": "Square",
+  "@cardShapeSquare": {
+    "description": "Card shape for chats and posts."
+  },
+  "cardShapeTall": "Tall",
+  "@cardShapeTall": {
+    "description": "Card shape for stories and statuses."
+  },
+  "cardBackgroundNumber": "Background {number}",
+  "@cardBackgroundNumber": {
+    "description": "Label of a background swatch for screen readers.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "cardGennaGreeting": "Melkam Genna",
+  "@cardGennaGreeting": {
+    "description": "Genna (Ethiopian Christmas) greeting printed on a card, and the chip that turns it on."
+  },
+  "cardSaved": "Saved to your gallery",
+  "@cardSaved": {
+    "description": "Snackbar after saving the picture."
+  },
+  "cardSaveFailed": "Couldn't save the picture",
+  "@cardSaveFailed": {
+    "description": "Snackbar when saving the picture failed."
+  },
   "clipTitle": "Share clip",
   "@clipTitle": {
     "description": "Title of the screen that makes a lyrics video."
@@ -1702,12 +1748,15 @@
   "@lyricsVerse": {
     "description": "Name of a verse section, used in repeat markers."
   },
-  "lyricsRepeat": "↻ {section}",
+  "lyricsRepeat": "{section} × {count}",
   "@lyricsRepeat": {
-    "description": "Marker on the song page where a section is sung again, e.g. '↻ Chorus'.",
+    "description": "Heading on the song page of a section sung several times in a row, e.g. 'Chorus × 4'.",
     "placeholders": {
       "section": {
         "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   },

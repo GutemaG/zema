@@ -119,6 +119,11 @@ Outside the app (Android only)
 - **Share lyrics link** for catalog songs, also in the song menu (C03) and with a clip:
   a web page (`https://zema-admin.pages.dev/s/<song id>`) that opens here when Zema is
   installed. See [admin-website.md](admin-website.md).
+- **Share as picture** (also in C03): up to 4 lines on a square or tall card, with the
+  title, artist, Zema mark and the song's address; Share sends the link along, Save
+  puts it in Pictures/Zema. Three own designs (Genna night, two tibeb ones) and the
+  clip colours. A Genna greeting is offered from 17 December to 19 January.
+- Lyrics are written out as sung; a section sung again right away shows once, "× 3".
 - **Not on the phone:** Play video opens the song's YouTube video over its lyrics, which
   follow it when they are timed for that video. Without a known video: Add a YouTube link.
 - **Lyrics tab:** structured lyrics — verses, chorus blocks with "↻ repeat" markers;

@@ -103,7 +103,7 @@ class ClipChannel(private val context: Context, messenger: BinaryMessenger) :
     private fun share(file: File, text: String?) {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.clips", file)
         val send = Intent(Intent.ACTION_SEND).apply {
-            type = "video/mp4"
+            type = mimeOf(file)
             putExtra(Intent.EXTRA_STREAM, uri)
             if (text != null) putExtra(Intent.EXTRA_TEXT, text)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -188,20 +188,27 @@ class ClipChannel(private val context: Context, messenger: BinaryMessenger) :
 
     private fun save(file: File, name: String): Uri {
         val resolver = context.contentResolver
+        val picture = mimeOf(file) == PNG
+        val folder = if (picture) Environment.DIRECTORY_PICTURES else Environment.DIRECTORY_MOVIES
         val values = ContentValues().apply {
-            put(MediaStore.Video.Media.DISPLAY_NAME, name)
-            put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-            put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/Zema")
-            put(MediaStore.Video.Media.IS_PENDING, 1)
+            put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+            put(MediaStore.MediaColumns.MIME_TYPE, mimeOf(file))
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "$folder/Zema")
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
-        val collection = MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+        val volume = MediaStore.VOLUME_EXTERNAL_PRIMARY
+        val collection = if (picture) {
+            MediaStore.Images.Media.getContentUri(volume)
+        } else {
+            MediaStore.Video.Media.getContentUri(volume)
+        }
         val uri = resolver.insert(collection, values) ?: throw IllegalStateException("No gallery entry")
         try {
             resolver.openOutputStream(uri).use { output ->
                 requireNotNull(output) { "No stream for $uri" }
                 file.inputStream().use { it.copyTo(output) }
             }
-            resolver.update(uri, ContentValues().apply { put(MediaStore.Video.Media.IS_PENDING, 0) }, null, null)
+            resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
             return uri
         } catch (e: Exception) {
             resolver.delete(uri, null, null)
@@ -212,5 +219,9 @@ class ClipChannel(private val context: Context, messenger: BinaryMessenger) :
     companion object {
         private const val NAME = "zema/clip"
         private const val TAG = "ZemaClip"
+        private const val PNG = "image/png"
+
+        /** Clips are videos; lyric cards are pictures. */
+        private fun mimeOf(file: File) = if (file.extension == "png") PNG else "video/mp4"
     }
 }

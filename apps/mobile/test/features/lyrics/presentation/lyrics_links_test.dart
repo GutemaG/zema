@@ -94,6 +94,9 @@ Future<String?> _linked(WidgetTester tester, _App app, String title) async =>
 Future<void> _menu(WidgetTester tester, String title, String item) async {
   await tester.tap(find.byTooltip(_l10n.songMenu(title)).first);
   await _settle(tester);
+  // The menu scrolls when it is longer than the screen.
+  await tester.ensureVisible(find.text(item));
+  await tester.pumpAndSettle();
   await tester.tap(find.text(item));
   await _settle(tester);
 }

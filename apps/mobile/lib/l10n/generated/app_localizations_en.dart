@@ -684,6 +684,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get songShareClip => 'Share clip';
 
   @override
+  String get songSharePicture => 'Share as picture';
+
+  @override
+  String get cardPreview => 'Preview of the picture';
+
+  @override
+  String cardLinesHeading(int max) {
+    return 'Lines, up to $max';
+  }
+
+  @override
+  String get cardShapeSquare => 'Square';
+
+  @override
+  String get cardShapeTall => 'Tall';
+
+  @override
+  String cardBackgroundNumber(int number) {
+    return 'Background $number';
+  }
+
+  @override
+  String get cardGennaGreeting => 'Melkam Genna';
+
+  @override
+  String get cardSaved => 'Saved to your gallery';
+
+  @override
+  String get cardSaveFailed => 'Couldn\'t save the picture';
+
+  @override
   String get clipTitle => 'Share clip';
 
   @override
@@ -1299,8 +1330,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lyricsVerse => 'Verse';
 
   @override
-  String lyricsRepeat(String section) {
-    return '↻ $section';
+  String lyricsRepeat(String section, int count) {
+    return '$section × $count';
   }
 
   @override

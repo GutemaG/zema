@@ -1254,6 +1254,60 @@ abstract class AppLocalizations {
   /// **'Share clip'**
   String get songShareClip;
 
+  /// Song menu, song page and screen title: make a picture of a few lyric lines to share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as picture'**
+  String get songSharePicture;
+
+  /// Label of the card preview for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of the picture'**
+  String get cardPreview;
+
+  /// Heading over the lines to choose from.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines, up to {max}'**
+  String cardLinesHeading(int max);
+
+  /// Card shape for chats and posts.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get cardShapeSquare;
+
+  /// Card shape for stories and statuses.
+  ///
+  /// In en, this message translates to:
+  /// **'Tall'**
+  String get cardShapeTall;
+
+  /// Label of a background swatch for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Background {number}'**
+  String cardBackgroundNumber(int number);
+
+  /// Genna (Ethiopian Christmas) greeting printed on a card, and the chip that turns it on.
+  ///
+  /// In en, this message translates to:
+  /// **'Melkam Genna'**
+  String get cardGennaGreeting;
+
+  /// Snackbar after saving the picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your gallery'**
+  String get cardSaved;
+
+  /// Snackbar when saving the picture failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the picture'**
+  String get cardSaveFailed;
+
   /// Title of the screen that makes a lyrics video.
   ///
   /// In en, this message translates to:
@@ -2274,11 +2328,11 @@ abstract class AppLocalizations {
   /// **'Verse'**
   String get lyricsVerse;
 
-  /// Marker on the song page where a section is sung again, e.g. '↻ Chorus'.
+  /// Heading on the song page of a section sung several times in a row, e.g. 'Chorus × 4'.
   ///
   /// In en, this message translates to:
-  /// **'↻ {section}'**
-  String lyricsRepeat(String section);
+  /// **'{section} × {count}'**
+  String lyricsRepeat(String section, int count);
 
   /// Settings section heading for how lyrics show.
   ///

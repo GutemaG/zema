@@ -8,6 +8,7 @@ import '../features/account/presentation/backup_screen.dart';
 import '../features/account/presentation/profile_screen.dart';
 import '../features/account/presentation/restore_screen.dart';
 import '../features/account/presentation/sign_in_screen.dart';
+import '../features/cards/presentation/lyric_card_screen.dart';
 import '../features/clips/presentation/clip_screen.dart';
 import '../features/contribute/presentation/contribute_flow_screen.dart';
 import '../features/contribute/presentation/contribute_screen.dart';
@@ -210,6 +211,11 @@ GoRouter buildRouter(Ref ref, {String initialLocation = AppRoutes.home}) {
         builder: (_, state) => ClipScreen(
           trackId: int.tryParse(state.uri.queryParameters['id'] ?? ''),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.cardPath,
+        builder: (_, state) =>
+            LyricCardScreen(songId: state.uri.queryParameters['id']),
       ),
       GoRoute(
         path: AppRoutes.myContributions,

@@ -337,6 +337,15 @@ class SongMenu extends ConsumerWidget {
                   () async => unawaited(router.push(AppRoutes.clip(track.id))),
                 ),
               ),
+            if (linkedSong != null && sharing.isSupported)
+              item(
+                Icons.image_outlined,
+                l10n.songSharePicture,
+                close(
+                  () async =>
+                      unawaited(router.push(AppRoutes.card(linkedSong.id))),
+                ),
+              ),
             item(
               Icons.lyrics_outlined,
               linked ? l10n.songChangeLyrics : l10n.songMatchLyrics,

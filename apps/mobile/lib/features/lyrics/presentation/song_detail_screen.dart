@@ -125,6 +125,13 @@ class _SongDetail extends ConsumerWidget {
                   ? () => unawaited(displayController.stepScale(1))
                   : null,
             ),
+            if (sharing.isSupported)
+              IconButton(
+                tooltip: l10n.songSharePicture,
+                icon: const Icon(Icons.image_outlined),
+                onPressed: () =>
+                    unawaited(context.push<void>(AppRoutes.card(song.id))),
+              ),
             if (canReport || entry != null || track != null)
               PopupMenuButton<void>(
                 tooltip: l10n.songDetailMoreOptions,
@@ -321,8 +328,9 @@ class _VideoButton extends ConsumerWidget {
 void _watch(BuildContext context, Recording video) =>
     unawaited(context.push<void>(AppRoutes.songVideo(video.songId, video.id)));
 
-/// Each section once, in play order; a section sung again shows as a
-/// "↻" marker.
+/// The sections as sung, repeats written out: a song can have several
+/// choruses, so a marker wouldn't say which. One sung again right away shows
+/// once, with how many times.
 class _LyricsTab extends StatelessWidget {
   const _LyricsTab({required this.song, required this.display});
 
@@ -338,7 +346,14 @@ class _LyricsTab extends StatelessWidget {
     final order = song.playOrder.isEmpty
         ? [for (final s in song.sections) s.id]
         : song.playOrder;
-    final shown = <String>{};
+    final sung = <({LyricSection section, int times})>[];
+    for (final id in order) {
+      final section = byId[id];
+      if (section == null) continue;
+      final again = sung.lastOrNull?.section.id == id;
+      final times = again ? sung.removeLast().times + 1 : 1;
+      sung.add((section: section, times: times));
+    }
     final lineStyle = textTheme.titleMedium!;
     final trStyle = textTheme.bodyMedium!;
     String name(LyricSection s) =>
@@ -351,66 +366,58 @@ class _LyricsTab extends StatelessWidget {
         32,
       ),
       children: [
-        for (final id in order)
-          if (byId[id] case final section?)
-            if (shown.add(id))
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: Container(
-                  padding: section.kind == SectionKind.chorus
-                      ? const EdgeInsetsDirectional.only(start: 12)
-                      : EdgeInsets.zero,
-                  decoration: section.kind == SectionKind.chorus
-                      ? BoxDecoration(
-                          border: BorderDirectional(
-                            start: BorderSide(color: colors.line, width: 3),
-                          ),
-                        )
-                      : null,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (section.kind == SectionKind.chorus)
-                        Text(
-                          l10n.lyricsChorus,
-                          style: textTheme.labelMedium?.copyWith(
-                            color: colors.muted,
-                            fontStyle: FontStyle.italic,
-                          ),
+        for (final (:section, :times) in sung)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Container(
+              padding: section.kind == SectionKind.chorus
+                  ? const EdgeInsetsDirectional.only(start: 12)
+                  : EdgeInsets.zero,
+              decoration: section.kind == SectionKind.chorus
+                  ? BoxDecoration(
+                      border: BorderDirectional(
+                        start: BorderSide(color: colors.line, width: 3),
+                      ),
+                    )
+                  : null,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (section.kind == SectionKind.chorus || times > 1)
+                    Text(
+                      times > 1
+                          ? l10n.lyricsRepeat(name(section), times)
+                          : l10n.lyricsChorus,
+                      style: textTheme.labelMedium?.copyWith(
+                        color: colors.muted,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  for (final line in section.lines) ...[
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        line.text,
+                        style: lineStyle.copyWith(
+                          color: colors.text,
+                          fontSize: lineStyle.fontSize! * display.textScale,
                         ),
-                      for (final line in section.lines) ...[
-                        Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Text(
-                            line.text,
-                            style: lineStyle.copyWith(
-                              color: colors.text,
-                              fontSize: lineStyle.fontSize! * display.textScale,
-                            ),
-                          ),
+                      ),
+                    ),
+                    if (display.showTransliteration &&
+                        line.transliteration != null)
+                      Text(
+                        line.transliteration!,
+                        style: trStyle.copyWith(
+                          color: colors.muted,
+                          fontSize: trStyle.fontSize! * display.textScale,
                         ),
-                        if (display.showTransliteration &&
-                            line.transliteration != null)
-                          Text(
-                            line.transliteration!,
-                            style: trStyle.copyWith(
-                              color: colors.muted,
-                              fontSize: trStyle.fontSize! * display.textScale,
-                            ),
-                          ),
-                      ],
-                    ],
-                  ),
-                ),
-              )
-            else
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: Text(
-                  l10n.lyricsRepeat(name(section)),
-                  style: textTheme.labelLarge?.copyWith(color: colors.muted),
-                ),
+                      ),
+                  ],
+                ],
               ),
+            ),
+          ),
       ],
     );
   }
