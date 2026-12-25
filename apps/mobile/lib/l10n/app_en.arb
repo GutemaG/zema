@@ -1068,6 +1068,52 @@
   "@clipBackgroundPhoto": {
     "description": "Clip background: a photo from the gallery."
   },
+  "clipBackgroundVideo": "Video",
+  "@clipBackgroundVideo": {
+    "description": "Clip background: a video from the phone."
+  },
+  "clipVideoStart": "Video starts at {time}",
+  "@clipVideoStart": {
+    "description": "Above the slider that picks where in the background video the clip starts.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "0:12"
+      }
+    }
+  },
+  "clipVideoFailed": "Zema can't use this video. Try another one.",
+  "@clipVideoFailed": {
+    "description": "The picked background video can't be read."
+  },
+  "clipVideoStill": "This phone couldn't play your video while making the clip, so it has a still picture.",
+  "@clipVideoStill": {
+    "description": "Shown with a made clip whose background video couldn't play."
+  },
+  "clipVideoSound": "Video sound",
+  "@clipVideoSound": {
+    "description": "Switch: keep the background video's own sound in the clip."
+  },
+  "clipVideoSoundMuted": "Muted",
+  "@clipVideoSoundMuted": {
+    "description": "Under the video sound switch when it is off."
+  },
+  "clipVideoSoundUnder": "Plays softly under the song",
+  "@clipVideoSoundUnder": {
+    "description": "Under the video sound switch when the song plays too."
+  },
+  "clipVideoSoundOnly": "Only the video's sound, without the song",
+  "@clipVideoSoundOnly": {
+    "description": "Under the video sound switch, and Without the song, when only the video is heard."
+  },
+  "clipVideoNoSound": "This video has no sound",
+  "@clipVideoNoSound": {
+    "description": "Under the video sound switch when the picked video is silent."
+  },
+  "clipVideoSoundFailed": "Zema couldn't use the video's sound in this clip.",
+  "@clipVideoSoundFailed": {
+    "description": "Shown with a made clip that is missing the video's sound."
+  },
   "clipBackgroundColor": "Colour",
   "@clipBackgroundColor": {
     "description": "Clip background: a plain colour."

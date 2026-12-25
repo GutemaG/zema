@@ -807,6 +807,41 @@ class AppLocalizationsOm extends AppLocalizations {
   String get clipBackgroundPhoto => 'Suuraa';
 
   @override
+  String get clipBackgroundVideo => 'Viidiyoo';
+
+  @override
+  String clipVideoStart(String time) {
+    return 'Viidiyoon $time irraa jalqaba';
+  }
+
+  @override
+  String get clipVideoFailed =>
+      'Zema viidiyoo kana fayyadamuu hin danda\'u. Kan biraa yaali.';
+
+  @override
+  String get clipVideoStill =>
+      'Bilbilli kun yeroo kiliippii hojjetu viidiyoo kee taphachiisuu hin dandeenye, kanaaf suuraa hin sochoone qaba.';
+
+  @override
+  String get clipVideoSound => 'Sagalee viidiyoo';
+
+  @override
+  String get clipVideoSoundMuted => 'Cufaadha';
+
+  @override
+  String get clipVideoSoundUnder => 'Faarfannaa jalatti suuta dhaga\'ama';
+
+  @override
+  String get clipVideoSoundOnly => 'Sagalee viidiyoo qofa, faarfannaa malee';
+
+  @override
+  String get clipVideoNoSound => 'Viidiyoon kun sagalee hin qabu';
+
+  @override
+  String get clipVideoSoundFailed =>
+      'Zema sagalee viidiyoo kiliippii kana keessatti fayyadamuu hin dandeenye.';
+
+  @override
   String get clipBackgroundColor => 'Halluu';
 
   @override

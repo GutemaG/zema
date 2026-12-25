@@ -146,12 +146,58 @@ void main() {
         'height': 1280,
         'millis': 21400,
         'codec': 'c2.hw.avc.encoder',
+        'videoPlayed': false,
       });
       final clip = await job.result;
+      expect(clip.videoPlayed, isTrue, reason: 'there was no video to play');
       await pumpEventQueue();
       expect(clip.width, 720);
       expect(clip.took, const Duration(milliseconds: 21400));
       expect(seen, [0.5, 1]);
+    });
+
+    test('sends the background video, and says if it was replaced', () async {
+      final job = AndroidClipEncoder().encode(
+        ClipRequest(
+          audioUri: null,
+          start: Duration.zero,
+          end: _s * 5,
+          background: 'bg.png',
+          frames: const [ClipFrame('a.png', Duration.zero)],
+          outPath: 'out.mp4',
+          video: 'v.mp4',
+          videoStart: _s * 2,
+          overlay: 'over.png',
+          videoVolume: 0.3,
+          songVolume: 0.8,
+        ),
+      );
+      await pumpEventQueue();
+      final args = calls.single.arguments as Map<Object?, Object?>;
+      expect(
+        (args['video'], args['videoStartMs'], args['overlay']),
+        ('v.mp4', 2000, 'over.png'),
+      );
+      expect((args['videoVolume'], args['songVolume']), (0.3, 0.8));
+      answer.complete({
+        'path': 'out.mp4',
+        'width': 720,
+        'height': 1280,
+        'millis': 1,
+        'codec': 'c',
+        'videoPlayed': false,
+        'videoHeard': false,
+      });
+      final clip = await job.result;
+      expect((clip.videoPlayed, clip.videoHeard), (false, false));
+    });
+
+    test('a video the phone cannot read is null', () async {
+      messenger.setMockMethodCallHandler(
+        channel,
+        (call) => throw PlatformException(code: 'unreadable'),
+      );
+      expect(await AndroidClipEncoder().openVideo('v.mp4'), isNull);
     });
 
     test('cancel stops that encode and fails with ClipCancelled', () async {

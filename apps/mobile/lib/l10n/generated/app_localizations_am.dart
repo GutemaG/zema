@@ -789,6 +789,39 @@ class AppLocalizationsAm extends AppLocalizations {
   String get clipBackgroundPhoto => 'ፎቶ';
 
   @override
+  String get clipBackgroundVideo => 'ቪዲዮ';
+
+  @override
+  String clipVideoStart(String time) {
+    return 'ቪዲዮው ከ$time ይጀምራል';
+  }
+
+  @override
+  String get clipVideoFailed => 'ዜማ ይህን ቪዲዮ መጠቀም አይችልም። ሌላ ይሞክሩ።';
+
+  @override
+  String get clipVideoStill =>
+      'ይህ ስልክ ክሊፑን ሲሠራ ቪዲዮዎን ማጫወት ስላልቻለ፣ ክሊፑ የማይንቀሳቀስ ምስል አለው።';
+
+  @override
+  String get clipVideoSound => 'የቪዲዮው ድምጽ';
+
+  @override
+  String get clipVideoSoundMuted => 'ድምጹ ጠፍቷል';
+
+  @override
+  String get clipVideoSoundUnder => 'ከመዝሙሩ ሥር በዝግታ ይሰማል';
+
+  @override
+  String get clipVideoSoundOnly => 'የቪዲዮው ድምጽ ብቻ፣ ያለ መዝሙሩ';
+
+  @override
+  String get clipVideoNoSound => 'ይህ ቪዲዮ ድምጽ የለውም';
+
+  @override
+  String get clipVideoSoundFailed => 'ዜማ የቪዲዮውን ድምጽ በዚህ ክሊፕ ውስጥ መጠቀም አልቻለም።';
+
+  @override
   String get clipBackgroundColor => 'ቀለም';
 
   @override

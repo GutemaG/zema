@@ -123,6 +123,11 @@ Outside the app (Android only)
   title, artist, Zema mark and the song's address; Share sends the link along, Save
   puts it in Pictures/Zema. Three own designs (Genna night, two tibeb ones) and the
   clip colours. A Genna greeting is offered from 17 December to 19 January.
+- **Share clip › Look › Background › Video** plays a video from the phone behind the
+  lyrics, filling the frame, repeated when short, from a chosen time. **Video sound** is off
+  at first; on, it plays softly under the song, or alone with Without the song. It uses the
+  system picker (no permission) and never leaves the phone; the app's copy is deleted when
+  the clip screen closes. A phone that can't play it gets a still picture and says so.
 - Lyrics are written out as sung; a section sung again right away shows once, "× 3".
 - **Not on the phone:** Play video opens the song's YouTube video over its lyrics, which
   follow it when they are timed for that video. Without a known video: Add a YouTube link.

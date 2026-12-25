@@ -789,6 +789,39 @@ class AppLocalizationsTi extends AppLocalizations {
   String get clipBackgroundPhoto => 'ስእሊ';
 
   @override
+  String get clipBackgroundVideo => 'ቪድዮ';
+
+  @override
+  String clipVideoStart(String time) {
+    return 'እቲ ቪድዮ ካብ $time ይጅምር';
+  }
+
+  @override
+  String get clipVideoFailed => 'ዜማ ነዚ ቪድዮ ክጥቀመሉ ኣይክእልን። ካልእ ፈትን።';
+
+  @override
+  String get clipVideoStill =>
+      'እዚ ስልኪ ነቲ ክሊፕ ክሰርሕ ከሎ ቪድዮኻ ከጻውት ስለ ዘይከኣለ፣ ዘይንቀሳቐስ ስእሊ ኣለዎ።';
+
+  @override
+  String get clipVideoSound => 'ድምጺ ቪድዮ';
+
+  @override
+  String get clipVideoSoundMuted => 'ድምጹ ጠፊኡ';
+
+  @override
+  String get clipVideoSoundUnder => 'ትሕቲ መዝሙር ብቐስታ ይስማዕ';
+
+  @override
+  String get clipVideoSoundOnly => 'ድምጺ ቪድዮ ጥራይ፡ ብዘይ መዝሙር';
+
+  @override
+  String get clipVideoNoSound => 'እዚ ቪድዮ ድምጺ የብሉን';
+
+  @override
+  String get clipVideoSoundFailed => 'ዜማ ድምጺ ናይቲ ቪድዮ ኣብዚ ክሊፕ ክጥቀመሉ ኣይከኣለን።';
+
+  @override
   String get clipBackgroundColor => 'ሕብሪ';
 
   @override

@@ -22,7 +22,7 @@ const ClipWindow clipWindow = (top: 0.2, bottom: 0.97, fade: 0.1);
 /// What every frame of one clip shares: the background, header and mark.
 /// [title], [artist] and [album] are the names to show (edits applied);
 /// [photo], [albumPicture] and [artistPicture] are the [look]'s pictures,
-/// decoded.
+/// decoded; for a video background [photo] is a picture of the video.
 class ClipScene {
   ClipScene({
     required this.title,
@@ -45,6 +45,7 @@ class ClipScene {
   final ClipLook look;
 
   ui.Image? _background;
+  ui.Image? _overlay;
 
   Future<ui.Image> _image() async =>
       _background ??= await _paintBackground(this, clipFrameSize);
@@ -52,9 +53,18 @@ class ClipScene {
   /// The background as PNG.
   Future<Uint8List> background() async => _png(await _image(), keep: true);
 
+  Future<ui.Image> _over() async =>
+      _overlay ??= await _paintBackground(this, clipFrameSize, fill: false);
+
+  /// What goes over a video background, as PNG: [background] without its
+  /// fill.
+  Future<Uint8List> overlay() async => _png(await _over(), keep: true);
+
   void dispose() {
     _background?.dispose();
     _background = null;
+    _overlay?.dispose();
+    _overlay = null;
   }
 }
 
@@ -145,16 +155,18 @@ Future<Uint8List> paintClipLyrics(
   return _png(await _toImage(recorder, scale: scale));
 }
 
-/// The scene's background, header and mark as PNG at [scale] of its size.
+/// The scene's background, header and mark as PNG at [scale] of its size;
+/// with [overlay], what goes over its video.
 Future<Uint8List> paintClipBackground(
   ClipScene scene, {
   double scale = 1,
+  bool overlay = false,
 }) async {
   final recorder = ui.PictureRecorder();
   Canvas(recorder)
     ..scale(scale)
     ..drawImage(
-      await scene._image(),
+      overlay ? await scene._over() : await scene._image(),
       Offset.zero,
       Paint()..filterQuality = FilterQuality.medium,
     );
@@ -278,12 +290,18 @@ Future<(Color, Color)> _tones(ClipScene scene) async {
   );
 }
 
-/// The parts that don't change: background, header and mark.
-Future<ui.Image> _paintBackground(ClipScene scene, ui.Size size) async {
+/// The parts that don't change: background, header and mark. Without [fill]
+/// they are transparent where the background would be.
+Future<ui.Image> _paintBackground(
+  ClipScene scene,
+  ui.Size size, {
+  bool fill = true,
+}) async {
   final base = await _paintBase(scene, size);
   final dim = await _readableDim(base, scene.look);
   final recorder = ui.PictureRecorder();
-  final canvas = Canvas(recorder)..drawPicture(base);
+  final canvas = Canvas(recorder);
+  if (fill) canvas.drawPicture(base);
   if (dim > 0) {
     canvas.drawRect(
       Offset.zero & size,
@@ -302,7 +320,7 @@ Future<ui.Picture> _paintBase(ClipScene scene, ui.Size size) async {
   final canvas = Canvas(recorder);
   final area = Offset.zero & size;
   final picture = switch (scene.look.background) {
-    ClipBackground.photo => scene.photo ?? scene.cover,
+    ClipBackground.photo || ClipBackground.video => scene.photo ?? scene.cover,
     ClipBackground.cover => scene.cover,
     _ => null,
   };

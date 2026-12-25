@@ -799,6 +799,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clipBackgroundPhoto => 'Photo';
 
   @override
+  String get clipBackgroundVideo => 'Video';
+
+  @override
+  String clipVideoStart(String time) {
+    return 'Video starts at $time';
+  }
+
+  @override
+  String get clipVideoFailed => 'Zema can\'t use this video. Try another one.';
+
+  @override
+  String get clipVideoStill =>
+      'This phone couldn\'t play your video while making the clip, so it has a still picture.';
+
+  @override
+  String get clipVideoSound => 'Video sound';
+
+  @override
+  String get clipVideoSoundMuted => 'Muted';
+
+  @override
+  String get clipVideoSoundUnder => 'Plays softly under the song';
+
+  @override
+  String get clipVideoSoundOnly => 'Only the video\'s sound, without the song';
+
+  @override
+  String get clipVideoNoSound => 'This video has no sound';
+
+  @override
+  String get clipVideoSoundFailed =>
+      'Zema couldn\'t use the video\'s sound in this clip.';
+
+  @override
   String get clipBackgroundColor => 'Colour';
 
   @override

@@ -1470,6 +1470,66 @@ abstract class AppLocalizations {
   /// **'Photo'**
   String get clipBackgroundPhoto;
 
+  /// Clip background: a video from the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get clipBackgroundVideo;
+
+  /// Above the slider that picks where in the background video the clip starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Video starts at {time}'**
+  String clipVideoStart(String time);
+
+  /// The picked background video can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Zema can\'t use this video. Try another one.'**
+  String get clipVideoFailed;
+
+  /// Shown with a made clip whose background video couldn't play.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone couldn\'t play your video while making the clip, so it has a still picture.'**
+  String get clipVideoStill;
+
+  /// Switch: keep the background video's own sound in the clip.
+  ///
+  /// In en, this message translates to:
+  /// **'Video sound'**
+  String get clipVideoSound;
+
+  /// Under the video sound switch when it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted'**
+  String get clipVideoSoundMuted;
+
+  /// Under the video sound switch when the song plays too.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays softly under the song'**
+  String get clipVideoSoundUnder;
+
+  /// Under the video sound switch, and Without the song, when only the video is heard.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the video\'s sound, without the song'**
+  String get clipVideoSoundOnly;
+
+  /// Under the video sound switch when the picked video is silent.
+  ///
+  /// In en, this message translates to:
+  /// **'This video has no sound'**
+  String get clipVideoNoSound;
+
+  /// Shown with a made clip that is missing the video's sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Zema couldn\'t use the video\'s sound in this clip.'**
+  String get clipVideoSoundFailed;
+
   /// Clip background: a plain colour.
   ///
   /// In en, this message translates to:

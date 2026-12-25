@@ -26,10 +26,12 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Methods:
  * - `encode` {id, audioUri?, startMs, endMs, background, frames: [{path, atMs, scroll}],
  *   outPath, fps, transitionMs, window: {top, bottom, fade},
- *   motion (scroll, fade, rise, zoom, outIn), centerX, center}
- *   → {path, width, height, millis, codec}; see [ClipEncoder]. Errors:
+ *   motion (scroll, fade, rise, zoom, outIn), centerX, center,
+ *   video?, videoStartMs, overlay?, videoVolume, songVolume}
+ *   → {path, width, height, millis, codec, videoPlayed, videoHeard}; see [ClipEncoder]. Errors:
  *   `cancelled`, `encode_failed`, `bad_args`
  * - `cancel` {id}: stops that encode; its file is deleted
+ * - `videoInfo` {path} → {durationMs, poster (a JPEG), hasSound}, or `unreadable`
  * - `saveToGallery` {path, name} → the new video's content URI (Movies/Zema).
  *   Android 10 and later; `unsupported` before that
  * - `share` {path, text}: the share menu with the video (a file under the
@@ -62,6 +64,30 @@ class ClipChannel(private val context: Context, messenger: BinaryMessenger) :
             "cancel" -> {
                 call.argument<String>("id")?.let { jobs[it]?.set(true) }
                 result.success(null)
+            }
+            "videoInfo" -> {
+                val path = call.argument<String>("path")
+                if (path == null) {
+                    result.error("bad_args", "videoInfo needs a path", null)
+                    return
+                }
+                executor.execute {
+                    try {
+                        val read = VideoBackdrop.read(path)
+                        main.post {
+                            result.success(
+                                mapOf(
+                                    "durationMs" to read.durationMs,
+                                    "poster" to read.poster,
+                                    "hasSound" to read.hasSound,
+                                ),
+                            )
+                        }
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Reading a video failed", e)
+                        main.post { result.error("unreadable", e.message, null) }
+                    }
+                }
             }
             "saveToGallery" -> {
                 val path = call.argument<String>("path")
@@ -154,6 +180,11 @@ class ClipChannel(private val context: Context, messenger: BinaryMessenger) :
             },
             centerX = (call.argument<Number>("centerX"))?.toFloat() ?: 0.5f,
             center = (call.argument<Number>("center"))?.toFloat() ?: 0.5f,
+            video = call.argument<String>("video"),
+            videoStartUs = (call.argument<Number>("videoStartMs")?.toLong() ?: 0) * 1000,
+            overlay = call.argument<String>("overlay"),
+            videoVolume = call.argument<Number>("videoVolume")?.toFloat() ?: 0f,
+            songVolume = call.argument<Number>("songVolume")?.toFloat() ?: 1f,
         )
         val stop = AtomicBoolean(false)
         jobs[id] = stop
@@ -172,6 +203,8 @@ class ClipChannel(private val context: Context, messenger: BinaryMessenger) :
                             "height" to made.height,
                             "millis" to millis,
                             "codec" to made.codec,
+                            "videoPlayed" to made.videoPlayed,
+                            "videoHeard" to made.videoHeard,
                         ),
                     )
                 }

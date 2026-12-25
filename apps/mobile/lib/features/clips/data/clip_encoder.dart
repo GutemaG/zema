@@ -45,7 +45,9 @@ typedef ClipWindow = ({double top, double bottom, double fade});
 /// written to [outPath]. Each frame comes in by [motion] over [transition],
 /// centred on its time; [centerX] and [center] are where the sung line sits
 /// across and down, as parts of the frame, that [ClipMotion.zoom] grows
-/// around.
+/// around. With [video], that plays from [videoStart] behind [overlay], and
+/// [background] is only for phones that can't play it. Its sound is heard at
+/// [videoVolume] (0: muted), and the song at [songVolume].
 class ClipRequest {
   ClipRequest({
     required this.audioUri,
@@ -58,6 +60,11 @@ class ClipRequest {
     this.motion = ClipMotion.scroll,
     this.centerX = 0.5,
     this.center = 0.5,
+    this.video,
+    this.videoStart = Duration.zero,
+    this.overlay,
+    this.videoVolume = 0,
+    this.songVolume = 1,
     this.fps = 30,
     this.transition = const Duration(milliseconds: 450),
   }) {
@@ -86,6 +93,11 @@ class ClipRequest {
   final ClipMotion motion;
   final double centerX;
   final double center;
+  final String? video;
+  final Duration videoStart;
+  final String? overlay;
+  final double videoVolume;
+  final double songVolume;
   final String outPath;
   final int fps;
   final Duration transition;
@@ -103,6 +115,8 @@ class EncodedClip {
     required this.height,
     required this.took,
     required this.codec,
+    this.videoPlayed = true,
+    this.videoHeard = true,
   });
 
   final String path;
@@ -110,6 +124,28 @@ class EncodedClip {
   final int height;
   final Duration took;
   final String codec;
+
+  /// False when the phone couldn't play the background video all through, so
+  /// the clip has a still picture of it.
+  final bool videoPlayed;
+
+  /// False when the video's sound was wanted but the phone couldn't use it.
+  final bool videoHeard;
+}
+
+/// A video picked for a clip's background, with [poster], a picture of it.
+class ClipVideo {
+  const ClipVideo({
+    required this.path,
+    required this.length,
+    required this.poster,
+    this.hasSound = false,
+  });
+
+  final String path;
+  final Duration length;
+  final Uint8List poster;
+  final bool hasSound;
 }
 
 /// The encode was cancelled; its file is gone.
@@ -144,6 +180,9 @@ abstract interface class ClipEncoder {
   bool get isSupported;
 
   ClipJob encode(ClipRequest request);
+
+  /// The video at [path], or null if the phone can't read it.
+  Future<ClipVideo?> openVideo(String path);
 
   /// Copies the clip (or a lyric card, a PNG) at [path] to the gallery as [name]. Returns false if it
   /// couldn't.
@@ -199,6 +238,11 @@ class AndroidClipEncoder implements ClipEncoder {
           'motion': request.motion.name,
           'centerX': request.centerX,
           'center': request.center,
+          'video': request.video,
+          'videoStartMs': request.videoStart.inMilliseconds,
+          'overlay': request.overlay,
+          'videoVolume': request.videoVolume,
+          'songVolume': request.songVolume,
           'outPath': request.outPath,
           'fps': request.fps,
           'transitionMs': request.transition.inMilliseconds,
@@ -211,6 +255,8 @@ class AndroidClipEncoder implements ClipEncoder {
           height: made['height']! as int,
           took: Duration(milliseconds: made['millis']! as int),
           codec: made['codec']! as String,
+          videoPlayed: request.video == null || made['videoPlayed'] != false,
+          videoHeard: made['videoHeard'] != false,
         );
       } on PlatformException catch (e) {
         if (e.code == 'cancelled') throw const ClipCancelled();
@@ -227,6 +273,26 @@ class AndroidClipEncoder implements ClipEncoder {
       result: run(),
       cancel: () => _channel.invokeMethod<void>('cancel', {'id': id}),
     );
+  }
+
+  @override
+  Future<ClipVideo?> openVideo(String path) async {
+    try {
+      final info = await _channel.invokeMapMethod<String, Object?>(
+        'videoInfo',
+        {'path': path},
+      );
+      if (info == null) return null;
+      return ClipVideo(
+        path: path,
+        length: Duration(milliseconds: info['durationMs']! as int),
+        poster: info['poster']! as Uint8List,
+        hasSound: info['hasSound'] == true,
+      );
+    } on PlatformException catch (e) {
+      _log.warning('Could not read a video: ${e.code}', e);
+      return null;
+    }
   }
 
   @override
@@ -267,6 +333,9 @@ class UnsupportedClipEncoder implements ClipEncoder {
     result: Future.error(const ClipFailed('Clips need Android')),
     cancel: () async {},
   );
+
+  @override
+  Future<ClipVideo?> openVideo(String path) async => null;
 
   @override
   Future<bool> saveToGallery(String path, {required String name}) async =>

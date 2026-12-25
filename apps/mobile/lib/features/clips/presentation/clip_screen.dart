@@ -91,6 +91,11 @@ class _Body extends ConsumerWidget {
                                   onTap: controller.replayMotion,
                                   child: ClipPreviewView(
                                     preview: preview,
+                                    playing: clip.playing,
+                                    videoVolume: clip.videoVolume,
+                                    // Making the clip needs the phone's
+                                    // video decoder.
+                                    videoOn: !making,
                                     onMoved: making
                                         ? null
                                         : (dx, dy) => unawaited(
@@ -170,6 +175,19 @@ class _Body extends ConsumerWidget {
                     ],
                   ),
                 ] else if (clip.phase == ClipPhase.done) ...[
+                  for (final note in [
+                    if (!(clip.clip?.videoPlayed ?? true)) l10n.clipVideoStill,
+                    if (!(clip.clip?.videoHeard ?? true))
+                      l10n.clipVideoSoundFailed,
+                  ])
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(
+                        note,
+                        textAlign: TextAlign.center,
+                        style: textTheme.bodyMedium,
+                      ),
+                    ),
                   Row(
                     children: [
                       Expanded(
@@ -336,7 +354,11 @@ class _RangeTab extends ConsumerWidget {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(l10n.clipWithoutSong),
-          subtitle: Text(l10n.clipWithoutSongHint),
+          subtitle: Text(
+            clip.look.hearsVideo
+                ? l10n.clipVideoSoundOnly
+                : l10n.clipWithoutSongHint,
+          ),
           value: clip.withoutSong,
           onChanged: making ? null : (v) => controller.setWithoutSong(value: v),
         ),
@@ -520,6 +542,55 @@ class _MixPainter extends CustomPainter {
       old.colors != colors || old.style != style;
 }
 
+/// Picks where in a background video the clip starts, once let go.
+class _VideoStart extends StatefulWidget {
+  const _VideoStart({
+    required this.length,
+    required this.start,
+    required this.onChanged,
+    super.key,
+  });
+
+  /// A shorter video always plays from its start.
+  static const shortest = Duration(seconds: 3);
+
+  final Duration length;
+  final Duration start;
+  final ValueChanged<Duration>? onChanged;
+
+  @override
+  State<_VideoStart> createState() => _VideoStartState();
+}
+
+class _VideoStartState extends State<_VideoStart> {
+  late var _at = widget.start.inMilliseconds.toDouble();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final changed = widget.onChanged;
+    String label(double ms) =>
+        l10n.clipVideoStart(formatDuration(Duration(milliseconds: ms.round())));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 8),
+        Text(label(_at), style: Theme.of(context).textTheme.bodyMedium),
+        Slider(
+          // Leaves at least a second to show.
+          max: (widget.length.inMilliseconds - 1000).toDouble(),
+          value: _at,
+          semanticFormatterCallback: label,
+          onChanged: changed == null ? null : (v) => setState(() => _at = v),
+          onChangeEnd: changed == null
+              ? null
+              : (v) => changed(Duration(milliseconds: v.round())),
+        ),
+      ],
+    );
+  }
+}
+
 class _LookTab extends ConsumerWidget {
   const _LookTab({required this.trackId});
 
@@ -643,6 +714,7 @@ class _LookTab extends ConsumerWidget {
               (ClipBackground.song, l10n.clipBackgroundSong),
               (ClipBackground.cover, l10n.clipBackgroundCover),
               (ClipBackground.photo, l10n.clipBackgroundPhoto),
+              (ClipBackground.video, l10n.clipBackgroundVideo),
               (ClipBackground.mixed, l10n.clipBackgroundMixed),
               (ClipBackground.color, l10n.clipBackgroundColor),
             ])
@@ -652,6 +724,17 @@ class _LookTab extends ConsumerWidget {
                 onSelected: !enabled
                     ? null
                     : (_) async {
+                        if (kind == ClipBackground.video) {
+                          final messenger = ScaffoldMessenger.of(context);
+                          if (await controller.pickVideo() == false) {
+                            messenger
+                              ..hideCurrentSnackBar()
+                              ..showSnackBar(
+                                SnackBar(content: Text(l10n.clipVideoFailed)),
+                              );
+                          }
+                          return;
+                        }
                         if (kind != ClipBackground.photo) {
                           set(look.copyWith(background: kind));
                           return;
@@ -669,6 +752,46 @@ class _LookTab extends ConsumerWidget {
               ),
           ],
         ),
+        if (clip.loadingVideo)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 8),
+            child: LinearProgressIndicator(),
+          ),
+        if ((look.background, look.video)
+            case (ClipBackground.video, final video?)
+            when video.length > _VideoStart.shortest)
+          _VideoStart(
+            key: ValueKey(video.path),
+            length: video.length,
+            start: look.videoStart,
+            onChanged: enabled
+                ? (t) => set(look.copyWith(videoStart: t))
+                : null,
+          ),
+        if ((look.background, look.video) case (
+          ClipBackground.video,
+          final video?,
+        ))
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            secondary: Icon(
+              look.hearsVideo ? Icons.volume_up : Icons.volume_off,
+            ),
+            title: Text(l10n.clipVideoSound),
+            subtitle: Text(
+              !video.hasSound
+                  ? l10n.clipVideoNoSound
+                  : !look.videoSound
+                  ? l10n.clipVideoSoundMuted
+                  : clip.withoutSong
+                  ? l10n.clipVideoSoundOnly
+                  : l10n.clipVideoSoundUnder,
+            ),
+            value: look.hearsVideo,
+            onChanged: enabled && video.hasSound
+                ? (v) => set(look.copyWith(videoSound: v))
+                : null,
+          ),
         if (look.background == ClipBackground.color)
           _Swatches(
             colors: clipPlainColors,

@@ -47,6 +47,14 @@ final clipPicturePickerProvider = Provider<Future<String?> Function()>(
       ))?.path,
 );
 
+/// Lets the user pick one of the phone's videos for a clip; the path of the
+/// app's own copy, or null.
+final clipVideoPickerProvider = Provider<Future<String?> Function()>(
+  (ref) =>
+      () async =>
+          (await ImagePicker().pickVideo(source: ImageSource.gallery))?.path,
+);
+
 /// A track's lyric lines for a clip, with their transliterations and start
 /// times in the audio (none for plain lyrics).
 typedef ClipLyrics = ({
@@ -94,9 +102,18 @@ class ClipPreview {
     this.motion = ClipMotion.scroll,
     this.x = 0.5,
     this.focus = 0.5,
+    this.overlay,
+    this.video,
+    this.videoStart = Duration.zero,
   });
 
   final Uint8List background;
+
+  /// For a [video] background, at that path: what goes over it. The
+  /// [background] shows when it can't play.
+  final Uint8List? overlay;
+  final String? video;
+  final Duration videoStart;
   final Uint8List lyrics;
   final int serial;
   final Uint8List? from;
@@ -120,6 +137,7 @@ class ClipState {
     this.playing = false,
     this.picked = const [],
     this.withoutSong = false,
+    this.loadingVideo = false,
     this.phase = ClipPhase.ready,
     this.progress = 0,
     this.clip,
@@ -142,6 +160,9 @@ class ClipState {
 
   /// Whether the video has silent audio instead of the recording.
   final bool withoutSong;
+
+  /// Whether a picked video is being copied and read.
+  final bool loadingVideo;
   final ClipPhase phase;
 
   /// 0 to 1 while [ClipPhase.making]: painting, then encoding.
@@ -149,6 +170,19 @@ class ClipState {
   final EncodedClip? clip;
 
   Duration get length => end - start;
+
+  /// How loud the song and the background video are. With both, the video is
+  /// under the song.
+  double get songVolume => withoutSong
+      ? 0
+      : look.hearsVideo
+      ? 0.8
+      : 1;
+  double get videoVolume => !look.hearsVideo
+      ? 0
+      : withoutSong
+      ? 1
+      : 0.3;
 
   ClipState copyWith({
     Track? track,
@@ -159,6 +193,7 @@ class ClipState {
     bool? playing,
     List<int>? picked,
     bool? withoutSong,
+    bool? loadingVideo,
     ClipPhase? phase,
     double? progress,
     EncodedClip? clip,
@@ -172,6 +207,7 @@ class ClipState {
     playing: playing ?? this.playing,
     picked: picked ?? this.picked,
     withoutSong: withoutSong ?? this.withoutSong,
+    loadingVideo: loadingVideo ?? this.loadingVideo,
     phase: phase ?? this.phase,
     progress: progress ?? this.progress,
     clip: clearClip ? null : clip ?? this.clip,
@@ -205,7 +241,10 @@ class ClipController extends Notifier<ClipState> {
   (int, int)? _wanted;
   final _retired = <ClipScene>[];
   var _painting = false;
+  final _videos = <String>{};
+  Directory? _temp;
   Uint8List? _back;
+  Uint8List? _over;
   var _backFor = -1;
   Uint8List? _shownLyrics;
   int? _demoFrom;
@@ -231,6 +270,7 @@ class ClipController extends Notifier<ClipState> {
       if (folder != null && folder.existsSync()) {
         folder.deleteSync(recursive: true);
       }
+      _dropVideos();
     });
     unawaited(_load());
     return const ClipState();
@@ -272,6 +312,7 @@ class ClipController extends Notifier<ClipState> {
       phase: ClipPhase.ready,
       clearClip: true,
     );
+    unawaited(_player?.setVolume(state.songVolume));
   }
 
   /// Whether any timed line has a transliteration to show.
@@ -315,11 +356,65 @@ class ClipController extends Notifier<ClipState> {
         look.motion != state.look.motion ||
         look.position != state.look.position;
     state = state.copyWith(look: look, phase: ClipPhase.ready, clearClip: true);
+    unawaited(_player?.setVolume(state.songVolume));
     await _applyLook(demo: moved && !state.playing);
   }
 
   /// A gallery photo for the look, or null if none was picked.
   Future<String?> pickPicture() => ref.read(clipPicturePickerProvider)();
+
+  /// Lets the user pick a video and puts it behind the lyrics. Null if none
+  /// was picked, false if the phone can't read it.
+  Future<bool?> pickVideo() async {
+    if (state.loadingVideo) return null;
+    state = state.copyWith(loadingVideo: true);
+    try {
+      _temp = (await ref.read(clipFolderProvider.future)).parent;
+      final path = await ref.read(clipVideoPickerProvider)();
+      if (path == null) return null;
+      _videos.add(path);
+      if (!ref.mounted) {
+        _dropVideos();
+        return null;
+      }
+      final video = await ref.read(clipEncoderProvider).openVideo(path);
+      if (!ref.mounted) return null;
+      if (video == null) {
+        _dropVideos(but: state.look.video?.path);
+        return false;
+      }
+      await setLook(
+        state.look.copyWith(
+          background: ClipBackground.video,
+          video: video,
+          videoStart: Duration.zero,
+        ),
+      );
+      _dropVideos(but: path);
+      return true;
+    } on Exception catch (e, s) {
+      _log.warning('Could not pick a video', e, s);
+      return false;
+    } finally {
+      if (ref.mounted) state = state.copyWith(loadingVideo: false);
+    }
+  }
+
+  /// Deletes the app's copies of picked videos, which can be large. The
+  /// user's own files are never touched: the picker hands out copies.
+  void _dropVideos({String? but}) {
+    for (final path in _videos.where((v) => v != but).toList()) {
+      _videos.remove(path);
+      final temp = _temp;
+      if (temp == null || !p.isWithin(temp.path, path)) continue;
+      final file = File(path);
+      try {
+        if (file.existsSync()) file.deleteSync();
+      } on FileSystemException catch (e, s) {
+        _log.warning('Could not delete a copied video', e, s);
+      }
+    }
+  }
 
   /// Rebuilds the scene and layout for the current look and repaints.
   Future<void> _applyLook({bool demo = false}) async {
@@ -328,7 +423,10 @@ class ClipController extends Notifier<ClipState> {
     if (track == null || lyrics == null) return;
     final generation = ++_look;
     final look = state.look;
-    final photo = await _picture(look.photo, width: 1080);
+    final video = look.background == ClipBackground.video ? look.video : null;
+    final photo = video == null
+        ? await _picture(look.photo, width: 1080)
+        : await _poster(video);
     final album = await _picture(look.albumPicture);
     final artist = await _picture(look.artistPicture);
     if (!ref.mounted || generation != _look) return;
@@ -379,6 +477,13 @@ class ClipController extends Notifier<ClipState> {
         : null;
     _pictures[path] = image;
     return image;
+  }
+
+  Future<ui.Image?> _poster(ClipVideo video) async {
+    if (!_pictures.containsKey(video.path)) {
+      _pictures[video.path] = await decodeClipCover(video.poster, width: 1080);
+    }
+    return _pictures[video.path];
   }
 
   Future<ui.Image?> _cover(Track track) async {
@@ -432,6 +537,9 @@ class ClipController extends Notifier<ClipState> {
         _demoFrom = null;
         if (_back == null || _backFor != wanted.$2) {
           _back = await paintClipBackground(scene, scale: 0.5);
+          _over = scene.look.background == ClipBackground.video
+              ? await paintClipBackground(scene, scale: 0.5, overlay: true)
+              : null;
           _backFor = wanted.$2;
         }
         final background = _back!;
@@ -462,6 +570,9 @@ class ClipController extends Notifier<ClipState> {
             motion: layout.look.motion,
             x: layout.look.position.x,
             focus: layout.look.position.focus,
+            overlay: _over,
+            video: _over == null ? null : scene.look.video?.path,
+            videoStart: scene.look.videoStart,
           ),
         );
       }
@@ -561,6 +672,7 @@ class ClipController extends Notifier<ClipState> {
     final player = _player ??= AudioPlayer();
     final start = state.start;
     try {
+      await player.setVolume(state.songVolume);
       await player.setAudioSource(
         ClippingAudioSource(
           child: AudioSource.uri(Uri.parse(track.uri)),
@@ -628,6 +740,11 @@ class ClipController extends Notifier<ClipState> {
       )..createSync(recursive: true);
       final background = File(p.join(folder.path, 'background.png'));
       await background.writeAsBytes(await scene.background());
+      final video = scene.look.background == ClipBackground.video
+          ? scene.look.video
+          : null;
+      final overlay = File(p.join(folder.path, 'overlay.png'));
+      if (video != null) await overlay.writeAsBytes(await scene.overlay());
       final planned = _frames(state.start, state.end);
       final frames = <ClipFrame>[];
       for (final (i, f) in planned.indexed) {
@@ -661,6 +778,11 @@ class ClipController extends Notifier<ClipState> {
               motion: layout.look.motion,
               centerX: layout.look.position.x,
               center: layout.look.position.focus,
+              video: video?.path,
+              videoStart: scene.look.videoStart,
+              overlay: video == null ? null : overlay.path,
+              videoVolume: state.videoVolume,
+              songVolume: state.songVolume,
               transition: clipTransition(layout.look.motion),
               outPath: p.join(folder.path, 'zema-clip.mp4'),
             ),
@@ -676,6 +798,7 @@ class ClipController extends Notifier<ClipState> {
           File(f.path).deleteSync();
         }
         background.deleteSync();
+        if (video != null) overlay.deleteSync();
         unawaited(state.look.save(ref.read(sharedPreferencesProvider)));
         if (ref.mounted) {
           state = state.copyWith(

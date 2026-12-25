@@ -163,6 +163,23 @@ void main() {
       );
     });
 
+    test('a video background comes back as the song colours', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final look = ClipLook(
+        background: ClipBackground.video,
+        video: ClipVideo(
+          path: '/v.mp4',
+          length: const Duration(seconds: 9),
+          poster: Uint8List(0),
+        ),
+      );
+      expect(look.effectiveDim, 0.4);
+      await look.save(prefs);
+      final back = ClipLook.fromPrefs(prefs);
+      expect((back.background, back.video), (ClipBackground.song, null));
+    });
+
     test('keeps choices but not photos or edited names', () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
@@ -289,6 +306,28 @@ void main() {
       final pixel = (await image.toByteData())!;
       const at = (1500 * 1080 + 540) * 4;
       expect(pixel.getUint8(at), inInclusiveRange(80, 120));
+      image.dispose();
+      scene.dispose();
+    });
+  });
+
+  testWidgets('what goes over a video is see-through, dimmed as its picture '
+      'needs', (tester) async {
+    await tester.runAsync(() async {
+      final recorder = ui.PictureRecorder();
+      ui.Canvas(recorder)
+          .drawColor(const ui.Color(0xFFFFFFFF), ui.BlendMode.src);
+      final white = await recorder.endRecording().toImage(64, 64);
+      final scene = ClipScene(
+        title: 'Song',
+        photo: white,
+        look: const ClipLook(background: ClipBackground.video, dim: 0),
+      );
+      final image = await _decode(await scene.overlay());
+      final pixel = (await image.toByteData())!;
+      const at = (1500 * 1080 + 540) * 4;
+      expect(pixel.getUint8(at), 0);
+      expect(pixel.getUint8(at + 3), inInclusiveRange(135, 175));
       image.dispose();
       scene.dispose();
     });

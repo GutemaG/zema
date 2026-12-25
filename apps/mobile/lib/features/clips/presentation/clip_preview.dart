@@ -6,16 +6,29 @@ import 'package:flutter/material.dart';
 import '../../../app/theme/zema_colors.dart';
 import '../application/clip_controller.dart';
 import '../application/clip_look.dart';
+import 'clip_video.dart';
 
 /// The clip's preview: the background, and the lyrics moving from the last
 /// layer to the new one the way the video moves them, faded at the edges of
 /// the lyrics band. With [onMoved] the lyrics can be dragged; it gets how
 /// far they went across and down, as parts of the frame, once let go.
+/// A video background plays while [videoOn], from its start when [playing]
+/// turns on.
 class ClipPreviewView extends StatefulWidget {
-  const ClipPreviewView({required this.preview, this.onMoved, super.key});
+  const ClipPreviewView({
+    required this.preview,
+    this.onMoved,
+    this.playing = false,
+    this.videoOn = true,
+    this.videoVolume = 0,
+    super.key,
+  });
 
   final ClipPreview preview;
   final void Function(double dx, double dy)? onMoved;
+  final bool playing;
+  final bool videoOn;
+  final double videoVolume;
 
   @override
   State<ClipPreviewView> createState() => _ClipPreviewViewState();
@@ -90,6 +103,23 @@ class _ClipPreviewViewState extends State<ClipPreviewView>
     ),
   );
 
+  Widget _background(ClipPreview preview) {
+    Widget picture(Uint8List bytes) =>
+        Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true);
+    final still = picture(preview.background);
+    final video = preview.video;
+    final overlay = preview.overlay;
+    if (video == null || overlay == null || !widget.videoOn) return still;
+    return ClipVideoView(
+      path: video,
+      start: preview.videoStart,
+      playing: widget.playing,
+      volume: widget.videoVolume,
+      still: still,
+      child: picture(overlay),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final preview = widget.preview;
@@ -99,11 +129,7 @@ class _ClipPreviewViewState extends State<ClipPreviewView>
     final view = Stack(
       fit: StackFit.expand,
       children: [
-        Image.memory(
-          preview.background,
-          fit: BoxFit.cover,
-          gaplessPlayback: true,
-        ),
+        _background(preview),
         ShaderMask(
           blendMode: BlendMode.dstIn,
           shaderCallback: (rect) => LinearGradient(

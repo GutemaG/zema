@@ -21,6 +21,9 @@ enum ClipBackground {
   /// A photo from the gallery.
   photo,
 
+  /// A video from the phone, muted unless [ClipLook.videoSound].
+  video,
+
   /// One of [clipPlainColors].
   color,
 
@@ -121,6 +124,9 @@ class ClipLook {
   const ClipLook({
     this.background = ClipBackground.song,
     this.photo,
+    this.video,
+    this.videoStart = Duration.zero,
+    this.videoSound = false,
     this.color = 0,
     this.mix = 0,
     this.mixStyle = ClipGradientStyle.blend,
@@ -146,6 +152,20 @@ class ClipLook {
 
   /// The gallery photo's path for [ClipBackground.photo].
   final String? photo;
+
+  /// The picked video for [ClipBackground.video], and where in it the clip
+  /// starts.
+  final ClipVideo? video;
+  final Duration videoStart;
+
+  /// Whether the video's own sound is wanted; muted unless it is.
+  final bool videoSound;
+
+  /// Whether the clip has the video's own sound.
+  bool get hearsVideo =>
+      videoSound &&
+      background == ClipBackground.video &&
+      (video?.hasSound ?? false);
 
   /// Index into [clipPlainColors] for [ClipBackground.color].
   final int color;
@@ -197,7 +217,7 @@ class ClipLook {
   /// No dimming for colours; 40 % behind pictures.
   double get defaultDim => switch (background) {
     ClipBackground.song || ClipBackground.color || ClipBackground.mixed => 0,
-    ClipBackground.cover || ClipBackground.photo => 0.4,
+    ClipBackground.cover || ClipBackground.photo || ClipBackground.video => 0.4,
   };
 
   double get effectiveDim => dim ?? defaultDim;
@@ -205,6 +225,9 @@ class ClipLook {
   ClipLook copyWith({
     ClipBackground? background,
     Object? photo = _keep,
+    ClipVideo? video,
+    Duration? videoStart,
+    bool? videoSound,
     int? color,
     int? mix,
     ClipGradientStyle? mixStyle,
@@ -227,6 +250,9 @@ class ClipLook {
   }) => ClipLook(
     background: background ?? this.background,
     photo: photo == _keep ? this.photo : photo as String?,
+    video: video ?? this.video,
+    videoStart: videoStart ?? this.videoStart,
+    videoSound: videoSound ?? this.videoSound,
     color: color ?? this.color,
     mix: mix ?? this.mix,
     mixStyle: mixStyle ?? this.mixStyle,
@@ -254,12 +280,13 @@ class ClipLook {
 
   static const prefsKey = 'clipLook';
 
-  /// The choices kept for the next clip: not photos or edited names; a
-  /// photo background comes back as the song's colours.
+  /// The choices kept for the next clip: not photos, videos or edited
+  /// names; a photo or video background comes back as the song's colours.
   Map<String, Object?> toJson() => {
-    'background':
-        (background == ClipBackground.photo ? ClipBackground.song : background)
-            .name,
+    'background': switch (background) {
+      ClipBackground.photo || ClipBackground.video => ClipBackground.song.name,
+      _ => background.name,
+    },
     'color': color,
     'mix': mix,
     'mixStyle': mixStyle.name,
